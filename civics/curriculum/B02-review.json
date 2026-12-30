@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-31",
+  "revision": "0cedc283b05505190d4bb68ee199f537ef7c988e",
+  "episodes": [
+    {
+      "id": "EPC006",
+      "audio": 163.4,
+      "pause": 106.9,
+      "status": "revise",
+      "source": "首版",
+      "note": "01:36.96–01:37.58 导览图提问中“不”后的“到”漏读",
+      "driveVerified": true
+    },
+    {
+      "id": "EPC007",
+      "audio": 163.94,
+      "pause": 107.26,
+      "status": "pass",
+      "source": "首版",
+      "note": "“血缘”“收养”“家风”“寄宿”可辨。住址变化、见面次数是事实，不能仅据这些变化断定亲情减弱。例题比较统计见面次数与观察持续回应，两地家庭可以改约时段或留言，遵守宿舍规定，以双方自愿为前提。",
+      "driveVerified": true,
+      "video": 163.96,
+      "captions": 68,
+      "panels": 20,
+      "sha256": "38287e3b7d4ededbcf63c174b43bb317efe07d41be429f87d511195f72d9b0ab"
+    },
+    {
+      "id": "EPC008",
+      "audio": 151.43,
+      "pause": 100.88,
+      "status": "pass",
+      "source": "首版",
+      "note": "“分担”“调换”及两部法律名称清楚。轮值表用于协商普通家务。家人受伤可以短期调整分工。现实危险下先保障人身安全，不能以维护家庭和睦为由要求孩子承受伤害。受威胁时应尽快到安全处或立即设法呼救。",
+      "driveVerified": true,
+      "video": 151.44,
+      "captions": 61,
+      "panels": 19,
+      "sha256": "f71f3d958df60ab09b1779879b37d163f661315c06053d319cdbdfd58c34de14"
+    },
+    {
+      "id": "EPC009",
+      "audio": 153.05,
+      "pause": 95.61,
+      "status": "revise",
+      "source": "首版",
+      "note": "01:17.14–01:17.43 “语文”的“文”未清晰读出",
+      "driveVerified": true
+    },
+    {
+      "id": "EPC010",
+      "audio": 153.87,
+      "pause": 95.47,
+      "status": "revise",
+      "source": "首版",
+      "note": "02:28.40–02:28.75 预告中“同学”的“学”声母不清",
+      "driveVerified": true
+    }
+  ]
+}
