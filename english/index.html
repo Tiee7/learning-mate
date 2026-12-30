@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123934">
+  <link rel="icon" href="data:,">
+  <title>初中英语 · 云先生课堂</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="course.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#study">跳到学习区</a>
+  <header class="mast">
+    <div class="container row">
+      <div class="brand"><span class="stamp" aria-hidden="true">Aa</span> 初中英语<span class="series">云先生课堂</span></div>
+      <div class="tools">
+        <button data-act="catalog" class="mobile">选课</button>
+        <button data-act="errors">错题本 <span id="count">0</span></button>
+        <button data-act="settings">进度</button>
+      </div>
+    </div>
+  </header>
+  <div class="container">
+    <p id="notice" role="status" hidden></p>
+    <div class="layout">
+      <aside id="catalog" aria-label="课程目录"></aside>
+      <main id="study" tabindex="-1">
+        <noscript>离线学习需要允许 JavaScript 运行。</noscript>
+      </main>
+    </div>
+    <footer class="row"><span>人教新版 · 原创拓展练习</span><span id="storage"></span></footer>
+  </div>
+  <dialog aria-labelledby="dialog-title" id="sheet">
+    <div class="row sheet-head">
+      <h2 id="dialog-title"></h2>
+      <button data-act="close" class="subtle">关闭</button>
+    </div>
+    <div id="sheet-body"></div>
+  </dialog>
+</body>
+</html>
