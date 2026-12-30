@@ -74,12 +74,51 @@ def legacy(mr, repo):
 
 # Light structural lint only. It cannot judge the validity of a source or the quality of teaching.
 HEADER = re.compile(r'^##+\s+([A-Z0-9-]*[A-Z][A-Z0-9-]*\d+)[ ｜·　|]+(.+)$', re.M)
-def packet(md):
+def hints(subject, heading, body):
+    # Only index an explicit term in the lesson header or local context.
+    position = ''
+    term = ''
+    if subject=='english':
+        position = heading.split(' · ',1)[-1]
+    elif subject=='geography':
+        position = next((x.split(' · TOC-')[0] for x in body.splitlines() if 'TOC-' in x),'')
+    elif subject=='physics':
+        position = next((x.split('，')[0][2:] for x in body.splitlines() if re.match(r'- [八九][上下全] ',x)),'')
+    elif subject=='chemistry':
+        position = next((x.split('教材与课标')[-1].split(' · ')[0].strip() for x in body.splitlines() if '教材与课标' in x),'')
+    elif subject=='civics':
+        position=next((x.split('。')[1] for x in body.splitlines() if x.startswith('- 统编六三制') and '。' in x),'')
+    term_match = re.search(r'([七八九])(?:年级)?([上下全])',position or heading)
+    if term_match:
+        term = ''.join(term_match.groups())
+    elif '跨册实践' in body:
+        term = '跨册'
+    elif re.search(r'\b[A-Z]+01\b',heading):
+        term = {'history':'七下','geography':'七上','english':'七上','chinese':'七上',
+                'civics':'七上','mathematics':'七上'}.get(subject,'')
+    pre = re.search(r'(?:先修|前置)([^。\n]+)',body)
+    refs = re.findall(r'(?<![A-Z])(?:EP[A-Z]+|EN|CH|G|7B)\d+',pre[1]) if pre else []
+    result=dict(term=term or '待核',chapter=position or heading)
+    if refs:
+        result['requires']=refs
+    return result
+
+
+def linked(lines, head, intro):
+    return any(head['id'] in line or head['title'] in line or
+               ('下课问题' in line and line.split('·')[-1].strip() in intro)
+               for line in lines)
+
+
+
+def packet(md,subject=''):
     headers = list(HEADER.finditer(md))
     checks = [('技能','@oral-script-anti-hedge'),('配音','Gemini TTS'),('网盘','Drive'),
               ('独立复听','独立|另一位'),('来源链接','https://'),('课标','课标|课程标准')]
     flags = [label for label, pattern in checks if not re.search(pattern,md)]
     items = []
+    if '候选待核，禁止提交正式配音' in md:
+        flags.append('候选待核，禁配音')
     if len(headers)!=5:
         flags.append('五课标题')
     for i, m in enumerate(headers):
@@ -88,10 +127,19 @@ def packet(md):
         checks = [('开头问题',r'[？?]'),('新题','新题|自测|练习|原创题'),
                   ('答案',r'答|参考解|参考判断|参考示例|参考要点'),('素材','素材|板书|画面|图示|路程标记')]
         issues = [name for name, rx in checks if not re.search(rx,body)]
-        preview = re.search(r'(?:下(?:一)?[课节]|衔接|预告)[^\n]+',body)
-        if not preview or i+1<len(headers) and not any(s in preview[0] for s in headers[i+1].groups()):
+        if '旧版过渡' in body:
+            issues.append('旧版过渡')
+        if '素材' in issues and re.search(r'板书|素材',md[:headers[0].start()]):
+            issues.remove('素材')
+        previews = re.findall(r'(?:下(?:一)?[课节步]|衔接|预告|收束|结课回看|EPC\d+《)[^\n]+',body)
+        if i+1<len(headers):
+            h=headers[i+1]
+            if not linked(previews,dict(zip(['id','title'],h.groups())),md[h.end():].split('## ')[0]):
+                issues.append('下课衔接')
+        elif not previews:
             issues.append('下课衔接')
-        items.append(dict(id=key,title=title.strip(),line=1+md.count('\n',0,m.start()),flags=issues))
+        items.append(dict(id=key,title=title.strip(),line=1+md.count('\n',0,m.start()),flags=issues,
+                          **hints(subject,md.splitlines()[0].lstrip('# '),body)))
     if len({x['id'] for x in items}) != len(items):
         flags.append('重复编号')
     return dict(flags=flags,items=items,sha256=hashlib.sha256(md.encode()).hexdigest())
@@ -100,12 +148,36 @@ def packet(md):
 def scan(repo, subject, ref):
     sha = git(repo,'rev-parse','--verify',ref+'^{commit}').strip()
     files = git(repo,'ls-tree','-r','--name-only',sha,'--',subject+'/').splitlines()
-    briefs = [f for f in files if re.search('/(batches|briefs)/[^/]*01[^/]*\\.md$',f,re.I)]
+    briefs = sorted([f for f in files if re.search('/(batches|briefs)/[A-Za-z]+[0-9]+\\.md$',f)],
+                    key=lambda f:int(re.search(r'(\d+)\.md$',f)[1]))
     data = dict(sha=sha,subject=subject)
-    if len(briefs)!=1:
+    if not briefs or not re.search(r'01\.md$',briefs[0]):
         return dict(**data,flags=['首包路径待查'],items=[])
-    md = git(repo,'show',sha+':'+briefs[0])
-    return dict(**data,path=briefs[0],**packet(md))
+    batches=[]
+    for path in briefs:
+        md=git(repo,'show',sha+':'+path)
+        batch=dict(path=path,**packet(md,subject))
+        batches.append(batch)
+    for current, following in zip(batches,batches[1:]):
+        if not current['items'] or not following['items']:
+            continue
+        head=following['items'][0]
+        tail=git(repo,'show',sha+':'+current['path']).splitlines()[current['items'][-1]['line']:]
+        links=[l for l in tail if re.search(r'下(?:一)?[课节步]|衔接|预告|EPC\d+《',l)]
+        next_intro=git(repo,'show',sha+':'+following['path']).splitlines()[head['line']:head['line']+3]
+        if not linked(links, head, '\n'.join(next_intro)):
+            current['items'][-1]['flags'].append('跨批预告')
+    seen = set()
+    for idx, batch in enumerate(batches,1):
+        if int(re.search(r'(\d+)\.md$',batch['path'])[1]) != idx:
+            batch['flags'].append('批次顺序')
+        for item in batch['items']:
+            if item['id'] in seen:
+                item['flags'].append('跨批重复编号')
+            if any(x not in seen and not x.startswith('EPG') for x in item.get('requires',[])):
+                item['flags'].append('前置顺序')
+            seen.add(item['id'])
+    return dict(**data,**batches[0],later=batches[1:])
 
 
 def build(repo, mr, lock=None):
@@ -117,6 +189,8 @@ def build(repo, mr, lock=None):
             if subject not in lock['packets']:
                 continue
             ref = lock['packets'][subject]['sha']
+            if not re.fullmatch('[a-f0-9]{40}',ref):
+                raise ValueError('expected a locked commit ID')
         elif ref not in refs:
             continue
         packets[subject] = scan(repo,subject,ref)
@@ -130,4 +204,4 @@ if __name__=='__main__':
     parser.add_argument('--lock',type=Path,help='reuse the subject commits from a previous snapshot')
     args=parser.parse_args()
     snapshot=build(args.repo,args.mr,json.loads(args.lock.read_text()) if args.lock else None)
-    print(json.dumps(snapshot,ensure_ascii=False,indent=2))
+    print(json.dumps(snapshot,ensure_ascii=False,separators=(',',':')))

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>课程总览 · 学伴教研室</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="./"><b>研</b>学伴教研室</a>
+      <nav aria-label="教研工具">
+        <a href="#catalog">课程总览</a><a href="#batches">批次验收</a>
+        <a href="lab.html">学习示例</a><a href="#quality">质量记录</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请启用 JavaScript 查看目录和本地校验结果。</noscript>
+    <p role="alert" id="error" hidden></p>
+    <section id="catalog">
+      <div class="headline">
+        <div><div class="kicker">七至九年级 &nbsp; / &nbsp; 九门文化课</div>
+          <h1>课程总览</h1>
+          <p>按来源查找备课资料和旧版资源。同一主题可能有多个版本，各类数量分别统计。</p>
+        </div>
+        <a class="btn primary" href="#batches">验收一批资料 <span>→</span></a>
+      </div>
+      <div id="metrics" class="metrics" aria-label="资源类别"></div>
+      <div class="workspace">
+        <aside>
+          <div class="cap">学科目录</div>
+          <div id="subjects"></div>
+          <label class="mobile">选择学科<select id="subject"></select></label>
+          <p class="asideNote">仅展示已核对的仓库快照。未收录的册次仍待接入。</p>
+        </aside>
+        <div class="panel">
+          <div class="toolbar">
+            <label class="query"><span class="sr">搜索课名、章节或课号</span><input id="search" type="search" placeholder="搜索课名、章节或课号"></label>
+            <select id="term" aria-label="年级和册次">
+              <option value="">全部册次</option>
+              <option>七上</option><option>七下</option><option>八上</option><option>八下</option><option>九上</option><option>九下</option><option>九全</option><option>跨册</option><option>待核</option>
+            </select>
+            <select id="phase" aria-label="备课批次">
+              <option value="">全部批次</option><option value="first">首批资料</option><option value="later">后续备料</option>
+            </select>
+            <button id="reset">重置</button>
+          </div>
+          <div class="bar"><h2 id="heading">全部学科</h2><span id="count" aria-live="polite"></span></div>
+          <p id="note"></p>
+          <div id="results"></div>
+        </div>
+      </div>
+    </section>
+    <section id="batches" hidden>
+      <div class="headline">
+        <div><div class="kicker">每批五课 &nbsp; / &nbsp; 本地检查</div><h1>批次验收</h1>
+        <p>导入单科 v1 清单。数据只在当前页面处理，刷新即清空。检查通过仍须核对实际文件和独立复听记录。</p></div>
+        <a class="btn" href="examples/demo.json" download>下载示例清单 ↓</a>
+      </div>
+      <div class="panel">
+        <div class="actions">
+          <label class="btn primary upload">导入清单<input type="file" id="import" accept=".json,application/json"></label>
+          <button id="demo">查看示例</button><button id="report" disabled>下载检查结果 ↓</button>
+        </div>
+        <p id="feedback" role="status">等待导入。旧版资源和首批资料索引不会自动获得本轮验收状态。</p>
+        <div id="review"></div>
+      </div>
+      <h2>本轮核对顺序</h2>
+      <ol class="checks">
+        <li><b>原件与出处</b>对照已有课号、版本和教材定位，核查开头疑问、新题与答案、素材和跨批预告。</li>
+        <li><b>写稿与配音</b>总调度交 Gemini 使用 @oral-script-anti-hedge 写稿，定稿后仅用 Gemini TTS 配音。</li>
+        <li><b>网盘与复听</b>五课稿音交齐 Google Drive，独立逐轨复听多音字、口误、断句和稿音一致性。</li>
+        <li><b>下一批与归档</b>五轨全部通过再送下一批并制作视频。无配乐成片分科存入 mrcloud，旧版保留。</li>
+      </ol>
+      <p>数字教材单独检查诊断、演示、例题、五级变式、错因、通关、移动端与测试证据。</p>
+    </section>
+    <section id="quality" hidden>
+      <div class="headline"><div><div class="kicker">mrcloud &nbsp; / &nbsp; 522dfffe</div>
+        <h1>质量记录</h1><p>已比对 28 份字幕和稿件，另完整解码 4 部样片。技术检查不能替代人工复听。</p></div>
+        <a class="btn" href="AUDIT.md">查看核验明细 ↗</a>
+      </div>
+      <div class="panel" id="problems"></div>
+    </section>
+    <footer><span>资料快照 · 2026.12.31（北京时间）</span><a href="PACKETS.md">交接索引</a><a href="SOURCES.md">来源与许可</a><a href="README.md">接入说明</a></footer>
+  </main>
+</body>
+</html>

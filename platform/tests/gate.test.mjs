@@ -40,7 +40,14 @@ test('snapshot preserves legacy order and subject-qualified IDs',()=>{
   for (const [key,p] of Object.entries(s.packets)) {
     assert.equal(key,p.subject)
     assert.ok(p.path.startsWith(key+'/'))
-    assert.equal(p.items.length,5)
+    const batches=[p,...p.later]
+    const ids=batches.flatMap(b=>b.items.map(i=>i.id))
+    assert.equal(ids.length,new Set(ids).size)
+    for (const b of batches) {
+      assert.equal(b.items.length,5)
+      assert.ok(b.items.every(i=>i.term && i.chapter && i.line>0))
+      if (key==='english' && b.items[0].term==='九下') assert.ok(b.flags.includes('候选待核，禁配音'))
+    }
     assert.match(p.sha256,/^[a-f0-9]{64}$/)
   }
 })

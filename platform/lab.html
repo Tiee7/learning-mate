@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>学习示例 · 学伴教研室</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="lab.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap mast">
+    <a class="brand" href="./"><b>研</b>学伴教研室</a>
+    <nav aria-label="教研工具">
+      <a href="./#catalog">课程总览</a><a href="./#batches">批次验收</a>
+      <a aria-current="page" href="lab.html">学习示例</a><a href="./#quality">质量记录</a>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <div class="headline">
+      <div><div class="kicker">独立示例 &nbsp; / &nbsp; 虚构记录</div>
+        <h1>谁的参与率更高？</h1>
+        <p>校阅读周的两个小组，打卡人数和参与率会给出同一个答案吗？试着改动人数，找到一个反例。</p>
+      </div>
+      <button id="restart">从头练习</button>
+    </div>
+    <div class="lab">
+      <section class="panel">
+        <h2>换一组数据试试</h2>
+        <div class="actions" id="mode">
+          <button id="players" aria-pressed="false">看打卡人数</button>
+          <button id="rate" aria-pressed="true">看参与率</button>
+        </div>
+        <p>同一天，每人最多计一次。两个小组共用同一把尺。</p>
+        <div id="groups"></div>
+        <p id="conclusion" aria-live="polite"></p>
+        <button id="default">恢复初始数据</button>
+        <details open>
+          <summary><strong>例题 · 三个人还是三条记录</strong></summary>
+          <p>五人小组的打卡记录依次为甲、乙、甲。甲打了两次卡，参与者仍只有甲和乙两人。所以参与率是 2 ÷ 5 = 40%。</p>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="step">
+        <div class="bar"><h2 id="step">前置诊断</h2><small id="position"></small></div>
+        <progress id="progress" max="7" value="0" aria-label="练习进度"></progress>
+        <h2 id="question" tabindex="-1"></h2>
+        <div id="options"></div>
+        <div id="result" role="status"></div>
+        <button class="primary" id="next" hidden>下一题 →</button>
+        <div id="mistakes"></div>
+      </section>
+    </div>
+    <footer><span>本页使用原创模拟数据，未计入任何学科的正式进度。</span><a href="./#batches">检查本示例清单</a></footer>
+  </main>
+</body>
+</html>

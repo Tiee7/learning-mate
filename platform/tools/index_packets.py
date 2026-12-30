@@ -20,6 +20,20 @@ for key,name in s['subjects'].items():
     issues=packet['flags'] + [i['id']+' '+','.join(i['flags']) for i in items if i['flags']]
     print(f"| {name} | [{path}]({href}) | {items[0]['id']}–{items[-1]['id']} | {packet['sha'][:8]} | {' / '.join(issues) or '未触发'} |")
 print("""
+## 已收录的备料批次
+
+数量按分支中已识别的 Markdown 原件统计，不等同于学科全册覆盖。首批之外均为备料，前批未通过不得继续送制。
+
+| 学科 | 已收录批次 | 备课条目 | 含禁配音或过渡版本的批次 | 原件目录 |
+| --- | ---: | ---: | --- | --- |""")
+for key,p in s['packets'].items():
+    if not p['items']:
+        continue
+    batches=[p]+p['later']
+    holds=[Path(b['path']).stem for b in batches if any('禁配音' in flag for flag in b['flags']) or any('旧版过渡' in i['flags'] for i in b['items'])]
+    root=f"https://github.com/Tiee7/learning-mate/tree/{p['sha']}/{Path(p['path']).parent}"
+    print(f"| {s['subjects'][key]} | {len(batches)} | {sum(len(b['items']) for b in batches)} | {'、'.join(holds) or '—'} | [核对]({root}) |")
+print("""
 ## 总调度核对
 
 1. 以学科目录、批次、课号、版本联合定位。语文与道法同用 EPC 编号，文件需分别保存在 chinese 和 civics 下。历史 7B 开头是新课号。地理 G 与已归档 EPG 独立。生物旧审稿与成片不得按数字顺序自动对齐。

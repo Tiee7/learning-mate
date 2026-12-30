@@ -23,3 +23,14 @@ class QA(unittest.TestCase):
 
     def test_lint_does_not_confuse_missing_packets_with_pass(self):
         self.assertIn('五课标题',packet('## 数据缺失')['flags'])
+
+    def test_ledger_contains_no_approvals(self):
+        from tools.ledger import rows, FIELDS
+        from pathlib import Path
+        import json
+        d=json.loads((Path(__file__).resolve().parents[1]/'inventory.json').read_text())
+        ledger=list(rows(d,'chinese','B01'))
+        self.assertEqual(len(ledger),5)
+        self.assertTrue(all(len(row)==len(FIELDS) and not any(row[6:]) for row in ledger))
+        with self.assertRaises(ValueError):
+            list(rows(d,'english','B49'))
