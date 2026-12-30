@@ -85,7 +85,7 @@ console.log('150 nodes, 68 checks, 30 packs, '+Object.keys(sources).length+' sou
 const rows=read('curriculum/MEDIA-TEMPLATE.csv').trim().split('\n');
 assert.equal(rows.length,151);
 for(const x of all)assert(rows[x.n].startsWith('"'+x.id+'","'+x.batch+'"'));
-for(const file of ['README.md','SOURCES.md','QA.md','SEMINAR.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
+for(const file of ['README.md','SOURCES.md','QA.md','B01-MEDIA.md','SEMINAR.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
   for(const [,href] of read(file).matchAll(/\]\(([^)]+)\)/g)){
     if(href.startsWith('https://')||href.startsWith('http://127.0.0.1:'))continue;
     const url=new URL(href,new URL('../'+file,import.meta.url));
@@ -184,3 +184,15 @@ for(const [label,pairs] of [
  console.log(label,'正确项较长 / 等长 / 较短',longer,pairs.length-longer-shorter,shorter);
 }
 console.log('450 choices, 300 written tasks, 150 follow-ups, 8 blind pools, 9 revision topics and legal regression checks OK');
+
+const review=JSON.parse(read('curriculum/B01-review.json'));
+const media=read('B01-MEDIA.md');
+assert(media.includes(review.revision));
+for(const [i,entry] of review.episodes.entries()){
+ const id='CIVICS-'+entry.id;
+ assert(media.includes(id));
+ assert(rows[i+1].includes(entry.status==='pass'?id+'-v1.0':'待新音重听'));
+ assert.equal(media.includes(id+'-v1.0.mp4'),entry.status==='pass');
+}
+assert(rows[6].includes('等前批复听合格'));
+console.log('B01 public receipt + course ID links OK');
