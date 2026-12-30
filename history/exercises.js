@@ -17,6 +17,12 @@ const placeClue={
   '9B12':'甘地在印度海边抵制食盐专卖','9B14':'英法德意签署割让苏台德区的协定',
   '9B15':'中美英讨论战后归还台湾等问题','9B17':'欧洲六国签署建立欧洲经济共同体的条约','9B19':'亚非会议提出和平共处等原则'
 };
+// A place alone cannot distinguish the three meetings. All choices took place in Beijing.
+const beijingMeetings={
+  '8B03':['第一届全国人民代表大会第一次会议','哪场在北京召开的会议通过了这部宪法？','新中国第一部宪法规定，人民通过全国和地方各级人民代表大会行使国家权力。','1954年9月，一届全国人大一次会议通过了新中国第一部宪法。另两次是党的中央全会。'],
+  '8B05':['中共八届九中全会','哪场在北京召开的会议批准了材料中的方针？','会议批准用调整、巩固、充实、提高的方针安排国民经济，强调加强农业生产。','1961年1月，中共八届九中全会批准八字方针。区分调整国民经济与后来转移工作重点的决策。'],
+  '8B08':['中共十一届三中全会','这份公报对应北京的哪一次会议？','公报提出从1979年起把全党工作着重点转到社会主义现代化建设上来。','中共十一届三中全会在1978年12月作出决定。1979年指工作着重点开始转移的时间。']
+};
 function activities(l,course,seed=0,variation=0){
   const inquiry=assessmentData[l.id];
   const near=l.book.items.filter(x=>x!==l).sort((a,b)=>Math.abs(l.n-a.n)-Math.abs(l.n-b.n));
@@ -50,8 +56,16 @@ function activities(l,course,seed=0,variation=0){
   const exam=choice('单元通关',inquiry.error,inquiry.prompt,inquiry.answer,inquiry.others,inquiry.why);
   const when=l.date+' · '+l.event+'。'+l.notes;
   const where=location+'。对应史事为“'+l.event+'”，地点须按图签用途理解。';
+  const meeting=beijingMeetings[l.id];
+  const world=l.id==='9B18';
   if(variation)return [diagnostic,
+    world?choice('一级 · 跨国排序','跨国时序','对读本课和上一课，三张年表卡从早到晚怎样排列？',
+      '乙 → 丙 → 甲',['丙 → 乙 → 甲','乙 → 甲 → 丙','甲 → 丙 → 乙'],
+      '1978年中国开启改革开放新时期，1991年苏联解体，1993年欧洲联盟正式成立。1957年签署《罗马条约》是欧洲联合进程中更早的节点。',
+      '甲 · 欧洲联盟正式成立\n乙 · 中国开启改革开放新时期\n丙 · 苏联解体'):
     choice('一级 · 看时辨事','年代混淆','展板只留下“'+l.date+'”。哪件事可补到这个时间标签下？',l.event,times.map(x=>x.event),when),
+    meeting?choice('二级 · 同地辨会','会议与文件错配',meeting[1],
+      meeting[0],Object.values(beijingMeetings).map(m=>m[0]),meeting[3],meeting[2]):
     choice('二级 · 读图签','地点用途','图上标为“'+location+'”。它应配哪张事件卡？',clue(l),places.map(clue),where),
     choice('三级 · 寻找线索','来源错配','下列哪段转述对应这份材料？',l.material,near.map(x=>x.material),direct,l.source),
     choice('四级 · 订正展签','结论越界','两份材料下，只有一张展签缺乏依据。应撤下哪张？',l.trap,[l.claim,other.claim],
@@ -60,6 +74,9 @@ function activities(l,course,seed=0,variation=0){
       near.filter(x=>x!==other).map(x=>x.source),relation(l)+'。'+relation(other)+'。','甲 · '+l.claim+'\n乙 · '+other.claim,true),
     exam];
   return [diagnostic,
+    world?choice('一级 · 定时间','建立与解体','为苏联从成立到解体画一条时间线。起点是1922年，终点应标在哪一年？',
+      '1991年',['1978年','1990年','1993年'],
+      '1990年俄罗斯苏维埃联邦社会主义共和国发表国家主权宣言。到1991年12月，苏联才停止存在。1978年和1993年分别对应中国开启改革开放新时期与欧盟正式成立。'):
     choice('一级 · 定时间','年代混淆','给“'+l.event+'”选出相符的课内时间标签。',l.date,times.map(x=>x.date),when),
     choice('二级 · 找地点','空间错位','请在下列地点中找出本课标注的“'+inquiry.role+'”。',l.place,places.map(x=>x.place),where,l.date+' · '+clue(l)),
     choice('三级 · 辨材料','来源错配','为这段转述选择对应的材料。',l.source,near.map(x=>x.source),direct,l.material),

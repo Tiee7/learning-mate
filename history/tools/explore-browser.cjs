@@ -11,6 +11,7 @@ async function explore(page,url,widths){
   const capture=async name=>{
     if(!process.env.EXPLORE_CAPTURES)return;
     await page.mouse.move(0,0);
+    if(name.startsWith('r5-'))await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(process.env.EXPLORE_CAPTURES,name+'.png'),fullPage:true});
   };
   const click=async s=>page.locator(s).first().click();
@@ -48,6 +49,56 @@ async function explore(page,url,widths){
   await click('[data-action="scale"]');
   await click('[data-action="returnBook"]');
   assert.equal(await page.inputValue('#timeScope'),'');
+  // Co-located Beijing cards must switch dates without offsetting the map point.
+  await visit('8B08');
+  await click('[data-action="graph"]');
+  await page.selectOption('#graphTopic','T28');
+  await click('#connections [data-topic="T28"]');
+  await page.reload();
+  assert.equal(await page.locator('#intro h1').innerText(),'同一座城的不同决定');
+  assert(await page.locator('#after').isHidden());
+  assert(await page.locator('#path [data-jump="8B08"]').isVisible());
+  assert.equal(await page.locator('#compareSources').count(),0);
+  await click('.legend [data-focus="8B05"]');
+  const pin=()=>page.locator('.pin.active').getAttribute('style');
+  const capital=await pin();
+  await click('[data-action="confirmSpot"]');
+  assert.equal(await page.locator('#mapFeedback.bad').count(),1);
+  await click('.timeline [data-focus="8B09"]');
+  assert.notEqual(await pin(),capital);
+  await page.locator('input[type=range]').press('ArrowRight');
+  assert.equal(await page.evaluate(()=>focus.id),'8B08');
+  assert.equal(await pin(),capital);
+  await click('[data-action="confirmSpot"]');
+  const domains=()=>page.locator('#compareSources a').evaluateAll(nodes=>nodes.map(n=>n.hostname));
+  assert.deepEqual(await domains(),['cpc.people.com.cn','www.chnmuseum.cn']);
+  await click('.trail-choices button:has-text("随后签约")');
+  assert.equal(await page.locator('#mapFeedback.bad').count(),1);
+  await click('[data-action="retryMap"]');
+  await click('.trail-choices button:has-text("签约在先")');
+  assert((await page.locator('#mapFeedback').innerText()).includes('11月'));
+  await capture('r5-beijing-390');
+  await click('[data-action="nextTopic"]');
+  assert.equal(await page.inputValue('#timeScope'),'T29');
+  assert((await page.locator('.atlas-controls').innerText()).includes('暂编'));
+  assert.equal(await page.locator('#intro h1').innerText(),'国名与文件年代');
+  await click('#path [data-jump="8B08"]');
+  assert.equal(await page.locator('#intro h1').innerText(),'伟大的历史转折');
+  assert(await page.locator('#after [data-jump="8B09"].preview').last().isVisible());
+  await page.setViewportSize({width:1366,height:900});
+  await visit('9B18');
+  await click('[data-action="graph"]');
+  await page.selectOption('#graphTopic','T29');
+  await click('#connections [data-topic="T29"]');
+  await page.reload();
+  assert(await page.locator('#path [data-jump="9B18"]').isVisible());
+  await click('.legend [data-focus="9B11"]');
+  await click('[data-action="confirmSpot"]');
+  assert.deepEqual(await domains(),['www.marxists.org','www.un.org','www.mfa.gov.cn']);
+  await click('.trail-choices button:has-text("早于苏联成立"):has-text("通知")');
+  assert((await page.locator('#mapFeedback').innerText()).includes('12月26日'));
+  await capture('r5-moscow-1366');
+  await page.setViewportSize({width:390,height:844});
   await visit('7B05');
   await click('[data-action="scene"]');
   assert.equal(await page.inputValue('#timeScope'),'scenes');
@@ -182,7 +233,7 @@ async function explore(page,url,widths){
     }
     return {drills,topics};
   },{picks,judgments,places});
-  assert.deepEqual(answers,{drills:30,topics:27});
+  assert.deepEqual(answers,{drills:30,topics:29});
   return {...answers,extraLayouts:layouts};
 }
 module.exports=explore;

@@ -125,3 +125,4 @@ register('八下', '人教社统编《中国历史》八年级下册·2026春启
 // 八下5补充 https://cpc.people.com.cn/BIG5/64162/64164/4416035.html
 // 八下6补充 https://www.lankao.gov.cn/kfslkxwz/c00360/pc/content/content_1976560526651985920.html
 // 八下18补充 https://jjjcz.mee.gov.cn/djfg/dnfgzd/dz/201211/t20121114_443860.html
+// 八下3补充 https://www.bjrd.gov.cn/rdzl/rdzc/rdzd/202411/t20241115_3941876.html

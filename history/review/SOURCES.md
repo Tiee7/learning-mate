@@ -1,6 +1,6 @@
 # 逐课查证与素材使用范围
 
-共 133 个课目，197 个不同材料链接。这里只登记查证线索，不含图像再用许可。各站的版面、现代整理、译注、摄影、拓本图和音视频均未取得本项目的转载授权。逐件核准前只作站外查阅。见 [素材核查说明](RIGHTS.md)。
+共 133 个课目，202 个不同材料链接。这里只登记查证线索，不含图像再用许可。各站的版面、现代整理、译注、摄影、拓本图和音视频均未取得本项目的转载授权。逐件核准前只作站外查阅。见 [素材核查说明](RIGHTS.md)。
 
 |课目|材料性质与研究对象|查证入口|
 |---|---|---|
@@ -71,7 +71,7 @@
 |8A22 活动课 探寻红色文化的历史基因|史事介绍与报道 · 全国政协网《三处“一大”纪念地》|[1 · www.cppcc.gov.cn](https://www.cppcc.gov.cn/zxww/2021/07/08/ARTI1625730921942671.shtml)|
 |8B01 中华人民共和国成立|法律与制度文件 · 《中国人民政治协商会议共同纲领》第十三条|[1 · www.cppcc.gov.cn](https://www.cppcc.gov.cn/2011/12/16/ARTI1513309181327976.shtml)|
 |8B02 巩固人民民主政权|法律与制度文件 · 《中华人民共和国土地改革法》第一条|[1 · www.hnsjw.gov.cn](https://www.hnsjw.gov.cn/sitesources/hnsjct/page_pc/ztjj/gqbnhdgclswy/dswx/article3008587e20c94309a2da10dc80e38d9b.html)|
-|8B03 社会主义制度建立|法律与制度文件 · 1954年《中华人民共和国宪法》第二条|[1 · zh.wikisource.org](https://zh.wikisource.org/zh-hans/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%AE%AA%E6%B3%95_%281954%E5%B9%B4%29)|
+|8B03 社会主义制度建立|法律与制度文件 · 1954年《中华人民共和国宪法》第二条|[1 · zh.wikisource.org](https://zh.wikisource.org/zh-hans/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%AE%AA%E6%B3%95_%281954%E5%B9%B4%29) / [2 · www.bjrd.gov.cn](https://www.bjrd.gov.cn/rdzl/rdzc/rdzd/202411/t20241115_3941876.html)|
 |8B04 独立自主的和平外交|讲话与公开声明 · 周恩来《在亚非会议全体会议上的补充发言》|[1 · www.mfa.gov.cn](https://www.mfa.gov.cn/web/zyxw/200504/t20050415_284641.shtml)|
 |8B05 艰辛探索与曲折发展|史事介绍与报道 · 中国共产党新闻网《中国共产党八届九中全会简介》|[1 · cpc.people.com.cn](https://cpc.people.com.cn/GB/64162/64168/64560/65352/4442071.html) / [2 · cpc.people.com.cn](https://cpc.people.com.cn/BIG5/64162/64164/4416035.html)|
 |8B06 社会主义建设的巨大成就和先锋模范|文物与藏品说明 · 大庆铁人王进喜纪念馆藏三刮刀钻头及展品说明|[1 · jtt.hunan.gov.cn](https://jtt.hunan.gov.cn/jtt/jjzdgz/xxds/dsgs/202104/t20210402_15609202.html) / [2 · www.lankao.gov.cn](https://www.lankao.gov.cn/kfslkxwz/c00360/pc/content/content_1976560526651985920.html)|
@@ -131,8 +131,8 @@
 |9B14 法西斯国家的侵略扩张|条约与国际文件 · 《慕尼黑协定》签约方及占领安排|[1 · avalon.law.yale.edu](https://avalon.law.yale.edu/imt/munich1.asp)|
 |9B15 第二次世界大战|条约与国际文件 · 中美英《开罗宣言》|[1 · www.fmprc.gov.cn](https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/dnzt_674981/qtzt/twwt/zylswj/202206/t20220606_10699034.html) / [2 · history.state.gov](https://history.state.gov/milestones/1937-1945/potsdam-conf) / [3 · history.state.gov](https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1382)|
 |9B16 冷战的发生与两极格局的形成|条约与国际文件 · 《北大西洋公约》第五条|[1 · www.nato.int](https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1949/04/04/the-north-atlantic-treaty)|
-|9B17 二战后资本主义国家的变化|条约与国际文件 · 《建立欧洲经济共同体条约》第二、三条|[1 · eur-lex.europa.eu](https://eur-lex.europa.eu/legal-content/EN/LSU/?uri=CELEX%3A11957E%2FTXT)|
-|9B18 社会主义的曲折发展与奋起|会议记录与决定 · 中国共产党第十一届中央委员会第三次全体会议公报|[1 · www.ndrc.gov.cn](https://www.ndrc.gov.cn/fggz/fgjh/djzc/202104/t20210429_1278631_ext.html) / [2 · www.pep.com.cn](https://www.pep.com.cn/xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006786.html)|
+|9B17 二战后资本主义国家的变化|条约与国际文件 · 《建立欧洲经济共同体条约》第二、三条|[1 · eur-lex.europa.eu](https://eur-lex.europa.eu/legal-content/EN/LSU/?uri=CELEX%3A11957E%2FTXT) / [2 · european-union.europa.eu](https://european-union.europa.eu/principles-countries-history/principles-and-values/founding-agreements_en)|
+|9B18 社会主义的曲折发展与奋起|会议记录与决定 · 中国共产党第十一届中央委员会第三次全体会议公报|[1 · www.ndrc.gov.cn](https://www.ndrc.gov.cn/fggz/fgjh/djzc/202104/t20210429_1278631_ext.html) / [2 · www.pep.com.cn](https://www.pep.com.cn/xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006786.html) / [3 · www.pep.com.cn](https://www.pep.com.cn/xw/zt/hd/sktbjc/zcjd/202606/t20260612_2006843.html) / [4 · www.mfa.gov.cn](https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/oz_678770/1206_679110/1206x0_679112/) / [5 · www.un.org](https://www.un.org/zh/about-us/member-states/russian-federation)|
 |9B19 亚非拉国家的成长|条约与国际文件 · 万隆会议最后公报中的十项原则|[1 · main.un.org](https://main.un.org/securitycouncil/sites/default/files/89-92_08_6_zh.pdf#page=1) / [2 · www.cvce.eu](https://www.cvce.eu/content/publication/1997/10/13/676237bd-72f7-471f-949a-88b6ae513585/publishable_en.pdf#page=7)|
 |9B20 当代世界发展的基本特点|条约与国际文件 · 《建立世界贸易组织马拉喀什协定》第三条|[1 · www.wto.org](https://www.wto.org/English/docs_e/legal_e/04-wto_e.htm) / [2 · www.wto.org](https://www.wto.org/english/thewto_e/30y_e/30ytimeline_e.htm)|
 |9B21 和平发展合作共赢的历史潮流|条约与国际文件 · 《联合国宪章》第一条|[1 · www.un.org](https://www.un.org/womenwatch/daw/beijing/platform/) / [2 · www.un.org](https://www.un.org/zh/about-us/un-charter/full-text) / [3 · www.un.org](https://www.un.org/zh/about-us/un-charter/chapter-1)|

@@ -8,12 +8,19 @@ const link=(url,text)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener nor
 const button=(act,txt,cls='')=>'<button class="'+cls+'" data-action="'+act+'">'+esc(txt)+'</button>';
 const jump=(l,txt,cls='')=>'<button class="'+cls+'" data-jump="'+l.id+'">'+esc(txt)+'</button>';
 const flagged=l=>l.book.code==='9B';
-const emptyProgress=()=>({revision:2,done:{},wrong:{},pass:{},pending:{},partial:{}});
+const emptyProgress=()=>({revision:2,priorR5:{},done:{},wrong:{},pass:{},pending:{},partial:{}});
 let progress=emptyProgress(), writable=true;
 try{
   const old=JSON.parse(localStorage.getItem(key));
   if(old?.done&&old?.wrong&&old?.pass){
     progress={...emptyProgress(),...old};
+    // Archive credit for replaced questions without changing any other level or unit score.
+    if(!old.priorR5){
+      for(const id of ['8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B']){
+        if(old.done[id])progress.priorR5[id]=old.done[id];
+        delete progress.done[id];
+      }
+    }
     if(!old.revision){
       // Archive the former label-matching unit exam separately. Keep every practice record.
       progress.legacy={pass:old.pass,wrong:{}};
@@ -71,11 +78,7 @@ function route(l,write=true){
   if(write&&location.hash!=='#'+l.id)history.pushState(null,'','#'+l.id);
   $('books').innerHTML=bar(Course.books,Course.books.indexOf(l.book),x=>x.name,'book');
   $('bookName').textContent=l.name+' · '+(l.name.startsWith('九')?'世界历史':'中国历史');
-  document.title=l.name+' · '+l.title+' | 云先生历史';
-  $('intro').innerHTML='<div class="eyebrow">'+l.name+'　/　第 '+l.u+' 单元　/　第 '+l.n+' 课'+(flagged(l)?' · 目录暂编':'')+'</div><h1>'+esc(l.title)+'</h1><p>'+esc(l.question)+'</p>';
   const pre=Course.get(l.pre), next=Course.next(l);
-  $('path').innerHTML=(pre?jump(pre,'← 前置 · '+pre.name+' '+pre.title):'起点 · 认识证据')+'<span>本课 · '+esc(l.event)+'</span>'+
-    (l.video?link(l.video,'七上旧片 '+l.video.slice(-2)):'')+(l.name==='七上'?link(Course.archive+'13','材料题方法课'):'');
   const sourceLinks=urls=>[...new Set(urls)].map((url,i)=>link(url,(i+1)+' · '+new URL(url).hostname)).join('　');
   const related=Course.lessons.filter(x=>x.pre===l.id);
   $('after').innerHTML='<details class="reference"><summary>知识关联 · '+(pre?'前置回顾':'起点')+'与后续应用</summary>'+
@@ -90,7 +93,25 @@ function route(l,write=true){
   if(active)$('sidebar').scrollTop=Math.max(0,active.offsetTop-$('sidebar').clientHeight*.5);
   window.scrollTo(0,0);
 }
+function pageHeading(l){
+  // Keep the originating lesson for navigation, not as the topic's title or next-lesson preview.
+  $('network').hidden=$('after').hidden=!!topic;
+  if(topic){
+    document.title=topic.title+' · 跨册取证 | 云先生历史';
+    $('intro').innerHTML='<div class="eyebrow">跨册取证　/　'+topic.id+
+      (topic.items.some(k=>k.startsWith('9B'))?' · 九下目录暂编':'')+'</div><h1>'+esc(topic.title)+
+      '</h1><p>从 '+topic.items.length+' 张课签中选出材料对应的史事，再判断证据能说明什么。</p>';
+    $('path').innerHTML=jump(l,'← 返回课程 · '+nodeLabel(l));
+    return;
+  }
+  document.title=l.name+' · '+l.title+' | 云先生历史';
+  $('intro').innerHTML='<div class="eyebrow">'+l.name+'　/　第 '+l.u+' 单元　/　第 '+l.n+' 课'+(flagged(l)?' · 目录暂编':'')+'</div><h1>'+esc(l.title)+'</h1><p>'+esc(l.question)+'</p>';
+  const pre=Course.get(l.pre);
+  $('path').innerHTML=(pre?jump(pre,'← 前置 · '+pre.name+' '+pre.title):'起点 · 认识证据')+'<span>本课 · '+esc(l.event)+'</span>'+
+    (l.video?link(l.video,'七上旧片 '+l.video.slice(-2)):'')+(l.name==='七上'?link(Course.archive+'13','材料题方法课'):'');
+}
 function render(){
+  pageHeading(lesson);
   $('main').classList.toggle('testing',tab===3);
   $('main').classList.toggle('drilling',tab===2);
   $('tabs').innerHTML=bar(names,tab,x=>x,'tab');
@@ -249,7 +270,8 @@ function practice(){
   const nav=exam?'<div class="kicker">'+esc(l.name+' · '+l.unitTitle)+(flagged(l)?' · 目录暂编':'')+' · 第 '+(testIndex+1)+' / '+rows.length+' 题 · 另有排序挑战'+(score?' · 上次通关首答 '+score.first+'/'+score.total:'')+'</div>':
     '<div class="levels">'+bar(tasks.slice(0,6),step,(x,i)=>(progress.done[slot(l,i)]?'✓ ':'')+(i?i+' 级':'前置诊断'),'level')+'</div>'+
     (step?'<div class="levels forms">'+bar(['A · 基础','B · 变式'],variation,(v,i)=>v+(progress.done[slot(l,idx,i)]?' ✓':''),'variation')+'</div>':'');
-  $('panel').innerHTML=nav+'<form id="quiz" class="card"><p class="kicker">'+task.name+(task.multi?'　/　多选':'　/　单选')+'</p>'+
+  const changed=progress.priorR5[id]&&!progress.done[id]?'<p class="small">已保留原题通过记录。这道题已修订，请重新作答。</p>':'';
+  $('panel').innerHTML=nav+changed+'<form id="quiz" class="card"><p class="kicker">'+task.name+(task.multi?'　/　多选':'　/　单选')+'</p>'+
     '<h2 id="prompt">'+esc(task.prompt)+'</h2>'+(task.material?'<div class="quote"><b>'+((!exam&&idx===2)||(!exam&&variation&&[3,5].includes(idx))?'作答线索':'材料转述')+'</b>'+esc(task.material)+'</div>':'')+
     '<div class="options" role="group" aria-labelledby="prompt">'+task.options.map((text,i)=>'<label><input type="'+(task.multi?'checkbox':'radio')+'" name="answer" value="'+i+'"><span>'+esc(text)+'</span></label>').join('')+
     '</div><div class="feedback" role="status"></div><div class="actions"><button type="submit" class="primary">核对答案</button></div></form>';
