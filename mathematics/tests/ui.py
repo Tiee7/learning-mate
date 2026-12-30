@@ -64,6 +64,16 @@ def run(browser, url):
         assert "25" in page.inner_text("#numbers")
         page.click("#reset")
         assert page.locator("input[type=range]").input_value() == "3"
+    page.locator("#modes button").nth(1).click()
+    page.click("#play")
+    page.wait_for_function("document.querySelector('input[type=range]').valueAsNumber > 0")
+    page.click("#play")
+    assert page.inner_text("#play")=="播放"
+    page.locator("input[type=range]").evaluate("el=>{el.value=15;el.dispatchEvent(new Event('input'))}")
+    assert "面积 25" in page.inner_text("#numbers")
+    page.locator("input[type=range]").press("End")
+    assert "面积 0" in page.inner_text("#numbers")
+    print("PASS moving point play, pause, area and terminal value")
     print("PASS search, error book, reload, number validation, gates, direct drag and reset")
     for width in (320, 390, 768, 1366):
         page.set_viewport_size({"width":width, "height":770})

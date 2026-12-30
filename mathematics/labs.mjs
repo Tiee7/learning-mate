@@ -32,8 +32,9 @@ function graph(id,[k,b,u]){
     return '<polyline fill="none" stroke="'+green+'" stroke-width="3" points="'+p+'"/>'
   }
   const y=at(u)
+  const coeff=k===1?'':k===-1?'−':f(k)
   const expr=id===26?'y = '+f(k)+' × (x '+(b<0?'+ ':'− ')+Math.abs(b)+')² − 2':
-    id===27?'y = '+f(k)+' / x':'y = '+f(k)+'x '+(b<0?'− ':'+ ')+Math.abs(b)
+    id===27?'y = '+f(k)+' / x':'y = '+coeff+'x'+(b===0?'':(b<0?' − ':' + ')+Math.abs(b))
   let svg=baseGrid()+(id===27?stroke(-500,-1)+stroke(1,500):stroke(-500,500))
   if(id===26)svg+=line(220+22*b,0,220+22*b,242,orange,'5 6')+dot(220+22*b,165)
   if(y!==null && Math.abs(y)<=5.4){
@@ -50,14 +51,14 @@ const x=slider('横坐标 x',-4,4,1,.25)
 const slope=slider('系数 k',-3,3,1)
 const intercept=slider('常数 b',-3,3,1)
 const point=slider('点 P',-5,5,-2.5,.25)
-const side=slider('边长',1,8,4)
+const side=slider('共同倍数',1,8,4)
 const shift=slider('输入值',-5,5,2)
 const rot=slider('逆时针角度',0,360,90,15)
 const bound=slider('离圆心距离',0,10,5)
 const specs=[
   ['镜像与距离',point],
   ['两步位移',slider('起点',-2,2,-2),slider('向右为正',-3,3,3)],
-  ['排成一行',side],
+  ['排成一行',slider('正方形个数',1,8,4)],
   ['拆开括号',shift],
   ['方程两边相差多少',shift],
   ['平角中的两角',slider('第一个角',0,180,65,5)],
@@ -100,7 +101,7 @@ export function draw(id,nums,lesson){
   if(id===1 && lesson===1){
     const y=199-16*a
     return [rect(90,30,260,169)+rect(90,119,260,80,'#2473ae')+line(70,y,370,y,orange,'6 4')+
-      range(11,i=>line(68,199-i*16,86,199-i*16)+label(50,204-i*16,i))+label(222,152,'固定水位 5 cm'),
+      range(11,i=>line(68,199-i*16,86,199-i*16)+(i%2 && i!==5?'':label(50,204-i*16,i)))+label(222,152,'固定水位 5 cm'),
       '相对读数　'+f(5-a)+' cm','橙色虚线是新零线。水面始终离槽底 5 厘米。']
   }
   if(id===1 && lesson===2)return [formula(a+' / '+b,'≈ '+f(a/b)),a%b===0?'整数':'非整数的有理数','分母非零，先检查能否整除。近似值保留至多三位小数。']
@@ -122,7 +123,7 @@ export function draw(id,nums,lesson){
   if(id===6 || id===7){
     const r=deg(a),v=120*Math.cos(r),h=120*Math.sin(r)
     const rays=id===6?line(45,163,395,163)+line(220,163,220+v,163-h,green)+dot(220,163):
-      line(38,75,402,75)+line(38,165,402,165)+line(220-53/Math.tan(r),173,220+53/Math.tan(r),67,green)+
+      line(38,75,402,75)+line(38,165,402,165)+
       line(220-62/Math.tan(r),182,220+62/Math.tan(r),58,green)+dot(220+45/Math.tan(r),75)+dot(220-45/Math.tan(r),165)
     return [rays,a+'° ＋ '+(180-a)+'° = 180°',id===6?'改变分界射线，观察平角。':'两条横线平行，同旁内角互补。倾角从向右方向逆时针量起。']
   }
@@ -198,4 +199,29 @@ export function draw(id,nums,lesson){
       '点数和为 '+a+'　概率 '+hits+'/36','两枚骰子均匀且相互独立。每格是一种等可能结果。']
   }
   throw Error('Unknown chapter '+id)
+}
+
+// A unit-speed point walks up, across and down the sides of a 10 × 5 rectangle.
+// Time and position are in physical units, independent of SVG scaling.
+export function walk(t) {
+  if(!Number.isFinite(t) || t<0 || t>20) throw RangeError('时间应在 0 至 20 秒内')
+  const x=Math.min(10,Math.max(0,t-5))
+  const h=Math.min(t,5,20-t)
+  return {x,h,area:5*h}
+}
+export function walkDiagram(t){
+  const {x,h,area}=walk(t)
+  const px=30+x*17,py=162-h*17
+  const tx=250+8*t,ty=162-3.4*area
+  const shape=rect(30,77,170,85)+poly('30,162 200,162 '+px+','+py)+
+    line(px,py,px,162,orange,'5 3')+dot(px,py,orange)+label(px,py-15,'P',orange)+
+    label(115,188,'底长 10')+label(114,32,'位置')
+  const chart=line(250,162,423,162)+line(250,162,250,54)+
+    line(250,162,290,77,green)+line(290,77,370,77,green)+line(370,77,410,162,green)+
+    line(290,77,290,162,pale,'5 5')+line(370,77,370,162,pale,'5 5')+
+    line(250,77,290,77,pale,'5 5')+label(231,84,'25')+
+    [0,5,15,20].map(s=>label(250+8*s,188,s)).join('')+
+    line(tx,162,tx,ty,orange,'4 4')+dot(tx,ty,orange)+label(330,32,'面积')+label(331,221,'时间（秒）')
+  const phase=t<5?'沿左边向上，高每秒增加 1。':t<15?'沿上边向右，高始终为 5。':t<20?'沿右边向下，高每秒减少 1。':'到达右下角，面积回到 0。'
+  return [shape+chart,'高 '+f(h)+'　面积 '+f(area),'从左下角出发，每秒走 1 个单位。'+phase]
 }

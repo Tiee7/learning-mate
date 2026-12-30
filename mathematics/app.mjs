@@ -1,5 +1,5 @@
 import {parseCourse,books,sources,oldLabs,numberInput,correctNumber} from './course.mjs'
-import {config,draw} from './labs.mjs'
+import {config,draw,walkDiagram} from './labs.mjs'
 
 const el=id=>document.getElementById(id)
 const read=async name=>{
@@ -16,6 +16,13 @@ try {
   if(existing?.ok && existing.errors && existing.order) saved=existing
 } catch { persistent=false }
 let current,chapter,tab,level,attempt
+let frame=0, mode='top'
+function stopWalk(){
+  cancelAnimationFrame(frame)
+  frame=0
+  if(el('play'))el('play').textContent='播放'
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWalk()})
 const trainKey=(c,i)=>'L'+c.id+'-'+i
 const exitKey=c=>'X'+c.id
 const nextLevel=c=>c.levels.findIndex((_,i)=>!saved.ok[trainKey(c,i)])
@@ -48,6 +55,8 @@ function openRoute(){
   show(target,'learn')
 }
 function show(item,t,i){
+  stopWalk()
+  mode='top'
   current=item
   chapter=chapters[item.chapter-1]
   saved.last=current.n
@@ -87,7 +96,36 @@ function renderNav(){
   }
 }
 function renderLab(){
-  const [name,...settings]=config(chapter.id,current.n)
+  stopWalk()
+  const walking=chapter.id===21 && mode==='walk'
+  const [name,...settings]=walking ? ['动点与面积图象',{name:'时间（秒）',min:0,max:20,start:0,step:.1}] : config(chapter.id,current.n)
+  const modes=el('modes')
+  modes.replaceChildren()
+  if(chapter.id===21){
+    for(const [key,text] of [['top','只走上边'],['walk','沿三边走']]){
+      modes.append(action(text,()=>{mode=key;renderLab()},key===mode?'active':''))
+    }
+    if(walking){
+      const play=action('播放',()=>{
+        if(frame){stopWalk();return}
+        const input=sliders[0].querySelector('input')
+        const offset=input.valueAsNumber===20?0:input.valueAsNumber
+        const start=performance.now()
+        play.textContent='暂停'
+        const tick=time=>{
+          const value=Math.min(20,offset+Math.max(0,time-start)/1000)
+          const was=input.value
+          input.value=value
+          if(input.value!==was)update()
+          if(value===20)stopWalk()
+          else frame=requestAnimationFrame(tick)
+        }
+        frame=requestAnimationFrame(tick)
+      })
+      play.id='play'
+      modes.append(play)
+    }
+  }
   const svg=el('scene')
   el('labName').textContent=name
   const sliders=settings.map((s,i)=>{
@@ -97,6 +135,7 @@ function renderLab(){
     input.setAttribute('aria-label',s.name)
     Object.assign(input,{min:s.min,max:s.max,step:s.step,value:s.start})
     input.oninput=()=>{
+      stopWalk()
       if(i===0 && [23,26,27].includes(chapter.id) && input.valueAsNumber===0){
         input.value=Number(row.querySelector('output').value)>0?-1:1
       }
@@ -110,7 +149,7 @@ function renderLab(){
       row.querySelector('output').value=val
       return val
     })
-    const [image,result,description]=draw(chapter.id,values,current.n)
+    const [image,result,description]=walking?walkDiagram(values[0]):draw(chapter.id,values,current.n)
     svg.innerHTML=image
     svg.setAttribute('aria-label',name+'，'+result+'，'+description)
     el('numbers').replaceChildren(...[result,description].map((s,i)=>{
@@ -125,7 +164,8 @@ function renderLab(){
     const drag=e=>{
       const px=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x
       const ctrl=sliders.at(-1).querySelector('input')
-      ctrl.value=chapter.id===21?(px-65)/31:(px-220)/(chapter.id>=22?22:40)
+      stopWalk()
+      ctrl.value=walking?(px-250)/8:chapter.id===21?(px-65)/31:(px-220)/(chapter.id>=22?22:40)
       update()
     }
     svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag(e)}
@@ -212,14 +252,36 @@ function renderQuestion(){
   feedback.className='feedback '+(attempt.ok?'good':'bad')
   const lines=[attempt.ok?(tab==='exit'?'本章已通关':'答对了'):'再试一次 · 已加入错题本',
     '你的答案　'+attempt.answer+'　正确答案　'+item.answer,item.explain]
-  if(diagnosis)lines.push('留意　'+item.trap)
+  if(diagnosis){
+    const feedbackByChoice={
+      1:['先看约定的正方向。水面在参考线下，符号应取负。','水面与警戒线重合时才记零。'],
+      2:['−7/14 可约成 −1/2，绝对值小于 1，不能取整。','0/7 是零，符合整数条件，但不属于负数。'],
+      3:['若每小格表示 1 才能得到 −3。再看 0 到 1 分成几份。','刻度长度算对了。这里要从零向左走。'],
+      4:['你填的是 a 本身，试把它关于原点对称。','相反数之和才是零，此处只取相反数。'],
+      5:['还有原点另一侧的镜像点。','原点到自身距离为零，不能也算进来。'],
+      6:['−7/4 在 −1 左侧。负数越靠左越小。','把 −1 写成 −4/4，比较分子。'],
+      12:['−3² 的底数为 3，平方后外面的负号仍在。','（−3）² 为正，和前一项恰好抵消。'],
+      59:['两边同除 −3 时翻转不等号。','12 除以 −3 结果是 −4。'],
+      122:['矩形的面积要除以 2 才是题中三角形面积。','拖动点 P，观察它到下边的垂直距离。'],
+      153:['方程有重根时，两次求得的点重合。','x＝3 时 y 刚好等于零。'],
+      198:['4/9 对应每次抽完放回的情形。','2/3 是首次红球的概率，还要考虑第二次。']
+    }
+    if(!attempt.ok && feedbackByChoice[item.n]){
+      lines.push('检查这一步　'+feedbackByChoice[item.n][attempt.answer===item.wrong1?0:1])
+    }
+    lines.push('留意　'+item.trap)
+  }
   feedback.replaceChildren(...lines.map((s,i)=>{
     const node=document.createElement(i?'p':'strong')
     node.textContent=s
     return node
   }))
   box.append(feedback)
-  if(!attempt.ok) box.append(action('重新作答',()=>choose(tab,level),'cta'))
+  if(!attempt.ok) {
+    box.append(action('重新作答',()=>choose(tab,level),'cta'))
+    const prerequisite=diagnosis?chapter.items[chapter.items.indexOf(current)-1]:current
+    if(prerequisite)box.append(action('回看 '+prerequisite.id+' · '+prerequisite.title,()=>jump(prerequisite.n),'note'))
+  }
   else if(diagnosis)box.append(action('进入本章五级变式',()=>choose('train'),'cta'))
   else if(tab==='train')box.append(action(nextLevel(chapter)<0?'挑战通关题':'继续第 '+(nextLevel(chapter)+1)+' 级',()=>choose(nextLevel(chapter)<0?'exit':'train'),'cta'))
   else {

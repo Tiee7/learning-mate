@@ -101,3 +101,19 @@ test('vertex, symmetry, rational branches and forbidden values',()=>{
     assert.ok(draw(34,[n])[1].endsWith(cnt+'/36'))
   }
 })
+import {walk,walkDiagram} from '../labs.mjs'
+test('point rounds both corners continuously, graph uses elapsed time',()=>{
+  for(const t of [0,5,15,20]){
+    const p=walk(t)
+    assert.equal(p.area,t===0 || t===20?0:25)
+    assert.equal(p.x,t<=5?0:10)
+  }
+  for(let step=1;step<=200;step++){
+    const t=step/10, prev=walk((step-1)/10),cur=walk(t)
+    assert.ok(Math.abs(Math.hypot(cur.x-prev.x,cur.h-prev.h)-.1)<1e-10)
+    assert.ok(Math.abs(cur.area-Math.min(5*t,25,100-5*t))<1e-10)
+    assert.doesNotMatch(walkDiagram(t)[0],/NaN|Infinity|undefined/)
+  }
+  assert.throws(()=>walk(-1),RangeError)
+  assert.throws(()=>walk(21),RangeError)
+})
