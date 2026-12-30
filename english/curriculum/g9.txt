@@ -19,9 +19,9 @@ We used to walk to school. Now we take the tram. 哪句概括准确？|Our way o
 九上|Unit 2|Inspiring People|能区分描述人物品质和描述任务难度的形容词
 用一件具体小事介绍一位帮助过同伴的人|听辨 for 和 of，记下说话人评价的是任务还是人|encourage 重读第二音节，词尾 /dʒ/ 不另加元音|写一段人物推荐语，包含一个行动、受益者和有证据的评价
 It was~kind~of Rosa~to stay~after practice.|kind 评价 Rosa 的行为，of 引出受表扬的人。
-帮忙还是鼓励|同伴没替你完成作品，也可能 encourage 你吗？|encourage sb to do sth 强调给人动力。do it for sb 强调代做，不能仅凭鼓励推定谁完成了作品。|Jade encouraged me to enter my model in the fair.
+帮忙还是鼓励|同伴没替你完成作品，也可能 encourage 你吗？|encourage sb to do sth 强调给人动力。do it for sb 在具体语境中可表示代做，也可表示为某人做，不能仅凭鼓励推定谁完成了作品。|Jade encouraged me to enter my model in the fair.
 评价行为还是难度|都是 It was 开头，为什么 kind 后用 of，difficult 后用 for？|评价人的做法常用 of sb to do，说明做某事对谁有难度常用 for sb to do。还可用 that 从句交代令人惊讶的事实。|It was hard for us to start. It was kind of Leo to help. It was amazing that we finished.
-追问榜样做了什么|别人只说她很耐心，怎样请他举个例子？|用 Can you give an example? 邀请对方补事实。回答时交代动作和对象，避免只换一个形容词。|What did she do? She showed us the first step three times.
+追问榜样做了什么|别人只说她很耐心，怎样请他举个例子？|用 Can you give an example? 邀请对方补事实。回答时交代动作和对象，避免只换一个形容词。|Can you give an example? She showed us the first step three times.
 从动作读出品质|修好收音机和教别人修，哪项更能支持愿意分享经验？|先圈出谁在行动、谁从中获益。评价尽量和行为直接对应，drew a guide 比 fixed his radio 更能体现分享经验。|Sam fixed his radio. He then drew a guide so the next team could fix theirs.
 用事实写推荐语|怎样让读者从一个动作看见体贴？|先写需要，再写人物回应，最后用 of 结构评价做法。不要无依据地使用 everyone 或 always。|I missed the lesson. Eve left me notes. It was thoughtful of her to do that.
 哪一个形容词可以直接评价一项任务的难度？|difficult|generous|difficult 能说明任务难。|generous 在这里评价人的慷慨。
@@ -92,7 +92,7 @@ Only the lid was replaced. 哪个描述没有夸大？|They changed just the lid
 为模拟月球任务作简报，区分已经完成和计划交付的工作|听辨 was sent 和 will be sent，把物资分进已送和待送两栏|launch 词尾 /ntʃ/ 连贯收住，注意 will be 中的 be|写模拟舱公告，标出时间、两项未来安排和一项暂未确定的内容
 Two cameras~will~be installed~in the model~tomorrow.|will 标记将来，be installed 表示照相机将被安装。
 升空还是着陆|新闻里的 launch 和 land 分别放在任务的哪一端？|航天器从发射点出发用 launch，到达某处落下用 land。发射成功不等于已经着陆。|The model rocket was launched at noon and landed a minute later.
-将来谁被送出|为什么 The robot will send 和 The robot will be sent 意思不同？|will do 让主语执行动作。will be done 让主语承受动作，be 保持原形，过去分词不表示事情已经发生。|The robot will be sent to the lab. It will send us photos.
+将来谁被送出|为什么 The robot will send 和 The robot will be sent 意思不同？|在这两个例子中，will send 表示主语发出东西，will be sent 表示主语被送出，be 保持原形，过去分词不表示事情已经发生。|The robot will be sent to the lab. It will send us photos.
 追问任务安排|同伴只说样品要保存，怎样追问存放在哪里？|疑问词放句首，will 提到主语前，保留 be 和过去分词。回答要补上缺失的地点。|Where will the samples be stored? In a cold room.
 计划不能当成结果|简报写了 will be tested，能宣布测试成功了吗？|分开读已完成的事件和未来安排。was fitted 说明已安装，will be tested 只表示计划，不能作为成功的证据。|The door was fitted today. It will be tested on Friday. The team has no test results yet.
 让公告写清先后|同一页里既有已交付的设备又有待安装的零件，怎样避免混淆？|用过去时配已完成的日期，用将来被动配安排。对未确定的日期单独说明，避免虚构时间。|The seats arrived today. Lights will be added on Monday. A test date has not been set.
@@ -149,12 +149,12 @@ We lit the lamps~when~the sun~went down.|when 引出时间从句，交代点灯�
 看见 and 就是并列句吗|一句话里有两个动作，就一定是两个完整分句吗？|一个主语带并列动作仍可构成简单句。并列句连接独立分句，主从复合句含从属分句。不能只数 and。|We sang and danced. We sang, and Dad danced. We danced because the band arrived.
 发出邀请再问原因|对方问 Why do you light lamps? 怎样避免只报出时间？|why 要一个理由，when 才要时间。没有把握时把回答限定在自己的活动范围。|Why do you light lamps? At our school, we light them to welcome new students.
 谁在遵守这个习惯|两家人同去灯会，就一定有相同的准备习惯吗？|读出 both 和 only 分别限定什么动作。双方都参加了灯会，只有 Kim 家带了自制灯笼。|Both families went to the lantern fair. Only Kim's family brought handmade lanterns.
-把时间写进邀请函|如何用一句话让朋友知道下雨后活动会怎样安排？|用 if 从句写条件，主句写安排。分句在前时用逗号隔开，地点和时间另写清楚。|Join us in the yard at six. If it rains, we will meet in the hall.
+把时间写进邀请函|如何用一句话让朋友知道下雨后活动会怎样安排？|用 if 从句写条件，主句写安排。条件从句在前时用逗号隔开，地点和时间另写清楚。|Join us in the yard at six. If it rains, we will meet in the hall.
 The children painted stars. 哪项是谓语动词？|painted|children|painted 表示动作。|children 是主语中心词。
 Our spring ___ begins on Friday.|celebration|celebrate|这里需要活动名称作主语中心词。|动词原形不能在此充当活动名称。
 按常见句型分类，哪句是并列句？|I waved, and Jo smiled.|I waved and smiled.|两个分句都能独立成句。|两个动作共用一个主语。
 Why does your class hold a fair? 选直接回应。|To raise money for books.|At the end of May.|to 引出活动目的。|日期只回答何时。
-All guests got cards. Only two guests got flowers. 十名来宾中有多少人收到花？|Two.|Ten.|only two 限定收花人数。|所有人收到的是卡片。
+There were ten guests. All got cards. Only two got flowers. 十名来宾中有多少人收到花？|Two.|Ten.|only two 限定收花人数。|所有人收到的是卡片。
 为邀请函选出语法完整、交代理由的一句。|We moved indoors because it rained.|Because it rained.|有主句和原因从句。|单独的原因从句缺少主句。
 We made paper stars and hung them up. 这句的两个动作有什么特点？|共用主语 We|有两个不同的主语|made 和 hung 共用 We。|them 是 hung 的宾语。
 哪句含时间状语从句？|We left when the lights went out.|We left at nine.|when 后有主语和谓语。|at nine 是介词短语。
@@ -184,7 +184,7 @@ The artist~asked~us~to step back.|us 是 asked 的宾语，也是后面退后这
 画廊、肖像和风景|看见 gallery 就知道展的是哪类画吗？|gallery 可以指画廊或展厅，portrait 指人物肖像，landscape 可指风景画。展示地点不限定作品类型。|Our gallery shows a portrait and two landscapes.
 三个 to 都在做什么|I decided to draw 和 I asked Mia to pose，谁作画、谁摆姿势？|decide to do 中不定式作宾语。ask sb to do 中不定式作宾补，由 sb 做动作。说明前一动作的目的时，不定式作状语。|I decided to draw. I asked Mia to pose. I moved closer to see her hat.
 给观众一个观察提示|怎样委婉地请观众先看边角，再看中央？|可用 Could you ...? 提出请求，用 first 和 then 指明顺序。转述请求时用 ask sb to do。|Could you look at the corners first? Then look at the centre.
-创作原因藏在哪里|画家用了银纸，就能断定他想画月亮吗？|先找说明目的的词组，再看材料与效果的联系。to show 后面的 river 才是要表现的对象，不能只凭颜色猜测。|I used silver paper to show the river at night. The moon is behind a cloud.
+创作原因藏在哪里|画家用了银纸，就能断定他想画月亮吗？|先找说明目的的词组，再看材料与效果的联系。to show the river 明确要表现的是河流，不能只凭颜色猜测。|I used silver paper to show the river at night. The moon is behind a cloud.
 把创作决定写成展签|同样写 to，怎样交代自己的计划和给观众的要求？|先用 decide to 写决定，再说明材料用途。转述禁止性要求用 ask sb not to do，not 放在 to 前。|I decided to make a paper city. I used lamps to light its streets. I asked visitors not to touch it.
 Nora asked Max to sit still. 谁要坐着不动？|Max|Nora|Max 是被请求做动作的人。|Nora 发出请求。
 Where might you go to see an art exhibition?|a gallery|a portrait|gallery 可以是展览场所。|portrait 是一类作品。
@@ -236,10 +236,10 @@ Kai practises every day. Which sentence describes the same habit?|Kai practises 
 用原创校展情境分角色演一次守约选择，另一人说明看到的动作|只听角色台词，辨认许诺和请求，再对照舞台提示检查哪项需要动作表达|promise 首音节重读，末尾 /s/，注意 won't 中的否定|创作与教材剧情无关的守约小场景，写两名角色、一个承诺、一次选择和两条可表演的舞台提示
 Mia~promised~not to show~the poster~before Friday.|not 放在 to 前，表示承诺不提前展示，能据此判断后续动作。
 观众听到的是哪一句|剧本里方括号中的 turns away，要让角色自己念出来吗？|在本次原创剧本的约定里，方括号写演员动作，角色名后引号内写台词。先分清文字用途，再决定怎样演。|[Mia turns away.] Mia says, “Please wait.”
-答应做和答应不做|promise not to open 和 not promise to open 意思相同吗？|promise not to do 承诺不做，did not promise to do 只表示没有作出要做的承诺。否定位置会改变约束。|I promised not to open it. Ben did not promise to open it.
+答应做和答应不做|promised not to open 和 did not promise to open 意思相同吗？|promise not to do 承诺不做，did not promise to do 只表示没有作出要做的承诺。否定位置会改变约束。|I promised not to open it. Ben did not promise to open it.
 让拒绝不伤人|朋友想提前看展品，怎样守约又给他一个选择？|拒绝说清受到的约束，给出符合承诺的新时间。别把不方便说成对朋友不信任。|Can I see it now? I promised to wait. Let's meet here on Friday.
 动作能说明守约吗|人物只说了一句稍等，哪个动作能说明她确实没有提前展示？|对照承诺的时间和动作结果。Thursday 的锁起和 Friday 的首次展示相互印证，表明 Mia 履行了承诺。|[Thursday. Mia locks the poster away.] “Tomorrow,” she says. [Friday. She opens the display for the first time.]
-把内心冲突写成能演的动作|只写她很犹豫，演员能用什么动作让观众看见？|给出可见的动作和道具，再让台词回应选择。动作提示不要和承诺的条件互相冲突。|[Jo reaches for the envelope, then steps back.] “I said I'd wait for Pat.” [Jo puts the envelope down.]
+把内心冲突写成能演的动作|只写她很犹豫，演员能用什么动作让观众看见？|给出可见的动作和道具，再让台词回应选择。动作提示不要和承诺的条件互相冲突。|[Jo picks up the envelope, then pauses.] “I said I'd wait for Pat.” [Jo puts the envelope down.]
 哪一项写的是演员能直接表演的动作？|[Sam closes the box.]|[Sam understands the meaning of trust.]|关箱子可以直接做出来。|理解信任属于内心变化，还需外在表现。
 在本剧中方括号是动作提示。[Bea waves.] “Come in!” 角色应说哪句？|Come in!|Bea waves.|引号内是说出口的话。|挥手是动作提示。
 要表达答应不公布名单，选哪句？|I promised not to post the list.|I didn't promise to post the list.|承诺的内容是不发布。|没有承诺发布不等于承诺不发布。
@@ -254,7 +254,7 @@ We promised ___ the team before leaving.|to call|call|promise 后接带 to 的�
 分角色演一场原创道具误会，让观察者指出哪句台词和观众所知相反|听辨 must be 与 might be，判断角色的把握是否得到舞台信息支持|necklace 首音节重读，后半弱读，注意末尾 /s/|另写一幕道具误会，提前埋一条观众可见的线索，用结尾动作解释误会并交代人物反应
 Jo~thought~the crown~was real.|thought 引出当时的看法，不能据此断言道具真是贵重物品。
 舞台上的真与假|一张卡片写着 prop，能据此认定物品的材质吗？|prop 在戏剧中指道具，只说明舞台用途。real 和 fake 常用于区分真伪，材料要找独立证据。|The crown is a stage prop. Its label says it is made of paper.
-角色相信的就是真的吗|She thought it was gold 能证明物品真是金子做的吗？|thought 后的宾语从句报告人物当时的想法。检查谁说了这句话，再找舞台事实印证，不能把想法当结论。|Ben thought the cup was silver. The maker showed us the painted wood underneath.
+角色相信的就是真的吗|She thought it was made of gold 能证明物品真是金子做的吗？|thought 后的宾语从句报告人物当时的想法。检查谁说了这句话，再找舞台事实印证，不能把想法当结论。|Ben thought the cup was made of silver. The maker showed us the painted wood underneath.
 同一句话有多大把握|看到亮光就说 It must be gold，怎样请对方重新考虑？|先指出观察到的现象，再给出另一个可能解释。情态动词反映人物确信程度，并不保证判断正确。|It shines, but it might be painted. Can we check the label?
 观众比角色多知道什么|观众看到了空箱，刚进场的角色也知道里面是空的吗？|Jay 进场前观众已看见奖杯被取走，Jay 却坚信它仍在箱里。双方掌握的信息不同，形成戏剧反讽。|[Mo takes the only trophy out of the case, shows the audience the empty case and closes it. Mo exits. Jay enters.] “My trophy must be in there!” [Jay opens the case and gasps.]
 给意外结局留下证据|最后突然换一个答案，怎样避免观众觉得毫无来由？|先安排一条可见但角色错过的线索，后面用动作回收线索，再给角色一个自然反应。不要让人物提前知道自己没见过的事。|[A red scarf slips behind the chair. Kim enters.] “Someone took it!” [Kim moves the chair and blushes.] “Oh, there it is.”
@@ -265,5 +265,5 @@ I thought the ring was new. 这句直接报告什么？|我当时的判断|戒�
 [The audience sees Ray hide a note. Lin enters later.] 谁亲眼看见藏纸条的动作？|The audience.|Lin.|舞台提示明确观众看见了。|Lin 在动作之后才进来。
 开场提示 [A coin rolls under the rug.] 哪一个结尾能解释硬币去向？|[Mia lifts the rug and finds the coin.]|[Mia sees a cloud pass the window.]|结尾动作回应了开场位置。|窗外景色没有解释硬币去向。
 想表达角色只有几分把握，选哪句？|It might be a copy.|It must be a copy.|might 保留其他可能。|must 表示较有把握的推断。
-[The audience sees Mo open the only exit and walk out. Jay, facing the wall, says, “This door won't open!”] 哪一项直接反驳 Jay？|Mo 打开门走了出去|Jay 面朝墙壁|Mo 刚打开了唯一的出口。|面朝墙壁仅能解释 Jay 没看见开门的动作。
+[At nine this morning Mo opened the only exit and left. At ten Jay says, “No one has opened this door today!”] 哪一项直接反驳 Jay？|Mo 打开门走了出去|Jay 在十点说话|Mo 今天九点打开了唯一的出口，这个反例就能推翻“今天没人开过门”。|说话的时间本身不能证明有人开过门。
 “Now I see my mistake.” [Eva hands back the wrong bag.] 哪个动作呼应认识到错误？|归还拿错的包|把包继续藏起来|hands back 表示归还。|没有隐藏动作。

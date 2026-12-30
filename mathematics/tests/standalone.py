@@ -34,8 +34,18 @@ with tempfile.TemporaryDirectory() as path, sync_playwright() as pw:
         page.fill("form input","1")
         page.click("form button")
         assert page.locator(".feedback.good").count()==1
+        page.click("[data-tab=lesson]")
+        page.locator("#question .choice",has_text="否").click()
+        assert page.locator(".feedback.good").count()==1
+        page.fill("#search","EPM167")
+        page.click("#results button")
+        assert "55°" in page.inner_text("#numbers")
+        page.locator("#controls input").first.press("Home")
+        assert "无定义" in page.inner_text("#numbers")
+        page.click("#blind")
+        assert page.locator("#sheet input").count()==5
         assert not errors,errors
         assert len(requests)==1,requests
-        print("PASS standalone, one local document request, motion, search and challenge")
+        print("PASS standalone, one local document request, motion, search, challenge, lesson, circle and blind test")
         browser.close()
         server.shutdown()

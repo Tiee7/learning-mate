@@ -9,17 +9,21 @@ const experimentsByCourse={
   climate:['G02','G03','G05','G06','G15','G16','G22','G38'],region:['G51','G52','G53','G54','G55','G66'],
   density:['G08','G12','G34','G36','G56']
 }
-const registry=new Map()
-for(const r of course)registry.set(r.id,{name:r.title,prompt:r.exercise,options:[r.answer,r.wrong],correct:r.answer,cause:r.trap,why:r.answer,topic:'lesson/'+r.id})
+const assessment=createAssessment(course,[bank7a,bank7b,bank8a,bank8b])
+const registry=new Map(assessment.items)
 for(const lab of labs)lab.items.forEach((item,i)=>registry.set(lab.key+i,{...item,name:lab.title+' · '+labTitles[i],topic:'lab/'+lab.key}))
 function unavailable(){
   document.querySelector('#storage').textContent='当前浏览器无法保存进度，记录仅在本页有效。'
 }
-let state={passed:{},errors:{},last:'map'}
+let state={passed:{},errors:{},last:'map',exams:{}}
 try {
   const saved=JSON.parse(localStorage.getItem(storageKey))
   if(saved){
     if(labs.some(l=>l.key===saved.last)) state.last=saved.last
+    for(const chapter of assessment.chapters.values()){
+      const restored=restoreExam(chapter,saved.exams?.[chapter.id])
+      if(restored)state.exams[chapter.id]=restored
+    }
     for(const k of registry.keys()){
       if(saved.passed?.[k]===true)state.passed[k]=true
       if(Number.isSafeInteger(saved.errors?.[k])&&saved.errors[k]>0)state.errors[k]=saved.errors[k]
@@ -32,31 +36,43 @@ function sync(){
   document.querySelector('[data-nav="lab"]').href='#lab/'+state.last
   try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{unavailable()}
 }
-function options(item){
-  const shuffled=[...item.options]
+function permute(values){
+  const shuffled=[...values]
   for(let i=shuffled.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1))
     ;[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]
   }
-  return shuffled.map((s,i)=>'<button class="choice"><span>'+String.fromCharCode(65+i)+'</span><b>'+s+'</b></button>').join('')
+  return shuffled
+}
+function options(item,order=permute(item.options)){
+  return order.map((s,i)=>'<button class="choice"><span>'+String.fromCharCode(65+i)+'</span><b>'+s+'</b></button>').join('')
 }
 function quiz(target,k,onNext,label='下一题',review=false){
   const item=registry.get(k)
-  target.innerHTML='<h3 tabindex="-1">'+item.prompt+'</h3><div class="choices">'+options(item)+'</div><div class="feedback" role="status"></div>'
-  const answers=target.querySelectorAll('.choice')
+  const fields=item.options?'<div class="choices">'+options(item)+'</div>':
+    '<form class="number-form">'+numberField('answer')+'<button class="primary" type="submit">核对答案</button></form>'
+  target.innerHTML='<h3 tabindex="-1">'+item.prompt+'</h3>'+paperEvidence(k)+fields+'<div class="feedback" role="status"></div>'
   const feedback=target.querySelector('.feedback')
-  answers.forEach(b=>b.onclick=()=>{
-    const ok=b.querySelector('b').textContent===item.correct
-    for(const option of answers)option.disabled=true
-    b.classList.add(ok?'correct':'incorrect')
+  const form=target.querySelector('form')
+  if(form)form.onsubmit=event=>{
+    event.preventDefault()
+    const value=normalizeNumber(form.elements.answer.value)
+    if(value===null){feedback.textContent='请按题干单位填写数字，可使用小数。';form.elements.answer.focus();return}
+    if(!form.elements.answer.disabled)grade(value)
+  }
+  for(const b of target.querySelectorAll('.choice'))b.onclick=()=>grade(b.querySelector('b').textContent,b)
+  function grade(value,b){
+    const ok=value===item.correct
+    for(const option of target.querySelectorAll('button,input'))option.disabled=true
+    if(b)b.classList.add(ok?'correct':'incorrect')
     if(!ok)state.errors[k]=(state.errors[k]||0)+1
     else if(review)delete state.errors[k]
     else state.passed[k]=true
     sync()
-    const message=ok?'判断正确':'再想一想 · '+item.cause
+    const message=ok?'回答正确':k.includes('-')?'再试一次 · 正确答案为 '+item.correct:'再想一想 · '+item.cause
     const help=!ok&&review?'<a class="text-link" href="#'+item.topic+'">回到相关内容 →</a>':''
     const extra=ok&&!review&&state.errors[k]?'<small>本题已记入错题，独立回练答对后移出。</small>':''
-    feedback.innerHTML='<div class="'+(ok?'success':'retry')+'"><strong>'+message+'</strong><p>'+item.why+'。</p>'+extra+help+'</div><button class="primary">'+(ok?label:'重新作答')+' →</button>'
+    feedback.innerHTML='<div class="'+(ok?'success':'retry')+'"><strong>'+message+'</strong><p>'+item.why.replace(/。$/,'')+'。</p>'+extra+help+'</div><button class="primary">'+(ok?label:'重新作答')+' →</button>'
     const btn=feedback.querySelector('button')
     btn.onclick=()=>{
       if(ok)onNext()
@@ -66,7 +82,7 @@ function quiz(target,k,onNext,label='下一题',review=false){
       }
     }
     btn.focus({preventScroll:true})
-  })
+  }
 }
 function count(lab){return lab.items.slice(1).filter((_,i)=>state.passed[lab.key+(i+1)]).length}
 function laboratory(lab){
@@ -114,9 +130,10 @@ function toc(){
     let group=''
     document.querySelector('#list').innerHTML=rows.map(r=>{
       const title=(q?r.book+' · ':'')+r.chapter
-      const heading=title!==group?'<h2>'+title+'</h2>':''
+      const pack=assessment.packs.get(r.id)
+      const heading=title!==group?'<h2 class="chapter-head">'+title+' <a class="text-link" href="#exam/'+pack.chapter.id+'">章测 '+pack.chapter.questions.length+' 题 ↗</a></h2>':''
       group=title
-      return heading+'<a class="entry" href="#lesson/'+r.id+'"><span class="code">'+r.id+'</span><div><strong>'+r.title+'</strong><small>'+(r.toc.startsWith('SUPP')?'地图工具补充':r.section)+'</small></div><span class="status">'+(state.passed[r.id]?'已答对 ✓':state.errors[r.id]?'待回练':'随堂题 →')+'</span></a>'
+      return heading+'<a class="entry" href="#lesson/'+r.id+'"><span class="code">'+r.id+'</span><div><strong>'+r.title+'</strong><small>'+(r.toc.startsWith('SUPP')?'地图工具补充':r.section)+'</small></div><span class="status">'+(state.passed[r.id]?'已答对 ✓':state.errors[r.id]?'待回练':'随堂题 →')+'<small>变式 '+progressOf(pack)+' / 5</small>'+'</span></a>'
     }).join('')||'<p>没有匹配项，试试“季风”或“经度”。</p>'
   }
   root.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{bookIndex=Number(b.dataset.book);search.value='';draw()})
@@ -125,6 +142,7 @@ function toc(){
 }
 function lessonPage(r){
   bookIndex=books.indexOf(r.book)
+  const pack=assessment.packs.get(r.id)
   const related=labs.filter(l=>experimentsByCourse[l.key].includes(r.id))
   const next=course[course.indexOf(r)+1]
   const links=r.pre.map(id=>'<a class="chip" href="#lesson/'+id+'">'+course.find(x=>x.id===id).title+'</a>').join('')
@@ -133,9 +151,9 @@ function lessonPage(r){
     '<div class="workspace reading"><article class="card"><h2>'+r.question+'</h2><ol>'+r.facts.map(f=>'<li>'+f+'。</li>').join('')+'</ol><p class="warning"><b>易错点</b>　'+r.trap+'。</p>'+
     related.map(l=>'<a class="primary" href="#lab/'+l.key+'">去实验 · '+l.title+' →</a>').join('')+
     (links?'<p class="pre">先修回顾</p>'+links:'')+
-    '<details><summary>核对来源与旧片</summary><p>'+ref+'</p><p>湘教版目录已核。'+(r.start?'本项目录起页 '+r.start+'，具体知识点页码待核。':'正文页码待核。')+'</p>'+
+    '<details><summary>核对来源与旧片</summary><p>'+ref+'</p><p>湘教版目录已核。'+(r.start?'<a href="'+r.preview+'" target="_blank" rel="noopener">公开目录起页 '+r.start+' ↗</a>，具体知识点页码待核。':'正文页码待核。')+'</p>'+
     (r.movie?'<a href="'+archive+'/episodes/'+r.id+'/'+r.movie+'" target="_blank" rel="noopener">旧片 '+r.movie+' ↗</a> · 听审待核':'本课未接入音视频。')+'</details></article>'+
-    '<section class="card practice"><strong>随堂诊断</strong><div id="quiz"></div></section></div>'+
+    '<section class="card practice"><strong>随堂诊断</strong><div id="quiz"></div><div class="task-actions"><a class="primary" href="#practice/'+r.id+'">五级变式 · '+progressOf(pack)+' / 5 →</a><a class="text-link" href="#exam/'+pack.chapter.id+'">本章独立测验 ↗</a></div></section></div>'+
     (next?'<a class="next" href="#lesson/'+next.id+'"><small>教学顺序 · 下一课 '+next.id+'</small>'+next.question+' →</a>':'<a class="next" href="#lesson/G69">完成四册后，用新的证据再审家乡方案 →</a>')
   quiz(document.querySelector('#quiz'),r.id,()=>{location.hash=next?'lesson/'+next.id:'book'},next?'进入下一课':'回到目录')
 }
@@ -157,10 +175,12 @@ function review(){
 function router(){
   const [page,id]=location.hash.slice(1).split('/')
   const r=course.find(row=>row.id===id)
-  const nav=page==='book'||page==='lesson'&&r?'book':page==='review'?'review':'lab'
+  const nav=page==='book'||(page==='lesson'||page==='practice')&&r?'book':
+    page==='review'?'review':page==='exam'||page==='exams'?'exams':'lab'
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
   sync()
-  if(nav==='book')page==='lesson'?lessonPage(r):toc()
+  if(nav==='book')page==='lesson'?lessonPage(r):page==='practice'?practicePage(assessment.packs.get(id)):toc()
+  else if(nav==='exams')page==='exam'&&assessment.chapters.has(id)?examPage(assessment.chapters.get(id)):examIndex()
   else if(nav==='review')review()
   else laboratory(labs.find(l=>l.key===id)||labs.find(l=>l.key===state.last))
   window.scrollTo(0,0)

@@ -60,7 +60,7 @@ export const investigations = {
     ({q},last)=>{
       const {t,ice}=melting(q);
       return result([['温度',t.toFixed(1)+' ℃'],['冰',ice.toFixed(2)+' g'],['水',(10-ice).toFixed(2)+' g']],
-        curve('温度变化','℃','吸热 / J',0,4200,q,x=>melting(x).t),
+        curve('温度变化','℃','吸热 / J',0,4200,q,x=>melting(x).t,[210,3550]),
         last?.q>210&&q>last.q&&q<3550,'两次都要同时有冰和液态水，且第二次累计吸热更多。','增加的能量用于熔化，冰减少、水增加，温度维持在 0 ℃。');
     }),
   12: experiment('沸腾 · 调气压看平台','从 80 ℃ 开始，以恒定有效功率加热纯水，观察温度上升到平台的时刻。',
@@ -75,13 +75,14 @@ export const investigations = {
     }),
   13: experiment('霜与冰 · 追踪中间状态','同样从水蒸气变成冰，可以经历不同路径。切换观测记录，识别每步变化。',
     [pick('path','观测到的过程',['蒸气先变水滴再结冰','蒸气直接形成冰晶','冰直接变成蒸气']),
+     pick('stage','跟踪时刻',['开始','完成第一步','全部完成']),
      pick('answer','直接相变名称',['凝固','凝华','升华','经历两步']),pick('energy','与外部交换',['吸热','放热'])],
     '选择冻衣在冰未熔化时直接变干的路径，判断相变和热量方向。',
-    '模型追踪同一份水，完全转化后比较各阶段物态，不代表过程实际时长。图表中的质量是各时刻气态水质量。',
-    ({path,answer,energy})=>{
-      const values=[[10,0,0],[10,0,0],[0,10,10]][path];
+    '模型追踪同一份水，完全转化后比较各阶段物态，不代表过程实际时长。图表按阶段列出 10 g 水的三态分配。直接转化时，第一步完成即为终态。',
+    ({path,answer,energy,stage=2})=>{
+      const phase=[[0,1,2],[0,2,2],[2,0,0]][path][stage];
       return result([['起始',path===2?'冰':'水蒸气'],['液态阶段',path===0?'有':'无'],['终态',path===2?'水蒸气':'冰']],
-        bars('气态水质量','g',[['起始',values[0]],['终态',values[2]]]),path===2&&answer===2&&energy===0,
+        bars('所选阶段质量分布','g',['水蒸气','水滴','冰'].map((name,i)=>[name,i===phase?10:0])),path===2&&answer===2&&energy===0,
         '先确定起点是冰、终点是水蒸气。跨过液态直接转化，需要吸收能量。','固态直接变为气态是升华。逆过程为凝华。');
     }),
   14: experiment('锅盖 · 划出称量边界','冷却后比较同一装置。起初有 200 g 液态水，后来一部分离开原液面，部分凝在盖上，其余散到外面。',
@@ -105,6 +106,10 @@ export const investigations = {
         '先计算 210−200，再从第二次计时中扣去延迟。往返路程是目标距离的两倍。','固定延迟 10 ms，声波传播 0.40 s，距离 340×0.40÷2 = 68 m。');
     })
 };
+
+investigations[10].scan={key:'t',label:'观察趋稳',delay:110};
+investigations[11].scan={key:'q',label:'逐步吸热',delay:40};
+investigations[12].scan={key:'t',label:'加热演示',delay:110};
 
 export function mountInvestigation(host,id) {
   if(!investigations[id]) throw new RangeError('未知实验');

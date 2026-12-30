@@ -2,6 +2,8 @@ const fs=require('node:fs');
 const path=require('node:path');
 const course=require('../course');
 const {activities}=require('../exercises');
+const inquiries=require('../inquiries');
+const evidence=require('../evidence');
 const workshops=require('../workshops');
 global.register=course.register;
 const dir=path.join(__dirname,'..');
@@ -25,7 +27,7 @@ const output=(filename,data)=>{
 output('references.js','// Generated from the numbered references in g7.js to g9.js.\nconst references='+JSON.stringify(references,null,2)+';\n');
 const label=l=>l.id+' '+l.title;
 const prereq=l=>l.pre?label(course.get(l.pre)):'出土背景与史料类别';
-const media=l=>'定位'+l.place+'，标明“'+l.date+'”。'+l.source+'用转述卡，引用原件须核权属和年代。';
+const media=l=>inquiries[l.id].role+' · '+l.place+'，标明“'+l.date+'”。'+l.source+'用转述卡，引用原件须核权属和年代。';
 const citing=l=>['[课标 '+l.standard.label+']('+l.standard.url+')',
   ...(references[l.id]||[]).map((u,i)=>'[材料核查'+(i+1)+']('+u+')'),
   ...l.book.urls.filter(x=>!x.includes("moe.gov.cn")).slice(0,4).map((u,i)=>'[目录或版本'+(i+1)+']('+u+')')].join(' · ');
@@ -47,7 +49,7 @@ function questionAndAnswer(l,quiz){
     case 4:return ['原创新题　把“'+l.event+'”放入本课时间线，注明准确年份或时期。另外用一句话概括所给材料能支持的判断。',
       '参考答案　'+l.date+'。'+l.claim+'。时间标签与材料说明分别给分，约数需保留。'];
     default:return ['原创新题　给本课时空地图补两条旁注。一条标出“'+l.event+'”的时间和相关地点，一条是所给材料的结论。',
-      '参考答案　'+l.date+' · '+l.place+'。'+l.claim+'。相关地点可能是遗址、出土地或代表地点，依课内用途表述。'];
+      '参考答案　'+l.date+' · '+inquiries[l.id].role+' · '+l.place+'。'+l.claim+'。相关地点可能是遗址、出土地或代表地点，依课内用途表述。'];
   }
 }
 function packet(l){
@@ -69,7 +71,8 @@ function packet(l){
     '教材　'+l.book.version+'。第'+l.u+'单元第'+l.n+'课。'+citing(l),
     '前置　'+prereq(l)+'。'+l.related+'。',
     '讲解要点　'+l.date+' · '+l.event+'。'+l.notes,
-    '史料　'+l.source+'。'+l.material,
+    '史料　'+evidence[l.id].label+' · '+l.source+'。'+l.material,
+    '继续核查　'+evidence[l.id].more,
     '常考辨析　能够支持“'+l.claim+'”。注意不能推出“'+l.trap+'”。',
     ...questionAndAnswer(l,quiz),
     '素材　'+media(l),
@@ -105,6 +108,8 @@ for(const b of course.books){
         '- 核心疑问　'+l.question,'- 知识点　'+l.notes,
         '- 前置　'+prereq(l)+'。后续　'+course.preview(l),
         '- 证据　'+l.material+'可支持“'+l.claim+'”。易错推断为“'+l.trap+'”。',
+        '- 史料类型与追问　'+evidence[l.id].label+' · '+evidence[l.id].more,
+        '- 单元辨析　'+inquiries[l.id].error+' · '+inquiries[l.id].prompt,
         '- 素材　'+media(l),
         '- 状态　数字课、例题、诊断、五级练习、单元测验已实现。'+l.related+'。'+(l.batch?'[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。':'[原课程]('+l.video+') · 保持原片。'),
         '- 出处　'+citing(l),'');

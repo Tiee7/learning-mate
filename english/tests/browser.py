@@ -1,4 +1,4 @@
-"""Headless Chromium regression. Serve only the four static app files on loopback."""
+"""Headless Chromium regression. Serve only the five static app files on loopback."""
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,6 +13,7 @@ FILES = {
     '/': ('index.html', 'text/html'),
     '/style.css': ('style.css', 'text/css'),
     '/app.js': ('app.js', 'text/javascript'),
+    '/workshop.js': ('workshop.js', 'text/javascript'),
     '/course.js': ('course.js', 'text/javascript'),
 }
 
@@ -54,7 +55,7 @@ def answer(page, q, act, correct=True, scope='main'):
     confirm = action(page, act, scope=scope)
     assert confirm.is_disabled(), q['id']
     index = q['answer'] if correct else 1 - q['answer']
-    page.locator(scope + ' .choice').nth(index).click()
+    page.locator(scope + f' .choice:has(input[value="{index}"])').click()
     assert confirm.is_enabled(), q['id']
     confirm.click()
 
@@ -204,7 +205,9 @@ SWEEP = """all => {
   };
   const solve = (q, kind) => {
     verify(q.id, q.prompt);
-    document.querySelectorAll('main input[type=radio]')[q.answer].click();
+    const choices = [...document.querySelectorAll('main input[type=radio]')];
+    if (choices.map(x => +x.value).join() !== q.displayOrder.join()) throw Error(q.id + ' order');
+    choices.find(x => +x.value === q.answer).click();
     button(kind);
   };
   const books = [...new Set(ENGLISH.map(u => u.book))];
@@ -267,7 +270,7 @@ SWEEP = """all => {
 def keyboard_and_navigation(page, base, bank):
     page.goto(base + '#B03')
     q = bank[2]['diagnosis']
-    option = page.locator('input[type=radio]').nth(1 - q['answer'])
+    option = page.locator(f'input[type=radio][value="{1 - q["answer"]}"]')
     option.focus()
     page.keyboard.press('Space')
     action(page, 'diagnose').focus()
@@ -321,10 +324,16 @@ def drill_controls(page, base):
     fill.fill('arent staying')
     fill.press('Enter')
     assert 'Check the contraction.' in page.locator('#fill-result').inner_text()
+    assert '撇号' in page.locator('#fill-result').inner_text()
+    for entry, clue in [("staying aren't", '词序'), ("aren'tstaying", '空格')]:
+        fill.fill(entry)
+        fill.press('Enter')
+        assert clue in page.locator('#fill-result').inner_text()
     assert '0 / 5' in page.locator('#drill-progress').inner_text()
     fill.fill('  “AREN’T   staying!”   ')
     fill.press('Enter')
     assert '填对了' in page.locator('#fill-result').inner_text()
+    assert '首字母' in page.locator('#fill-result').inner_text()
     assert '1 / 5' in page.locator('#drill-progress').inner_text()
     page.get_by_role('button', name='下一题', exact=True).click()
     assert fill.input_value() == ''
@@ -358,6 +367,32 @@ def drill_controls(page, base):
     assert page.locator('#count').inner_text() == '0'
 
 
+def old_storage(page, base, bank):
+    # Build the original v1 record; audit/score.py separately compares all 441 IDs and indices.
+    index = next(i for i,u in enumerate(bank) if u['diagnosis']['displayOrder']==[1,0])
+    unit = bank[index]
+    q = unit['diagnosis']
+    wrong = 1 - q['answer']
+    records = [{} for _ in bank]
+    records[index] = dict(diag=wrong, solved=[True]*5, exam=[q['answer'] for q in unit['exam']],
+                          read=[True]*5, spoken=True, written=True, assembled=True)
+    page.goto(base)
+    page.evaluate("""data => localStorage.setItem('learning-mate.english.v1',JSON.stringify(data))""",
+                  dict(current=index, records=records, errors={q['id']:dict(last=wrong,fixed=False)}))
+    page.reload()
+    assert '已通关' in page.locator('.hero').inner_text()
+    assert page.locator('#count').inner_text() == '1'
+    assert page.locator('main .choice').nth(q['answer']).locator('input').is_checked()
+    assert q['options'][wrong] in page.locator('main .wrong').inner_text()
+    action(page,'errors').click()
+    action(page,'review',q['id']).click()
+    answer(page,q,'check-review',True,'dialog')
+    assert page.locator('#count').inner_text() == '0'
+    action(page,'close').click()
+    action(page,'phase',3).click()
+    assert '本次通关成功' in page.locator('main').inner_text()
+
+
 def run():
     with local_server() as base, sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROMIUM, headless=True)
@@ -373,6 +408,10 @@ def run():
         page = new_page()
         page.goto(base)
         bank = page.evaluate('ENGLISH')
+        legacy = new_page()
+        old_storage(legacy, base, bank)
+        print('PASS v1 storage, permuted choices, old diagnosis, exam and errors')
+        legacy.close()
         journey(page, base, bank)
         print('PASS pointer, remediation, persistence, independent test, reset')
         page.close()

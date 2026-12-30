@@ -1,3 +1,5 @@
+import {chapterProblems} from './applied.js';
+import {scenarios} from './transfer.js';
 import {feedback} from './feedback.js';
 import {lessons,chapters,code} from './course.js';
 import {exercises} from './assessments.js';
@@ -20,6 +22,8 @@ export const exams = chapters.map(c => c.lessons.map(l=>({
 })));
 const tasks = [...exercises.flat(), ...drills.flat(), ...exams.flat()];
 export const questions = new Map(tasks.map(q=>[q.key,q]));
+export const extras = [...chapterProblems,...scenarios.flatMap(s=>s.tasks)];
+export const extraErrors = state=>extras.filter(q=>state.answers[q.key]?.correct===false);
 export const storageKey = 'learning-mate.physics.20261231.v1';
 
 export function readState(raw) {
@@ -27,7 +31,7 @@ export function readState(raw) {
   try { data=JSON.parse(raw); } catch { data=null; }
   const answers={};
   // Never render arbitrary text from browser storage.
-  for(const key of questions.keys()) {
+  for(const {key} of [...tasks,...extras]) {
     const row=data?.answers?.[key];
     if (row && typeof row.correct==='boolean' && Number.isSafeInteger(row.errors) && row.errors>=0) {
       answers[key]={correct:row.correct,errors:row.errors};
@@ -38,7 +42,10 @@ export function readState(raw) {
 export function record(state,key,answer) {
   const q=questions.get(key);
   if(!q || ![q.right,q.wrong].includes(answer)) throw new RangeError('未知答案');
-  const correct = q.right===answer;
+  return mark(state,key,q.right===answer);
+}
+export function mark(state,key,correct){
+  if(typeof correct!=='boolean'||(!questions.has(key)&&!extras.some(q=>q.key===key))) throw new RangeError('未知题目');
   state.answers[key]={ correct, errors:(state.answers[key]?.errors||0) + (correct?0:1) };
   return correct;
 }
@@ -51,7 +58,7 @@ export function mistakes(state) {
   return tasks.filter(q=>state.answers[q.key]?.correct===false);
 }
 export function parseRoute(hash,last) {
-  const match=/^#EPP(\d{3})(?:\/(practice|unit|exam|mistakes|notes))?$/.exec(hash);
+  const match=/^#EPP(\d{3})(?:\/(practice|unit|exam|mistakes|notes|heat|water|light))?$/.exec(hash);
   const current=lessons[Number(match?.[1])-1] || lessons[last-1] || lessons[0];
   return {current,mode:match?.[2]||'lab'};
 }

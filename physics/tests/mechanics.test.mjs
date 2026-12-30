@@ -122,6 +122,8 @@ test('面积和深度单位、液柱平衡、阀门行程与水平管的流量�
   assert.deepEqual(readings(36, examples[36]), [0.004, 15]);
   for (const side of [0, 1, 2]) assert.equal(readings(37, {depth: 60, side})[0], 6);
   assert.equal(readings(37, {rho: 1300, depth: 0})[0], 0);
+  const shallow = model(37, {rho: 1050, depth: 5});
+  assert.match(mechanicsPlot(shallow.plot, 260), /液体压强 \/ kPa 为 0.525/);
   close(readings(38, examples[38])[1], 75);
   close(readings(38, {p: 102, fluid: 0})[1], 1020);
   assert.equal(readings(39, {inside: 40, h: 6, stroke: 1})[1], '恰好平衡');
@@ -173,5 +175,37 @@ test('平衡不等于校准，滑轮不省功，额外功保持一致时增加�
     close(f * s, (c.weight + 30) * c.h);
     close(efficiency, 100 * c.weight / (c.weight + 30));
     assert.ok(efficiency > 0 && efficiency < 100);
+  }
+});
+
+test('溢水杯漏接仅影响收集读数，不改变排液量和物体受力', () => {
+  for (let rho = 800; rho <= 1400; rho += 50) {
+    for (let volume = 0; volume <= 250; volume += 10) {
+      const all = model(42, {rho, volume, loss: 0});
+      const partial = model(42, {rho, volume, loss: 1});
+      const buoyancy = rho * 10 * volume * 1e-6;
+      close(all.values[0][1], 5 - buoyancy);
+      close(all.values[0][1], partial.values[0][1]);
+      close(partial.values[1][1] - 0.5, buoyancy * 0.8);
+      close(partial.plot.rows[0][1], buoyancy);
+      close(partial.plot.rows[1][1], buoyancy * 0.8);
+      assert.equal(partial.solved, false);
+    }
+  }
+});
+
+test('力偶不能与平衡力混淆，杆上两个向下力的箭头及力臂按同一标尺绘制', () => {
+  assert.match(model(33, {a: 5, b: 5, mode: 0}).explanation, /顺时针/);
+  for (const {arm, f} of configurations(model(49).controls)) {
+    const p = model(49, {f, arm}).plot;
+    for (const width of [230, 320, 620]) {
+      const svg = mechanicsPlot(p, width);
+      const pivot = Number(svg.match(/<circle cx="([^"]+)"/)[1]);
+      const [[, x1, y1], [, x2, y2]] = [...svg.matchAll(/<path d="M([\d.]+) ([\d.]+)l/g)];
+      close((pivot - Number(x1)) / (Number(x2) - pivot), arm / 10);
+      close((Number(y1) - 36) / (Number(y2) - 36), f / 6);
+    }
+    assert.equal(p.rows[0][1], arm * f);
+    assert.equal(p.rows[1][1], 60);
   }
 });

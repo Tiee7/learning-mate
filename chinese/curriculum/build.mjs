@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import { root, read, Chinese, Study, extensions } from './load.mjs';
+import { root, read, Chinese, Study, extensions, writingGuides, passages } from './load.mjs';
 
 const { units, books, skills, preview, requires } = Chinese;
 const references = read('curriculum/SOURCES.md').split('\n').filter(line=>line.startsWith('|B'));
@@ -12,11 +12,15 @@ const doc = (path, value) => {
     if (read(path) !== output) throw Error('请更新 ' + path);
   } else writeFileSync(root + path,output);
 };
+const readings = [
+  '# 单元精读与修改参考',
+  '以下是独立编写的语境练习。报道、示例数字、文言故事和分行诗均为教学自拟，与教材篇目分开使用。短文中的编号是选取证据的段落或行号。优先找最直接的原句，欢迎在讨论中补其他解释和依据。答案供教师核对。'
+];
 const index = [
   '# 初中语文任务树 · 统编六三制',
   '按教学顺序编号，一单元一个五课批次。点批次可看每课的原创新题、答案、素材、前置、易错边界及相邻预告。预告从下一知识点自动读取，末课收束。B01 为首批定制资料，后续均为未放行的备课底稿。',
-  '覆盖 6 册、36 单元、180 个自编能力点。已编单元诊断、对读、五课核心题、写作自评、通关。B01–02 每课五题，B03–36 每批末课五题，其余每课一题。44 课具五级练习，136 课待补逐课变式。各批均待任课教师审阅、Gemini 稿件、配音、独立复听、成片与时间码。九下的教材映射须先核新版。',
-  '[版本和证据](SOURCES.md) · [网页入口](../index.html) · [运行与核验](../README.md)',
+  '覆盖 6 册、36 单元、180 个自编能力点。已编单元诊断、对读、五课核心题、写作自评、通关。180 课各有辨认、对比、辨误、迁移、综合五级练习，36 个单元各有三步写作自评和一个示例。各批均待任课教师审阅。B01 首版五份稿件与音频已独立复听，待返修复核。B02–36 尚未放行，暂无成片。九下的教材映射须先核新版。',
+  '[版本和证据](SOURCES.md) · [精读与修改](READING.md) · [网页入口](../index.html) · [运行与核验](../README.md)',
   '读、表、梳按第四学段的阅读与鉴赏、表达与交流、梳理与探究栏内序号定位。课次为项目编号。单元标题为自定，不等同于教材原题。'
 ];
 function example(q) {
@@ -52,9 +56,20 @@ for (const u of units) {
       '- '+(Chinese.lessons[q.id]?'下节　':'结课　')+preview(q));
     if (extensions.has(q.id)) lines.push('**变式备选**\n\n'+extensions.get(q.id).map((item,i)=>(i+1)+'. '+example(item)).join('\n'));
   }
-  lines.push('## 本批检验','**写作**　'+u.write,'**通关**　'+example(u.exit),
-    '复听时逐课核对多音字、人名、停连、漏字和误读，记录版本、时码、修复与复核人。所有单元均未收到音频。');
+  const guide = writingGuides[u.index];
+  const r = passages[u.batch];
+  readings.push('## '+u.batch+' · '+r.title+'（'+year+'第'+n+'单元）',
+    ...(r.note ? [r.note] : []),r.text.map((t,i)=>(i+1)+'. '+t).join('\n'),
+    '### 回到原文',
+    ...r.prompts.map(([q,no,why,quote,cue])=>'**'+q+'**　'+cue+'\n\n第 '+no+' 处　**'+quote+'**。'+why),
+    '**延伸练笔**　'+r.rewrite,'**单元写作**　'+u.write,
+    guide.goals.map((t,i)=>(i+1)+'. '+t).join('\n'),'**示例**　'+guide.example);
+  lines.push('## 本批检验','**写作**　'+u.write,
+    '**两稿自评**　'+guide.goals.join('　')+'\n\n**推敲示例**　'+guide.example,
+    '**通关**　'+example(u.exit),
+    '复听时逐课核对多音字、人名、停连、漏字和误读，记录版本、时码、修复与复核人。本批未启动录制。');
   if (u.index) doc('briefs/'+u.batch+'.md',lines.join('\n\n'));
 }
+doc('curriculum/READING.md',readings.join('\n\n'));
 doc('curriculum/TREE.md',index.join('\n\n'));
 console.log('Validated directory and 35 follow-up packets. B01 is separately authored.');

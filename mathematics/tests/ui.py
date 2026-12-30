@@ -89,6 +89,18 @@ def run(browser, url):
             if(get('h1').textContent!==title || get('#question h2').textContent!==question) return id+' prompt'
             if(document.documentElement.scrollWidth>innerWidth+1)return id+' overflow'
             if(!get('#scene').children.length || /NaN|undefined|Infinity/.test(get('#numbers').textContent))return id+' scene'
+            if(innerWidth===320 || innerWidth===1366){
+              for(const slider of document.querySelectorAll('#controls input')){
+                for(const value of [slider.min,slider.max,slider.value]){
+                  slider.value=value
+                  slider.dispatchEvent(new Event('input'))
+                  for(const node of document.querySelectorAll('#scene text')){
+                    const {x,y,width,height}=node.getBBox()
+                    if(x<0 || y<0 || x+width>440 || y+height>242)return [id,'clipped SVG text',node.textContent]
+                  }
+                }
+              }
+            }
             if(innerWidth===390){
               const choice=[...document.querySelectorAll('.choice')].find(btn=>btn.lastChild.textContent===answer)
               if(!choice)return id+' choice'

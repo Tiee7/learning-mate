@@ -57,13 +57,28 @@ export function explainMiss(item,value,lesson) {
   return '回到本课　'+lesson.trap
 }
 
-export function blindSet(chapters,book,history,rand=Math.random){
-  const pool=chapters.filter(c=>c.book===book).flatMap(c=>
-    [...c.levels,c.exit].map((q,i)=>({...q,chapter:c.name,key:c.id+'-'+i})))
+export function blindSet(chapters,book,history,rand=Math.random,scope='chapter',current=0){
+  const pool=chapters.filter(c=>c.book===book).flatMap(c=>{
+    if(scope==='chapter')return [...c.levels,c.exit].map((q,i)=>({...q,chapter:c.name,key:c.id+'-'+i}))
+    return c.items.filter(l=>scope==='volume'||l.n===current).flatMap(l=>l.drills.map(q=>({...q,chapter:c.name,key:q.id})))
+  })
   // Prefer unseen questions, then keep the sample distinct within the paper.
   for(let i=pool.length-1;i>0;i--){
     const j=Math.floor(rand()*(i+1))
     ;[pool[i],pool[j]]=[pool[j],pool[i]]
   }
   return pool.sort((a,b)=>(history[a.key]||0)-(history[b.key]||0)).slice(0,5)
+}
+
+// Bind feedback by the option content rather than the shuffled A/B/C label.
+export function readFeedback(text,lessons){
+  const rows=text.trim().split(/\r?\n/)
+  if(rows.length!==lessons.length)throw Error('诊断反馈不完整')
+  rows.forEach((row,i)=>{
+    const [id,wrong1,hint1,wrong2,hint2,...extra]=row.split('|')
+    const lesson=lessons[i]
+    if(+id!==lesson.n || wrong1!==lesson.wrong1 || wrong2!==lesson.wrong2 ||
+      !hint1 || !hint2 || hint1===hint2 || extra.length)throw Error(lesson.id+' 错项与反馈不符')
+    lesson.byChoice=[hint1,hint2]
+  })
 }

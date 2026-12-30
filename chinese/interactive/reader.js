@@ -15,7 +15,11 @@
       let saved;
       try { saved = JSON.parse(localStorage.getItem(storeKey + batch)); }
       catch { unavailable(); }
-      memory.set(batch, Study.restore(saved));
+      const recovered = Study.restore(saved);
+      if (saved && !saved.checkEdition && Array.isArray(saved.checks) && saved.checks.some(Boolean)) {
+        $("storage").textContent = "保留了旧习作与练习记录。请按各单元的新提示重新自评，再完成通关题。";
+      }
+      memory.set(batch, recovered);
     }
     return memory.get(batch);
   }
@@ -33,6 +37,7 @@
     state = recall(unit.batch);
     items = Study.activities(unit);
     pos = Math.max(0, items.findIndex(item => !state.passed[item.key]));
+    if (target && !unit.tasks.some(t=>t.id === target)) target = null;
     if (target) pos = items.findIndex(item => item.task.id === target);
     const firstOpen = status().done.indexOf(false);
     step = target ? 2 : firstOpen === -1 ? 4 : firstOpen;
@@ -84,7 +89,7 @@
     const tab = t => {
       const subset = items.filter(q => q.task === t);
       const complete = subset.every(q => state.passed[q.key]);
-      return `<button data-do="lesson" data-val="${t.id}" aria-pressed="${t === task}">${complete ? "✓ " : ""}${t.name}${subset.length === 5 && unit.index >= 2 ? " · 五级" : ""}</button>`;
+      return `<button data-do="lesson" data-val="${t.id}" aria-pressed="${t === task}">${complete ? "✓ " : ""}${t.name}</button>`;
     };
     return `<div class="topics">${unit.tasks.map(tab).join("")}</div>
     <div class="kicker">${task.code} · ${skills[task.skill][0]}</div>
@@ -107,7 +112,7 @@
     const display = options.map((answer,i) => {
       const style = feedback == null ? "" : answer === q.answer ? "correct" : selected === answer ? "wrong" : "";
       return `<button data-do="answer" data-val="${i}" class="choice ${style}" ${feedback != null ? "disabled" : ""}>
-        <b>${i ? "乙" : "甲"}</b><span>${answer}</span>${style === "correct" ? "✓" : style === "wrong" ? "×" : ""}</button>`;
+        <b>${i ? "B" : "A"}</b><span>${answer}</span>${style === "correct" ? "✓" : style === "wrong" ? "×" : ""}</button>`;
     }).join("");
     let info = "";
     if (feedback != null) {
@@ -158,18 +163,28 @@
     });
   }
   function writePanel() {
-    return `<div class="kicker">写作工坊 · 留下两次修改的痕迹</div>
+    const guide = writingGuides[unit.index];
+    const strip = line => line.replace(/[\[\]]/g, "");
+    return `<div class="kicker">写作工坊 · 从初稿到修订稿</div>
       <h2>${unit.write}</h2>
+      <div id="advice" class="revision-note"></div>
       <div class="writing">
         <label>初稿<textarea maxlength="1800" id="draft" placeholder="先把想法写下来。"></textarea></label>
         <label>修订稿<textarea maxlength="1800" id="revision" placeholder="在这里试一种新写法。"></textarea></label>
       </div>
       <p class="reference" id="counts"></p>
       <div class="line tools">${clickable("将初稿带入空白修订框","copy","","plain")}${clickable("导出习作","download","","plain")}</div>
-      <details><summary>本单元的修改线索</summary><p>${unit.compare}</p><p>${unit.tasks[4].why}</p></details>
+      <div id="comparison" class="revision-note" hidden>
+        <strong>改动范围</strong>
+        <p>原文　<span class="left-context"></span><del id="before"></del><span class="right-context"></span></p>
+        <p>改为　<span class="left-context"></span><ins id="after"></ins><span class="right-context"></span></p>
+      </div>
+      <div id="warnings" class="reference"></div>
+      <details><summary>给我一个修改示例</summary><p>${guide.example}</p>
+        <p>甲　${strip(unit.before)}</p><p>乙　${strip(unit.after)}</p><p>${unit.compare}</p></details>
       <fieldset><legend>读完两稿后自评</legend>
-      ${["内容切合题意，能指出一个具体细节。","我能解释这次改动为什么更合适。","核对过指代、语序和标点，读起来连贯。"].map((line,i)=>
-        `<label><input type="checkbox" data-check="${i}">${line}</label>`).join("")}</fieldset>
+      ${guide.goals.map((line,i)=>
+        `<label><input type="checkbox" data-check="${i}"><span>${["取材","联系","推敲"][i]}　${line}</span></label>`).join("")}</fieldset>
       <p class="reference">每稿至少 8 个非空白、非标点字符，需改动文字。这里只记录完成情况，内容质量由你和老师评议。修改后请重新自评。</p>
       ${action("查看通关条件 →","step",4)}`;
   }
@@ -177,6 +192,14 @@
     const len = text => Array.from(Study.compact(text)).length;
     $("counts").textContent = `初稿 ${len(state.draft)} 字 · 修订稿 ${len(state.revision)} 字　` +
       (Study.validDraft(state) ? "请对照两稿自评" : "请写满两稿并修改文字");
+    const note = Study.revisionNotes(state,writingGuides[unit.index]);
+    $("advice").textContent = note.advice;
+    $("comparison").hidden = !note.comparable || !(note.before || note.after);
+    for(const span of $("comparison").querySelectorAll(".left-context")) span.textContent = note.prefix;
+    for(const span of $("comparison").querySelectorAll(".right-context")) span.textContent = note.suffix;
+    $("before").textContent = note.before;
+    $("after").textContent = note.after;
+    $("warnings").textContent = note.warnings.join(" ");
     document.querySelectorAll("[data-check]").forEach(input=>{
       input.disabled = !Study.validDraft(state);
       input.checked = state.checks[Number(input.dataset.check)];
@@ -198,6 +221,7 @@
     document.querySelectorAll("[data-check]").forEach(input => input.onchange = () => {
       state.checks[Number(input.dataset.check)] = input.checked;
       if (!input.checked) delete state.passed.exit;
+      updateWriter();
       save();
       frame();
     });
@@ -224,7 +248,7 @@
       ${missed.map(item=>`<div class="response">
         <strong>${item.question}</strong><p>${item.why}</p><small>错过 ${state.misses[item.key]} 次 · ${state.passed[item.key] ? "已订正" : "待订正"}</small>
         ${clickable("重练","jump",item.key,"plain")}</div>`).join("")}
-      ${action("回到学习","step",Math.max(0,status().done.indexOf(false)))}`;
+      ${action("回到学习","step",status().complete ? 4 : status().done.indexOf(false))}`;
   }
   function render(focus = true, keep = false) {
     if (!keep) { feedback = null; selected = null; }
@@ -240,34 +264,37 @@
       if (keep) document.querySelector(".response")?.scrollIntoView({ block:"nearest" });
     }
   }
-  // The optional book-level reading room does not change chapter scores.
+  // The optional unit-level reading room does not change chapter scores.
   function closeRead(taskIndex = 0, selection) {
-    const passage = passages[unit.book];
-    const [question, target, why] = passage.prompts[taskIndex];
+    const passage = passages[unit.batch];
+    const [question, target, why, quote, cue] = passage.prompts[taskIndex];
     const correct = selection === target;
     const seq = taskIndex + 1;
     const rows = passage.text.map((sentence,i) => {
       const picked = selection === i+1;
+      const annotated = picked && correct ? sentence.replace(quote, "<mark>"+quote+"</mark>") : sentence;
       const cls = picked ? (correct ? "correct" : "wrong") : "";
       return `<button class="sentence ${cls}" data-do="evidence" data-val="${taskIndex}-${i+1}"
-         aria-pressed="${picked}" ${correct ? "disabled" : ""}><span>${i+1}</span>${sentence}</button>`;
+         aria-pressed="${picked}" ${correct ? "disabled" : ""}><span>${i+1}</span>${annotated}</button>`;
     });
     const nextQuestion = seq < passage.prompts.length ? action("下一问 →","reading",seq)
        : `<p>延伸练笔　${passage.rewrite}</p>${clickable("再读一遍","reading",0,"plain")}`;
     const feedbackBlock = correct ? `<div class="response"><b>找到了</b><p>${why}</p>${nextQuestion}</div>`
-       : selection ? '<p class="response caution">这句话还不能直接回答问题。看清题目要找的对象，再选一句。</p>' : "";
-    $("desk").innerHTML = `<div class="kicker">${books[unit.book][0]} · 原创短文 · ${seq} / 3</div>
+       : selection ? '<p class="response caution">再找一处证据。'+cue+'</p>' : "";
+    $("desk").innerHTML = `<div class="kicker">${books[unit.book][0]} · ${unit.batch} 原创短文 · ${seq} / 3</div>
       <h2>${passage.title}</h2><p class="reason"><b>${question}</b></p>
-      <p class="reference">点选最能支持判断的一句。此项不计入单元通关。</p>
+      <p class="reference">点选最能支持判断的一处。此项不计入单元通关。</p>
+      ${passage.note ? '<p class="reference">'+passage.note+"</p>" : ""}
       <div class="sentences">${rows.join("")}</div>
-      ${passage.note ? "<p>"+passage.note+"</p>" : ""}${feedbackBlock}
-      ${clickable("返回本单元","step",Math.max(0,status().done.indexOf(false)),"plain")}`;
+      ${feedbackBlock}
+      ${clickable("返回本单元","step",status().complete ? 4 : status().done.indexOf(false),"plain")}`;
     if (!selection) $("desk").scrollIntoView({block:"start"});
     else $("desk").querySelector(".response")?.scrollIntoView({block:"nearest"});
   }
 
   function download() {
-    const data = [unit.title,unit.write,"初稿",state.draft,"修订稿",state.revision].join("\n\n");
+    const checklist = writingGuides[unit.index].goals.map((goal,i)=>(state.checks[i] ? "✓ " : "□ ")+goal);
+    const data = [unit.title,unit.write,"初稿",state.draft,"修订稿",state.revision,"自评单",...checklist].join("\n\n");
     const url = URL.createObjectURL(new Blob([data], {type:"text/plain;charset=utf-8"}));
     const a = document.createElement("a");
     a.download = unit.batch + "-习作.txt"; a.href = url; a.click();
@@ -362,6 +389,6 @@
   $("evidence").onclick = () => { step = 6; frame(); closeRead(); };
   $("review").onclick = () => { step = 5; render(); };
   $("unitList").onchange = event => go(event.target.value);
-  window.addEventListener("popstate", () => start(location.hash.slice(1)));
-  start(location.hash.slice(1));
+  window.addEventListener("popstate", () => start(location.hash.slice(1),history.state?.target));
+  start(location.hash.slice(1),history.state?.target);
 })();

@@ -29,7 +29,7 @@ Can he ___ the table?|set|sets|can 后接原形 set。|he 在这里不会让情�
 你想自己用姐姐的书桌，应怎样征求许可？|Could I use your desk?|Could you use your desk?|I 明确自己是使用者。|you 把使用者改成了姐姐。
 Could you take out the rubbish now? 要婉拒并说明何时能做。|Sorry, I have a call. I can do it at five.|Of course. I'll do it now.|先给原因，再给五点这个替代时间。|I'll do it now 表示立刻接受请求。
 Bo was going to cook. Instead, he set the table while May cooked.\n谁做了饭？|May.|Bo.|while 后明确由 May 做饭。|开头写的是原计划。
-留言要约定谁在何时做什么，哪句信息齐全？|Could you water the plants at four?|Could you help me later?|写明对方、浇水和四点。|help 和 later 都不够具体。
+哪条请求写清了谁在何时做什么？|Could you water the plants at four?|Could you help me later?|写明对方、浇水和四点。|help 和 later 都不够具体。
 Could you ___ the windows before we leave?|close|to close|could 后接不带 to 的原形。|把情态动词后误写成带 to 的不定式。
 Could I borrow your gloves? 哪句表示同意借出？|Sure. Here you are.|Sorry, I'm using them.|递给对方手套表示同意。|说明自己正在用，表示暂时拒绝。
 Mum wrote, “Please feed the cat after you tidy your desk.”\n孩子应先做什么？|Tidy the desk.|Feed the cat.|after 后的动作先完成。|按文字出现的顺序排动作，忽略了 after。
@@ -64,7 +64,7 @@ The bean plant~is~the tallest~of the three.|the tallest 标出最高者，of the
 要报告树的竖直高度，问哪句？|How tall is the tree?|How old is the tree?|tall 指高度。|old 问树龄。
 This is ___ flower in our garden.|the most beautiful|the most beautifulest|beautiful 常用 most 构成最高级。|重复使用两个最高级标记。
 Which of these three rabbits is the smallest? 直接指出一只。|The white one.|Three rabbits.|用颜色指定了对象。|只重复数量，没有选出对象。
-Plant A has eight leaves, B has ten and C has nine.\n哪盆叶片最多？|B.|C.|10 在三组记录中最大。|9 比 8 大，但仍小于 10。
+Plant A has eight leaves, B has ten and C has nine.\n哪盆叶片最多？|Plant B.|Plant C.|10 在三组记录中最大。|9 比 8 大，但仍小于 10。
 只比较过池塘里的三条鱼，哪种结论最严谨？|This fish is the heaviest of the three.|This fish is the heaviest in the world.|限定在实测的三条鱼内。|没有世界范围的比较证据。
 The blue box is the ___ of all five boxes.|biggest|bigger|五个箱子中排第一用最高级，big 双写 g 加 est。|bigger 只构成比较级。
 The falcon flew ___ of all the birds in this test.|the fastest|faster than|在给定整组内说速度第一，用副词最高级。|than 后缺直接比较对象，不能接 of all 作此结构。
@@ -85,7 +85,7 @@ What a lovely cake! How did you decorate it? 怎样答第二问？|I put berries
 After I cut the fruit, I added milk. I put the bowl in the fridge last.\n第二步做了什么？|Added milk.|Put the bowl in the fridge.|切水果之后、冷藏之前加牛奶。|last 明确冷藏在最后。
 要赞叹一顿特别棒的晚餐，哪句正确？|What an amazing dinner!|What a amazing dinner!|amazing 开头为元音音素，用 an。|选择冠词要看紧跟着的词的读音。
 ___ fresh milk this is!|What|What a|这里 milk 表物质，不可数，前面不用 a。|a 不能直接限定这里的物质名词。
-要感叹厨师切菜切得快，选哪句？|How quickly he cuts the carrots!|How quickly does he cut the carrots!|感叹句保留主语在动词前的语序。|does 提到主语前会构成提问语序。
+按本课 How 感叹句的常规陈述语序，选哪句？|How quickly he cuts the carrots!|How quickly does he cut the carrots!|这里 How quickly 后依次接主语和谓语。|does 提到主语前属于倒装，不符合本题限定。
 The crust was crisp, but the middle was soft.\n哪条短评符合描述？|The outside was crisp and the inside soft.|The whole thing was crisp.|外脆里软保留了两处细节。|whole 把外层特点扩大到全部。
 
 八上|Unit 6|Plan for Yourself|会按主语选择 am、is、are，能识别动词原形
@@ -128,7 +128,7 @@ The school may open a second gate. The head teacher hasn't decided yet.\n能写�
 模拟化解误会，先确认对方意思，再提出带条件的解决办法|听一则约定，记录条件是否有否定及满足条件后的行动|读 listen 时 t 不发音，读 people 时保留结尾轻音节。条件放前时在分句间自然停顿|写一条修复误会的短信，交代事实、感受和带条件的下一步，不替对方猜动机
 If~Sam calls,~I will~explain~the change.|前半句给未来条件却用 calls，后半句用 will 说明相应行动。
 听到还是倾听|hear 和 listen to 都有“听”的意思，区别在哪？|hear 强调听到，listen to 强调有意倾听某人或某物。listen 后直接接对象时别漏 to。|I heard a voice and stopped to listen to the speaker.
-给行动加条件|明天才发生的事，为什么 if 后用现在时？|表示现实的未来条件时，if 从句常用一般现在时。主句能用 will、情态动词或祈使句。表达规律时两边也可用现在时。|If you need help, call me. If I listen carefully, I usually understand more.
+给行动加条件|明天才发生的事，为什么 if 后用现在时？|表示现实的未来条件时，if 从句常用一般现在时。主句能用 will、情态动词或祈使句。表达规律时两边也可用现在时。|If you need help tomorrow, I will call you. If I listen carefully, I usually understand more.
 先确认再判断|没听清集合时间，怎样让对方更正你？|用 Do you mean ...? 重述关键信息，给对方确认或改正的机会。|Do you mean six in the morning? No, six in the evening.
 区分事实与猜测|朋友没回信息，就能断定他生气了吗？|找直接证据，把猜测和后来查明的原因分开。|I thought Ali was angry because he didn't reply. Later he showed me his broken phone. He never saw my message.
 留出选择的空间|怎样把“你从不听我说”改成能继续对话的短信？|描述具体事件和自己的感受，用 if 给出可协商的时间。避免用 always 或 never 指责对方。|I felt sad when our talk ended early. If you're free tonight, can we try again?
@@ -146,10 +146,10 @@ At noon Jo said, “If the meeting ends before five, I'll text you.” The meeti
 向同伴介绍放松方式，解释选择理由并邀请对方一起参加|听两位同学谈爱好，辨认谁发出了邀请、谁接受了邀请及活动目的|读 relax 时重读后一个音节，保留末尾 /ks/。注意邀请对象和后续动作之间的弱读 to|写一则社团邀约，包含活动、对象、目的和具体时间，用到 invite someone to do 和表目的的不定式
 I~invited~Amy~to join us~after school.|Amy 是被邀请的人，也是 join 的动作发出者，invite 后保留 to。
 放松与感受|活动令人放松，自己感到放松，词尾怎么选？|relax 是动词。relaxing 描述带来放松的事物，relaxed 描述感到放松的状态。|Drawing is relaxing. I feel relaxed after I draw.
-谁去做，为什么做|同一个 to read，什么时候交代目的，什么时候补充人的动作？|I went ... to read 回答为何去，asked me to read 说明要求我做什么。主动语态中 let、make 后接人再接原形，see someone do 可表示看到完整动作。|I went outside to read. Dad asked me to sit down. He let me choose a book.
+谁去做，为什么做|同一个 to read，什么时候交代目的，什么时候补充人的动作？|I went ... to read 回答为何去，asked me to read 说明要求我做什么。主动语态中 let、make 后接人再接原形，see someone do 可表示看到完整动作。|I went outside to read. Dad asked me to read aloud. He let me choose a book.
 邀约与改期|不能赴约又想参加，怎样把谈话接下去？|先回应邀请，再给出另一个时间。Would you like to ...? 后接原形，询问意愿。|Would you like to skate on Friday? I'd love to, but I'm busy. How about Saturday?
 别把地点当目的|去了公园就一定是为了跑步吗？|找回答 why 的动作和上下文，区分原本目的与临时活动。|I went to the park to sketch a tree. When I saw my friends, I joined their game instead.
-一眼看懂的邀约|别人看完邀请，知道为什么来、什么时候来吗？|用 invite 加对象和动作点明邀请，再用独立一句话说明活动目的和时间。|We invite you to join our art club on Tuesday. We'll meet at four to draw together.
+一眼看懂的邀约|别人看完邀请，知道为什么来、什么时候来吗？|用 invite 加对象和 to do 点明邀请，再用独立一句话说明活动目的和时间。|We invite you to join our art club on Tuesday. We'll meet at four to draw together.
 Please ___ a seat by the window.|take|takes|祈使句直接用原形 take。|takes 是一般现在时第三人称单数形式。
 The quiet music made me feel ___. 要表达我放松下来了。|relaxed|relaxing|relaxed 说明自己的感受。|relaxing 会把我说成令别人放松的人。
 My cousin asked me ___ her a story.|to tell|tell|ask someone to do 表示请某人做某事。|ask 后不能照搬 let 的省 to 用法。
@@ -165,7 +165,7 @@ I bought some clay to make a cup. 哪部分交代购买目的？|to make a cup|s
 You~could~pack~your bag~before dinner.|could 在这里提供一个可选办法，后面直接接 pack。
 休息和入睡|闭眼歇五分钟就一定睡着了吗？|rest 可指短暂休息，fall asleep 指进入睡眠状态，不能由休息推出睡着。|I had a short rest, but I didn't fall asleep.
 建议和反身指代|要提醒朋友照顾自己，为什么不能说 take care of myself？|should 提建议，could 可给出选择，后面都用原形。反身代词回指同一对象，单个听者用 yourself，多个听者用 yourselves。|You should look after yourself. We could give ourselves a short break.
-让建议有回应|朋友说方案不适合自己，怎样给出另一个选择？|先听清障碍，再用 You could ... 提供可行替代，不把建议说成命令。|I can't walk home. It's too far. You could take a short walk after dinner.
+让建议有回应|朋友说方案不适合自己，怎样给出另一个选择？|先听清障碍，再用 You could ... 提供可行替代，不把建议说成命令。|I want to walk more, but home is too far away. — You could take a short walk after dinner.
 读记录别急着推原因|作息表能证明哪一个习惯一定导致了疲劳吗？|分开记录观察结果与原因猜测，单次时间先后不足以证明因果。|I stayed up on Monday and felt tired on Tuesday. I also had an early class. I don't know which mattered more.
 给具体困扰回信|只写 You should rest 能解决收拾得太晚的问题吗？|先复述具体难处，再提出可尝试的小步骤。避免空泛评判或代替专业人士诊断。|Packing late sounds tiring. You should pack before dinner. If you're busy then, you could pack right after school.
 She joined ___ for lunch. 主语以外的“我们”作宾语。|us|we|joined 后接宾格 us。|we 是主格。
@@ -174,7 +174,7 @@ We should give ___ time to relax. 指给我们自己。|ourselves|myself|We 回�
 I always forget my water bottle. 哪条建议直接解决遗忘？|You could leave it by your bag.|You could buy a larger bottle.|把水瓶放在书包旁可以提醒自己。|换大小没有针对遗忘。
 May went to bed at ten but fell asleep at eleven.\nMay 几点睡着？|At eleven.|At ten.|fell asleep 指入睡时间。|went to bed 只说明上床。
 给一群同学写“照顾好自己”，哪句合适？|Take care of yourselves, everyone!|Take care of myself, everyone!|向多人发出提醒，用复数 yourselves。|myself 指说话人，改变了照顾的对象。
-You shouldn't ___ your classmates to do everything for you.|expect|expecting|shouldn't 后接动词原形。|不能直接加现在分词。
+You shouldn't ___ your classmates to do everything for you.|expect|expecting|shouldn't 是 should not 的缩写。情态动词后用原形 expect。|若想用 expecting，还需要 be，不能紧跟在 shouldn't 后。
 Leo made ___ a simple lunch. 说明午饭是给他自己做的。|himself|herself|题干明确指“他自己”，对应 himself。|herself 与题干所给“他”不一致。
 “Could I try a different plan?” 表达哪种意图？|请求允许自己试另一种方案|命令对方立刻更改计划|Could I ...? 征求对方许可。|动作发出者是 I，语气也不是命令。
 
@@ -184,7 +184,7 @@ Although~I was nervous,~I~gave~a short talk.|Although 提出与结果相反的�
 自己做决定|决定做一件事，decide 和 decision 能直接换位吗？|decide 是动词，后可接 to do。decision 是名词，常说 make a decision。|I decided to cook. It was my first big decision that week.
 给两件事找到连接词|虽然很难、直到成功、为了进步和如果有空，分别怎样连句？|although 表让步，until 标出时间界限，so that 可引出目的，if 给出条件。注意 not ... until 表示直到某时才发生。|Although it was hard, I kept trying until I could do it. I took notes so that I could remember each step.
 问出坚持的理由|怎样追问同伴做记录是为了什么？|用 Why did you ...? 询问动机，可用 so that 补足具体目标，说明想让什么成为可能。|Why did you keep a diary? — So that I could see my progress.
-进步发生在哪一步|第一天看别人做，第二天有人帮忙，何时才算独立完成？|定位 on my own、without help 等证据，区分观察、协作与独立行动。|On Monday I watched Dad cook. We cooked together on Tuesday. I didn't make dinner alone until Friday.
+进步发生在哪一步|第一天看别人做，第二天有人帮忙，何时才算独立完成？|定位 alone、on my own、without help 等证据，区分观察、协作与独立行动。|On Monday I watched Dad cook. We cooked together on Tuesday. I didn't make dinner alone until Friday.
 让转折有分量|困难和最终行动之间用一个转折标记够吗？|可用 Although ... , ... 或 ... , but ...。选一种框架，再补充一次具体改变作为收获。|Although I was shy, I asked for help. Now I can explain the problem clearly.
 I tried again because the first plan failed. because 后交代什么？|原因|日期|第一次计划失败说明再次尝试的原因。|句中没有提到日期。
 I made a difficult ___ yesterday.|decision|decide|a difficult 后需要可数名词单数。|decide 是动词。
@@ -199,8 +199,8 @@ Although I missed the bus, I got to class on time.\n什么结果出乎预期？|
 八下|Unit 4|The Wonders of Nature|能比较同单位的数量，用 than 和 as ... as 描述关系
 根据虚构山谷的测量表，比较两处宽度并找出三处中最深的一处|听两组带单位的数据，区分长度、宽度与深度，按原顺序填表|听清 thirteen 与 thirty 在重音和尾音上的常见差别，报数时保留单位|给自然观察册写四句图注，标明同一指标、单位和样本范围，各用一次比较级和最高级
 Lake B~is~twice as deep as~Lake A.|倍数置于 as ... as 之前，deep 使用原级。B 的深度是 A 的两倍。
-量的究竟是哪条边|同一条河有三个数字，怎样区分长、宽、深？|long 沿河道量，wide 横跨两岸量，deep 从水面向下量。数值和单位放在这些形容词前面。|The stream is six metres wide and one metre deep here.
-倍数与比较范围|宽度从十米变成二十米，怎样说清是原来的两倍？|用 twice as wide as 表示宽度之比为二比一。比较差值用 ten metres wider than，在一组中排第一用 the widest。|The second pool is twice as wide as the first. It is the widest of the three.
+量的究竟是哪条边|同一条河有几个数字，怎样区分长、宽、深？|long 沿河道量，wide 横跨两岸量，deep 从水面向下量。数值和单位放在这些形容词前面。|The stream is two kilometres long. Here it is six metres wide and one metre deep.
+倍数与比较范围|甲池宽十米，乙池宽二十米，怎样说清两者的宽度之比？|用 twice as wide as 表示宽度之比为二比一。比较差值用 ten metres wider than，在一组中排第一用 the widest。|The pools are 10, 20 and 15 metres wide, in that order. The second is twice as wide as the first and is the widest of the three.
 用问句指定指标|听到“五十米”，怎样确定这是深度还是宽度？|用 How deep、How wide 或 How long 指定量度。回答补全数值、单位和相应形容词。|How deep is the pool here? It's two metres deep.
 把单位换到一起|1,200 米和 1.1 千米，哪个距离更长？|先确认同一指标，再按 1 km = 1,000 m 换算，单位不同时不能只比数字。|The hill trail is 1,200 m long. The lake trail is 1.1 km long. The hill trail is 100 m longer.
 一组数据能说明多少|三座山的测量值，能直接推出全国最高峰吗？|明确这三座山是比较范围。把差值与名次分别写清，不添加未测量的指标。|The three hills are 400, 500 and 650 metres high. The last is the highest of the three, 150 metres higher than the second.
@@ -218,7 +218,7 @@ The river is wider in June than in May. We have no depth records.\n哪项有依�
 两人扮演观察员和采访者，交代雷雨来临时正在做什么，接着发生了什么|听一次天气变化的回忆，记录当时在进行的活动和突然发生的事件|读 thunder 时起始 /θ/ 清晰，听辨 was 和 were 的弱读，重读突发事件的动词|写四句观察日志，标出时间、持续动作、突发变化和结果，合理搭配两种过去时态
 I~was drawing~a cloud~when~the rain started.|was drawing 展开当时正在做的动作，started 标出雨开始下的时刻。
 从闪光到雷声|看到一道光和听到一声响，分别用哪个词？|lightning 指闪电，thunder 指雷声。可以说 a flash of lightning，不能把两种感官线索互换。|I saw a flash of lightning and heard thunder.
-把时间定格|说“雨开始时我正在画画”，两件事都要用过去进行时吗？|过去进行时用 was 或 were 加动词的 ing 形式，突出过去某刻正在进行。一般过去时可标记突发事件。when 和 while 不机械决定时态。|While we were drawing, the lights went out.
+把时间定格|说“雨开始时我正在画画”，两件事都要用过去进行时吗？|过去进行时用 was 或 were 加动词的 ing 形式，突出过去某刻正在进行。一般过去时可标记突发事件。when 和 while 不机械决定时态。|While I was drawing, it started to rain.
 采访时定位动作|要问昨晚八点正在做什么，怎样避免问成今天的安排？|用 What were you doing ...? 配合明确的过去时间点，答句注意把单数说话人换回 I was。|What were you doing at eight last night? I was reading.
 先后还是同时|树枝掉落时，两个人是不是都在看树？|根据 while 定位当时各自的活动，不能假定事后知道某事就一定目睹了它。|When the branch fell, I was watching the tree while my sister was reading. I told her about it later.
 给天气日志加背景|怎样让读者知道风起时哪些事还没停？|用进行中的动作铺垫背景，再用一般过去时推进事件。最后说明看到了什么变化。|We were taking notes at noon when the wind picked up. A page flew off the desk.

@@ -41,6 +41,13 @@
 </main>
 <dialog id="paper">
   <div class="row"><h2 id="examTitle"></h2><button id="endExam">关闭</button></div>
+  <label>选题范围（切换将重新抽题）
+    <select id="scope">
+      <option value="chapter">本册 · 章练与通关</option>
+      <option value="volume">本册 · 逐课递进题</option>
+      <option value="single">本课 · 五级乱序</option>
+    </select>
+  </label>
   <p id="examNotice"></p><form id="sheet"></form><div id="graded" aria-live="polite"></div>
 </dialog>
 <dialog id="review"><div class="row"><h2>错题本</h2><button id="close">关闭</button></div><p>重做正确后自动移出。只保存在当前浏览器。</p><div id="list"></div></dialog>

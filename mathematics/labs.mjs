@@ -1,23 +1,6 @@
-// All diagrams represent mathematical constructions or plotted data.
-const ink='#204454', green='#007f70', orange='#be4c26', pale='#c4d8d6'
-const f=x=>Number(x.toFixed(3)).toString().replace('-','−')
-const line=(x,y,u,v,c=ink,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-dasharray="'+dash+'" stroke-width="2"/>'
-const label=(x,y,s,c=ink)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle">'+s+'</text>'
-const circle=(x,y,r,c=green,fill='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="2"/>'
-const dot=(x,y,c=green)=>circle(x,y,6,c,c)
-const poly=(points,c=green)=>'<polygon points="'+points+'" stroke="'+c+'" stroke-width="2.5" fill="'+c+'" fill-opacity=".09"/>'
-const rect=(x,y,w,h,c=green)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" fill-opacity=".12" stroke="'+c+'" stroke-width="2"/>'
-const formula=(top,bottom)=>label(220,103,top,green)+label(220,151,bottom,ink)
-const deg=a=>a*Math.PI/180
-const range=(n,cb)=>Array.from({length:n},(_,i)=>cb(i)).join('')
-export const axisX=x=>220+40*x
-const axis=()=>line(10,123,430,123)+line(430,123,421,118)+line(430,123,421,128)+
-  range(41,i=>line(20+10*i,123,20+10*i,i%4?118:111,i%4?pale:ink))+
-  range(11,i=>label(20+i*40,152,f(i-5)))
-const baseGrid=()=>range(21,i=>line(i*22,0,i*22,242,pale))+
-  range(11,i=>line(0,11+22*i,440,11+22*i,pale))+
-  line(0,121,440,121)+line(220,0,220,242)+label(426,145,'x')+label(204,20,'y')+
-  label(207,141,'0')+label(242,141,'1')+label(205,104,'1')
+import {ink,green,orange,pale,line,label,rect,circle,dot,poly,formula,range,deg,f,slider,axisX,axis,baseGrid} from './drawing.mjs'
+import {modelFor} from './models.mjs'
+export {axisX} from './drawing.mjs'
 export const fnValue=(id,x,k,b)=>id===26?k*(x-b)**2-2:id===27?(x===0?null:k/x):k*x+b
 export const position=t=>({x:65+31*t,y:56,area:25})
 export const lens=(d,r=80)=>({count:d<r?2:d===r?1:0,half:d<=r?Math.sqrt((r-d)*(r+d)):0})
@@ -38,15 +21,15 @@ function graph(id,[k,b,u]){
   let svg=baseGrid()+(id===27?stroke(-500,-1)+stroke(1,500):stroke(-500,500))
   if(id===26)svg+=line(220+22*b,0,220+22*b,242,orange,'5 6')+dot(220+22*b,165)
   if(y!==null && Math.abs(y)<=5.4){
+    if(id===27)svg+=rect(Math.min(220,220+22*u),Math.min(121,121-22*y),22*Math.abs(u),22*Math.abs(y),orange)
     const px=220+22*u,py=121-22*y
     svg+=line(px,121,px,py,orange,'4 4')+line(220,py,px,py,orange,'4 4')+dot(px,py,orange)
   }
   const note=y===null?'x = 0 时无定义，曲线在这里断开。':
-    'P ('+f(u)+', '+f(y)+')'+(Math.abs(y)>5.4?' 在当前视窗外。':'')+
-    (id===27?'　xy = '+k:id===26?'　对称轴 x = '+b:'　横坐标每加 1，纵坐标变化 '+f(k))
+    'P '+(Math.abs(y*1000-Math.round(y*1000))>1e-10?'≈ ':'')+'('+f(u)+', '+f(y)+')'+(Math.abs(y)>5.4?' 在当前视窗外。':'')+
+    (id===27?'　xy = '+k+'，矩形面积 '+Math.abs(k):id===26?'　对称轴 x = '+b:'　横坐标每加 1，纵坐标变化 '+f(k))
   return [svg,expr,note]
 }
-const slider=(name,min,max,start,step=1)=>({name,min,max,start,step})
 const x=slider('横坐标 x',-4,4,1,.25)
 const slope=slider('系数 k',-3,3,1)
 const intercept=slider('常数 b',-3,3,1)
@@ -92,11 +75,15 @@ const specs=[
   ['两个骰子的和',slider('目标点数',2,12,7)]
 ]
 export function config(id,lesson){
+  const experiment=modelFor(lesson)
+  if(experiment)return [experiment.title,...experiment.fields]
   if(id===1 && lesson===1)return ['零线与水位',slider('参考线高度（厘米）',0,10,8)]
   if(id===1 && lesson===2)return ['约分后再分类',slider('分子',-8,8,-6),slider('分母',1,6,3)]
   return specs[id-1]
 }
 export function draw(id,nums,lesson){
+  const experiment=modelFor(lesson)
+  if(experiment)return experiment.render(...nums)
   const [a,b]=nums
   if(id===1 && lesson===1){
     const y=199-16*a

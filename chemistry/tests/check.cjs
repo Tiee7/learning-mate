@@ -156,3 +156,24 @@ for(const [i,q] of chemReview.entries()){
 }
 assert.equal(questions.size,327)
 console.log('Unique prompts',questions.size,'numeric variants with targeted tips',hints.size,'new questions',counts)
+assert.equal(chemTargets.length,45)
+for(const [i,targets] of chemTargets.entries()){
+  assert.equal(targets[0],chemRows[i][0])
+  assert.equal(targets.length,6)
+  assert.equal(new Set(targets.slice(1)).size,5)
+}
+assert.equal(chemPractice.flatMap(x=>x.items).filter(q=>q[2]==='#').length,70)
+assert.equal(hints.size,70)
+console.log('Level goals',chemTargets.length*5)
+require('../interactive/investigations.js')
+for(const [key,[chosen,hint]] of Object.entries(chemChoiceHints)){
+  const [id,i]=key.split('-')
+  const question=+i?chemPractice[id-1].items[i-1]:chemRows[id-1].slice(9)
+  assert.equal(chosen,question[2],key)
+  assert.ok(chosen!=='#'&&hint.length>4)
+}
+for(const [k,lab] of Object.entries(chemLabLinks)){
+  assert.match(k,/^\d\d-[0-5]$/)
+  assert.ok(chemRows[k.slice(0,2)-1]&&chemInvestigations[lab])
+}
+console.log('Distractor feedback',Object.keys(chemChoiceHints).length,'targeted experiments',Object.keys(chemLabLinks).length)

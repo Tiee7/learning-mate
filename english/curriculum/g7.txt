@@ -3,7 +3,7 @@
 Good~morning,~Miss~Lee!|问候在前，称呼在后。morning 后面的逗号把称呼隔开。
 早上见面，先说什么|早上八点刚见到老师，为什么不能拿 Good night 当开场？|先看是见面还是告别，再看时段。Hello 不限时段，晚间见面可用 Good evening，夜间道别或就寝前常用 Good night。|Good morning, Mr Fox!
 字母名里的共同声音|名牌上的 B 和 P，结尾听着一样，怎么分清？|听起始辅音。B、P、G 的字母名都有 /iː/，A、J、K 有 /eɪ/。字母名称和它在单词里发的音要分开看。|B b · P p · G g · J j · K k
-把名字拼给对方听|只听到一个名字，怎样确认每个字母？|问名字用 What's your name?，问刚听到的名字怎么拼可用 How do you spell it?。拼写时逐个念字母，写回姓名要恢复大小写。|I'm Tess. That's T-E-S-S.
+把名字拼给对方听|只听到一个名字，怎样确认每个字母？|问名字用 What's your name? 问刚听到的名字怎么拼可用 How do you spell it? 拼写时逐个念字母，写回姓名要恢复大小写。|I'm Tess. That's T-E-S-S.
 接住对方的问话|别人问你近况，为什么只报名字还没答到点上？|找出问题索取的信息。How are you? 问近况，答感受后可以回问。again 提示双方曾经见过。|Nice to see you again! How are you? — I'm great, thanks. And you?
 完成第一张迎新卡|拿到三张散开的便条，如何拼出一次完整的初见？|先找自我介绍，确定 that 指什么，再找拼写和道别。具体顺序要有上下文支持。|Hi, I'm Max. — How do you spell that? — M-A-X. — Thanks, Max. See you!
 说话人正要离开，用哪句？|See you!|Hello!|See you 表示再见。|Hello 常用来开启会面。
@@ -18,7 +18,7 @@ Sam 说 “Hi, Jo! Good to see you again.” Jo 回答 “You too!” 哪条信�
 
 七上|Starter Unit 2|Keep Tidy!|能辨认 one 和 two，对应一个或多个物品
 指向近处和远处的文具，各问一次是什么、在哪儿|听一则整理书桌的指令，记下书和笔各放在哪里|this 的 /ɪ/ 和 these 的 /iː/ 要分清，留意两个词的末尾辅音也不同|写两条失物线索，每条说明物品、颜色和位置，核对单复数
-Where~are~those~keys?|把 are 放在指示词和名词前面，those 和 keys 都指远处的多个物品。
+Where~are~those~keys?|把 are 放在指示词和名词前面，those 表示远处的多个物品，keys 用复数与它搭配。
 手里有几支笔|捡到一支笔和两支笔，指着它们提问时，哪些词要一起变？|近处一个用 this，多个用 these。改数量还要同步改 is 或 are 和可数名词的形式。远处对应 that 和 those。|What is this? — It's a pen. What are these? — They're pens.
 位置要看参照物|钥匙放在盒盖上，能说 in the box 吗？|in 表内部，on 可表示接触表面，under 表下方。回答位置时先选清参照物，再搭配正确的 be。|The key is on the box. My shoes are under the desk.
 追问物品颜色|同桌问 What colour，报出文具名够吗？|what 提问物品，what colour 把范围缩到颜色。答复时用 it 或 they 接回原物。|What colour are your rulers? — They're green.
@@ -29,7 +29,7 @@ two 后面哪个词能表示两本书？|books|book|two 搭配可数名词复数
 The clips ___ in my bag.|are|is|clips 是复数主语。|is 与复数不匹配。
 What colour is the case?|It's red.|It's on the bed.|red 是颜色。|on the bed 回答位置。
 A box is on the desk. A coin is in the box. 硬币直接放在哪儿？|盒子里|盒盖上|in the box 指内部。|桌上的是盒子，未提及盒盖。
-写两只袜子在床下，选准确便条。|My socks are under the bed.|My socks is under the bed.|socks 对应 are。|不要让单数 bed 干扰主语。
+写两只袜子在床下，选准确便条。|My two socks are under the bed.|My two socks is under the bed.|socks 对应 are。|不要让单数 bed 干扰主语。
 远处只有一把尺，选问句。|What's that?|What are those?|that 表远处单个。|those 需对应多个。
 Where are the cards? 选出能说明位置的答复。|They're in my bag.|They're orange.|in my bag 提供了参照物。|orange 只给出颜色。
 The blue hat is under the shelf. The red one is on it. 哪顶在架子上？|红色|蓝色|one 接替 hat，on it 对应红帽子。|蓝帽子在架子下方。
@@ -39,7 +39,7 @@ The blue hat is under the shelf. The red one is on it. 哪顶在架子上？|红
 How many~ducks~can~you~see?|How many 后先接复数名词，can 后面保留 see 的原形。
 数清园里的动物|一只羊是 sheep，多只羊还要加 s 吗？|duck 的复数是 ducks，但 sheep 的单复数同形。结合数量词判断所指数量。|One sheep, two sheep, three ducks.
 把数量问清楚|为什么只看见一只鸭，也可以问 How many ducks？|问可数事物的数量用 How many 加复数名词，答案可以是一、零或多个。|How many ducks are there? — Just one.
-邀请朋友进园|对方说 Welcome to our garden!，怎样先回应再提问？|用 Thanks 表达感谢，再问眼前的事物。what 询问种类，how many 询问数量。|Thanks! What are those? — They're tomatoes.
+邀请朋友进园|对方说 Welcome to our garden! 怎样先回应再提问？|用 Thanks 表达感谢，再问眼前的事物。what 询问种类，how many 询问数量。|Thanks! What are those? — They're tomatoes.
 别把两组数相加|一边有三棵树，另一边有两棵，问门边数量该怎么找？|圈出限定地点，再读该处的数字。只有询问合计才把各处相加。|Three trees are by the gate. Two are near the pond.
 设计迷你导览词|怎样让游客知道要看什么、去哪儿看？|先欢迎，再用数量和位置指向具体事物。可用 Look at 引导视线。|Welcome to our farm! Look at the two horses. Four ducks are by the pond.
 ___ are my apples. 空格指手边多个苹果。|These|This|These 对应近处复数。|This 指近处单个。
@@ -57,7 +57,7 @@ We have two dogs. Those three cats live next door. 哪句话有证据？|邻居�
 Are~you~in~Class Three,~too?|把 are 放到前面发起确认，回答时从听者视角切换为 I。
 名牌上的姓与名|在报名卡上，怎么知道哪部分是姓？|看 given name 和 family name 栏位，不靠排列顺序猜。表达“我的名字”用 my name，独立作主语可用 I。|Family name: Lu. Given name: Wen. My name is Lu Wen.
 换主语就换搭档|明明都在介绍同一对搭档，为什么一句用 is，另一句用 are？|I 配 am，单数名字通常配 is，you 和复数主语配 are。否定在 be 后加 not。her friends 的中心词是 friends。|Nora is my partner. We are not in the same class.
-反问确认身份|有人问 Are you in Class Four?，回答为什么要把 you 换掉？|回答者说自己就用 I。疑问句把 be 提到主语前，肯定简答末尾保留完整的 am。问来源用 Where，问年龄用 How old。|Are you in Class Four? — Yes, I am.
+反问确认身份|有人问 Are you in Class Four? 回答为什么要把 you 换掉？|回答者说自己就用 I。疑问句把 be 提到主语前，肯定简答末尾保留完整的 am。问来源用 Where，问年龄用 How old。|Are you in Class Four? — Yes, I am.
 给简介贴标签|同一个城市出现两次，能说明两人都来自那里吗？|把来源、现住地、班级、兴趣分列。be from 交代来源，live in 交代居住地点。|Leo is from Dali. He lives in Xi'an now. Eva is from Xi'an.
 给新搭档写介绍|怎样写一句自己的信息，再自然带出搭档？|先点名再用代词。in Class Two 表示在二班，in the same class 说明同班，不能从同年级推出同班。|I'm in Class Two. My partner is Mina. We both like drawing.
 想确认名字的拼写，应问什么？|How do you spell your name?|How are you today?|spell 指按字母拼写。|how are you 只问近况。
@@ -76,7 +76,7 @@ Does~your cousin~play~chess~on Sundays?|Does 已承担人称变化，play 还原
 表亲还是堂亲|只看到 cousin 一词，能确定长幼和性别吗？|cousin 可指堂亲或表亲中的同辈亲属。要判断更多信息需要上下文。名词后加 's 可表示所属。|My cousin's bike is green.
 谁让动词多了一个字母|为什么写 Dad cooks，却写 Dad and I cook？|一般现在时里，第三人称单数作主语时实义动词常加 s 或 es，have 变 has。并列两个人作主语通常用原形。|Dad has a wok. He cooks. Dad and I cook together.
 问习惯时把 s 放在哪儿|问她读不读书，为什么不用 Does she reads？|does 承担第三人称单数标记，后接原形。否定同理，用 doesn't read，复数用 don't read。|Does she read at night? — No, she doesn't.
-谁在周末浇花|一段话有两个主人公，怎样把活动配对？|先定位姓名和时间，再看代词回指哪一方。两人一起做的事不能只算给一个人。|Mia waters the plants on Saturdays. Ben helps her on Sundays.
+谁在周末浇花|一段话有两个主人公，怎样把活动配对？|先定位姓名和时间，再看代词回指哪一方。两人一起做的事不能只算给一个人。|Mia waters the plants on Saturdays. Ben helps her water them on Sundays.
 合写家庭小档案|写完一人一个爱好，怎么补一句两人共有的习惯？|前两句保持单数主语，合写时用 they 或并列主语切换动词形式。|Jo reads. Her brother paints. They ride together on Fridays.
 哪个主语明确指两个人？|My aunt and I|My aunt|and 把两人连接起来。|aunt 单独出现只指一人。
 my uncle's camera 属于谁？|我的叔叔或舅舅等长辈|我的表亲|uncle 后的 's 表示所有关系。|cousin 才表示堂表亲。
@@ -129,10 +129,10 @@ Why do you like art? 选有具体理由的答句。|Because I can design posters
 Can~your friend~play~the guitar?|can 已在主语前，后面用动词原形 play。
 选择参加哪种活动|join a club 和 play a game 中，哪个词表示加入组织？|join 可接俱乐部或团体，play 可接游戏和球类，弹奏乐器常用 play the 加乐器名。|I want to join the music club and play the drums.
 能力句里不加 s|他会唱歌，为什么写 He can sing？|情态动词 can 后接动词原形，人称变化不再加 s。否定可用 cannot 或 can't。|She can sing, but she can't dance.
-报名时给出完整回应|同伴问你会不会游泳，回答“喜欢游泳”足够吗？|Can you ...? 问能力时先回答是否会，再补程度或愿望。问具体技能用 What can you do?。|Can you swim? — No, I can't, but I want to learn.
+报名时给出完整回应|同伴问你会不会游泳，回答“喜欢游泳”足够吗？|Can you ...? 问能力时先回答是否会，再补程度或愿望。问具体技能用 What can you do?|Can you swim? — No, I can't, but I want to learn.
 招募要求还是入团后能学|海报说可以学摄影，报名时一定要会拍照吗？|分清 need 和 can learn。寻找岗位必需条件与社团能提供的学习机会。|We need writers for the paper. You can learn to take photos here.
 写一张不劝退新人的招募卡|怎样既说明岗位要求，又让初学者明白自己有机会？|开头用问题邀请读者，对所需技能和可以学习的技能分别表述，结尾说明行动。|Can you draw? We need artists. You can learn to make posters with us. Join us!
-Which word names an activity?|dance|club|dance 可表示跳舞这一活动。|club 指团体等。
+I can ___ to the music. 选表示跳舞的词。|dance|club|dance to the music 表示跟着音乐跳舞。|club 在社团语境中指团体。
 I want to ___ the chess club.|join|play|加入社团用 join。|play chess 可以，play the chess club 在此不表示加入。
 Her brother can ___ well.|skate|skates|can 后用原形。|第三人称不再改变后面的动词。
 Can you cook? 你不会但想学。|No, I can't, but I want to learn.|Yes, I can cook well.|先如实否定，再表达意愿。|肯定回答与给定能力不符。
@@ -155,7 +155,7 @@ What time~does~the bus~leave~on Fridays?|问具体时刻用 what time，does 后
 The club meets ___ Wednesday afternoon.|on|in|明确是周三下午，用 on。|in the afternoon 常用于泛指下午。
 What time does your class start?|At nine.|In Room 4.|at nine 指具体时刻。|Room 4 是地点。
 Mo eats at 7:10. He leaves at 7:30 and gets to school at 7:55. 哪个是出门时间？|7:30|7:55|leaves 表出门。|gets to school 表到校。
-每天晚饭后她看书，选合适的记录。|She reads after dinner.|She read before dinner.|reads 对应日常习惯，after 对应之后。|before 把时间顺序倒过来了。
+每天晚饭后她看书，选合适的记录。|She reads after dinner.|She reads before dinner.|reads 对应日常习惯，after 对应之后。|before 把时间顺序倒过来了。
 A quarter past eight 是几点？|8:15|8:45|a quarter 是十五分钟，past 指超过整点，合起来是八点过十五分。|8:45 是 a quarter to nine。
 When ___ he usually get up?|does|do|he 作主语，助动词用 does。|do 不能在这里搭配 he。
 On school days, I pack my bag before breakfast. 哪件事先发生？|收拾书包|吃早饭|before 后的早餐发生得更晚。|不要把 before 解读为之后。
@@ -183,7 +183,7 @@ A badge is three yuan. I need two badges. 一共多少钱？|Six yuan.|Three yua
 Why~do~you~like~pandas?|问的是喜欢的理由，用 why 引出问题，pandas 泛指熊猫。
 动物园的双语标牌|看见一群老鼠，标签能写成 mouses 吗？|指动物时 mouse 的常用复数是 mice。大部分可数动物名可加 s，如 pandas，少数不规则变化要单记。|Two mice are near the tree.
 动物特征和偏好|为什么说喜欢大象这一类，常用 elephants？|可数名词复数可以泛指一类，指一头特定的大象可用 the elephant 再补线索。问原因用 why，回答用 because。|I like elephants because they are clever.
-问原因也要听否定|对方问 Why don't you like snakes?，该解释喜爱还是顾虑？|听出 don't 后，确认问题中的否定是否符合自己的态度。不喜欢时给出原因，若其实喜欢可以先澄清。|I do like snakes. I just don't want to touch one.
+问原因也要听否定|对方问 Why don't you like snakes? 该解释喜爱还是顾虑？|听出 don't 后，确认问题中的否定是否符合自己的态度。不喜欢时给出原因，若其实喜欢可以先澄清。|I do like snakes. I just don't want to touch one.
 分清观察与评价|一只猫趴着不动，就能说它一定很懒吗？|直接可见的动作和观察者的解释分开记录。I think 提示评价，要看是否有更多证据。|The cat lies on the mat with its eyes closed. I think it's sleepy.
 给观察卡加理由|写“它很可爱”之前，能先给读者看一个动作吗？|用一条可观察行为支持个人感受，再用 because 衔接偏好。避免把一只动物的表现推广到整个物种。|This dog brings me a ball every morning. I like it because it loves games.
 one bird 变成 three ___。|birds|bird|three 后接复数。|bird 仍是单数。
@@ -227,13 +227,13 @@ once a month 表示什么？|每月一次|每周一次|month 指月。|week 才�
 This bottle is ___. 表示属于她。|hers|her|此处缺少可独立使用的名词性物主代词。|her 作物主限定词后须接名词。
 How often do you ride?|Twice a week.|For ten minutes.|Twice a week 表示频率。|For ten minutes 表示时长。
 I walk on Monday and Friday. On Friday I swim too. 提到几个活动日？|Two.|Three.|周一和周五两个不同的日期。|三次活动不等于三天。
-记录“他经常跑步”，哪种语序最常规？|He often runs.|He runs oftenly.|often 本身就是副词。|oftenly 并非常规形式。
+记录“他经常跑步”，哪种写法正确？|He often runs.|He runs oftenly.|often 本身就是副词。|oftenly 并非常规形式。
 Is this your towel? 回答“是我的”。|Yes, it's mine.|Yes, it's my.|mine 可独立使用。|my 后还要有名词。
 How long do you practise each time?|For half an hour.|Every Friday.|问每次持续时间。|每周五回答频率或日期。
 两周一次应如何写？|once every two weeks|twice every week|一次跨两周。|twice every week 是一周两次。
 
 七下|Unit 4|Eat Well|能辨认单复数，会谈论喜好和数量
-模拟午餐点单，问对方想选哪种主食并确认份量|区分 a bowl of rice 与 two bowls of rice，记下选择和数量|rice 结尾是 /s/，rise 结尾是 /z/；选择问句中两项要听清|写午餐订单，列两种食品、数量与替换选择，按实际点单语境选择量词
+模拟午餐点单，问对方想选哪种主食并确认份量|区分 a bowl of rice 与 two bowls of rice，记下选择和数量|rice 结尾是 /s/，rise 结尾是 /z/。选择问句中两项要听清|写午餐订单，列两种食品、数量与替换选择，按实际点单语境选择量词
 Would~you~like~rice~or noodles?|两个选项由 or 连接，需要选具体食物时，回答其中一项。
 食材还是动物|为什么 chicken 有时能数，有时按份点？|chicken 表鸡肉时通常不可数，表示鸡这种动物时可数。先看是在点菜还是在数动物。|We have three chickens. I'd like some chicken for lunch.
 数碗还是数米|点两碗米饭，复数词尾该放在 bowl 还是 rice？|表示份数时变化的是计量单位，如 two bowls of rice。询问不可数食物的量用 how much，问可数单位的数量用 how many。|How many slices of bread would you like?
@@ -264,7 +264,7 @@ Look! A girl ___ a kite.|is flying|flying|进行时需要 is 和 flying。|只�
 What are you doing right now?|I'm packing my bag.|I pack it every night.|现在进行时直接回应此刻。|every night 说明惯例。
 I usually walk home. Today it's raining, so I'm taking the bus. 今天怎么回家？|By bus.|On foot.|I'm taking the bus 表明今天乘车。|walk 是平常方式。
 写出“那两个孩子没在睡觉”。|The two children aren't sleeping.|The two children don't sleeping.|are 后加 not 形成否定。|don't 不能直接跟 sleeping 构成进行时。
-make 的进行形式是哪一个？|making|makeing|先去词尾不发音的 e。|makeing 多写 e。
+make 的现在分词是哪一个？|making|makeing|先去词尾不发音的 e。|makeing 多写 e。
 Is Dan painting now? 已知他正在画。|Yes, he is.|Yes, he does.|问句的 be 与简答一致。|does 不是本句助动词。
 Jo is reading. Her friends are dancing. 谁正在跳舞？|Jo's friends.|Jo.|are dancing 对应复数主语 friends。|Jo 在读书。
 
@@ -308,8 +308,8 @@ Were you tired after the trip? 你当时很累。|Yes, I was.|Yes, I did.|用 wa
 两人轮流复述原创小故事，先说事件再谈现在的看法|听故事记转折词，标出问题、尝试和结果，区分事件与结尾评论|注意故事讲述中的意群停顿，read 表过去时读 /red/，原形读 /riːd/|写四句微故事，再添一句现在的评价，检查时态、指代和结果是否有依据
 The fox~found~a key~but~lost~its map.|found 和 lost 同写过去，but 交代转折。
 故事中的动作线|found、lost 和 brought 分别藏着哪些动词原形？|用原形和过去式成对记忆，find 与 found、lose 与 lost、bring 与 brought。复述时先找动作发出者。|A child found a ring and brought it home.
-故事结束后换时态|讲过去的小事用 learned，为什么最后可以写 I think？|过去叙事通常用一般过去时，讲述者现在的评价可转为一般现在时。不要只看段落里第一个动词决定全文时态。|The bird shared its food. I think it was kind.
-追问下一个情节|听完故事开头，如何追问后来发生了什么？|What happened next? 里 what 是主语，不需再加 did。追问某个角色做了什么，用 What did ... do?。|What happened next? — The door opened. — What did the boy do?
+故事结束后换时态|讲过去的小事用 shared，为什么最后可以写 I think？|过去叙事通常用一般过去时，讲述者现在的评价可转为一般现在时。不要只看段落里第一个动词决定全文时态。|The bird shared its food. I think it was kind.
+追问下一个情节|听完故事开头，如何追问后来发生了什么？|What happened next? 里 what 是主语，不需再加 did。追问某个角色做了什么，用 What did ... do?|What happened next? — The door opened. — What did the boy do?
 找出转折的证据|小船回来了，能确定是风把它吹回来的吗？|找动作和结果之间的文字证据。只知道先后，并不能确定因果。|A boat drifted away. A girl pulled a rope, and the boat came back. The air was still.
 换结尾不换逻辑|把结尾改成找到了钥匙，前面要埋下什么线索？|用人物、困难、尝试、结果串联，改结尾时回查前文是否提供可利用的线索。评论应说明判断依据。|Max lost a key. He heard a jingle in his bag. He looked inside and found it. I think the sound helped.
 Last night a rabbit ___ across the road.|ran|runs|last night 明确是过去。|runs 不符合这里的叙事时间。

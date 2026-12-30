@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {reference,diagnostic} from './solutions.mjs'
-import {readDrills,isRight,explainMiss,blindSet} from '../progression.mjs'
+import {readFeedback,readDrills,isRight,explainMiss,blindSet} from '../progression.mjs'
 import {parseCourse,correctNumber} from '../course.mjs'
 const load=name=>readFileSync(new URL('../'+name+'.txt',import.meta.url),'utf8')
 const {lessons,chapters}=parseCourse(load('lessons'),load('practice'))
@@ -57,4 +57,44 @@ test('response-specific checks and edge cases',()=>{
   assert.match(miss(165,2,'7'),/倍数/)
   assert.match(miss(68,3,'4'),/端点/)
   assert.match(miss(98,5,'3'),/原分母/)
+})
+test('geometry data admit real constructions and scale factors point in the requested direction',()=>{
+  const item=(lesson,level)=>lessons[lesson-1].drills[level-1]
+  const e85=item(85,5),e173=item(173,4),e179=item(179,5)
+  const [base,perimeter]=e85.question.match(/\d+/g).map(Number)
+  const leg=(perimeter-base)/2
+  assert.ok(leg>base && base>0 && 2*leg>base)
+  assert.match(e85.question,/∠A＝∠B＞∠C/)
+  assert.ok(isRight(e85,String(leg)))
+  // The 5–12–13 right triangle witnesses all of the givens in this exercise.
+  const [p,r]=e173.question.match(/\d+/g).map(Number)
+  assert.equal(p,5+12+Math.hypot(5,12))
+  assert.equal(r,5*12/p)
+  assert.ok(isRight(e173,String(5*12/2)))
+  assert.match(e179.explain,/35\/21＝5\/3/)
+  assert.ok(isRight(e179,String((21-5-7)*35/21)))
+})
+test('all 1000 exercises can appear in a blind paper, with per-lesson and per-volume scopes',()=>{
+  for(const l of lessons){
+    const paper=blindSet(chapters,chapters[l.chapter-1].book,{},()=>.37,'single',l.n)
+    assert.deepEqual(paper.map(q=>q.key).sort(),l.drills.map(q=>q.id))
+  }
+  const seen={}
+  for(let b=0;b<6;b++){
+    const items=chapters.filter(c=>c.book===b).flatMap(c=>c.items)
+    for(const _ of items){
+      for(const q of blindSet(chapters,b,seen,()=>.51,'volume')){
+        assert.ok(!seen[q.key]);seen[q.key]=1
+        assert.ok(items.some(l=>q.key.startsWith(l.id+'-')))
+      }
+    }
+  }
+  assert.equal(Object.keys(seen).length,1000)
+})
+test('400 distractors each have tailored feedback, never keyed to option order',()=>{
+  const rows=load('feedback')
+  readFeedback(rows,lessons)
+  assert.equal(new Set(lessons.flatMap(l=>l.byChoice)).size,400)
+  assert.throws(()=>readFeedback(rows.replace('1|6|','1|7|'),lessons),/EPM001/)
+  assert.throws(()=>readFeedback(rows.split('\n').slice(1).join('\n'),lessons),/不完整/)
 })

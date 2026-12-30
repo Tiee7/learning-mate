@@ -10,7 +10,7 @@ const Study = (() => {
     }
     return list;
   }
-  const blank = () => ({ passed: {}, misses: {}, seen: 0, draft: "", revision: "", checks: [false, false, false] });
+  const blank = () => ({ passed: {}, misses: {}, seen: 0, draft: "", revision: "", checkEdition: 2, checks: [false, false, false] });
   function restore(input) {
     const state = blank();
     const obj = input && typeof input === "object" ? input : {};
@@ -25,7 +25,12 @@ const Study = (() => {
     for (const field of ["draft", "revision"]) {
       if (typeof obj[field] === "string") state[field] = obj[field].slice(0,1800);
     }
-    if (Array.isArray(obj.checks)) state.checks = state.checks.map((_,i) => obj.checks[i] === true);
+    // Old generic ticks do not describe answers to the new unit-specific questions.
+    if (obj.checkEdition === state.checkEdition && Array.isArray(obj.checks)) {
+      state.checks = state.checks.map((_,i) => obj.checks[i] === true);
+    } else {
+      delete state.passed.exit;
+    }
     return state;
   }
   function choices(item, seed) {
@@ -63,5 +68,36 @@ const Study = (() => {
     done.push(ready && !!state.passed.exit);
     return { count, total: items.length, done, ready, complete: done[4] };
   }
-  return { activities, choices, mark, status, blank, restore, validDraft, updateWriting, compact };
+  // Describe the smallest changed span, including any unchanged words inside it.
+  // Use Unicode code points so clipping at the edges never produces half a character.
+  function revisionNotes(state, guide) {
+    const a = Array.from(state.draft);
+    const b = Array.from(state.revision);
+    let start = 0, end = 0;
+    while (start < a.length && start < b.length && a[start] === b[start]) start++;
+    while (end < Math.min(a.length,b.length)-start && a[a.length-1-end] === b[b.length-1-end]) end++;
+    const clip = chars => chars.length <= 65 ? chars.join("") : chars.slice(0,40).join("")+"…"+chars.slice(-20).join("");
+    const prefix = (start > 12 ? "…" : "")+a.slice(Math.max(0,start-12),start).join("");
+    const suffix = a.slice(a.length-end,a.length-end+12).join("")+(end>12 ? "…" : "");
+    const before = clip(a.slice(start,a.length-end));
+    const after = clip(b.slice(start,b.length-end));
+    const warnings = [];
+    const text = state.revision || state.draft;
+    const punctuation = [["“","”"],["「","」"],["《","》"],["（","）"]];
+    for (const [left,right] of punctuation) {
+      if (text.split(left).length !== text.split(right).length) warnings.push("检查 "+left+right+" 是否成对。");
+    }
+    const duplicate = text.match(/(大约[^，。！？]{1,10}左右|再次又|原因是因为|亲眼目睹|首先第一个|非常非常)/u);
+    if (duplicate) warnings.push("试着精简“"+duplicate[0]+"”，对比删前和删后的语气。");
+    const sentence = text.split(/[。！？\n]/u).find(part=>Array.from(part).length>60);
+    if (sentence) warnings.push("从“"+clip(Array.from(sentence).slice(0,12))+"”开头的一句较长，朗读时检查能否分层。");
+    if (text.trim() && !/[。！？…][”」』）]*$/u.test(text.trim())) warnings.push("若这里是完整句，检查句末标点。标题、提纲或分行诗可保留。");
+    const changed = validDraft(state);
+    const next = changed ? state.checks.findIndex(x=>!x) : Array.from(compact(state.draft)).length >= 8 ? 1 : 0;
+    const advice = next < 0 ? "已完成三项自评。可请同伴指出最能支持你表达意图的一句。"
+      : ["找材料","连理由","再推敲"][next]+"　"+guide.goals[next];
+    return { before, after, prefix, suffix, advice, warnings, comparable:!!a.length && !!b.length, changed };
+  }
+
+  return { revisionNotes, activities, choices, mark, status, blank, restore, validDraft, updateWriting, compact };
 })();

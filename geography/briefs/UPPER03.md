@@ -2,7 +2,7 @@
 
 仅供总调度查重。前批 B02 五课独立复听合格，并确认 G13 的两类协作问题需分开讲时才可采用。本页将同一教材节的两个不同目标分开备课，不增加教材目录项、数字课或已核片数。七下已有旧稿音，不得补配或混入。
 
-湖南教育出版社《地理》，依据 2022 年课程标准修订。[湘教四册目录](https://github.com/Tiee7/mrcloud/blob/522dfffeccebf8eb6860fe92d85edcc921db0ca3/geography/xiangjiao-scope.md)核到章、节与实践。所列起页来自公开预览的目录，八下待补。正文逐页及实际印次待核。[教育部课标](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582354066450.pdf)按[项目核对号](https://github.com/Tiee7/mrcloud/blob/522dfffeccebf8eb6860fe92d85edcc921db0ca3/geography/curriculum-detail-checklist.csv)追溯，STD 不是部颁编号。
+湖南教育出版社《地理》，依据 2022 年课程标准修订。[湘教四册目录](https://github.com/Tiee7/mrcloud/blob/522dfffeccebf8eb6860fe92d85edcc921db0ca3/geography/xiangjiao-scope.md)核到章、节与实践。所列起页来自公开目录预览，八下据检索收录的目录文字录入。正文逐页及实际印次待核。[教育部课标](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582354066450.pdf)按[项目核对号](https://github.com/Tiee7/mrcloud/blob/522dfffeccebf8eb6860fe92d85edcc921db0ca3/geography/curriculum-detail-checklist.csv)追溯，STD 不是部颁编号。
 
 经确认后，Gemini 使用 @oral-script-anti-hedge 按核心疑问、推理、停顿答题、解析、后续问题组织。不要朗读编号、出处或提示。数值为教学模拟。核稿后仅用指定 Gemini TTS 录干声，无 BGM。五课分文件交 Google Drive，停批等待独立复听。情境插图用实际生图模型，真实地图用合规底图并核界线。
 
@@ -26,11 +26,11 @@
 
 - 答案　能，将首段各移 20 人到后两段，每段 80 人。
 
-- 衔接　发展差异如何比较。总产出高的国家，人均收入必然更高吗？
+- 衔接　发展差异如何比较。总产出高的国家，人均产出必然更高吗？
 
 ## G12｜发展差异如何比较
 
-**开头疑问**　总产出高的国家，人均收入必然更高吗？
+**开头疑问**　总产出高的国家，人均产出必然更高吗？
 
 七年级上册 · 第六章 世界的发展差异 · 第一节 发展中国家与发达国家 [目录起页 116](https://www.yeyulingfeng.com/wendang/91886514.html) · TOC-020 [P1-4](https://github.com/Tiee7/mrcloud/blob/522dfffeccebf8eb6860fe92d85edcc921db0ca3/geography/ALL-NARRATION.md#L553-L559) · STD-023。前置 G08。
 

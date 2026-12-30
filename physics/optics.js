@@ -71,7 +71,7 @@ export function reflected(angle) {
 
 const bounce = {
   name: '从法线开始量角度',
-  tip: '镜面沿水平方向放置。先调入射光线与镜面的夹角，再看法线两侧的光路。垂直入射时往返光路重合。',
+  tip: '镜面沿水平方向放置。调节入射光与镜面的夹角。法线左、右的圆弧分别标出入射角和反射角。垂直入射时往返光路重合。',
   initial: { surface: 30 },
   controls: s => [range('surface', '入射光线与镜面夹角', 10, 90, 5, s.surface, degrees(s.surface))],
   draw(s) {
@@ -80,7 +80,9 @@ const bounce = {
     const reach = 122;
     const x1 = 160 + u * reach, x2 = 160 + w * reach;
     const top = 153 + v * reach;
-    const arc = angle ? `<path class="op-arc" d="M ${160 + u * 39} ${153 + v * 39} A 39 39 0 0 1 ${160 + w * 39} ${153 + v * 39}"/>` : '';
+    const arc = angle ?
+      `<path class="op-arc" d="M ${160 + u * 34} ${153 + v * 34} A 34 34 0 0 1 160 119"/>` +
+      `<path class="op-arc" d="M 160 108 A 45 45 0 0 1 ${160 + w * 45} ${153 + v * 45}"/>` : '';
     return plot(185, `入射光线与镜面夹角 ${s.surface} 度，法线竖直，反射与入射光路对称。`,
       line(16, 153, 304, 153, 'op-bar') + line(160, 23, 160, 153, dotted) + marker(160, 17, '法线') +
       marker(51, 18, '入射', teal) + marker(269, 18, '反射', orange) +
@@ -177,7 +179,7 @@ const boundary = {
     return success({
       none: '在这个模型中，水中入射角大于约 48.6° 时会发生全反射，空气侧没有传播出去的折射光。',
       same: '垂直入射时方向不改变，光在两种介质中的传播速度依然不同。',
-      toward: '空气斜射入水时，折射角小于入射角。',
+      toward: '光从空气斜射入水时，折射角小于入射角。',
       away: '出水的折射光偏离法线。沿它反向看，空心标记比真实物点浅。'
     }[key]);
   }
@@ -253,7 +255,7 @@ const collimated = {
   ask: () => '靠近主轴的平行光经过这块透镜后，右侧能直接接到一个会聚光点吗？',
   choices: () => choice('yes', '可以') + choice('no', '不可以'),
   check(s, answer) {
-    if ((s.kind === 'convex') !== (answer === 'yes')) return hint('只看右侧的实线。它们是否真的经过同一个点？');
+    if (answer !== (s.kind === 'convex' ? 'yes' : 'no')) return hint('只看右侧的实线。它们是否真的经过同一个点？');
     return success(s.kind === 'convex' ? `在透镜右侧约 ${s.focus} cm 处会聚。若入射光不平行于主轴，则不一定通过这个焦点。` :
       '凹透镜让这些光线发散。只有反向延长线交在左侧焦点，那里接不到会聚光点。');
   }
@@ -289,13 +291,20 @@ function lensDiagram(s) {
   const screenX = center + k * (screen ?? 0);
   const screenLine = screen && screenX <= 305 ?
     line(screenX, 38, screenX, 158, 'op-screen') + marker(screenX, 19, '屏') : '';
+  function outgoing(startY, slope) {
+    // An opaque screen intercepts a ray. Keep the predicted trajectory visible
+    // as a dashed continuation only, so a misplaced screen can be adjusted.
+    const hit = screen ? Math.min(reach, screen * k) : reach;
+    const endY = startY + hit * slope;
+    return ray(center, startY, center + hit, endY, orange, 0.28) +
+      (hit < reach ? line(center + hit, endY, center + reach, startY + reach * slope, dotted) : '');
+  }
   return plot(197, `焦距 10 厘米，物距 ${u} 厘米，${description}。实线表示实际光线，细虚线为延长线。`,
     line(12, axis, 308, axis, 'plab-grid') + bar(center, 32, 160) + screenLine +
     marker(objectX, 174, '物', teal) + line(objectX, axis, objectX, top, teal) +
     dot(objectX, top, 3, teal) + ray(objectX, top, center, top) +
     ray(objectX, top, center, axis) +
-    ray(center, top, center + reach, top + h * reach / (10 * k), orange, 0.28) +
-    ray(center, axis, center + reach, axis + h * reach / (u * k), orange, 0.28) + image +
+    outgoing(top, h / (10 * k)) + outgoing(axis, h / (u * k)) + image +
     [-1, 1].map(side => {
       const fx = center + 10 * k * side;
       return dot(fx, axis, 2.6) + marker(fx, 193, 'F');
@@ -341,7 +350,7 @@ function attachLog(panel, state) {
 
 const focusLab = {
   name: '移动光屏，让两束光相交在屏上',
-  tip: '固定凸透镜焦距 10 cm。F 是焦点。改变物距，把屏移到光线真正会聚处，屏超出画面时请向内移。图幅随物距缩放。记录不同物距的结果，切换课程会清空记录。',
+  tip: '凸透镜焦距 10 cm，F 为焦点。屏后的虚线预测移走屏后的光路，物侧虚线为反向延长线。把屏移到会聚处，若屏在图外可向内移。图幅自动缩放，切课清空记录。',
   initial: { object: 15, screen: 20 },
   controls: s => [
     range('object', '物距', 5, 40, 1, s.object, cm(s.object)),
@@ -363,7 +372,7 @@ const focusLab = {
       return success(distance === null ? '物在焦点上，同一物点发出的光经透镜后平行，没有有限位置的像。' :
         '物在一倍焦距内，成正立放大虚像。像只出现在反向延长线交点。');
     }
-    if (key === 'none') return hint('实线在透镜右侧相交。注意屏可能还没有移到交点。');
+    if (key === 'none') return hint('两条出射光路在透镜右侧有交点。若光屏挡在交点前，试着沿虚线向后移动。');
     if (Math.abs(distance - s.screen) > 0.25) return hint(`光屏还需${s.screen > distance ? '靠近' : '远离'}透镜。观察两条实线的交点。`);
     return success(`像距约为 ${cm(distance)}，成${description}。试试物距 20 cm 和 10 cm，记录不同结果。`);
   },

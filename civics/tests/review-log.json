@@ -1,0 +1,88 @@
+{
+  "seed": 613812,
+  "description": "只读 AI 复核，按固定题序存储实际作答。复核中修订题干，复答记录分列。散列仅用于版本识别。",
+  "cases": {
+    "firstSHA256": "b6c9c4e2de9aec8d7539c9be7f0a164a272a100f419208db54b011c7d8c4f959",
+    "first": "BAAABBBBAB BBABBAAAAB AAAABBABBB BBBBBAAAAB AAAAABABBA AABABBABBB ABBBABBAAB ABABBBBAAB BBAAABABBA AAABAAAABB ABBABAABAB ABABAABAAB BABAABBBAB AAAABBBABA BAABABBAAA",
+    "second": {
+      "10": "B",
+      "13": "A",
+      "67": "B",
+      "73": "A",
+      "79": "A",
+      "86": "B",
+      "92": "A",
+      "120": "B",
+      "123": "B",
+      "130": "B",
+      "132": "A"
+    },
+    "last": {},
+    "reviewedSHA256": "9075fcd76f599b56fc71d9bd4664f54813ae8e3a640831eaa27716e139d31f54"
+  },
+  "evidence": {
+    "firstSHA256": "df0476cd14fb6ddcbab3c05bbb87656a9d56384e19356d673bde344932bdb61c",
+    "first": "BABABABAAB AABBABAABB BABAAAABBB ABABAABABB AAAABAAAAB ABBAAABBAB AABABBBAAB AAABBABBAB BBAAABABBB ABAABAABAB ABABABBABA BAAABBABBA BBAABABBAB BABBBBBAAA ABABABABBB BABBAAAABA AABAABBABA BAAABABAAB BABBAAAABA BBBBBABBBB BAABBAAABA BAAAAAABBB BBABBABBAA ABBBABAAAB ABABBAAABA BBBABBAAAA AABBBBBAAB BAABABABAB ABBAABBBBA BABAAAABAA",
+    "second": {
+      "9": "A",
+      "12": "A",
+      "41": "A",
+      "52": "B",
+      "54": "A",
+      "59": "A",
+      "66": "B",
+      "72": "A",
+      "79": "A",
+      "82": "B",
+      "93": "A",
+      "99": "A",
+      "125": "B",
+      "132": "A",
+      "134": "B",
+      "147": "A",
+      "149": "B",
+      "170": "A",
+      "183": "B",
+      "187": "A",
+      "189": "B",
+      "191": "B",
+      "207": "A",
+      "231": "A",
+      "239": "A",
+      "245": "B",
+      "255": "B",
+      "271": "B",
+      "280": "B",
+      "282": "B",
+      "284": "A",
+      "292": "A",
+      "294": "A"
+    },
+    "last": {
+      "207": "A"
+    },
+    "reviewedSHA256": "21da6a5857a1918315c13d03346cc1178e06e7dfdb32b93fc6d9c2acf60db799"
+  },
+  "transfer": {
+    "firstSHA256": "a51934226b88931fed8a9c432e12ee1bd6ae13c0a087f5e2bb95197a4a21735e",
+    "first": "BAAABABBAB BBABBBABBA ABABABBBBA ABBBAAABAB BAAAABAAAA BBABBABAAB ABABABAABA ABBABAABBB ABAAAABBBA BABAABABBA AAABAAAABA BBAAABBABA ABABBBAABA AABBABBABB BAAABABBBA BAABAABABA BABABBABAB AAABBABBAB BAABABBABB ABBBBBAAAA BABABABBBB ABBAAAAB",
+    "second": {
+      "13": "A",
+      "36": "A",
+      "76": "A",
+      "95": "A",
+      "99": "B",
+      "106": "A",
+      "117": "B",
+      "130": "A",
+      "150": "A",
+      "151": "B",
+      "173": "A",
+      "197": "A"
+    },
+    "last": {
+      "64": "B"
+    },
+    "reviewedSHA256": "bf8c7a383539a7b0d033d60132cc3abeb0b0c246fd014a8cedfb55d9c657a467"
+  }
+}

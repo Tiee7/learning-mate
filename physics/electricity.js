@@ -15,11 +15,13 @@ const signed = value => value > 0 ? '+' + n(value) : n(value);
 const same = (a,b) => Math.abs(a - b) < 1e-9;
 const bars = (title, unit, entries) => ({ title, unit, entries });
 // Plot y=f(x), with explicit domain, units, and a marker at the selected abscissa.
-function curve(title, unit, xLabel, min, max, at, f) {
+function curve(title, unit, xLabel, min, max, at, f, corners=[]) {
   const points = Array.from({ length: 121 }, (_, i) => {
     const x = min + (max - min) * i / 120;
     return [x, f(x)];
   });
+  for(const x of corners) if(x>min&&x<max&&!points.some(([n])=>n===x)) points.push([x,f(x)]);
+  if(corners.length) points.sort((a,b)=>a[0]-b[0]);
   return { title, unit, xLabel, min, max, at, y: f(at), points };
 }
 const result = (stats, chart, pass, hint, proof) => ({ stats, chart, pass: !!pass, hint, proof });
@@ -27,13 +29,16 @@ const experiment = (title, guide, controls, goal, boundary, read) =>
   ({ title, guide, controls, goal, boundary, read });
 
 export function network({ parallel, u = 6, a, b, cut = 0 }) {
+  // 正的定值电阻，开关在甲所在路径中。断开时电源电压落在断点上。
+  // 直接由电阻求等效值，避免电源电压为零时误用 0/0。
+  const us = cut ? u : 0;
   if (parallel) {
     const ia = cut ? 0 : u / a;
     const ib = u / b;
-    return { ia, ib, i: ia + ib, ua: cut ? 0 : u, ub: u, r: u / (ia + ib) };
+    return { ia, ib, i: ia + ib, ua: cut ? 0 : u, ub: u, us, r: cut ? b : a*b/(a+b) };
   }
   const i = cut ? 0 : u / (a + b);
-  return { i, ia: i, ib: i, ua: a * i, ub: b * i, r: cut ? Infinity : a + b };
+  return { i, ia: i, ib: i, ua: a * i, ub: b * i, us, r: cut ? Infinity : a + b };
 }
 
 function meter(isA) {
@@ -41,27 +46,42 @@ function meter(isA) {
   const symbol = isA ? 'A' : 'V';
   const limits = isA ? [0.6, 3] : [3, 15];
   const connection = isA ? '串入甲支路' : '并在甲负载两端';
+  const pairs = isA ? [[7.5,30],[15,30]] : [[25,5],[15,15]];
+  const setup = isA ? '甲乙并联在 3 V 直流电源上。' : '甲乙串联在 3 V 直流电源上。';
+  const target = isA ? '甲支路电流' : '甲端电压';
+  const other = isA ? '干路电流' : '电源电压';
   return experiment(label + '表的三十格',
-    '先判断接法与极性，再比较两档的分度值。每档都有 30 小格，从零开始数格。',
-    [pick('wiring', '表的接法', [connection, isA ? '并在电源两端' : '串入支路',isA ? '串入干路' : '并在电源两端'], 2),
-      pick('reverse', '极性', ['正端接高电势侧', '两端接反']),
+    setup+'先判断接法与极性，再比较两档的分度值。从零开始数格，换一组电阻后复测。',
+    [pick('wiring', '表的接法', [connection, isA ? '并在电源两端' : '串入回路',isA ? '串入干路' : '并在电源两端'], 2),
+      pick('reverse', '极性', [isA ? '电流从正端流入' : '正端接高电势侧', '两端接反']),
+      pick('pair','甲、乙电阻',pairs.map(([a,b])=>`甲 ${a} Ω，乙 ${b} Ω`)),
       pick('scale', '量程', limits.map(x => `0–${x} ${symbol}`), 1),
       range('answer', '我的读数', 0, limits[0], 0, symbol, limits[0] / 30)],
     (isA ? '测并联电路中甲支路的电流。' : '测串联电路中甲负载两端的电压。') +
       '使用能容纳示数的小量程，调出你的读数并核对。',
-    '已知示数不超过小量程。只模拟理想表的正确测量与典型错接，不模拟损坏。答题滑块仅覆盖小量程。',
-    ({ wiring, reverse, scale, answer }) => {
+    '仅模拟理想表和定值电阻，不模拟器材损坏。正常测量时均在小量程内，每档 30 小格，答题滑块覆盖小量程。',
+    ({ wiring, reverse, scale, answer, pair = 0 }) => {
       const limit = limits[scale], step = limit / 30;
-      const value = isA ? (wiring===2?0.5:0.4) : (wiring===2?3:2.5);
-      const problem = wiring===1 ? (isA ? '电流表内阻很小，并在电源两端会造成短路。' : '电压表内阻很大，串入后改变了支路电流。')
-        : reverse ? '正负端接反，指针可能反偏。' : '';
-      const count = Math.round(value / step);
-      return result([['每小格', unit(step, symbol)], ['表头', problem ? '测量无效' : '正常']],
-        { title: label + '表刻度', count: problem ? null : count, limit, unit: symbol, problem },
-        !problem && !wiring && !scale && same(answer, value),
-        problem || (wiring===2 ? '现在测的是整个电路的量，请找到甲。' :
-          scale ? '同一示数用小量程，指针偏转格数更多。' : '先数整格，再乘每小格代表的量。'),
-        `${count} 格 × ${n(step)} ${symbol}/格 = ${value} ${symbol}。表应${connection}。`);
+      const [a,b] = pairs[pair];
+      const problem = wiring===1
+        ? (isA ? '理想电流表内阻为零，跨接电源会短路。仿真停止计算，切勿实物尝试。'
+          : '理想电压表内阻无穷大，串入后电流为零。3 V 全部落在表两端，甲负载两端变成 0 V。')
+        : reverse ? '正负端接反，指针可能反偏。请先检查极性。' : '';
+      const stats = [['每小格', unit(step, symbol)]];
+      const chart = { title: label + '表刻度', count:null, limit, unit: symbol, problem };
+      if(problem) {
+        stats.push(['表头','测量无效'], ['原因',wiring===1 ? (isA?'电源短路':'串入后断路') : '极性接反']);
+        return result(stats, chart, false, problem, '');
+      }
+      const {i, ia, ua, ub} = network({parallel:isA, u:3, a, b});
+      const value = isA ? (wiring===2 ? i : ia) : (wiring===2 ? ua+ub : ua);
+      // 两组题设在任意量程下均落在整格刻线上。
+      chart.count = Math.round(value / step);
+      stats.push(['测量对象',wiring===2 ? other : target]);
+      return result(stats, chart, !wiring && !scale && same(answer, value),
+        wiring===2 ? `现在测的是${other}，请选择${target}。` :
+          scale ? '同一示数用小量程，指针偏转格数更多。' : '先数整格，再乘每小格代表的量。',
+        `${chart.count} 格 × ${n(step)} ${symbol}/格 = ${unit(value,symbol)}。表应${connection}。`);
     });
 }
 
@@ -89,10 +109,10 @@ const circuits = {
     }),
   62: experiment('哪条路还能通过', '两个相同的 10 Ω 负载接在 6 V 电源上。只断开甲所在的那一段，比较乙的电流。',
     [topology, pick('cut','甲所在路径',['连通','断开'])],
-    '让甲没有电流，乙仍有电流。', fixed,
+    '让甲没有电流，乙仍有电流。', fixed+' 开关和甲负载串联。开关断开后，断点两端仍可有电压。',
     state => {
-      const {ia,ib} = network({...state,a:10,b:10});
-      return result([['甲',unit(ia,'A')],['乙',unit(ib,'A')],['完整路径',state.parallel?2-state.cut:1-state.cut]],bars('两处电流','A',[['甲',ia],['乙',ib]]),
+      const {ia,ib,us} = network({...state,a:10,b:10});
+      return result([['甲',unit(ia,'A')],['乙',unit(ib,'A')],['完整路径',state.parallel?2-state.cut:1-state.cut],['开关两端',unit(us,'V')]],bars('两处电流','A',[['甲',ia],['乙',ib]]),
         !ia && ib,'串联只有一条路径，想想怎样才能让乙保留通路。','并联时，乙有自己通向电源的路径，电流仍为 0.6 A。');
     }),
   63: meter(true),
@@ -112,7 +132,7 @@ const circuits = {
     '用 6 V 电源让甲分得 2 V，乙分得 4 V。',fixed,
     state => {
       const {ua,ub} = network(state);
-      return result([['甲',unit(ua,'V')],['乙',unit(ub,'V')],['电源',unit(state.u,'V')]],
+      return result([['甲',unit(ua,'V')],['乙',unit(ub,'V')],['电源',unit(state.u,'V')],['测量节点',state.parallel?'甲乙均跨 P、Q':'甲跨 P、M，乙跨 M、Q']],
         bars('电压对照','V',[['电源',state.u],['甲',ua],['乙',ub]]),same(ua,2)&&same(ub,4)&&state.u===6,
         state.parallel ? '并联两端的电压相同。' : '串联时，电阻较大的那部分分得的电压也较大。',
         '甲乙电阻之比是 1∶2，流过它们的电流相同，分压之和为 6 V。');
@@ -207,13 +227,13 @@ const energy = {
       !previous?'先记录一组电流不大于 1.5 A 的数据。':previous.r!==r || previous.t!==t?'电阻或时间变了，无法单独比较电流的影响。':
         '电热与电流的平方成正比。若原电流过大，可从较小的电流重新记录。',
       '同一电阻、相同时间，电流加倍时电热变成 4 倍。')),
-  78: experiment('两种报警有什么区别','阅读故障前的一帧模拟数据。比较流入与返回电流的大小，并观察是否出现过载标记。',
+  78: experiment('两种报警有什么区别','阅读故障记录中的一组模拟数据。比较流入与返回电流的大小，并观察是否出现过载标记。',
     [pick('caseId','数据组',['甲','乙','丙']),pick('answer','我发现的异常',['尚未判断','电流不平衡','负荷过大','上述两者都有'])],
     '找出存在电流不平衡、却没有过载标记的那组数据，并作出判断。',
     '此处仅识别异常类型，不给出保护器动作条件。' + virtual,
     ({caseId,answer})=>{
       const [a,b] = [[12,12],[5,4.9],[12,11.9]][caseId];
-      return result([['流入',unit(a,'A')],['返回',unit(b,'A')],['过载标记',caseId===1?'无':'有']],
+      return result([['流入',unit(a,'A')],['返回',unit(b,'A')],['两者之差',unit((a-b)*1000,'mA')],['过载标记',caseId===1?'无':'有']],
         bars('电流大小','A',[['流入',a],['返回',b]]),caseId===1&&answer===1,
         caseId!==1?'再找一组没有过载标记的数据。':'流入与返回的电流大小不同，需要关注漏电风险。',
         '过载和漏电是不同的风险。没有过载标记也不能排除漏电风险。');
@@ -297,15 +317,16 @@ const magnetism = {
     [pick('mode','供电方式',['始终同一方向','每半圈换向','只在前半圈通电']),
       range('angle','从平衡位置起转过',0,360,90,'°',15),range('friction','最大静摩擦力矩占峰值',0,100,25,'%',25)],
     '在半周通电模式的 90° 处记录一次可启动状态，保持阻力条件不变，转到 270° 再核对。',
-    '理想单线圈处于匀强磁场。正负号表示驱动力矩方向。仅判断能否从静止启动，转动中的线圈可依靠惯性通过断电区。',
+    '匀强磁场中的理想单线圈，换向瞬间显示切换后的供电状态。正负号表示驱动力矩方向。仅判断能否从静止起动，转动中可靠惯性通过断电区。',
     ({mode,angle,friction},previous)=>{
       const torque = x => {
         const s = x%180===0?0:Math.sin(x*Math.PI/180);
         return [s,Math.abs(s),Math.max(0,s)][mode];
       };
       const t = torque(angle);
+      const current = angle%360<180 ? '正向通电' : ['正向通电','反向通电','断电'][mode];
       const valid=previous?.mode===2 && previous.angle===90 && previous.friction<100;
-      return result([['转动作用',!t?'为零':t>0?'正向':'反向'],['相对峰值',n(t*100)+'%'],
+      return result([['线圈供电',current],['转动作用',!t?'为零':t>0?'正向':'反向'],['相对峰值',n(t*100)+'%'],
         ['静止起动',Math.abs(t)*100>friction+1e-9?'可以':'不能']],
         curve('相对转动作用','倍','转过角度 / °',0,360,angle,torque),
         valid&&mode===2&&angle===270&&previous.friction===friction,
@@ -531,6 +552,7 @@ function mountReadingLab(host,lab,theme='') {
       <ol>${records.map((snapshot,index)=>{
         const {stats,chart}=lab.read(snapshot,records[index-1]);
         const rows=[...stats];
+        if(chart?.count!=null) rows.push(['指针偏转',chart.count+' 格']);
         for(const [k,v] of chart?.entries || []) {
           if (!stats.some(([label])=>label===k)) rows.push([k,unit(v,chart.unit.startsWith('1 ')?'':chart.unit)]);
         }

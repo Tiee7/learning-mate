@@ -1,15 +1,7 @@
 const {chromium}=require('playwright')
 const path=require('node:path')
-const http=require('node:http')
-const fs=require('node:fs')
 const assert=require('node:assert/strict')
-const publicFiles=['index.html','interactive/book.css','interactive/book.js','interactive/models.js','practice/variants.js','practice/review.js','curriculum/lessons.js']
-const server=http.createServer((req,res)=>{
-  const file=req.url.slice(1)||'index.html'
-  if(!publicFiles.includes(file)){res.writeHead(404);res.end();return}
-  res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.js':'text/javascript'})[path.extname(file)]+'; charset=UTF-8')
-  res.end(process.env.CHEM_BUNDLE&&file==='index.html'?require('./bundle.cjs')():fs.readFileSync(path.resolve(__dirname,'..',file)))
-})
+const server=require('./local.cjs')
 const captures=process.env.CHEM_CAPTURE
 const key='learning-mate.chemistry.pep24.v1'
 async function main(){
@@ -205,7 +197,7 @@ async function main(){
     const originalReport=await p.evaluate(({answers,key})=>{
       const click=s=>document.querySelector(s).click()
       const check=(pass,message)=>{if(!pass)throw Error(message)}
-      let attempts=0,hintCoverage=0
+      let attempts=0,hintCoverage=0,choices=0,labs=0,returns=0
       for(const [i,row] of answers.entries()){
         const id=String(i+1).padStart(2,'0')
         click('#tree [data-go="'+id+'"]')
@@ -231,17 +223,45 @@ async function main(){
             }
             attempts++
             check(document.querySelector('#feedback.'+(correct?'yes':'no')),prefix+' comparison')
+            if(!correct){
+              const k=id+'-'+j
+              const exactChoice=chemChoiceHints[k]
+              if(exactChoice){
+                check(document.querySelector('#feedback').textContent.includes(exactChoice[1]),k+' choice mismatch')
+                choices++
+              }
+              if(chemLabLinks[k]){
+                check(document.querySelector('#feedback [data-launch]').dataset.launch===chemLabLinks[k],k+' incorrect experiment')
+                labs++
+              }
+            }
+            if(!correct&&j>0){
+              check(document.querySelector('#feedback .tip').textContent.includes(chemTargets[i][j]),prefix+' target')
+              check(document.querySelector('#feedback [data-study],#feedback [data-launch]'),prefix+' missing remediation')
+            }
             check(JSON.parse(localStorage.getItem(key))[id].pending[j]===!correct,prefix+' pending state')
           }
           submit(false)
-          click('[data-retry]')
+          if(chemLabLinks[id+'-'+j]||id==='16'&&j===2){
+            const question=document.querySelector('#stage .question').textContent
+            const target=chemLabLinks[id+'-'+j]
+            click('#feedback [data-launch],#feedback [data-study]')
+            if(target)check(document.querySelector('#inv-heading').textContent===chemInvestigations[target].title,prefix+' experiment')
+            else check(document.querySelector('#result'),prefix+' study')
+            click('[data-resume]')
+            check(question===document.querySelector('#stage .question').textContent,prefix+' lost question')
+            returns++
+          }else click('[data-retry]')
           submit(true)
         }
       }
-      return {attempts,hintCoverage}
+      return {attempts,hintCoverage,choices,labs,returns}
     },{answers:[...require('./answers.cjs')],key})
     assert.equal(originalReport.attempts,540)
-    assert.equal(originalReport.hintCoverage,66)
+    assert.equal(originalReport.hintCoverage,70)
+    assert.equal(originalReport.choices,37)
+    assert.equal(originalReport.labs,54)
+    assert.equal(originalReport.returns,55)
     console.log(originalReport)
     // 旧版记录可以迁移，回答单元测不能绕过课内通关。
     await p.evaluate(key=>localStorage.setItem(key,JSON.stringify({last:'01','01':{diagnosed:true,errors:[1],solved:[]}})),key)

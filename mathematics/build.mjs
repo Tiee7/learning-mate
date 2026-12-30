@@ -6,7 +6,7 @@ const {chapters,lessons}=parseCourse(read('lessons.txt'),read('practice.txt'))
 const preview=i=>lessons[i.n] ? lessons[i.n].id+'《'+lessons[i.n].title+'》' : '全程收束，回看错题与分支实验，无下一课。'
 const location=(i,c)=>books[c.book]+' · 第'+c.id+'章 '+c.name+' · '+i.section+(c.book===5?'（目录待正式核对）':'')
 const index=['# 初中数学任务树','',
-'六三制人教修订版。200 个原创微课任务、40 个五课批次。每课有诊断、解析和资料卡，每章另有五级练习与实验。课次是编排单元，不代表已录制或逐条课标验收。九下目录暂定。详见[证据与缺口](SOURCES.md)。','',
+'六三制人教修订版。200 个原创微课任务、40 个五课批次。每课有诊断、错项反馈、五级练习和资料卡，每章另有章练与通关题。见[逐课核查表](AUDIT.md)。课次是编排单元，不代表已录制或逐条课标验收。九下目录暂定。详见[证据与缺口](SOURCES.md)。','',
 '**制作状态**　B01 可提交总调度。B02–40 仅备料。全部 200 课的 Gemini 稿、TTS、Drive 交件、独立复听和无 BGM 成片均待办。批间须五轨全部合格。无凭据不得改为已通过。','',
 '**读法**　每章列出知识前置，章内按序学习，可按诊断结果跳转。题号对应知识任务，链接打开五课资料，内含逐课新题、答案和讲解。']
 for(const c of chapters){

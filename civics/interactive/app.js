@@ -1,15 +1,24 @@
 'use strict';
 const {lessons,chapters,sources}=window.CIVICS;
 const $=id=>document.getElementById(id);
-const key='learning-mate.civics.v1';
+const key='learning-mate.civics.v2';
+const {shuffle,task,writing,validPair}=window.civicsPractice;
 const stages=['先诊断','看案例','五级练习','章节测验'];
-const levels=['分清事实与推断','选择判断依据','作出有据选择','回应不同意见','换个情境再判断'];
+const levels=['分清事实与推断','选择判断依据','变换条件独立判断','回应不同意见','换个情境再判断'];
 const books=['七上','七下','八上','八下','九上','九下'];
 const blank=()=>({passed:{},miss:{},exams:{},last:1});
 let record=blank(),persist=true;
 try{
  const data=JSON.parse(localStorage.getItem(key));
- if(data&&['passed','miss','exams'].every(k=>data[k]&&typeof data[k]==='object'))record=data;
+ if(data&&['passed','miss','exams'].every(k=>data[k]&&typeof data[k]==='object'&&!Array.isArray(data[k]))){
+   record=data;
+ }else if(!data){
+   const previous=JSON.parse(localStorage.getItem('learning-mate.civics.v1'));
+   if(previous&&Number.isInteger(previous.last)&&lessons[previous.last-1]){
+     record.last=previous.last;
+     $('storage').textContent='已回到旧版学习位置。题目已更新，本版单独记录进度，旧记录仍保留。';
+   }
+ }
 }catch{persist=false;}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(record));}
@@ -25,9 +34,9 @@ const pending=x=>levels.findIndex((_,i)=>!levelMark(x,i));
 const wrong=x=>Object.keys(record.miss).some(k=>k.startsWith(x.id+'-'));
 const go=(x,text=x.title)=>`<a href="#${x.id}">${text}</a>`;
 const button=(act,text,cls='',extra='')=>`<button type="button" class="${cls}" data-go="${act}" ${extra}>${text}</button>`;
-let current,book,step,level,pick,demo,draft,shown,checked;
+let current,book,step,level,pick,demo,draft,detail,shown,checked,order;
 function resetExercise(){
- pick=null;demo=0;draft='';shown=false;checked=[];
+ pick=null;demo=0;draft=detail='';shown=false;checked=[];order=shuffle([0,1]);
 }
 function openStep(i,j=0){
  step=i;level=j;resetExercise();
@@ -80,6 +89,9 @@ function heading(x){
  (x.n>133&&x.n<=147?'<div class="warn">九下沿用 2018 年版，供过渡复习。修订版目录待核。</div>':'');
  $('stages').innerHTML=stages.map((t,i)=>button('step-'+i,t,'',`aria-pressed="${step===i}"`)).join('');
 }
+function sourceList(refs){
+ return `<ul>${refs.map(k=>`<li><a target="_blank" rel="noopener noreferrer" href="${safe(sources[k][1])}">${safe(sources[k][0])}</a></li>`).join('')}</ul>`;
+}
 function knowledge(x){
  const prev=x.pre?lesson(x.pre):null,nxt=lesson(x.n+1);
  const misses=Object.entries(record.miss).filter(([k])=>k.startsWith(x.id+'-'));
@@ -88,8 +100,9 @@ function knowledge(x){
  <p>建议先学　${prev?go(prev,prev.id+' '+prev.focus):'小学集体活动经验'}</p>
  <p>本章　${chapterItems(x).map(y=>go(y,y.focus)).join(' · ')}</p>
  <p>第四学段 · ${x.theme}。2022 年版印刷页 ${x.pages}，2025 修订差异待复核。${x.article?'宪法定位 '+x.article+'。':''}</p>
+ ${x.updates.map(u=>`<p><strong>2025 年修订线索 · ${u.title}</strong><br>${u.note}<br><small>教研对照资料第 ${u.page} 页，修订原件待核。</small></p>`).join('')}
  <p class="sub">教材目录与现行依据分列。法律快照为 2026-12-31，实际适用须核实时间、主体和情节。</p>
- <ul>${x.refs.map(k=>`<li><a target="_blank" rel="noopener noreferrer" href="${safe(sources[k][1])}">${safe(sources[k][0])}</a></li>`).join('')}</ul></details>`;
+ ${sourceList(x.refs)}</details>`;
  const next=nxt?`<div class="next"><div><small>下一课 ${nxt.n===134?'· 九下旧版过渡':nxt.n===148?'· 自编实践':''}</small>${go(nxt,nxt.id+' '+nxt.title)}<div class="sub">${nxt.hook}</div></div></div>`:
  '<div class="next">研习到此收束。回到选课目录，检查待订正的判断。</div>';
  $('study').innerHTML=(misses.length?`<details open><summary>本课待订正 · ${misses.length}</summary>${misses.map(([k,name])=>button('fix-'+k.split('-')[1],safe(name))).join(' ')}</details>`:'')+topic+next;
@@ -104,24 +117,17 @@ function question(x){
  }
  if(step===3)return {title:c.prompt,options:[c.ok,c.bad],why:c.because,name:'章测 · '+c.name};
 
- const far=lesson((x.n+15)%150+1);
- if(level===0)return {title:'哪张卡只给出情境材料，还没有提出一般性主张？',options:[x.scene,x.trap,x.rule],why:'先区分材料和观点。题中已知的是“'+x.scene+'”，其他选项提出的是一般性主张',name:'混淆材料和主张'};
- if(level===1)return {title:'哪条依据最直接回应本课的核心问题？',options:[x.rule,x.trap,far.rule],why:x.rule+'。留意论据与问题的关联，不能把“'+x.trap+'”当成依据',name:'判断依据不当'};
- if(level===2)return {title:'哪项更适合这个情境？',options:[x.action,x.error],why:x.rule+'。需要警惕的误区是“'+x.trap+'”',name:'做法与原则不符'};
-}
-function ordered(q){
- const ids=q.options.map((_,i)=>i);
- const offset=(current.n*7+level*5+step*3+Math.floor(current.n/4))%ids.length;
- return ids.slice(offset).concat(ids.slice(0,offset));
+ return task(x,level);
 }
 function questionHTML(x){
  const q=question(x),finished=pick!==null,ok=pick===0;
  const after=step===0?button('step-1','进入案例','primary'):step===3?
   (lesson(chapters[x.ch].start+chapters[x.ch].count)?go(lesson(chapters[x.ch].start+chapters[x.ch].count),'下一章 →'):'已完成综合实践'):
   (completed(x)?button('step-3','进入章节测验','primary'):button('level-'+pending(x),'继续未完成的练习','primary'));
- const options=ordered(q).map((id,i)=>button('answer-'+id,`<b>${'ABCD'[i]}</b><span>${q.options[id]}</span>`,
+ const options=order.map((id,i)=>button('answer-'+i,`<b>${'ABCD'[i]}</b><span>${q.options[id]}</span>`,
    pick===id?(ok?'picked':'wrong'):'',finished?'disabled':'')).join('');
  const response=finished?`<div role="status" class="${ok?'feedback':'warn'}"><h3>${ok?(step===3?'本章通关':'判断成立'):'再想一步 · '+q.name}</h3>${q.why}。
+  ${step===3?`<details class="exam-sources"><summary>查阅章测依据</summary>${sourceList(chapters[x.ch].refs)}</details>`:''}
   ${!ok&&step===0&&x.pre?go(lesson(x.pre),'回看前置内容'):''}</div><div class="row">${ok?after:button('retry','重新判断','primary')+(step===0?button('step-1','先看案例'):'')}</div>`:'';
  return `<h2>${q.title}</h2><div class="options">${options}</div>${response}`;
 }
@@ -138,26 +144,23 @@ function demoHTML(x){
  <div class="row">${demo<2?button('demo-'+(demo+1),demo?'比较方案':'检验一种观点','primary'):button('step-2','开始五级练习','primary')}</div>`;
 }
 function freeHTML(x){
- const rebut=level===3;
- const target=rebut?'有人主张“'+x.trap+'”。怎样有理有据地回应？':x.transfer;
- const model=rebut?`${x.rule}。结合本题，可考虑${x.action}。`:x.key+'。';
- const special=x.n>=78&&x.n<=109?['分清了主体及其权限或权利','核对规则和程序，纠正混淆','用题中条件解释判断']:
- x.n>=110&&x.n<148?['区分材料所证实的事实与评价','说明观点适用的时间、主体或范围','指出还需要的证据或改进办法']:
- ['指出了原说法忽略的条件','用情境中的事实支持判断','提出了符合原则的做法'];
- const criteria=rebut?special:['回应了新条件或新的问题','给出了相关原则或证据','解释了结论的适用范围或行动理由'];
- return `<h2>${target}</h2>
- <label for="reason">写下判断及理由，至少 8 个字。请勿填写个人信息。</label>
- <textarea id="reason" placeholder="我认为……，依据是……" rows="3" maxlength="500" ${shown?'readonly':''}>${safe(draft)}</textarea>
- ${shown?`<div class="feedback"><h3>参考思路 · 可有其他合理答案</h3>${model}</div>
- <p class="sub">开放题由你对照自评。系统不会判读内容，存疑可与老师讨论。</p>
- ${criteria.map((s,i)=>`<label class="toggle"><input type="checkbox" data-check="${i}" ${checked[i]?'checked':''}>${s}</label>`).join('')}
+ const q=writing(x,level);
+ const field=(id,label,value)=>`<label for="${id}">${label}</label>
+ <textarea id="${id}" rows="3" maxlength="500" ${shown?'readonly':''}>${safe(value)}</textarea>`;
+ return `<h2>${q.title}</h2>
+ <p class="sub">每栏至少 8 个字，分别写下两点。不要填写个人信息。</p>
+ ${field('reason',q.judgment,draft)}
+ ${field('detail',q.support,detail)}
+ ${shown?`<div class="feedback"><h3>参考思路 · 可有其他合理答案</h3>${q.model}</div>
+ <p class="sub">这是自评。请按两栏的具体要求核对理由和证据，系统不会判读内容，存疑请与老师讨论。</p>
+ ${q.criteria.map((s,i)=>`<label class="toggle"><input type="checkbox" data-check="${i}" ${checked[i]?'checked':''}>${s}</label>`).join('')}
  <div class="row">${button('assess','确认自评','primary')+button('edit','再修改')}</div>`:button('reveal','对照参考思路','primary')}
  <div id="notice" class="red" role="status"></div>`;
 }
 function practiceHTML(x){
  return `<div class="steps">${levels.map((_,i)=>button('level-'+i,`${i+1}${levelMark(x,i)?' ✓':''}`,'',`aria-label="第${i+1}级 ${levels[i]}" aria-pressed="${i===level}"`)).join('')}</div>
  <div class="eyebrow">第 ${level+1} 级 · ${levels[level]}</div>
- ${level>0?`<div class="case"><em>原情境</em>　${x.scene}。</div>`:''}
+ ${level!==2?`<div class="case"><em>原情境</em>　${x.scene}。</div>`:''}
  ${level<3?questionHTML(x):freeHTML(x)}`;
 }
 function examHTML(x){
@@ -211,12 +214,15 @@ document.addEventListener('click',event=>{
  if(cmd==='level'){openStep(2,+id);return;}
  if(cmd==='fix'){if(id==='pre'||id==='exam')openStep(id==='pre'?0:3);else openStep(2,+id);return;}
  if(cmd==='answer'&&pick===null){
-   pick=+id;evaluate(!pick,question(current).name);
- }else if(cmd==='retry')pick=null;
+   pick=order[+id];evaluate(pick===0,question(current).name);
+ }else if(cmd==='retry'){pick=null;order=shuffle([0,1]);}
  else if(cmd==='demo')demo=+id;
  else if(cmd==='reveal'){
    draft=$('reason').value.trim();
-   if((draft.match(/[\p{L}\p{N}]/gu)||[]).length<8){$('notice').textContent='请写满 8 个文字或数字，补充判断依据。';return;}
+   detail=$('detail').value.trim();
+   if(!validPair(draft,detail)){
+     $('notice').textContent='请为每栏分别写出至少 8 个文字或数字，两栏不能重复。';return;
+   }
    shown=true;
  }else if(cmd==='edit'){shown=false;checked=[];}
  else if(cmd==='assess'){
@@ -230,6 +236,7 @@ document.addEventListener('click',event=>{
  }
  render();
  if(cmd==='answer')$('workspace').querySelector('[role=status]')?.scrollIntoView({block:'nearest'});
+ if(cmd==='reveal')$('workspace').querySelector('.feedback')?.scrollIntoView({block:'nearest'});
  if(cmd==='edit')$('reason').focus();
 });
 $('query').addEventListener('input',library);

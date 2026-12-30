@@ -38,7 +38,7 @@ main{min-width:0;padding:45px 0 26px}
 #warning:not(:empty){padding:12px 18px;background:#ffefc9;border-radius:12px;margin-bottom:18px}
 .kicker{font:500 14px var(--font);color:var(--dim);margin:0 0 13px}
 h1{font-size:clamp(28px,3.1vw,43px);letter-spacing:-.03em}
-h1 span{font:500 .76em ui-monospace,monospace;color:#5c806e;letter-spacing:-.08em;display:inline-block;margin-right:15px}
+h1 span{font:500 .76em ui-monospace,monospace;color:#436654;letter-spacing:-.08em;display:inline-block;margin-right:15px}
 .hook{margin:16px 0 10px;font-size:clamp(18px,1.55vw,23px);max-width:33em;line-height:1.65}
 .needs{color:var(--dim);font-size:14px;min-height:35px}
 .needs button{background:#e5ebe2;padding:3px 9px;margin:2px 3px;font:500 13px/1.8 ui-monospace,monospace}
@@ -121,3 +121,41 @@ dialog::backdrop{background:#082c29aa}#entries{margin-top:15px}#entries button{m
   .top{gap:6px}
   .top-actions{flex-shrink:0;gap:4px}
 }
+.launch{display:block;margin-top:10px;text-align:left;background:#e1ebd4;font-size:15px;font-weight:600}
+.launch:hover{background:#d4e5bc}
+.investigation small{font-size:14px;color:var(--dim)}
+.investigation h2{margin-top:6px}
+.investigation h3{font-size:16px;margin:0 0 6px}
+.investigation button,.launch{min-height:44px;min-width:44px}
+.investigation button[aria-disabled=true]{color:#58655e;background:#edf0ec;border-color:transparent;cursor:default}
+.investigation button[aria-pressed=true]{color:var(--ink);background:var(--fresh)}
+.investigation button[aria-pressed=true]::before{content:'已选 · '}
+.inv-body{margin-top:14px;display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:15px}
+.experiment-actions{padding:16px;background:#f3f6ee;border-radius:14px;align-self:start}
+.experiment-actions>button{display:block;background:white;border:1px solid #c7d6c4;margin:6px 0;width:100%;text-align:left;font-weight:500}
+.experiment-actions button:not([aria-disabled=true]):hover{background:var(--fresh)}
+.experiment-actions .row{margin-top:9px;flex-wrap:wrap;gap:6px}
+.experiment-actions .row button{padding:7px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#observations{background:var(--deep);padding:19px;color:#fff;border-radius:14px}
+#observations strong{display:block;color:var(--fresh);font-size:21px;line-height:1.5}
+#observations dl{margin:12px 0}
+#observations dl>div{border-top:1px solid #73948880;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;font-size:15px;flex-wrap:wrap}
+#observations dd{font-weight:600;margin:0}
+#stage #observations p{margin:4px 0 0;color:#e6f1e7;font-size:14px}
+#lab-note{background:#f1f4eb;border-radius:10px;padding:14px;margin:15px 0}
+#lab-note.confirmed{background:#e7f4cb}
+.evidence ol{list-style:none;padding:0;margin:0 0 12px;font-size:14px}
+.evidence li{padding:10px 12px;border-radius:8px}
+.evidence li:nth-child(odd){background:#f3f5ef}
+#stage:focus-visible{outline:2px solid #59766f;outline-offset:4px}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline-color:#8e6000}
+header button:focus-visible{outline-color:var(--fresh)}
+@media(max-width:620px){
+ .inv-body{grid-template-columns:minmax(0,1fr);gap:8px}
+ .experiment-actions,#observations{padding:13px}
+ .experiment-actions>button{margin:4px 0}
+ #observations strong{font-size:19px}
+ .launch{width:100%}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+.level-target{font-weight:500;color:#425d4f;font-size:15px}

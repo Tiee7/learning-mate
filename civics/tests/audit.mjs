@@ -25,6 +25,7 @@ for(const [key,[name,url]] of Object.entries(sources)){
 for(const c of chap){
   assert(c.prior<c.start&&c.prior>=0);
   assert(c.count>=2);
+  assert(c.refs.length&&c.refs.every(k=>sources[k]));
   assert(c.ok&&c.bad&&c.ok!==c.bad&&c.because);
   assert.equal(all.filter(x=>chap[x.ch]===c).length,c.count);
 }
@@ -60,14 +61,19 @@ for(const [i,x] of all.entries()){
 assert.equal(all[128].focus,'推动高质量发展');
 assert.equal(chap[all[128].ch].name,'实现高质量发展');
 assert(all[123].refs.includes('8')&&all[123].key.includes('2026年8月15日'));
-assert.equal(scope.window.civicsLabs.size,6);
+assert.equal(scope.window.civicsLabs.size,8);
 let combos=0;
 for(const [n,lab] of scope.window.civicsLabs){
  function visit(indices){
    if(indices.length===lab.fields.length){
      const text=lab.result(indices,indices.map((v,i)=>lab.fields[i][1][v]));
      assert(text&&!/undefined|NaN/.test(text),n);
-     if(n===80)assert.equal(text.includes('达到表决门槛'),lab.fields[1][1][indices[1]]>=200);
+     if(n===80)assert.equal(text.includes('达到表决门槛'),lab.fields[1][1][indices[1]]>=(indices[2]?151:200));
+     if(n===104)assert.equal(text.includes('吻合'),indices[0]===indices[1]);
+     if(n===45){
+       assert.equal(text.includes('已施行'),indices[1]>=(indices[0]?4:1));
+       assert.equal(text.includes('尚未公布'),indices[0]===1&&indices[1]<2);
+     }
      combos++;
      return;
    }
@@ -79,7 +85,7 @@ console.log('150 nodes, 68 checks, 30 packs, '+Object.keys(sources).length+' sou
 const rows=read('curriculum/MEDIA-TEMPLATE.csv').trim().split('\n');
 assert.equal(rows.length,151);
 for(const x of all)assert(rows[x.n].startsWith('"'+x.id+'","'+x.batch+'"'));
-for(const file of ['README.md','SOURCES.md','QA.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
+for(const file of ['README.md','SOURCES.md','QA.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
   for(const [,href] of read(file).matchAll(/\]\(([^)]+)\)/g)){
     if(href.startsWith('https://')||href.startsWith('http://127.0.0.1:'))continue;
     const url=new URL(href,new URL('../'+file,import.meta.url));
@@ -88,3 +94,93 @@ for(const file of ['README.md','SOURCES.md','QA.md','curriculum/TREE.md','curric
   }
 }
 console.log('Media handoff rows and local documentation paths OK');
+
+runInNewContext(read('interactive/exercises.js'),scope);
+const {task,writing,validPair,shuffle,sample}=scope.window.civicsPractice;
+const challenges=new Set();
+const probes=new Set();
+const prompts=new Set(chap.map(x=>x.prompt));
+for(const x of all){
+  const c=x.card;
+  assert.equal(Object.keys(c).length,10,x.id);
+  for(const [name,value] of Object.entries(c)){
+    assert(value.length>=3&&!/[<>]/.test(value),x.id+' '+name);
+  }
+  assert(c.challenge.endsWith('？')&&c.probe.endsWith('？'),x.id);
+  challenges.add(c.challenge);
+  probes.add(c.probe);
+  for(const p of [x.transfer,c.challenge,c.probe]){
+    assert(!prompts.has(p),'跨题重复 '+x.id+' '+p);
+    prompts.add(p);
+  }
+  for(const [i,[ok,bad]] of [[c.fact,c.assumption],[c.inference,c.unsound],[c.correct,c.mistake]].entries()){
+    const q=task(x,i);
+    assert.equal(q.options[0],ok);
+    assert.equal(q.options[1],bad);
+    assert.notEqual(ok,bad);
+    assert(q.why.length>8);
+    assert(![x.scene,x.action,x.rule,x.trap].includes(ok),x.id+' 重复案例提示 '+ok);
+  }
+  assert.equal(task(x,2).title,c.challenge);
+  assert(writing(x,3).title.includes(x.trap));
+  assert(writing(x,3).model.includes(c.fact));
+  assert(writing(x,4).model.includes(c.explanation));
+  assert(writing(x,4).support.includes(c.probe));
+  assert.equal(writing(x,4).title,x.transfer);
+  if(x.n>5){
+    const pack=read('briefs/'+x.batch+'.md');
+    for(const field of [c.challenge,c.correct,c.why,c.probe,c.explanation])assert(pack.includes(field),x.id+' 资料卡缺变式');
+  }
+  for(const u of x.updates){
+    assert(x.refs.includes('R')&&u.refs.every(k=>x.refs.includes(k)));
+    assert(u.title&&u.page&&u.note);
+  }
+}
+assert.equal(challenges.size,150);
+assert.equal(probes.size,150);
+assert.equal(all.filter(x=>x.updates.length>0).length,22);
+assert.equal(new Set(all.flatMap(x=>x.updates.map(u=>u.title))).size,9);
+assert.equal(validPair('重复填写两个一样的答复','重复填写两个一样的答复。'),false);
+assert.equal(validPair('太短','文字写够了但另一项还没有'),false);
+assert.equal(validPair('参考原材料中的具体事实','用一个反例解释其限定范围'),true);
+assert.equal(shuffle([0,1],()=>0)[0],1);
+assert.equal(shuffle([0,1],()=>.999)[0],0);
+for(const [name,count] of Object.entries({main:133,七上:26,七下:26,八上:25,八下:32,九上:24,九下:14,project:3})){
+  const draw=sample(all,name,1000);
+  assert.equal(draw.length,count);
+  assert.equal(new Set(draw.map(o=>o.x.id)).size,count);
+  for(const {x,order} of draw){
+    assert(order.includes(0)&&order.includes(1));
+    assert(name==='main'?x.n<=133:name==='project'?x.n>=148:x.book===name&&x.n<148);
+  }
+}
+const expect=(n,source,fragments)=>{
+  const x=all[n-1];
+  assert(x.refs.includes(source),x.id+' missing '+source);
+  for(const str of fragments)assert(JSON.stringify(x).includes(str),x.id+' missing '+str);
+};
+expect(45,'8',['1242','8月14日','15日起施行']);
+expect(48,'1',['法定例外','授权']);
+expect(51,'44',['行政罚款','附加刑']);
+expect(80,'12',['全体','三分之二以上','151票']);
+expect(89,'12',['第112条','自治机关']);
+expect(98,'78',['财政部门']);
+expect(99,'77',['第23条','当场','先申请行政复议']);
+expect(102,'12',['125、132','监督关系']);
+expect(103,'6',['人民检察院','审查起诉']);
+expect(104,'27',['176条','起诉决定','依法判决']);
+expect(108,'41',['仅在甲地','为期一年']);
+expect(124,'8',['环境保护法同时废止']);
+expect(128,'74',['全面从严治党']);
+for(const x of all.slice(133,147))assert(x.refs.includes('80')&&x.refs.includes('81'));
+for(const [label,pairs] of [
+ ['情境',all.map(x=>[x.action,x.error])],['事实',all.map(x=>[x.card.fact,x.card.assumption])],
+ ['推断',all.map(x=>[x.card.inference,x.card.unsound])],['变式',all.map(x=>[x.card.correct,x.card.mistake])],
+ ['章测',chap.map(c=>[c.ok,c.bad])]
+]){
+ const longer=pairs.filter(([a,b])=>a.length>b.length).length;
+ const shorter=pairs.filter(([a,b])=>a.length<b.length).length;
+ assert(Math.max(longer,shorter)<pairs.length*.60,label+' 需复核选项长度偏差');
+ console.log(label,'正确项较长 / 等长 / 较短',longer,pairs.length-longer-shorter,shorter);
+}
+console.log('450 choices, 300 written tasks, 150 follow-ups, 8 blind pools, 9 revision topics and legal regression checks OK');

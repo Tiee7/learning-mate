@@ -137,3 +137,35 @@ test('invalid numeric entries never count as correct', () => {
     assert.equal(evaluate(5, [raw]).ok, false);
   }
 });
+
+test('EPP005 · enlarged air particles stay ordered between source and rigid wall during reflection', () => {
+  const draw = experiments[4].draw;
+  for (let delay = 40; delay <= 80; delay += 5) {
+    // Probe every simulated millisecond while the incoming and reflected bursts overlap.
+    const wallArrival = delay * 5;
+    for (let ms = wallArrival; ms <= wallArrival + 80; ms++) {
+      const svg = draw({ medium: 'air', delay, t: ms / 1000 });
+      const dots = [...svg.matchAll(/<circle class="plab-teal" cx="([^"]+)"/g)].map(m => +m[1]);
+      assert.equal(dots.length, 95);
+      assert.ok(dots[0] > 24 && dots.at(-1) + 1.15 <= 296, `${delay} cs, t=${ms} ms`);
+      assert.ok(dots.every((x, i) => !i || x > dots[i - 1]));
+    }
+  }
+});
+
+test('EPP001, EPP003 and EPP004 · displayed precision agrees with the usable instrument digits', () => {
+  assert.ok(evaluate(1, ['5.61', '2.5']).ok);
+  assert.ok(!evaluate(1, ['5.60', '2.5']).ok);
+  for (let rest = 0; rest <= 10; rest++) {
+    for (const [unit, numerator] of [['m/s', 60], ['km/h', 216]]) {
+      const answer = (Math.round(10 * numerator / (15 + rest)) / 10).toFixed(1);
+      assert.ok(evaluate(3, [answer], { rest, unit }).ok);
+    }
+  }
+  const [,,tail] = experiments[3].clock({ track:'slope', stop:'rear', t:0 }).stops;
+  const atGate = { track:'slope', stop:'rear', t:tail[1] };
+  const stopReading = experiments[3].read(atGate);
+  assert.match(stopReading, /停表读数<\/dt><dd>3\.52 s/);
+  close(crossing(atGate).rear,0.8);
+  assert.ok(evaluate(4, [(0.8/(3.52-1.20)).toFixed(3)], atGate).ok);
+});

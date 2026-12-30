@@ -38,6 +38,7 @@ const Course = (() => {
   const videos = [1,1,2,3,4,4,5,3,6,6,7,7,9,8,9,10,10,11,11,12,2];
   function standard(index,n,u){
     let section, page, item;
+    if(index===1&&n===22)return {label:'中国古代史 学业要求 2.2',url:standardUrl+'#page=21'};
     if(index<2){
       section='中国古代史'; item=index===0?(n===21?1:u):u+4;
       page=item<=2?12:item===7?14:13;

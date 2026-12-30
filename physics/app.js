@@ -1,3 +1,8 @@
+import {reportFor,practical} from './practical.js';
+import {mountChallenge,mountScenario} from './workshop.js';
+import {chapterProblems} from './applied.js';
+import {scenarios} from './transfer.js';
+import {mark,extraErrors} from './training.js';
 import {books, chapters, code, lessons} from './course.js';
 import {levelNames,exercises} from './assessments.js';
 import {editions, editionIds, authority} from './sources.js';
@@ -52,12 +57,13 @@ function bookMenu(){
   const html=books.map((name,k)=>`<a href="${link(lessons.find(l=>l.book===k).id)}" ${k===current.book?'aria-current="true"':''}>${name}</a>`).join('');
   document.querySelectorAll('.books').forEach(el=>el.innerHTML=html);
 }
+const pending=()=>mistakes(state).length+extraErrors(state).length;
 function progress(){
   const passed=chapters.filter((_,i)=>chapterProgress(state,i).passed).length;
   $('#counter').textContent=passed+' / 23 单元';
   $('#progress').value=passed;
   $('#errors').href=link(current.id,'mistakes');
-  $('#errors').textContent='错题本 '+mistakes(state).length;
+  $('#errors').textContent='错题本 '+pending();
   document.querySelectorAll('[data-lesson]').forEach(el=>{
     const done=lessonProgress(state,Number(el.dataset.lesson));
     el.textContent=done===5?'✓':done?done+'/5':'';
@@ -161,13 +167,24 @@ function diagnosis(){
     ${connections()}
     </aside>`;
 }
+function evidenceCheck(){
+  return reportFor(current).map(tag=>{
+    const [name,raw,probe,argument]=practical[tag];
+    return `<div class="work-evidence">
+      <p class="kicker">实验记录 · 2022 年版 ${tag}</p><h2>${name}</h2>
+      <p>${raw}</p>
+      <h3>${probe}</h3><details class="worked"><summary>对照解释</summary><p>${argument}</p></details>
+      <small>本页只供仿真预习。实物操作、原始数据与误差说明由教师现场验收。</small>
+    </div>`;
+  }).join('');
+}
 function notes(){
   return `<section class="paper notes">
     <p class="kicker">从观察到解释</p><h2>${current.title}</h2><p>${current.lesson}</p>
     <div class="condition"><b>留意条件</b><p>${current.boundary}</p></div>
     <h2>用一道题验证</h2><p>${current.example}</p>
     <details class="worked"><summary>展开解法</summary><p>${current.solution}</p></details>
-    <p class="kicker">观察证据</p><p>${current.materials}。</p>
+    <p class="kicker">观察证据</p><p>${current.materials}。</p>${evidenceCheck()}
     <div class="actions">${toLesson(current.id,'返回实验')}<a class="solid" href="${link(current.id,'practice')}">开始五级变式 →</a></div></section>`;
 }
 function checklist(){
@@ -181,14 +198,14 @@ function checklist(){
     <p>${practice?'从基础辨认到新情境。每题可多次尝试，错题会进入错题本。':'每节一道独立判断题。答对单元综合五题和所有通关题后即可通关。本课五级可独立练习。'}</p>
     ${items.map((q,i)=>questionCard(q,practice?'第 '+(i+1)+' 级 · '+levelNames[q.level]:'第 '+(i+1)+' 题 · '+lessons[q.source-1].title)).join('')}
     <div class="completion" role="status"></div>
-  </div>`;
+  </div>${mode==='exam'?'<section class="paper work-chapter"><h2>计算章测</h2><p>本题独立记录，不影响基础通关。题设数值用于模型计算，先选单位，最后一步按提示四舍五入。保留位数是答题约定。</p><div id="applied"></div><a href="#EPP077/heat">挑战九年级综合实验 →</a></section>':''}`;
 }
 function finish(){
   const node=$('.completion');
   if(!node) return;
   if(mode==='mistakes'){
-    if(!mistakes(state).length) node.innerHTML='<b>当前没有待订正的题目。</b>'+toLesson(current.id,'返回本课 →');
-    else node.textContent='待订正 '+mistakes(state).length+' 题';
+    if(!pending()) node.innerHTML='<b>当前没有待订正的题目。</b>'+toLesson(current.id,'返回本课 →');
+    else node.textContent='待订正 '+pending()+' 题';
     return;
   }
   if(mode==='practice'){
@@ -206,10 +223,17 @@ function mistakePage(){
   const items=mistakes(state);
   return `<h1>错题本</h1><div class="paper assessment">
     <p>本次保留你的作答与解析。已订正的题目下次打开不再显示。</p>
+    ${extraErrors(state).map(q=>{
+      const project=scenarios.find(s=>s.key===q.scenario);
+      const target=project?link(project.source,project.key):link(q.source,'exam');
+      return '<a class="work-review" href="'+target+'" data-redo="'+q.key+'"><b>'+(project?project.name+' · 第 '+q.level+' 级':'计算章测 · '+q.key)+'</b>　'+q.question+' →</a>';
+    }).join('')}
     ${items.map(q=>questionCard(q,code(q.source)+' · '+lessons[q.source-1].title+' · 错过 '+state.answers[q.key].errors+' 次')).join('')}
     <div class="completion" role="status"></div></div>`;
 }
+let retryKey;
 main.addEventListener('click',e=>{
+  if(e.target.closest('[data-redo]')) retryKey=e.target.closest('[data-redo]').dataset.redo;
   const button=e.target.closest('[data-ans]');
   if(!button) return;
   const task=button.closest('[data-task]');
@@ -237,23 +261,33 @@ function mount(host,id){
 }
 const wide=matchMedia('(min-width:1151px)');
 wide.addEventListener('change',()=>{ if($('.preflight')) $('.preflight').open=wide.matches; });
+function checked(q,ok){
+  mark(state,q.key,ok);
+  save();progress();
+}
 function render(){
   dispose?.();dispose=null;
   ({current,mode}=parseRoute(location.hash,state.last));
+  const project=scenarios.find(s=>s.key===mode);
+  if(project) current=lessons[project.source-1];
   state.last=current.id;
   save();
   ci=current.chapter-1;
   chapter=chapters[ci];
-  document.title=(mode==='mistakes'?'错题本':current.title)+' · 物理实验室';
+  document.title=(mode==='mistakes'?'错题本':project?.name??current.title)+' · 物理实验室';
   const lab=mode==='lab';
   const primary=lab?'<section id="model" class="paper" aria-label="本课模拟"></section>':mode==='notes'?notes():checklist();
-  main.innerHTML=(mode==='mistakes'?mistakePage():topic()+
+  main.innerHTML=(project?'<div id="project"></div>':mode==='mistakes'?mistakePage():topic()+
     `<div class="columns"><div class="primary">${primary}${nextLesson()}${references()}</div>${diagnosis()}</div>`)+
     `<footer>${persistent?'答题记录只保存在当前浏览器，实验参数在切换时重置。':'当前无法写入本地存储，答题记录仅在本次打开期间保留。'}模拟实验不能替代实物操作。</footer>`;
+  if(project) dispose=mountScenario($('#project'),project,state,checked);
+  if(mode==='exam') mountChallenge($('#applied'),chapterProblems[ci],state,checked);
   if(lab) dispose=mount($('#model'),current.id);
   find.value='';bookMenu();catalog(true);finish();
   main.focus({preventScroll:true});
   window.scrollTo(0,0);
+  if(retryKey) main.querySelector('[data-work="'+retryKey+'"]')?.focus();
+  retryKey=null;
 }
 window.addEventListener('hashchange',render);
 render();

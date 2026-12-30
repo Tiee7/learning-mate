@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>情境盲测 · 道德与法治</title>
+  <link rel="stylesheet" href="interactive/style.css">
+  <script defer src="interactive/course.js"></script>
+  <script defer src="interactive/exercises.js"></script>
+  <script defer src="interactive/blind.js"></script>
+</head>
+<body>
+  <header><div class="mast">
+    <div class="brand">道德与法治 <span>情境研习室</span></div>
+    <a class="return" href="index.html">返回课程</a>
+  </div></header>
+  <main class="blind">
+    <noscript>盲测需要启用 JavaScript。</noscript>
+    <div class="hero">
+      <div class="sub" id="progress">独立练习 · 第三级题池</div>
+      <h1 id="title" tabindex="-1">情境盲测</h1>
+      <div class="sub" id="lead">先选答案，再标出把握程度。整轮结束后看解析。</div>
+    </div>
+    <article id="workspace">
+      <form id="setup">
+        <div class="inputs">
+          <label>抽题范围
+            <select id="scope">
+              <option value="main">七上至九上混合</option>
+              <option>七上</option><option>七下</option><option>八上</option>
+              <option>八下</option><option>九上</option>
+              <option value="九下">九下 · 2018 年旧版</option>
+              <option value="project">跨册自编实践</option>
+            </select>
+          </label>
+          <label>每轮题数
+            <select id="count"><option value="5">5 题</option><option value="10">10 题</option></select>
+          </label>
+        </div>
+        <p id="scopeNote" class="sub" aria-live="polite">混合题不含九下旧版与自编实践。</p>
+        <button class="primary" type="submit">开始盲测</button>
+      </form>
+    </article>
+    <footer>仅作课堂自测 · 题目和选项随机排序<br>本轮回答只在当前页面使用，刷新即清空，不计入通关</footer>
+  </main>
+</body>
+</html>

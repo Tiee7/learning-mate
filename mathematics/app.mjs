@@ -1,4 +1,5 @@
-import {readDrills,isRight,explainMiss,blindSet} from './progression.mjs'
+import {modelFor} from './models.mjs'
+import {readFeedback,readDrills,isRight,explainMiss,blindSet} from './progression.mjs'
 import {parseCourse,books,sources,oldLabs,numberInput,correctNumber} from './course.mjs'
 import {config,draw,walkDiagram} from './labs.mjs'
 
@@ -101,11 +102,12 @@ function renderNav(){
 }
 function renderLab(){
   stopWalk()
-  const walking=chapter.id===21 && mode==='walk'
+  const model=modelFor(current.n)
+  const walking=current.n===122 && mode==='walk'
   const [name,...settings]=walking ? ['动点与面积图象',{name:'时间（秒）',min:0,max:20,start:0,step:.1}] : config(chapter.id,current.n)
   const modes=el('modes')
   modes.replaceChildren()
-  if(chapter.id===21){
+  if(current.n===122){
     for(const [key,text] of [['top','只走上边'],['walk','沿三边走']]){
       modes.append(action(text,()=>{mode=key;renderLab()},key===mode?'active':''))
     }
@@ -140,7 +142,7 @@ function renderLab(){
     Object.assign(input,{min:s.min,max:s.max,step:s.step,value:s.start})
     input.oninput=()=>{
       stopWalk()
-      if(i===0 && [23,26,27].includes(chapter.id) && input.valueAsNumber===0){
+      if(!model && i===0 && [23,26,27].includes(chapter.id) && input.valueAsNumber===0){
         input.value=Number(row.querySelector('output').value)>0?-1:1
       }
       update()
@@ -161,18 +163,25 @@ function renderLab(){
     }))
   }
   el('controls').replaceChildren(...sliders)
-  const draggable=[1,15,21,22,23,26,27].includes(chapter.id) && current.n>2
+  const draggable=model?!!model.drag:[1,15,21,22,23,26,27].includes(chapter.id) && current.n>2
   svg.classList.toggle('drag',draggable)
+  svg.classList.toggle('plane',!!model?.drag && [72,73,74,75,117,118,119,120,121,129,164,167,168,169,173,177,180].includes(current.n))
   svg.onpointerdown=svg.onpointermove=svg.onpointerup=null
   if(draggable){
     const drag=e=>{
-      const px=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x
+      const {x:px,y:py}=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+      if(model?.drag){
+        const moved=model.drag(px,py,sliders.map(row=>row.querySelector('input').valueAsNumber))
+        moved.forEach((newVal,i)=>{if(Number.isFinite(newVal))sliders[i].querySelector('input').value=newVal})
+        update()
+        return
+      }
       const ctrl=sliders.at(-1).querySelector('input')
       stopWalk()
       ctrl.value=walking?(px-250)/8:chapter.id===21?(px-65)/31:(px-220)/(chapter.id>=22?22:40)
       update()
     }
-    svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag(e)}
+    svg.onpointerdown=e=>{e.preventDefault();svg.setPointerCapture(e.pointerId);drag(e)}
     svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))drag(e)}
     svg.onpointerup=e=>{if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId)}
   }
@@ -265,22 +274,7 @@ function renderQuestion(){
     if(tab==='lesson' || !hint.startsWith('回到本课'))lines.push(hint)
   }
   if(diagnosis){
-    const feedbackByChoice={
-      1:['先看约定的正方向。水面在参考线下，符号应取负。','水面与警戒线重合时才记零。'],
-      2:['−7/14 可约成 −1/2，绝对值小于 1，不能取整。','0/7 是零，符合整数条件，但不属于负数。'],
-      3:['若每小格表示 1 才能得到 −3。再看 0 到 1 分成几份。','刻度长度算对了。这里要从零向左走。'],
-      4:['你填的是 a 本身，试把它关于原点对称。','相反数之和才是零，此处只取相反数。'],
-      5:['还有原点另一侧的镜像点。','原点到自身距离为零，不能也算进来。'],
-      6:['−7/4 在 −1 左侧。负数越靠左越小。','把 −1 写成 −4/4，比较分子。'],
-      12:['−3² 的底数为 3，平方后外面的负号仍在。','（−3）² 为正，和前一项恰好抵消。'],
-      59:['两边同除 −3 时翻转不等号。','12 除以 −3 结果是 −4。'],
-      122:['矩形的面积要除以 2 才是题中三角形面积。','拖动点 P，观察它到下边的垂直距离。'],
-      153:['方程有重根时，两次求得的点重合。','x＝3 时 y 刚好等于零。'],
-      198:['4/9 对应每次抽完放回的情形。','2/3 是首次红球的概率，还要考虑第二次。']
-    }
-    if(!attempt.ok && feedbackByChoice[item.n]){
-      lines.push('检查这一步　'+feedbackByChoice[item.n][attempt.answer===item.wrong1?0:1])
-    }
+    if(!attempt.ok)lines.push('检查这一步　'+item.byChoice[attempt.answer===item.wrong1?0:1])
     lines.push('留意　'+item.trap)
   }
   feedback.replaceChildren(...lines.map((s,i)=>{
@@ -323,14 +317,18 @@ function startExam(){
   const paper=el('paper'),sheet=el('sheet'),graded=el('graded')
   sheet.replaceChildren();graded.replaceChildren()
   saved.blind??={}
-  const tests=blindSet(chapters,chapter.book,saved.blind)
+  const scope=el('scope').value
+  const tests=blindSet(chapters,chapter.book,saved.blind,Math.random,scope,current.n)
   el('examTitle').textContent=books[chapter.book]+' · 五题盲测'
-  el('examNotice').textContent='从本册章练和通关题中抽取，优先抽取盲测未见题。只填数值，全部交卷后讲解。盲测不修改章练进度。'
+  el('examNotice').textContent=(scope==='single'?current.id+' 五题乱序作答。':'优先抽取盲测未见题。')+'数值题可填分数，判断题选择是或否。全部交卷后讲解。盲测不修改练习进度。'
   tests.forEach((task,i)=>{
     const label=document.createElement('label')
     label.textContent=(i+1)+'．'+task.question
-    const field=document.createElement('input')
-    field.required=true; field.maxLength=32; field.autocomplete='off'
+    const field=document.createElement(task.binary?'select':'input')
+    if(task.binary){
+      field.append(new Option('请选择',''),new Option('是','是'),new Option('否','否'))
+    }else field.maxLength=32
+    field.required=true; field.autocomplete='off'
     field.oninput=()=>field.setCustomValidity('')
     label.append(field);sheet.append(label)
   })
@@ -338,9 +336,9 @@ function startExam(){
   finish.className='cta'; finish.textContent='交卷并查看解析';sheet.append(finish)
   sheet.onsubmit=e=>{
     e.preventDefault()
-    const values=Array.from(sheet.querySelectorAll('input'))
+    const values=Array.from(sheet.querySelectorAll('input, select'))
     for(const field of values){
-      if(!Number.isFinite(numberInput(field.value))){
+      if(field.tagName==='INPUT' && !Number.isFinite(numberInput(field.value))){
         field.setCustomValidity('请填有效数值或分数，分母不能为零。');field.reportValidity();return
       }
     }
@@ -363,6 +361,7 @@ function startExam(){
   paper.scrollTop=0
 }
 function bind(){
+  el('scope').onchange=startExam
   el('blind').onclick=startExam
   el('endExam').onclick=()=>el('paper').close()
   el('search').oninput=e=>{
@@ -385,13 +384,14 @@ function bind(){
   window.addEventListener('hashchange',openRoute)
 }
 try {
-  const [content,practice,exits,drills]=await Promise.all(['lessons','practice','exit','drills'].map(read))
+  const [content,practice,exits,drills,feedback]=await Promise.all(['lessons','practice','exit','drills','feedback'].map(read))
   ;({chapters,lessons}=parseCourse(content,practice))
   exits.trim().split(/\r?\n/).forEach((row,index)=>{
     const [question,answer,explain]=row.split('|')
     chapters[index].exit={question,answer,explain}
   })
   readDrills(drills,lessons)
+  readFeedback(feedback,lessons)
   bind();openRoute()
 } catch(error){
   el('question').textContent='未能载入数学课程。请用 HTTP 服务打开，检查课程文件。'

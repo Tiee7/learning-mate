@@ -147,7 +147,8 @@ def check_books(page):
         page.wait_for_function('name=>document.querySelector("h1").textContent===name',arg=row['title'])
         assert page.locator('.reading article h2').inner_text()==row['question']
         width_check(page)
-        click_option(page,row['answer'])
+        click_option(page,page.evaluate('id=>registry.get(id).correct',row['id']))
+        assert row['answer'] in page.locator('.feedback').inner_text()
         page.locator('.feedback button').click()
     page.wait_for_selector('#search')
     assert '85 / 85' in page.locator('.intro').inner_text()

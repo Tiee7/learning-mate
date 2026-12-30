@@ -65,7 +65,7 @@ const experiments = {
     }),
 
   32: lab('阻力越小，滑行越久吗', '让滑块在 6 s 时仍以初速度匀速前进。',
-    '质量为 1 kg，初速度为 4 m/s。滑行中仅有恒定水平阻力，停止后保持静止。零阻力是理想推论。',
+    '质量为 1 kg，初速度为 4 m/s。竖直方向受力平衡，滑行时水平方向只有恒定阻力，停止后保持静止。零阻力是理想推论。',
     [range('drag', '滑行阻力', 'N', 0, 2, 0.5, 1), range('t', '观察时刻', 's', 0, 8, 0.5, 3)],
     ({drag, t}) => {
       const v = time => Math.max(0, 4 - drag * time);
@@ -79,15 +79,16 @@ const experiments = {
     }),
 
   33: lab('合力为零，物体就平衡吗', '让同一刚体上的两个水平力满足二力平衡条件。',
-    '刚体可自由移动和转动，其他力已平衡。箭头显示方向和大小，错开的箭头代表两条平行作用线。',
+    '刚体可自由移动和转动，其他力的平移和转动效果均抵消。箭头显示方向和大小，错开的箭头代表两条平行作用线。',
     [force('a', '向右的力', 4), force('b', '第二个力', 6),
       choice('mode', '第二个力的位置与方向', ['错开向左', '同线向右', '同线向左'])],
     ({a, b, mode}) => {
       const bSigned = mode === 1 ? b : -b;
       const ok = mode === 2 && a === b;
-      return result([['水平合力大小', Math.abs(a + bSigned), 'N'], ['二力平衡', ok ? '满足' : '不满足']],
+      return result([['水平力矢量和大小', Math.abs(a + bSigned), 'N'], ['二力平衡', ok ? '满足' : '不满足']],
         arrows(a, bSigned, mode === 0),
-        '二力平衡要求同一物体、大小相等、方向相反、作用在同一直线上。平衡时物体也可以做匀速直线运动。',
+        mode === 0 && a === b ? '两个力等大反向，平移效果抵消。上方向右、下方向左，共同使物体有顺时针转动趋势。'
+          : '二力平衡要求同一物体、大小相等、方向相反、作用在同一直线上。平衡时物体也可以做匀速直线运动。',
         ok, mode === 0 && a === b ? '合力虽为零，两力却能使物体转动。仔细检查作用线。'
           : '先把两个力放在同一直线上，再逐项检查大小和方向。');
     }),
@@ -101,11 +102,11 @@ const experiments = {
       const friction = normal * ratio;
       return result([['示数', friction, 'N'], ['滑动摩擦力', friction, 'N']],
         curve('压力 / N', '拉力 / N', 10, 5, normal, x => x * ratio),
-        '只有匀速且水平方向仅受拉力与摩擦力时，才可用拉力大小表示摩擦力大小。比较两种表面，要保持压力相同。',
+        '匀速直线滑动且水平方向仅受拉力和摩擦力时，可用拉力大小表示滑动摩擦力大小。比较两种表面，要保持压力相同。',
         normal === 8 && near(friction, 4), '同一压力下比较两次拉力。不要同时改变表面和压力。');
     }),
 
-  35: lab('两次施力，怎样等效替换', '让两个非零的同线力方向相反，合力为向左 3 N。',
+  35: lab('同时施加两个力，怎样等效替换', '让两个非零的同线力方向相反，合力为向左 3 N。',
     '在同一物体上沿同一直线施力，以向右为正方向。箭头长度与力的大小成正比，合力单独列出。',
     [range('a', '第一个力', 'N', -8, 8, 1, 5), range('b', '第二个力', 'N', -8, 8, 1, -3)],
     ({a, b}) => result([['合力大小', Math.abs(a + b), 'N'], ['合力方向', direction(a + b)]],
@@ -132,7 +133,7 @@ Object.assign(experiments, {
     ({rho, depth}) => {
       const p = d => rho * 10 * d / 100 / 1000;
       return result([['液体压强', p(depth), 'kPa', 3], ['深度', depth / 100, 'm']],
-        curve('深度 / cm', '液体压强 / kPa', 100, 16, depth, p),
+        {...curve('深度 / cm', '液体压强 / kPa', 100, 16, depth, p), precision: 3},
         '液体压强 p = ρgh。同一静止液体在同一深度向各方向的压强相等。探头离容器底多远不直接决定压强。',
         rho === 1000 && near(p(depth), 6), '先核对密度，再改变深度。只转动探头，不会改变读数。');
     }),
@@ -181,8 +182,8 @@ Object.assign(experiments, {
 // 浮力实验中 V 用 cm³，ρ 用 kg/m³，因此 ρgV = ρV / 100000（g 取 10）。
 const buoyancy = (rho, volume) => rho * volume / 100000;
 Object.assign(experiments, {
-  41: lab('测力计为什么变轻了', '物块完全浸没时，让测力计示数恰好为 1.6 N。',
-    '重 4 N、体积 200 cm³ 的实心块悬挂静止，不接触容器，g 取 10 N/kg。忽略液面处的表面张力。',
+  41: lab('测力计的示数为什么变小了', '物块完全浸没时，让测力计示数恰好为 1.6 N。',
+    '重 4 N、体积 200 cm³ 的实心块由上方的测力计悬挂，保持静止，不接触容器，g 取 10 N/kg。忽略液面处的表面张力。',
     [density(), range('volume', '浸入体积', 'cm³', 0, 200, 20, 80)],
     ({rho, volume}) => {
       const fb = buoyancy(rho, volume);
@@ -192,15 +193,19 @@ Object.assign(experiments, {
         volume === 200 && near(fb, 2.4), '先让物块完全浸入。若示数太大，需要更大的浮力。');
     }),
 
-  42: lab('用溢水检验浮力', '让物块排开 150 cm³ 液体，且接液杯增重 1.8 N，比较两种方法。',
-    '溢水杯起初装满至溢口。物块重 5 N，悬挂静止。接液杯空重 0.5 N，收集全部溢液，g 取 10 N/kg。',
-    [density(), range('volume', '排液体积', 'cm³', 0, 250, 10, 100)],
-    ({rho, volume}) => {
+  42: lab('用溢水检验浮力', '让物块排开 150 cm³ 液体，完整收集并使接液杯增重 1.8 N。再模拟漏接，比较两种方法。',
+    '溢水杯起初装满至溢口。重 5 N 的物块由上方悬挂，静止且不接触容器。接液杯空重 0.5 N，g 取 10 N/kg。',
+    [density(), range('volume', '排液体积', 'cm³', 0, 250, 10, 100),
+      choice('loss', '收集状况', ['完整收集', '漏接 20%'])],
+    ({rho, volume, loss}) => {
       const fb = buoyancy(rho, volume);
-      return result([['物块拉力', 5 - fb, 'N'], ['杯和液总重', 0.5 + fb, 'N']],
-        bars('两种方法 / N', 4, [['重力减拉力', fb], ['总重减杯重', fb]]),
-        `称重法得 ${fmt(fb)} N，收集法得 ${fmt(fb)} N。理想模型二者相等，真实实验中漏接溢液会让收集结果偏小。`,
-        volume === 150 && near(fb, 1.8), '杯和液的总重须减去空杯重。排液体积固定后再选液体密度。');
+      const received = fb * (loss ? 0.8 : 1);
+      return result([['悬线拉力', 5 - fb, 'N', 3], ['杯和液总重', 0.5 + received, 'N', 3]],
+        bars('两种方法 / N', 4, [['重力减拉力', fb], ['总重减杯重', received]]),
+        `称重法得 ${fmt(fb, 3)} N，杯增重 ${fmt(received, 3)} N。` +
+          (loss && volume ? '漏接使收集法低估浮力。排开量未变，测力计示数不受影响。' : '无漏接时，两种方法在理想条件下应一致。'),
+        loss === 0 && volume === 150 && near(fb, 1.8),
+        loss ? '先排除漏接。排开的液体可能没有全部进入接液杯。' : '杯和液的总重须减去空杯重。排液体积固定后再选液体密度。');
     }),
 
   43: lab('从释放到漂浮', '在水中让物块从浸没静止释放后上浮，最终有四分之一体积露出液面。',
@@ -281,17 +286,17 @@ Object.assign(experiments, {
     }),
 
   49: lab('调平杠杆', '右侧固定 6 N、力臂 10 cm。让左侧用更小的力也能平衡。',
-    '轻质水平杠杆，两侧均竖直向下施力。力臂从支点量到力的作用线，取垂直距离。',
+    '轻质水平杠杆从静止释放。箭头表示两侧向下的施力，长度与力成正比。力臂是支点到力作用线的垂直距离。',
     [force('f', '左侧力', 4), range('arm', '左侧力臂', 'cm', 5, 30, 5, 10)],
     ({f, arm}) => {
       const left = f * arm;
       return result([['左侧乘积', left, 'N·cm'], ['趋势', left === 60 ? '平衡' : left > 60 ? '左端下沉' : '右端下沉']],
-        bars('力 × 力臂 / (N·cm)', 240, [['左侧', left], ['右侧', 60]]),
+        {...bars('力 × 力臂 / (N·cm)', 240, [['左侧', left], ['右侧', 60]]), type: 'lever', f, arm},
         '两端力与各自力臂的乘积相等时，杠杆平衡。若力斜着施加，杆上两点之间的距离一般不等于力臂。',
         left === 60 && f < 6, left === 60 ? '已经平衡。试着把左侧力减小，再次调平。' : '先把左侧力设在 6 N 以下，再改变左侧力臂，使乘积也为 60 N·cm。');
     }),
 
-  50: lab('给杆秤校零与定标', '秤盘里有 300 g 砝码。先把空秤调平，再找出秤砣对应的位置。',
+  50: lab('给杆秤校零与定标', '比较空秤已调零和未调零两种情况。选用已调零的秤，找出称量 300 g 砝码时秤砣的位置。',
     '秤盘力臂 5 cm，秤砣质量 100 g，水平时读数。未调零时秤盘侧有相当于 40 g 载荷的偏差。距离从秤砣零刻线量起。',
     [choice('zero', '空秤状态', ['未调零', '已调零']), range('d', '秤砣移动距离', 'cm', 0, 25, 1, 10),
       range('m', '盘中砝码', 'g', 0, 500, 20, 300)],
@@ -302,7 +307,7 @@ Object.assign(experiments, {
         curve('秤砣移动距离 / cm', '校准后刻度 / g', 25, 500, d, x => 20 * x),
         '校零后平衡时，盘中物体质量乘 5 cm 等于 100 g 乘秤砣移动距离。没调零，即使杆已水平也会读错。',
         zero === 1 && m === 300 && load === indicated, zero ? '秤砣每移 1 cm，刻度改变 20 g。读数要在秤杆平衡时才有效。'
-          : '把盘中砝码和秤砣移动距离都调到零，检查空秤能否平衡。先完成调零。');
+          : '把盘中砝码和秤砣移动距离都调到零，观察偏差，再切换到已调零的秤。');
     }),
 
   51: lab('多一段承重绳', '用 40 N 的力把重 120 N 的物体匀速提升 2 m，检查绳端移动了多远。',
@@ -315,7 +320,7 @@ Object.assign(experiments, {
       n === 3 && h === 2, '想把拉力降到重力的三分之一，需要多少段绳一起承担重力？')),
 
   52: lab('让提升装置更高效', '把物体提升 2 m，保持 2 段承重绳，让机械效率达到 80%。',
-    '物体匀速上升，动滑轮重 20 N，另有摩擦耗功，每上升 1 m 消耗 10 J。忽略绳重，设这两项额外功不随绳段数变化。',
+    '物体匀速上升，绳段竖直且不可伸长，动滑轮总重 20 N，另有摩擦耗功，每上升 1 m 消耗 10 J。忽略绳重，设这两项额外功不随绳段数变化。',
     [range('weight', '物体重力', 'N', 30, 210, 10, 60), height(),
       range('n', '承重绳段数', '段', 2, 4, 1, 2)],
     ({weight, h, n}) => {
@@ -376,7 +381,7 @@ function drawCurve(p, w) {
   chart += `<polyline points="${points}" fill="none" stroke="${teal}" stroke-width="3" stroke-linejoin="round"/>`
     + line(xc, yc, xc, y(0), orange, 1.3, '4 3')
     + line(xc, yc, x(0), yc, orange, 1.3, '4 3') + dot(xc, yc);
-  return [194, `${p.xLabel} 为 ${fmt(p.x)} 时，${p.yLabel} 为 ${fmt(p.fn(p.x))}`, chart];
+  return [194, `${p.xLabel} 为 ${fmt(p.x)} 时，${p.yLabel} 为 ${fmt(p.fn(p.x), p.precision)}`, chart];
 }
 
 function drawBars(p, w) {
@@ -389,7 +394,28 @@ function drawBars(p, w) {
       + `<rect x="78" y="${y}" width="${barWidth}" height="14" rx="${Math.min(3, barWidth / 2)}" fill="${[teal, orange, ink][i]}"/>`
       + label(w - 8, y + 12, fmt(value, 3), 'end');
   });
-  return [39 + p.rows.length * 35, `${p.label}，${p.rows.map(row => row.join(' ')).join('，')}`, chart];
+  return [39 + p.rows.length * 35, `${p.label}，${p.rows.map(([name, value]) => name + ' ' + fmt(value, 3)).join('，')}`, chart];
+}
+
+// 两个向下力的作用点随力臂移动，支点固定。杆上横向距离与力臂等比例。
+function drawLever(p, w) {
+  const pxPerCm = (w - 52) / 40;
+  const pivot = 26 + 30 * pxPerCm;
+  function downward(x, force, arm, color) {
+    const tip = 36 + 6 * force;
+    return line(x, 36, x, tip - 4, color, 2.5)
+      + `<path d="M${x} ${tip}l-4 -5h8Z" fill="${color}"/>`
+      + label(x, 103, arm + ' cm', 'middle', color);
+  }
+  const [h, description, comparison] = drawBars(p, w);
+  const chart = label(10, 18, '左 ' + p.f + ' N', 'start', teal)
+    + label(w - 10, 18, '右 6 N', 'end', orange)
+    + line(22, 36, w - 22, 36, ink, 2)
+    + label(pivot, 18, '支点', 'middle') + dot(pivot, 36, ink)
+    + downward(pivot - p.arm * pxPerCm, p.f, p.arm, teal)
+    + downward(pivot + 10 * pxPerCm, 6, 10, orange)
+    + `<g transform="translate(0 112)">${comparison}</g>`;
+  return [h + 112, `左力 ${p.f} N，左力臂 ${p.arm} cm。右力 6 N，右力臂 10 cm。${description}`, chart];
 }
 
 function drawScale(p, w) {
@@ -455,7 +481,7 @@ function drawHydrometer(p, w) {
   return [221, `距底端 8 至 16 厘米的刻度，液面高度 ${fmt(p.depth)} 厘米，密度标记 ${p.mark}`, chart];
 }
 
-const diagrams = {curve: drawCurve, bars: drawBars, scale: drawScale, arrows: drawArrows, hydrometer: drawHydrometer};
+const diagrams = {lever: drawLever, curve: drawCurve, bars: drawBars, scale: drawScale, arrows: drawArrows, hydrometer: drawHydrometer};
 export function mechanicsPlot(plot, available) {
   const width = Math.max(230, Math.min(Math.floor(available || 320), 620));
   const [height, description, elements] = diagrams[plot.type](plot, width);

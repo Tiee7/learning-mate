@@ -38,17 +38,13 @@ function experiment(root,key) {
     draw(stats([['B 在 A 的',s.dir+'方'],['原图直线','5 厘米'],['实地直线',s.km+' 千米']]),plot(svg,252,'A 到 B 向右四格、向上三格')+'<div class="legend">● '+a+'　▲ '+b+'　<span>原图每格 1 厘米</span></div>',
       '向右 4 格、向上 3 格，直线长 5 格。以指北标为起点顺时针约 '+Math.round(s.bearing)+'°。屏幕缩放不改变原图数据。')
   }
-  // Reuse pixels from the existing worksheet, keeping the original file untouched.
-  // Positions are in the 1489×2105 page coordinate system. Exclude the answer row.
   const symbols=['洲界线','铁路','水库','时令河湖','长城','常年河湖','港口','高速公路','省级行政中心','沙漠']
   const order=[1,6,8,3,4,7,0,5,2,9]
-  const hints=['点与短段交替','黑白相间','横线上带三角形','虚线河湖','方齿状','实线带水面','圆内有锚','双平行线','两道同心圆','密集点纹']
+  const hints=symbolHints
   let cursor=0
   const seen=new Set()
   function legend(){
-    const i=order[cursor],x=[67,333,592,928,1183][i%5],y=i<5?1616:1814
-    // Scale the source uniformly. Its containing frame is 242×113 in page units.
-    const frame='<div class="viewport"><img src="../pages/1.jpg" alt="练习页图例，特征为'+hints[i]+'" style="left:-'+x/242*100+'%;top:-'+y/113*100+'%"></div>'
+    const i=order[cursor],frame=worksheetSymbol(i)
     const choices=symbols.map((s,n)=>'<button data-symbol="'+n+'">'+s+'</button>').join('')
     const footer='<div class="row"><button id="prevSymbol">上一张</button><span>已认出 '+seen.size+' / 10</span><button id="nextSymbol">下一张</button></div>'
     draw('', '<div class="symbols"><div>原页辨认 · '+(cursor+1)+' / 10</div>'+frame+'<div class="buttons">'+choices+'</div>'+footer+'</div>','取自站内七上默写小纸条第 1 页。此处仅练习这一页的约定，实地读图须查本图图例。')
@@ -64,7 +60,8 @@ function experiment(root,key) {
   }
   function grid(){
     const lon=value('lon'),lat=value('lat')
-    caption('lon',coord(lon));caption('lat',coord(lat,true))
+    const polar=Math.abs(lat)===90
+    caption('lon',polar?'极点无唯一经度':coord(lon));caption('lat',coord(lat,true))
     // Orthographic projection looking at the equator. Clip at the visible limb.
     const center=lon-35
     const x=(dl,y)=>200+108*Math.cos(y*rad)*Math.sin(dl*rad)
@@ -80,17 +77,17 @@ function experiment(root,key) {
       const delta=geo.wrap(i-center)
       if(Math.abs(delta)<90)svg+=meridian(delta,'grid')
     }
-    svg+=meridian(35,'highlight')+line(x(-90,lat),y(lat),x(90,lat),y(lat),'warm')
+    if(!polar)svg+=meridian(35,'highlight')+line(x(-90,lat),y(lat),x(90,lat),y(lat),'warm')
     svg+='<circle cx="'+x(35,lat)+'" cy="'+y(lat)+'" r="5" fill="#fff"/>'
     svg+=label(200,14,'北极')+label(200,255,'南极')+label(45,132,'赤道')
     const [ns,ew]=geo.hemispheres(lon,lat)
-    draw(stats([['南北',ns],['东西',ew],['纬线圈长／赤道',(100*Math.cos(lat*rad)).toFixed(1)+'%']]),plot(svg,264,'经线高亮，交点为所选位置')+'<div class="legend"><b>经线 '+coord(lon)+'</b>　<em>纬线 '+coord(lat,true)+'</em></div>',
+    draw(stats([['南北',ns],['东西',ew],['纬线圈长／赤道',(100*Math.cos(lat*rad)).toFixed(1)+'%']]),plot(svg,264,polar?'全部经线汇聚于极点':'经线高亮，交点为所选位置')+'<div class="legend"><b>'+(polar?'全部经线在此汇聚':'经线 '+coord(lon))+'</b>　<em>'+coord(lat,true)+'</em></div>',
       '球面正投影跟随所选经线转动。20°W 和 160°E 分东西半球，赤道分南北。两极的纬线圈缩为点。')
   }
   function spin(){
     const h=value('hour'),lon=value('lon'), t=geo.clock(h,lon)
     const time=t.hours+':'+String(t.minutes).padStart(2,'0')
-    caption('hour',h+':00');caption('lon',coord(lon))
+    caption('hour',h+':00');caption('lon',Math.abs(lon)===180?(lon>0?'向东算 180°':'向西算 180°'):coord(lon))
     let svg='<path d="M100 123 A100 100 0 0 1 300 123Z" fill="#39786c"/><circle cx="200" cy="123" r="100" class="grid"/>'
     for(let i=0;i<360;i+=15){
       const a=(i+15*h-180)*rad
@@ -104,7 +101,7 @@ function experiment(root,key) {
     svg+=label(200,15,'正午')+label(200,242,'午夜')+label(61,128,'06:00')+label(339,128,'18:00')
     const m=t.hours*60+t.minutes
     draw(stats([['地方平均太阳时',(t.day<0?'前日 ':t.day?'次日 ':'')+time],['理想赤道站',m===360||m===1080?'晨昏交界':m>360&&m<1080?'白昼':'黑夜']]),plot(svg,252,'南极上空看赤道，亮半圆为昼，测站以金色点表示'),
-    '从南极上空看，地球顺时针自转。以二分日赤道为例，忽略均时差和折射。经度每向东 1°，地方平均太阳时快 4 分钟。')
+    '从南极上空看，地球顺时针自转。以二分日赤道为例，忽略均时差和折射。经度每向东 1°，地方平均太阳时快 4 分钟。'+(Math.abs(lon)===180?'东西经 180° 是同一条经线。两个端点按相反方向累计，钟点相同，日期标记相差一天。模型不表示法定日期界线。':''))
   }
   function orbit(){
     const a=value('angle'),lat=value('lat'),delta=geo.declination(a),day=geo.daylight(lat,delta)
@@ -130,11 +127,19 @@ function experiment(root,key) {
   function climate(){
     const {t,r,delta,total,share}=geo.climate(value('station')),m=value('month')-1
     caption('month',(m+1)+' 月')
-    const x=i=>46+i*28, yt=v=>205-(v+10)*4,yr=v=>205-v*.8
+    let data=root.querySelector('.station-data')
+    if(!data){
+      data=document.createElement('details')
+      data.className='station-data'
+      data.innerHTML='<summary>展开十二个月的原始数据</summary><div></div>'
+      root.appendChild(data)
+    }
+    data.querySelector('div').innerHTML=stationTable(['月均温 ℃','雨量 mm'],[t,r],m)
+    const x=i=>46+i*28, yt=v=>205-(v+10)*3.4,yr=v=>205-v*.68
     let svg='<rect x="'+(x(m)-13)+'" y="14" width="26" height="192" fill="#326058"/>'
-    for(let i=0;i<=4;i++)svg+=line(30,205-40*i,368,205-40*i)+label(15,210-40*i,i*10-10,'temp')+label(384,210-40*i,i*50)
-    svg+=label(15,24,'℃','temp')+label(383,24,'mm')
-    for(let i=0;i<12;i++)svg+='<rect x="'+(x(i)-8)+'" y="'+yr(r[i])+'" width="16" height="'+r[i]*.8+'" fill="'+(i===m?'#bdf6ff':'#62bfc5')+'"/>'+label(x(i),225,i+1)
+    for(let i=0;i<=5;i++)svg+=line(30,205-34*i,368,205-34*i)+label(15,210-34*i,i*10-10,'temp')+label(384,210-34*i,i*50)
+    svg+=label(15,17,'℃','temp')+label(383,17,'mm')
+    for(let i=0;i<12;i++)svg+='<rect x="'+(x(i)-8)+'" y="'+yr(r[i])+'" width="16" height="'+r[i]*.68+'" fill="'+(i===m?'#bdf6ff':'#62bfc5')+'"/>'+label(x(i),225,i+1)
     svg+='<polyline class="warm" points="'+t.map((v,i)=>x(i)+','+yt(v)).join(' ')+'"/><circle cx="'+x(m)+'" cy="'+yt(t[m])+'" r="5" fill="#ffe6b9"/>'
     draw(stats([['年较差',delta+' ℃'],['年降水',total+' mm'],['6–8 月占比',Number(share.toFixed(1))+'%']]),plot(svg,235,'模拟站月均温与月降水。左轴气温右轴降水，下方为月份。')+'<div class="legend">'+(m+1)+' 月　<em>曲线 '+t[m]+' ℃</em>　<b>柱 '+r[m]+' mm</b></div>',
       '年较差用最高与最低月均温相减，年降水量累加十二个月。甲乙两站年雨量相同，比较它们在 6 至 8 月的分配。')
