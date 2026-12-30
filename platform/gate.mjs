@@ -1,3 +1,4 @@
+import {snapshot} from './snapshot.mjs'
 // Browser and CLI use the same result. No access to Drive or TTS is needed.
 export const subjects = ['chinese','mathematics','english','physics','chemistry','biology','geography','history','civics']
 export const stages = {brief:'备课包', digital:'数字教材', audio:'五轨复听', video:'无配乐归档'}
@@ -126,8 +127,20 @@ export function audit(course) {
     if (!Number.isFinite(previous)) errors.push('前批复听未通过，暂停后续送制')
     const rows = items.map((l,j) => {
       const common = plan(course,l,course.lessons[i+j+1],earlier,sources)
+      const manifest=snapshot[course.subject]
+      const pinned=manifest?.items?.[String(l.id).toUpperCase()]
+      const review=[],production=[]
+      if(course.snapshotSha!=null&&(!pinned||course.snapshotSha!==manifest?.sha))
+        common.push('未找到匹配的集成提交和课号')
+      if(Array.isArray(pinned)){
+        const [edition,hold,local,exam]=pinned
+        if(edition)common.push(edition)
+        if(hold)production.push(hold)
+        if(!local)review.push('该快照缺逐课五级题组')
+        if(!exam)review.push('该快照缺对应章测')
+      }
       earlier.add(l.id)
-      return {id:l.id, brief:[...common,...brief(l)],digital:[...common,...digital(l.digital)],
+      return {id:l.id, brief:[...common,...production,...brief(l)],digital:[...common,...review,...digital(l.digital)],
               audio:audio(l,course.version,previous,seen)}
     })
     const lastDelivery = Math.max(...items.map(l => time(l.drive?.at)))

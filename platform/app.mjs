@@ -90,7 +90,7 @@ function render() {
       const d=el('details'), head=el('summary'), title=el('div')
       title.append(el('small',data.subjects[row.subject]+'　'+row.term+'　/　'+(row.batch?row.batch+' · ':'')+row.id),el('strong',row.title))
       const state=row.flags?.includes('候选待核，禁配音')?'禁配音':
-        row.flags?.find(f=>['旧版过渡','目录待核','新版待核'].includes(f)) ||
+        row.flags?.find(f=>['旧版过渡','目录待核','新版待核','跨册禁整包送制','旧稿音禁重配'].includes(f)) ||
         (row.flags?.length?'结构待查':row.phase==='later'?'后续备料':kinds[row.kind][1])
       const tag=el('span',state,'tag '+row.kind)
       head.append(title,tag)

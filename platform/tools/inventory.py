@@ -133,6 +133,10 @@ def packet(md,subject=''):
     items = []
     if '候选待核，禁止提交正式配音' in md:
         flags.append('候选待核，禁配音')
+    if subject=="geography" and "禁止整包投产" in md:
+        flags.append("跨册禁整包送制")
+    elif subject=="geography" and "禁止重配" in md:
+        flags.append("旧稿音禁重配")
     if '暂不按新版录制' in md:
         flags.append('新版待核')
     if len(headers)!=5:
@@ -166,7 +170,7 @@ def packet(md,subject=''):
 def scan(repo, subject, ref):
     sha = git(repo,'rev-parse','--verify',ref+'^{commit}').strip()
     files = git(repo,'ls-tree','-r','--name-only',sha,'--',subject+'/').splitlines()
-    briefs = sorted([f for f in files if re.search('/(batches|briefs)/[A-Za-z]+[0-9]+\\.md$',f)],
+    briefs = sorted([f for f in files if re.search('/(batches|briefs)/[BH][0-9]+\\.md$',f)],
                     key=lambda f:int(re.search(r'(\d+)\.md$',f)[1]))
     data = dict(sha=sha,subject=subject)
     if not briefs or not re.search(r'01\.md$',briefs[0]):

@@ -7,7 +7,7 @@ import subprocess
 
 def reasons(name, data):
     p = PurePosixPath(name)
-    if p.suffix.lower() not in {'.html','.css','.md','.js','.mjs','.json','.py','.txt','.csv'} and p.name!='.gitignore':
+    if p.suffix.lower() not in {'.html','.css','.md','.js','.mjs','.json','.py','.txt','.csv','.sh'} and p.name!='.gitignore':
         yield 'review file type'
     if any(x in p.parts for x in ('private','reports','node_modules','.env','cn-math-taxonomy')):
         yield 'private, vendored or generated path'
@@ -37,13 +37,13 @@ def git(*args):
 if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('--base',help='review committed changes from BASE to HEAD, otherwise inspect staged changes')
-    parser.add_argument('--scope',default='platform/',help='expected changed path prefix')
+    parser.add_argument('--scope',action='append',help='expected changed path prefix, repeat for independent scopes')
     opts=parser.parse_args()
     changes=[opts.base,'HEAD'] if opts.base else ['--cached']
     paths=git('diff','--name-only','--no-renames','-z',*changes).decode().strip('\0').split('\0')
     issues=[]
     for name in filter(None,paths):
-        if not name.startswith(opts.scope.rstrip('/')+'/'):
+        if not any(name.startswith(scope.rstrip('/')+'/') for scope in (opts.scope or ['platform/'])):
             issues.append((name,'outside subject scope'))
             continue
         target=('HEAD:' if opts.base else ':')+name

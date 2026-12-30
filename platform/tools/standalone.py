@@ -7,7 +7,7 @@ import re
 
 HERE=Path(__file__).resolve().parents[1]
 FILES=['inventory.json','issues.json','examples/demo.json']
-DOCS='https://github.com/Tiee7/learning-mate/blob/edu/20261231-platform/platform/'
+DOCS='https://github.com/Tiee7/learning-mate/blob/edu/20261231-integration/platform/'
 
 
 def digest(text):
@@ -18,7 +18,7 @@ def build():
     def read(name):
         return (HERE/name).read_text(encoding='utf8')
 
-    html=read('index.html')
+    html=read('index.html').replace('href="../study/"', 'href="https://github.com/Tiee7/learning-mate/tree/edu/20261231-integration/study"')
     lab=read('lab.html').split('<main class="wrap">',1)[1].split('<footer>',1)[0]
     html=html.replace('    <footer>', '<section id="lab" hidden>'+lab+'</section><footer>')
     html=html.replace('href="lab.html"', 'href="#lab"').replace('href="./"', 'href="#catalog"')
@@ -31,7 +31,7 @@ def build():
         if row['kind']=='interactive':
             row['path']=row['path'].replace('../index.html','https://tiee7.github.io/learning-mate/')
     payload=json.dumps(data,separators=(',',':'),ensure_ascii=False).replace('<','\\u003c')
-    core=read('gate.mjs').replace('export ','')
+    core=(read('snapshot.mjs')+read('gate.mjs').split('\n',1)[1]).replace('export ','')
     app=read('app.mjs').split('\n',1)[1]
     app=app[:app.index('async function load(')]+"""
 async function load(file) {return embedded[file]}

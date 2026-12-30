@@ -1,0 +1,128 @@
+import {validate,inspect,entries,find,release} from './contract.mjs'
+import {storage,status,remember} from './state.mjs'
+const $=id=>document.getElementById(id)
+const store=storage(()=>localStorage,msg=>{$('storage').hidden=false;$('storage').textContent=msg})
+const escape=x=>String(x).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))
+const tag=(x,warn=false)=>x?'<span class="tag'+(warn?' warn':'')+'">'+escape(x)+'</span>':''
+const data=async file=>{
+  const res=await fetch('./data/'+file+'.json',{cache:'no-cache'})
+  if(!res.ok)throw Error('无法读取 '+file)
+  return res.json()
+}
+const progress=new Map(), stats=new Map()
+const params=new URLSearchParams(location.search)
+let sub=params.get('s')||'',page=Math.max(1,Number.parseInt(params.get('page'))||1),all,rows
+const size=16
+function totals(group,k){return group.reduce((n,s)=>n+stats.get(s.id)[k],0)}
+function pressed(flag){return 'aria-pressed="'+!!flag+'"'}
+function path(s,x,q){
+  if(x.kind==='draft')return 'https://github.com/Tiee7/mrcloud/blob/'+s.sha+'/'+x.route
+  const url=new URL('reader.html',location.href)
+  url.searchParams.set('s',s.id)
+  url.searchParams.set('id',x.id)
+  if(q)url.searchParams.set('q',q.key)
+  if(location.search)url.searchParams.set('filters',location.search.slice(1))
+  return url.href
+}
+function source(s){
+  return 'https://github.com/Tiee7/'+(s.storage?'learning-mate':'mrcloud')+'/blob/'+s.sha+'/'+(s.storage?s.id+'/':'')+s.source
+}
+function renderShelf(){
+  const real=all.filter(s=>stats.get(s.id).lessons)
+  const total=totals(all,'lessons'),holds=totals(all,'holds')
+  const n=[...progress.values()].reduce((sum,p)=>sum+p.pending.size,0)
+  $('summary').textContent=real.length+' 科已接入 · '+total+' 课时 · '+totals(all,'items')+' 道题 · '+n+' 道待订正'
+  $('notice').textContent='版本与覆盖　'+holds+' 课版本待核或沿用旧版'+(real.length<all.length?' · 生物仅旧稿':'')+'　查看明细'
+  $('audit').innerHTML=all.map(s=>{
+    const a=stats.get(s.id),issues=release(s)
+    return '<tr><td><a target="_blank" rel="noopener" href="'+source(s)+'">'+s.name+' · '+s.sha.slice(0,8)+'</a></td>'+
+      [a.lessons,a.local,a.shared,a.exams+' / '+a.units,a.examItems,issues.join(' · ')||'题组齐，待教研审核'].map(t=>'<td>'+escape(t)+'</td>').join('')+'</tr>'
+  }).join('')
+  $('shelf').innerHTML=[null,...all].map(s=>{
+    const key=s?.id||'',pool=s?[s]:real,number=totals(pool,'lessons'),done=pool.reduce((n,t)=>n+progress.get(t.id).count,0)
+    const problems=pool.reduce((n,t)=>n+progress.get(t.id).pending.size,0)
+    return '<button data-s="'+key+'" '+pressed(key===sub)+'><em>'+(number?number+' 课':'待接入')+'</em><strong>'+(s?.name||'全部学科')+
+    '</strong><small>'+(number?'已学 '+done+' · 错题 '+problems:totals(pool,'drafts')+' 份旧审稿')+
+    '</small><progress aria-label="已标记学习" value="'+done+'" max="'+(number||1)+'"></progress></button>'
+  }).join('')
+  const recent=all.filter(s=>!sub||s.id===sub).map(s=>({s,p:progress.get(s.id)})).sort((a,b)=>b.p.at-a.p.at)[0]
+  const x=recent?.p.last
+  $('resume').innerHTML=x?'上次打开　'+recent.s.name+' · '+x.book+'<a href="'+escape(path(recent.s,x))+'">'+escape(x.title)+' →</a>':''
+}
+function render(reset=false){
+  if(reset)page=1
+  const query=$('q').value,kind=$('kind').value,book=$('book').value,state=$('state').value
+  const matches=find(rows,{subject:sub,book,state,kind:kind||(!query&&state!=='miss'?'course':''),query},progress)
+  const pages=Math.max(1,Math.ceil(matches.length/size))
+  page=Math.min(page,pages)
+  const u=new URLSearchParams()
+  for(const [k,v] of Object.entries({s:sub,q:query,kind,book,state,page:page>1?page:''}))if(v)u.set(k,v)
+  history.replaceState(null,'',location.pathname+(u.size?'?'+u:''))
+  renderShelf()
+  const s=all.find(s=>s.id===sub)
+  $('results').textContent=!sub&&!kind&&!query&&!state&&!book?totals(all,'lessons')+' 课时 · '+totals(all,'drafts')+' 份旧稿':(s?.name||'全部学科')+' · '+matches.length+' 项'
+  $('scope').hidden=!s
+  if(s){
+    const a=stats.get(sub)
+    $('scope').textContent=a.lessons?'逐课五级 '+a.local+' / '+a.lessons+'　共享五级 '+a.shared+' 组　章测通关 '+progress.get(sub).passed+' / '+a.exams+' 组　'+(a.holds?a.holds+' 课版本待核。':'')+(s.id==='geography'?'七下、八年级旧稿音禁止重配。':'')+(s.id==='civics'?'第 4、5 级含自评。':''):'仅供查阅旧稿，暂缺可验证的数字教材。'
+  }
+  $('list').innerHTML=matches.slice((page-1)*size,page*size).map(({s,x,q,label,parent,local,shared})=>{
+    const p=progress.get(s.id),state=p.results.get(x.id),draft=x.kind==='draft',warning=x.hold||x.note
+    const key=x.id.startsWith('@')?'':x.id+'　'
+    const meta=tag(s.name)+key+escape(x.book)+' · '+escape(parent?.title||label)
+    const error=q?p.pending.has(q.key):state.wrong.length>0
+    const first=meta+'　'+(q?tag(label):draft?'':tag(local?'本课五级':shared?'共享五级':'单课练习'))+tag(warning,true)+tag(error?'待订正':'',true)+tag((state.passed||p.results.get(x.unit)?.passed)?'章测已过':'')
+    const link='href="'+escape(path(s,x,q))+'"'+(draft?' target="_blank" rel="noopener"':'')
+    const desc=q?x.title+' · '+q.key+(q.context?' · '+q.context:''):x.hook||x.context
+    return '<article class="row" data-sub="'+s.id+'" data-id="'+x.id+'"><div><p class="meta">'+first+'</p><a class="title" '+link+'>'+escape(q?.prompt||x.title)+'</a><p class="hint">'+escape(desc)+'</p></div>'+
+      '<div class="actions">'+(!q&&!draft?'<button data-action="review" '+pressed(state.review)+'>'+(state.review?'已列复习':'待复习')+'</button><button data-action="mark" '+pressed(state.marked)+'>'+(state.marked?'✓ 已学':'标记已学')+'</button>':'')+
+      '<a class="primary" '+link+'>'+(draft?'原稿 ↗':q?'去练习 →':'进入 →')+'</a></div></article>'
+  }).join('')||'<p class="row">暂无匹配项，可修改关键词、切换册次或重置筛选。</p>'
+  $('page').textContent=page+' / '+pages
+  $('prev').disabled=page===1
+  $('next').disabled=page===pages
+}
+function refresh(){
+  for(const s of all)progress.set(s.id,status(store,s))
+  render()
+}
+async function start(){
+  const index=await data('index')
+  all=await Promise.all(index.map(async item=>{
+    const s=await data(item.id)
+    validate(s)
+    const a=inspect(s)
+    if(s.sha!==item.sha||s.id!==item.id||Object.keys(a).some(k=>a[k]!==item[k]))throw Error('数据版本不一致，请重新载入')
+    stats.set(s.id,a)
+    return s
+  }))
+  if(!stats.has(sub))sub=''
+  rows=all.flatMap(entries).sort((a,b)=>Number(!!a.q)-Number(!!b.q))
+  for(const id of ['q','book','kind','state']){
+    const node=$(id)
+    node.value=params.get(id)||''
+    if(node.selectedIndex===-1)node.selectedIndex=0
+    node.oninput=()=>render(true)
+  }
+  $('shelf').onclick=e=>{
+    const b=e.target.closest('button')
+    if(!b)return
+    sub=b.dataset.s;render(true)
+    $('shelf').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  }
+  $('list').onclick=e=>{
+    const action=e.target.dataset.action
+    if(!action)return
+    const {sub:key,id}=e.target.closest('article').dataset
+    remember(store,all.find(s=>s.id===key),id,action)
+    refresh()
+    $('list').querySelector('[data-sub="'+key+'"][data-id="'+id+'"] [data-action="'+action+'"]')?.focus({preventScroll:true})
+  }
+  for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=delta;render();$('catalog').scrollIntoView()}
+  $('clear').onclick=()=>{sub='';for(const k of ['q','book','kind','state'])$(k).value='';render(true)}
+  window.addEventListener('storage',refresh)
+  window.addEventListener('pageshow',refresh)
+  $('catalog').hidden=false
+  refresh()
+}
+start().catch(e=>{$('summary').textContent='课程没有载入，请从静态服务打开。'+e.message;console.error(e)})

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data:; form-action 'self'">
+<link rel="icon" href="data:,"><title>初中课程馆 · 学伴</title>
+<link rel="stylesheet" href="study.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="word" href="./"><b>学</b> 学伴 <span>初中课程馆</span></a><a href="../platform/">教研室 ↗</a></nav></header>
+<main class="wrap">
+<noscript>请启用 JavaScript 查看课程。</noscript>
+<p id="storage" role="alert" hidden></p>
+<section class="intro">
+  <div><p class="eyebrow">七至九年级　/　学习目录</p><h1>今天想学什么？</h1>
+  <p id="summary" aria-live="polite">正在核对各学科版本…</p></div>
+  <aside id="resume"></aside>
+</section>
+<section class="shelf" aria-label="学科与进度" id="shelf"></section>
+<section id="versions">
+  <details id="report"><summary id="notice">版本与覆盖情况</summary>
+  <p>逐课五级需要本课独有的五个层级。共享组包括章节、单元和专题。章测计独立题组，单题出口也单列题数。跨册活动包含在课时内，旧稿另计。</p>
+  <div class="table"><table><thead><tr><th>学科与版本</th><th>课时</th><th>逐课五级</th><th>共享五级</th><th>章测组 / 章</th><th>章测题</th><th>差错与缺项</th></tr></thead><tbody id="audit"></tbody></table></div>
+  <p>原页判定通过的章测、个人标记和错题分别统计。记录仅存当前浏览器。资料发往 Gemini 前还须查重、核版并按五课批次验收。<a href="../platform/#batches">查看制作门禁 ↗</a></p>
+  </details>
+</section>
+<section id="catalog" aria-label="检索" hidden>
+  <div class="controls">
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="搜索课名、课号、章节或题干" aria-label="搜索课名、课号、章节或题干"></label>
+    <select aria-label="册次" id="book"><option value="">全部册次</option><option>七上</option><option>七下</option><option>八上</option><option>八下</option><option>九上</option><option>九下</option><option>九全</option><option>跨册</option></select>
+    <select aria-label="题型" id="kind"><option value="">课程与题目</option><option value="course">课程</option><option value="task">全部题目</option><option value="level">五级变式</option><option value="exam">章测题</option></select>
+    <select aria-label="状态" id="state"><option value="">全部状态</option><option value="mark">已标记学完</option><option value="review">计划复习</option><option value="miss">待订正</option><option value="hold">版本待核</option><option value="gap">缺逐课五级</option></select>
+  </div>
+  <div class="line"><h2 id="results" aria-live="polite"></h2><button id="clear">重置筛选</button></div>
+  <p class="focus" id="scope" hidden></p>
+  <div id="list"></div>
+  <div class="pager"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</section>
+<footer>记录只保存在本机浏览器。手动标记不会替你答题。<a href="../platform/#quality">查看抽审记录 ↗</a></footer>
+</main>
+</body>
+</html>

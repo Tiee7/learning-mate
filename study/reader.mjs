@@ -1,0 +1,92 @@
+import {storage,remember} from './state.mjs'
+import {validate} from './contract.mjs'
+const $=id=>document.getElementById(id)
+const params=new URLSearchParams(location.search),frame=$('lesson')
+let hint=''
+const store=storage(()=>localStorage,msg=>{hint=msg})
+const filters=new URLSearchParams(params.get('filters')||'')
+$('back').href='./'+(filters.size?'?'+filters:'')
+async function start(){
+  const subject=params.get('s')
+  if(!/^[a-z]+$/.test(subject))throw Error('学科不存在')
+  const s=await (await fetch('./data/'+subject+'.json',{cache:'no-cache'})).json()
+  validate(s)
+  const id=params.get('id'),x=[...s.lessons,...s.groups].find(l=>l.id===id)
+  const q=s.tasks.find(t=>t.owner===id&&t.key===params.get('q'))
+  if(!x||x.kind==='draft'||s.id!==subject||!s.storage)throw Error('该课尚未接入')
+  const unit=id.startsWith('@'),anchor=unit?s.lessons.find(l=>l.unit===x.id):x
+  const exam=q?.kind==='exam',level=q?.level||0
+  let route=x.route
+  if(subject==='physics'&&q)route+='/'+(exam?'exam':unit?(level?'unit':'notes'):'practice')
+  if(subject==='english'&&unit&&q)route+=exam?'-3':level?'-2':''
+  const url='../'+s.id+'/#'+route
+  $('raw').href=url
+  $('title').textContent=document.title=s.name+' · '+x.title
+  if(anchor)remember(store,s,anchor.id,'visit')
+  const info=q?'定位至所在课或题组，依原页顺序解锁。':''
+  const warn=()=>{$('warning').textContent=[anchor?.hold||anchor?.note,info,hint].filter(Boolean).join('　')}
+  warn()
+  frame.onload=()=>{
+    const d=frame.contentDocument
+    if(!d?.body){hint='无法读取教材，请返回目录。';warn();return}
+    const click=sel=>d.querySelector(sel)?.click()
+    if(subject==='chinese'){
+      click('[data-do=step][data-val="'+(unit?(exam?4:0):2)+'"]')
+      if(!unit){
+        click('[data-do=lesson][data-val="'+Number(id.slice(3))+'"]')
+        if(level)click('[data-do=jump][data-val="'+id+'-'+level+'"]')
+      }
+    }
+    if(subject==='history'){
+      if(id.startsWith('R')){
+        const cross=d.querySelector('#cross')
+        cross.addEventListener('toggle',()=>click('[data-case="'+(Number(id.slice(1))-1)+'"]'),{once:true})
+        cross.open=true
+      }else if(q){
+        click('[data-tab="'+(exam?3:2)+'"]')
+        if(!exam)click('[data-level="'+level+'"]')
+      }
+    }
+    if(subject==='chemistry'&&q){
+      if(unit){click('[data-hub]');click('[data-group="'+id.slice(1)+'"]');click('[data-quiz="'+q.key+'"]')}
+      else {click('[data-tab="'+(level?2:0)+'"]');if(level)click('[data-level="'+level+'"]')}
+    }
+    if(subject==='mathematics'&&(unit||level)){
+      // The math reader loads four text files after module evaluation.
+      const ready=new MutationObserver(choose)
+      function choose(){
+        if(!d.querySelector('#question h2'))return
+        ready.disconnect()
+        click('[data-tab="'+(exam?'exit':unit?'train':'lesson')+'"]')
+      }
+      ready.observe(d.querySelector('#question'),{subtree:true,childList:true})
+      choose()
+    }
+    if(subject==='civics'&&q){
+      click('[data-go="step-'+(exam?3:level?2:0)+'"]')
+      if(level)click('[data-go="level-'+(level-1)+'"]')
+    }
+    // Follow native navigation without writing answers or forcing unlocked stages.
+    let last=''
+    function update(){
+      const hash=frame.contentWindow.location.hash.slice(1)
+      const active=subject==='chinese'?d.querySelector('[data-do="lesson"][aria-pressed=true]')?.dataset.val:''
+      const cross=subject==='history'&&d.querySelector('#cross[open] [data-case][aria-current=true]')
+      const key=active?'EPC'+active.padStart(3,'0'):cross?'R'+(Number(cross.dataset.case)+1):hash.replace(/^lesson\//,'').split('/')[0]
+      if(last===key)return
+      last=key
+      const current=s.lessons.find(l=>l.id===key)
+      if(!current||unit&&current.route===x.route||id.startsWith('R')&&!cross&&key===x.route)return
+      $('title').textContent=s.name+' · '+current.title
+      $('warning').textContent=[current.hold||current.note,info,hint].filter(Boolean).join('　')
+      $('raw').href='../'+s.id+'/#'+hash
+      remember(store,s,current.id,'visit')
+    }
+    const observer=new MutationObserver(update)
+    observer.observe(d.body,{childList:true,subtree:true})
+    frame.contentWindow.addEventListener('hashchange',update)
+    frame.contentWindow.addEventListener('pagehide',()=>observer.disconnect(),{once:true})
+  }
+  frame.src=url
+}
+start().catch(e=>{$('title').textContent='课程暂不可用';$('warning').textContent=e.message})
