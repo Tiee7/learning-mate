@@ -51,7 +51,7 @@ function quiz(target,k,onNext,label='下一题',review=false){
   const item=registry.get(k)
   const fields=item.options?'<div class="choices">'+options(item)+'</div>':
     '<form class="number-form">'+numberField('answer')+'<button class="primary" type="submit">核对答案</button></form>'
-  target.innerHTML='<h3 tabindex="-1">'+item.prompt+'</h3>'+fields+'<div class="feedback" role="status"></div>'
+  target.innerHTML='<h3 tabindex="-1">'+item.prompt+'</h3>'+paperEvidence(k)+fields+'<div class="feedback" role="status"></div>'
   const feedback=target.querySelector('.feedback')
   const form=target.querySelector('form')
   if(form)form.onsubmit=event=>{

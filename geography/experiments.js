@@ -38,17 +38,13 @@ function experiment(root,key) {
     draw(stats([['B 在 A 的',s.dir+'方'],['原图直线','5 厘米'],['实地直线',s.km+' 千米']]),plot(svg,252,'A 到 B 向右四格、向上三格')+'<div class="legend">● '+a+'　▲ '+b+'　<span>原图每格 1 厘米</span></div>',
       '向右 4 格、向上 3 格，直线长 5 格。以指北标为起点顺时针约 '+Math.round(s.bearing)+'°。屏幕缩放不改变原图数据。')
   }
-  // Reuse pixels from the existing worksheet, keeping the original file untouched.
-  // Positions are in the 1489×2105 page coordinate system. Exclude the answer row.
   const symbols=['洲界线','铁路','水库','时令河湖','长城','常年河湖','港口','高速公路','省级行政中心','沙漠']
   const order=[1,6,8,3,4,7,0,5,2,9]
-  const hints=['点与短段交替','黑白相间','横线上带三角形','虚线河湖','方齿状','实线带水面','圆内有锚','双平行线','两道同心圆','密集点纹']
+  const hints=symbolHints
   let cursor=0
   const seen=new Set()
   function legend(){
-    const i=order[cursor],x=[67,333,592,928,1183][i%5],y=i<5?1616:1814
-    // Scale the source uniformly. Its containing frame is 242×113 in page units.
-    const frame='<div class="viewport"><img src="../pages/1.jpg" alt="练习页图例，特征为'+hints[i]+'" style="left:-'+x/242*100+'%;top:-'+y/113*100+'%"></div>'
+    const i=order[cursor],frame=worksheetSymbol(i)
     const choices=symbols.map((s,n)=>'<button data-symbol="'+n+'">'+s+'</button>').join('')
     const footer='<div class="row"><button id="prevSymbol">上一张</button><span>已认出 '+seen.size+' / 10</span><button id="nextSymbol">下一张</button></div>'
     draw('', '<div class="symbols"><div>原页辨认 · '+(cursor+1)+' / 10</div>'+frame+'<div class="buttons">'+choices+'</div>'+footer+'</div>','取自站内七上默写小纸条第 1 页。此处仅练习这一页的约定，实地读图须查本图图例。')
@@ -131,11 +127,19 @@ function experiment(root,key) {
   function climate(){
     const {t,r,delta,total,share}=geo.climate(value('station')),m=value('month')-1
     caption('month',(m+1)+' 月')
-    const x=i=>46+i*28, yt=v=>205-(v+10)*4,yr=v=>205-v*.8
+    let data=root.querySelector('.station-data')
+    if(!data){
+      data=document.createElement('details')
+      data.className='station-data'
+      data.innerHTML='<summary>展开十二个月的原始数据</summary><div></div>'
+      root.appendChild(data)
+    }
+    data.querySelector('div').innerHTML=stationTable(['月均温 ℃','雨量 mm'],[t,r],m)
+    const x=i=>46+i*28, yt=v=>205-(v+10)*3.4,yr=v=>205-v*.68
     let svg='<rect x="'+(x(m)-13)+'" y="14" width="26" height="192" fill="#326058"/>'
-    for(let i=0;i<=4;i++)svg+=line(30,205-40*i,368,205-40*i)+label(15,210-40*i,i*10-10,'temp')+label(384,210-40*i,i*50)
-    svg+=label(15,24,'℃','temp')+label(383,24,'mm')
-    for(let i=0;i<12;i++)svg+='<rect x="'+(x(i)-8)+'" y="'+yr(r[i])+'" width="16" height="'+r[i]*.8+'" fill="'+(i===m?'#bdf6ff':'#62bfc5')+'"/>'+label(x(i),225,i+1)
+    for(let i=0;i<=5;i++)svg+=line(30,205-34*i,368,205-34*i)+label(15,210-34*i,i*10-10,'temp')+label(384,210-34*i,i*50)
+    svg+=label(15,17,'℃','temp')+label(383,17,'mm')
+    for(let i=0;i<12;i++)svg+='<rect x="'+(x(i)-8)+'" y="'+yr(r[i])+'" width="16" height="'+r[i]*.68+'" fill="'+(i===m?'#bdf6ff':'#62bfc5')+'"/>'+label(x(i),225,i+1)
     svg+='<polyline class="warm" points="'+t.map((v,i)=>x(i)+','+yt(v)).join(' ')+'"/><circle cx="'+x(m)+'" cy="'+yt(t[m])+'" r="5" fill="#ffe6b9"/>'
     draw(stats([['年较差',delta+' ℃'],['年降水',total+' mm'],['6–8 月占比',Number(share.toFixed(1))+'%']]),plot(svg,235,'模拟站月均温与月降水。左轴气温右轴降水，下方为月份。')+'<div class="legend">'+(m+1)+' 月　<em>曲线 '+t[m]+' ℃</em>　<b>柱 '+r[m]+' mm</b></div>',
       '年较差用最高与最低月均温相减，年降水量累加十二个月。甲乙两站年雨量相同，比较它们在 6 至 8 月的分配。')

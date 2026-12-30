@@ -75,7 +75,7 @@ function examPage(chapter){
     const score=examScore(chapter,exam)
     const details=questions.map((k,i)=>{
       const item=registry.get(k),ok=exam.answers[k]===item.correct
-      return '<section class="card answer-card '+(ok?'right':'wrong')+'"><strong>'+(i+1)+'　'+(ok?'答对':'需回练')+'</strong><h3>'+item.prompt+'</h3><p>你的答案　'+exam.answers[k]+'</p>'+
+      return '<section class="card answer-card '+(ok?'right':'wrong')+'"><strong>'+(i+1)+'　'+(ok?'答对':'需回练')+'</strong><h3>'+item.prompt+'</h3>'+paperEvidence(k)+'<p>你的答案　'+exam.answers[k]+'</p>'+
         (ok?'':'<p><b>正确答案　'+item.correct+'</b></p>')+'<p>'+item.why+'。</p><a href="#'+item.topic+'" class="text-link">'+item.name.split(' · ')[0]+' ↗</a></section>'
     }).join('')
     const errors=questions.filter(k=>state.errors[k]).length
@@ -89,7 +89,7 @@ function examPage(chapter){
   root.innerHTML='<div class="compact">'+intro+'<p>共 '+total+' 题。可修改答案，离开前自动保存到当前浏览器。交卷后显示解析。</p>'+
     questions.map((k,i)=>{
       const item=registry.get(k)
-      return '<section class="card exam-item" role="group" aria-labelledby="'+k+'"><small>第 '+(i+1)+' 题　/　'+(item.options?'单选':'填数')+'</small><h3 id="'+k+'">'+item.prompt+'</h3>'+
+      return '<section class="card exam-item" role="group" aria-labelledby="'+k+'"><small>第 '+(i+1)+' 题　/　'+(item.options?'单选':'填数')+'</small><h3 id="'+k+'">'+item.prompt+'</h3>'+paperEvidence(k)+
         (item.options?'<div class="choices">'+options(item,exam.order[k])+'</div>':numberField(k))+'</section>'
     }).join('')+'<div class="submit-bar"><span id="completion" role="status"></span><button class="primary" id="submit-exam">交卷看解析</button></div></div>'
   const cards=root.querySelectorAll('.exam-item')

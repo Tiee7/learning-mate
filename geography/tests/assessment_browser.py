@@ -162,10 +162,45 @@ def boundary(page):
         assert '法定日期' in page.locator('.note').inner_text()
     print('Longitude edges, pole rendering and signed day offsets passed')
 
+def readings(page):
+    route(page,'lab/climate')
+    page.locator('.station-data summary').click()
+    assert '250' in page.locator('.plot').text_content()
+    for station in range(5):
+        set_input(page,'station',station)
+        for month in range(1,13):
+            set_input(page,'month',month)
+            assert page.locator('.months thead .current').inner_text()==str(month)
+            t,r=page.locator('.months tbody .current').all_inner_texts()
+            label=page.locator('.legend').inner_text()
+            assert t+' ℃' in label and r+' mm' in label
+            y=float(page.locator('.plot polyline').get_attribute('points').split(' ')[month-1].split(',')[1])
+            height=float(page.locator('.plot rect').nth(month).get_attribute('height'))
+            assert abs((205-y)/170*50-10-float(t))<1e-6
+            assert abs(height/170*250-float(r))<1e-6
+            width_check(page)
+    for w in [320,1280]:
+        page.set_viewport_size({'width':w,'height':750})
+        for chapter,selector,expected in [('c01','.paired img',2),('c02','.coords',1),('c05','.months table',6)]:
+            route(page,'exam/'+chapter)
+            assert page.locator(selector).count()==expected
+            if chapter=='c01':
+                page.wait_for_function("Array.from(document.querySelectorAll('.paired img')).every(x=>x.naturalWidth===1489)")
+            if chapter=='c05':
+                assert page.locator('.months').nth(1).inner_text().count('缺测')==1
+            no_reveal(page)
+            width_check(page)
+            if w==320:assert page.locator('.submit-bar').evaluate('b=>getComputedStyle(b).position')=='static'
+            if w==320 and os.getenv('CAPTURE'):
+                page.locator('.exam-item').nth({'c01':4,'c02':1,'c05':5}[chapter]).screenshot(path=str(Path(os.environ['CAPTURE'])/(chapter+'-chart.png')))
+    page.set_viewport_size({'width':320,'height':780})
+    print('60 station-month combinations checked against axis scales and all five reading exercises verified')
+
 if __name__=='__main__':
     with environment() as page:
         page.set_viewport_size({'width':320,'height':780})
         boundary(page)
+        readings(page)
         exams(page)
         revisit(page)
         stages(page)

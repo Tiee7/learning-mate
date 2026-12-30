@@ -96,3 +96,17 @@ test('All degree steps obey the hemisphere boundary and solar-time conventions',
     'EPG009-v3':'西半球内部','EPG009-v4':'东西半球分界','EPG006-v4':'不能唯一判定东西',
     'G04-v5':'无法据此判断','G05-v4':'5','G06-v4':'地中海'}))assert.equal(items.get(key).correct,answer,key)
 })
+test('Chart-reading papers can be solved from their printed data and keep the missing month unfilled',()=>{
+  const {climatePapers,paperEvidence}=require('../reading')
+  const t=climatePapers['G02-t1'].rows[0]
+  assert.equal(Math.max(...t)-Math.min(...t),Number(blind.c05[1]))
+  const r=climatePapers['G03-t1'].rows[0]
+  assert.equal(r[11],null)
+  assert.equal(840-r.slice(0,11).reduce((a,b)=>a+b,0),Number(blind.c05[2]))
+  const [temps,rain]=climatePapers['G06-t1'].rows
+  assert.ok(temps[6]>temps[0]&&temps[0]>0&&rain[0]>rain[6]*10)
+  assert.match(paperEvidence('G03-t1'),/缺测/)
+  assert.doesNotMatch(paperEvidence('G03-t1'),/>120</)
+  assert.match(paperEvidence('EPG005-t1'),/20°E.*15°N.*30°E.*15°N/)
+  assert.match(paperEvidence('EPG003-t2'),/圆内有锚.*两道同心圆/)
+})

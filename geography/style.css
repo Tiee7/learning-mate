@@ -233,4 +233,18 @@ details a{text-decoration:underline}
 }
 .submit-bar .primary,.number-form .primary{width:auto;margin:0}
 .exam-item :is(input,button){scroll-margin-block:90px}
-@media(max-height:530px){.submit-bar{position:static}}
+@media(max-height:530px),(max-width:760px){.submit-bar{position:static}}
+.months,.coords,.paired{margin:14px 0 18px}
+.months table,.coords{width:100%;font-size:15px;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;text-align:center}
+.months table+table{margin-top:10px}
+.months :is(td,th),.coords :is(td,th){padding:8px 0;border:1px solid var(--line)}
+.months th,.coords th{background:var(--paper);font-weight:600}
+.months th:first-child{width:80px}
+.months .current{background:#d8f0e4;font-weight:700;color:#075948}
+.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
+.paired>div{border-radius:12px;border:1px solid var(--line);padding:8px}
+.paired .viewport{margin-block:3px}
+@media(max-width:480px){
+  .months table{font-size:13px}
+  .months th:first-child{width:58px;font-size:12px}
+}
