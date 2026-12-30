@@ -1,0 +1,21 @@
+.episode .mast>span:last-child{font-size:25px}
+.episode .list>div{font-size:32px}
+.episode .choices>div{font-size:30px}
+.episode .prompt{font-size:44px}
+.episode .caution{bottom:104px;font-size:23px}
+.episode .elements,.episode .parts{display:flex;gap:4px}
+.episode .elements span{display:grid;place-items:center;background:#185c56;width:53px;height:88px;border-radius:7px;font-size:29px}
+.episode .elements .lit{background:#ffdc8e;color:#123839}
+.episode .parts i{width:77px;height:170px;border-radius:10px}
+.episode .ruler{position:relative;width:464px;height:290px}
+.episode .ruler::before{content:"";position:absolute;inset:0 auto 0 59px;width:204px;border:3px solid #b2e3d8;border-top:none;border-radius:0 0 12px 12px}
+.episode .liquid{position:absolute;left:62px;width:204px;bottom:3px;background:#387995;border-radius:0 0 9px 9px}
+.episode .liquid div{position:absolute;top:-19px;width:100%;height:19px;background:#387995}
+.episode .liquid div::before{content:"";position:absolute;left:0;top:-2px;width:100%;height:19px;background:#083937;border-bottom:2px solid #bdf5ff;border-radius:0 0 50% 50% / 0 0 100% 100%}
+.episode .ruler span{position:absolute;left:242px;width:25px;border-top:2px solid white}
+.episode .ruler em{position:absolute;left:36px;top:-19px;font-size:27px;font-style:normal}
+.episode .sight{position:absolute;left:164px;border-top:3px dashed #ffdc8e;transform-origin:left top}
+.episode .ruler .eye{position:absolute;left:420px;font-size:25px;font-weight:700;border-radius:9px;background:#ffdc8e;color:#123839;padding:2px 8px}
+.episode .readout{font-size:32px}
+.episode .ruler em{z-index:1;background:#083937;padding:0 3px;line-height:1.1;top:-15px}
+.episode .sight{border-top-width:2px}
