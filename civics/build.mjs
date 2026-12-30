@@ -150,7 +150,7 @@ const review=JSON.parse(read('curriculum/B01-review-v2.json'));
 const firstBatch=review.episodes;
 assert.equal(firstBatch.length,5);
 assert(readyForB02(firstBatch));
-const review2=JSON.parse(read('curriculum/B02-review.json'));
+const review2=JSON.parse(read('curriculum/B02-review-v2.json'));
 const secondBatch=review2.episodes;
 assert.equal(secondBatch.length,5);
 const canOfferB03=readyForB03(secondBatch);
@@ -169,7 +169,7 @@ const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(2).pa
 const state=x=>x.status==='pass'?x.source+'已归档':'待返修复听，未制片';
 const index=['# 道德与法治任务树','',
  '每行是一项原创课时任务，前置用于建议复习，非强制锁课。课程名右侧是可点击的本地入口，批号链接到资料包。页面经静态服务器访问，GitHub 文件预览不执行互动。','',
- '全表统一进度：映射、案例、诊断、互动、变式、章测与资料卡已编写。逐条课标修订差异、教材逐页复校、逐题教师审定未完成。[B01](../B01-MEDIA-V2.md) 和 [B02](../B02-MEDIA.md) 按课记录复听与归档结果。其余批次尚无已核媒体。九下只作旧版过渡。','',
+ '全表统一进度：映射、案例、诊断、互动、变式、章测与资料卡已编写。逐条课标修订差异、教材逐页复校、逐题教师审定未完成。[B01](../B01-MEDIA-V2.md) 和 [B02](../B02-MEDIA-V2.md) 按课记录复听与归档结果。其余批次尚无已核媒体。九下只作旧版过渡。','',
  '课标栏为教学关联，页码属 2022 原件。参见 [来源及冲突](../SOURCES.md) 与各批资料链接。',''];
 for(let page=0;page<30;page++){
   const items=lessons.slice(page*5,page*5+5);
@@ -182,7 +182,7 @@ for(let page=0;page<30;page++){
     if(l.n===1||lessons[l.n-2].book!==l.book||l.n===148)index.push(`## ${l.n===148?'自编实践':l.book+' · '+l.version}`,'',
       '| 任务 | 批次 | 单元、课与框 | 前置 | 课标关联 |','|---|---|---|---|---|');
     const receipt=reviewed[l.n-1];
-    const phase=receipt?` · [${state(receipt)}](../${l.n<=5?'B01-MEDIA-V2':'B02-MEDIA'}.md)`:'';
+    const phase=receipt?` · [${state(receipt)}](../${l.n<=5?'B01-MEDIA-V2':'B02-MEDIA-V2'}.md)`:'';
     index.push(`| [${l.id} ${l.title}](../index.html#${l.id}) | [${id}](../briefs/${id}.md)${phase} | ${l.map} | ${preTitle(l)} | ${l.theme} · ${l.pages} |`);
     pack.push(`## ${l.id} ${l.title}`,'',`**${l.hook}**`,'',
       `- ${l.version}。${l.map}。前置为 ${preTitle(l)}。`,

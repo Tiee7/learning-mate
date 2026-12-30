@@ -26,6 +26,13 @@ export function remember(store,s,id,action){
 }
 export function status(store,s){
   const d=store.get(prefix+s.id),n=s.storage?store.get(s.storage):{}
+  if(s.id==='history'&&!Object.keys(n).length){
+    const prior=store.get('mrcloud.history.study.v1')
+    if(prior.done&&prior.wrong&&prior.pass){
+      Object.assign(n,{...prior,wrong:{...prior.wrong}})
+      for(const k of ['9B19-1','9B19-1-B'])delete n.wrong[k]
+    }
+  }
   const byOwner=new Map(),groupState=new Map(),pending=new Set()
   const results=new Map(),groups=new Map(s.groups.map(g=>[g.id,g]))
   for(const item of [...s.lessons,...s.groups])byOwner.set(item.id,[])

@@ -1,3 +1,4 @@
+import {batch} from './transfer-ui.mjs'
 import {record,current,decisions,today} from './teacher.mjs'
 import {archiveLink} from './film-index.mjs'
 import {storage,status} from './state.mjs'
@@ -8,26 +9,26 @@ const E=text=>String(text??'').replace(/[&<>"']/gu,c=>({'&':'&amp;','<':'&lt;','
 const storageBox=storage(()=>localStorage,msg=>{$('storage').hidden=false;$('storage').textContent=msg})
 const options=map=>Object.entries(map).map(([v,t])=>'<option value="'+E(v)+'">'+E(t)+'</option>').join('')
 const hints={
-  gap:'跟踪上轮 14 对疑似重合题。6 对题面已分离，8 对仍重合。先看两侧原题再记录意见，题面不同仍需教师判断。',
+  gap:'跟踪上轮 14 对疑似重合题。7 对题面已分离，另 7 对为同地图签异事或异角度。先看两侧原题再记录意见，题面不同仍需教师判断。',
   sets:'复查上轮 22 套，10 套已无重合，12 套仍有局部重合。按题干与材料比对，1,189 个节点均有一套无重合五级。另查重点抽查的万隆 A1 同义题。',
-  pair:'当前 58 组共 71 个额外题位。63 个为先修共用，8 个为历史题需复审。每项与组内首题比对。',
-  films:'32 部核过 MP4 文件，27 部仅核到原科复听与云盘归档清单。化学 2 部按课题关联，不计为逐课成片。旧片另存。链接需联网，不在本包播放。',
+  pair:'当前 57 组共 70 个额外题位。63 个为先修共用，7 个为历史同图签，答案各异。每项与组内首题比对。',
+  films:'42 部核过 MP4 文件，28 部仅核到原科复听与云盘归档清单。化学 3 部按课题关联，1 部为绪论，不计为逐课成片。旧片另存。链接需联网，不在本包播放。',
   edition:'共 126 课九下与 53 课生物有明确限制。公开书目、结构图和试教记录各有适用范围。其他课程也需核本校用书，物理、化学、地理等另见课程矩阵。',
-  risk:'新增万隆 A1 同义题对，不计入文字重合数。九科样本含专业安全、法条、史料与旧媒体。按原记录复查风险，未重新听审或派发制作。无记录的课仍需教师验收。',
+  risk:'万隆 A1 同义题已改，需复测。九科样本含专业安全、法条、史料与旧媒体。按原记录复查风险，未重新听审或派发制作。无记录的课仍需教师验收。',
   matrix:'按项目学习节点展示。各科知识点粒度不同，不能据此认定课标全覆盖。标注的组测和共享任务归所在组。跨科建议不改变先修关系。待订正仅显示本课已记录的题位。'
 }
 const params=new URLSearchParams(location.search),fields=['query','subject','book','stage','category']
 const per=10
 let notes={},editing=null
-const notesKey=storeKey+'.teacher'
+let transfer,editingNotes
 let kind=Object.hasOwn(labels,params.get('kind'))?params.get('kind'):'gap'
 let page=Math.max(1,parseInt(params.get('page'),10)||1),rows,list,draft,subjects
 const progress=new Map()
 function changeKind(){
   $('category').hidden=!['pair','gap'].includes(kind)
   $('category').value=''
-  $('stage').innerHTML=options(kind==='matrix'?{'':'全部状态',hold:'印本限制',link:'跨科建议',miss:'本课待订正'}:{'':'全部记录',...(['gap','sets'].includes(kind)?{open:'仍有重合',separated:'已无重合'}:{}),
-    ...(kind==='films'?{bytes:'已验文件',ledger:'仅核清单'}:{}),unread:'无教师记录',noted:'有教师记录',...marks})
+  $('stage').innerHTML=options(kind==='matrix'?{'':'全部状态',hold:'印本限制',link:'跨科建议',miss:'本课待订正',missing:'未核到逐课成片',legacy:'旧素材待核',repair:'定点返修',direct:'逐课文件',ledger:'仅核清单',section:'仅课题关联'}:{'':'全部记录',...(['gap','sets'].includes(kind)?{open:'仍有重合',separated:'已无重合'}:{}),
+    ...(kind==='films'?{bytes:'已验文件',ledger:'仅核清单',direct:'已验逐课文件',section:'仅课题关联',intro:'绪论单列'}:{}),unread:'无教师记录',noted:'有教师记录',...marks})
   $('hint').textContent=hints[kind]
   $('help').textContent=kind==='matrix'?'出题和解锁沿用原页规则。导出不含学生作答。':'教师记录与草记只存本机。导出包含复核代号和依据，请妥善保管。'
   for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.kind===kind)
@@ -42,7 +43,7 @@ function card(r){
   const {s,l}=r
   const targets=(r.targets||[]).map(t=>jump(s.id,t.owner,t.key,t.key))
   if(r.linked)for(const x of r.linked)targets.push(jump(s.id,x.id,'',x.id+' · '+x.title))
-  if(!targets.length)targets.push(jump(s.id,l.id,'','打开本课'))
+  if(!targets.length&&l.id)targets.push(jump(s.id,l.id,'','打开本课'))
   if(r.kind==='gap'&&!r.separated)for(const t of r.targets.slice(1)){
     const params=new URLSearchParams({kind:'pair',subject:s.id,query:'='+t.key})
     targets.push('<a href="review.html?'+E(params)+'">对照 '+E(t.key)+'</a>')
@@ -66,7 +67,7 @@ function card(r){
     const key=E(r.key),state=mark(draft,r.key)
     note='<label>草记<select aria-label="'+E(r.code)+' 草记" data-mark="'+key+'">'+Object.entries(marks).map(([k,v])=>'<option value="'+k+'"'+(k===state?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'
   }
-  const sources=[...r.path.map((p,i)=>outside(source(s,p),i?'依据 '+(i+1):'源记录')), ...r.public.map((url,i)=>outside(url,['gap','sets'].includes(r.kind)?['上轮快照','修订提交'][i]:'公开证据 '+(i+1)))]
+  const sources=[...r.path.map((p,i)=>outside(source(s,p),i?'依据 '+(i+1):'源记录')), ...r.public.map((url,i)=>outside(url,['gap','sets'].includes(r.kind)&&r.public.length===2?['上轮快照','修订提交'][i]:'公开证据 '+(i+1)))]
   const film=r.video?.f
   if(film){
     sources.push(outside(archiveLink(film,film.source),'归档清单'),outside(archiveLink(film,film.proof),'复听依据'))
@@ -78,7 +79,7 @@ function card(r){
     note+='<button data-confirm="'+E(r.key)+'">'+(saved?'更新记录':'教师复核')+'</button>'
   }
   const info=r.kind==='matrix'||r.kind==='films'?'':' · '+l.title
-  return '<article data-key="'+E(r.key)+'"><p class="meta"><span class="tag">'+E(s.name)+'</span><span class="code">'+E(r.code)+'</span>'+E(r.books.join(' / '))+
+  return '<article data-key="'+E(r.key)+'"><p class="meta"><span class="tag">'+E(s.name)+'</span><span class="code">'+E((r.code.startsWith('EPC')?s.id+'/':'')+r.code)+'</span>'+E(r.books.join(' / '))+
     (r.hold?'<span class="tag warn">'+E(r.hold)+'</span>':'')+'</p><h3>'+E(r.title+(r.title===l.title?'':info))+
     '</h3><p class="main">'+E(r.detail)+'</p><p class="reason">'+E(r.reason)+'</p>'+
     (r.summary?'<p>'+E(r.summary)+'</p>':'')+'<p class="task">'+E(r.action)+'</p><div class="targets">'+targets.join('')+
@@ -101,7 +102,7 @@ function render(reset=false){
   $('next').disabled=page===pages
 }
 function refresh(){
-  notes=storageBox.get(notesKey)
+  notes=transfer.load()
   draft=storageBox.get(storeKey)
   for(const s of subjects)progress.set(s.id,status(storageBox,s))
   render()
@@ -115,7 +116,8 @@ async function start(){
   const [index,audit,films]=await Promise.all([read('index'),read('review'),read('films')])
   subjects=await Promise.all(index.map(({id})=>read(id)))
   rows=review(subjects,audit,films)
-  $('gate').textContent='固定九科原题 · 本地核查'
+  transfer=batch(rows,storageBox,refresh)
+  $('gate').textContent='九科固定版本 · 历史两题集成审校 · 本地核查'
   $('tabs').innerHTML=Object.entries(labels).map(([k,v])=>'<button data-kind="'+k+'">'+v+'<strong>'+rows.filter(r=>r.kind===k).length+'</strong></button>').join('')
   for(const s of subjects)$('subject').append(new Option(s.name,s.id))
   for(const b of ['七上','七下','八上','八下','九上','九下','九全','跨册'])$('book').append(new Option(b,b))
@@ -138,7 +140,9 @@ async function start(){
     const id=e.target.dataset.confirm
     if(!id)return
     editing=rows.find(r=>r.key===id)
-    const last=current(editing,notes)
+    editingNotes=transfer.load()
+    const last=current(editing,editingNotes)
+    $('withdraw').hidden=!last
     $('which').textContent=[editing.s.name,editing.code,editing.title,editing.hold].filter(Boolean).join(' · ')
     $('when').max=today()
     $('when').value=last?.date||today()
@@ -151,14 +155,19 @@ async function start(){
     $('teacher').showModal()
   }
   $('cancel').onclick=()=>$('teacher').close()
+  $('withdraw').onclick=()=>{
+    try{
+      transfer.change(editing.key,null,editingNotes)
+      $('teacher').close()
+      $('batchTools').open=true
+    }catch(err){$('invalid').textContent=err.message}
+  }
   $('confirm').onsubmit=e=>{
     e.preventDefault()
     try{
       const v=record(editing,{reviewer:$('who').value,date:$('when').value,locator:$('where').value,
         decision:$('decision').value,reason:$('why').value,confirm:$('own').checked})
-      notes=storageBox.get(notesKey)
-      notes[editing.key]=v
-      storageBox.set(notesKey,notes)
+      transfer.change(editing.key,v,editingNotes)
       $('teacher').close()
       render()
       $('cards').querySelector('[data-confirm="'+editing.key+'"]')?.focus({preventScroll:true})

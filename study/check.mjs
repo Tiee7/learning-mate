@@ -22,7 +22,7 @@ for(const row of index){
   console.log(s.name+'　'+(missing.join('，')||'结构齐备，保留学科人工审核'))
 }
 const rows=review(sources,audit,read('data/films.json'))
-const expected={gap:14,sets:22,pair:71,films:59,edition:179,risk:22,matrix:1189}
+const expected={gap:14,sets:22,pair:70,films:70,edition:179,risk:22,matrix:1189}
 for(const [kind,count] of Object.entries(expected)){
   const group=rows.filter(r=>r.kind===kind)
   assert.equal(group.length,count,labels[kind]+' 范围需重新评审')

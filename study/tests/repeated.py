@@ -19,6 +19,7 @@ def run(browser,base):
     for sub in ['english','history']:
         item=next(g for g in group_list if g['id']==sub)
         extras=sorted({c[k] for c in old['pairs'] if c['subject']==sub for k in ['left','right'] if not any(c[k] in keys for keys in item['repeated'])})
+        if sub=='history':extras+=['8B04-1','9B19-1']
         item['repeated'].append(extras)
     total=0
     for entry in group_list:
@@ -42,9 +43,9 @@ def run(browser,base):
                     raise
                 total+=1
             print(sub,*group,'all native prompts visible',flush=True)
-    assert total==140 and not errors,(total,errors)
+    assert total==142 and not errors,(total,errors)
     context.close()
-    print('Passed all 140 prior task positions, including all seven revisions at 390 px',flush=True)
+    print('Passed all 142 positions including both integrated revisions at 390 px',flush=True)
 
 if __name__=='__main__':
     with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as server:

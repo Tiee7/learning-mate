@@ -22,7 +22,7 @@ excluded={'history/review/7B01-1366.png','history/review/7B01-390.png','history/
           'history/review/graph-1366.png','history/review/map-port-390.png','history/review/scene-390.png','history/review/workshop-390.png'}
 excluded.update({'history/review/r5-beijing-390.png','history/review/r5-moscow-1366.png'})
 # New video production packages stay on their original branches. Retain only review documents.
-external=('mathematics/remotion/B02/','geography/visual-r01/','chemistry/visuals/')
+external=('mathematics/remotion/B03/','mathematics/remotion/B02/','geography/visual-r01/','geography/visual-r02/','chemistry/visuals/')
 reviewed={'history/river.png':'8e9b7c71decfcbee42a1a1aebf39424195ffcf5a'}
 def check():
     count=0
@@ -46,7 +46,7 @@ def check():
                 # The pinned original, build-checked teaching text is 800,123 bytes.
                 assert len(data)==800123
                 flags.discard('over 512 KiB, review separately')
-            if Path(path).suffix in ['.cjs','.tsv','.psv','.svg'] or path in {'chinese/stage/player.jsx','chinese/stage/scenes.jsx','geography/production/index.jsx','mathematics/reviews/B01-v1/SHA256SUMS','mathematics/reviews/B01-v2/SHA256SUMS','mathematics/reviews/B02-v1/SHA256SUMS'} or re.fullmatch(r'mathematics/remotion/B01/(axis|classify|main|ui|water)\.jsx',path):
+            if Path(path).suffix in ['.cjs','.tsv','.psv','.svg'] or path in {'chinese/stage/player.jsx','chinese/stage/scenes.jsx','geography/production/index.jsx','mathematics/reviews/B01-v1/SHA256SUMS','mathematics/reviews/B01-v2/SHA256SUMS','mathematics/reviews/B03-v1/SHA256SUMS','mathematics/reviews/B02-v1/SHA256SUMS'} or re.fullmatch(r'mathematics/remotion/B01/(axis|classify|main|ui|water)\.jsx',path):
                 flags.discard('review file type')
                 assert not re.search(br'<script|onload=|javascript:',data,re.I) or not path.endswith('.svg')
             assert not flags,(path,flags)

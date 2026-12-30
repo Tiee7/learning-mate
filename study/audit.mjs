@@ -10,7 +10,7 @@ const path=x=>new URL('../'+x,import.meta.url)
 const read=x=>readFileSync(path(x),'utf8')
 const json=x=>JSON.parse(read(x))
 const load=(dir,names,expr)=>runInNewContext(names.split(' ').map(x=>read(dir+'/'+x+'.js')).join('\n')+'\n;'+expr,{window:{}},{timeout:3000})
-const {Course,activities}=load('history','course g7 g8 g9 inquiries exercises','({Course,activities})')
+const {Course,activities}=load('history','course g7 g8 g9 inquiries exercises ../study/history-layer','({Course,activities})')
 const english=load('english','course','window.ENGLISH')
 const {lessons,chapters}=load('civics','interactive/course','window.CIVICS')
 const app=read('civics/interactive/app.js')
@@ -77,7 +77,7 @@ function compare(s,left,right){
 }
 const index=json('study/data/index.json')
 // Changing even one subject invalidates manual decisions, links and risk references.
-const pins='9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3 5a97e5310f4a940cb6fd4295653c16cfffe605e0 bcade58081dc2076a9cd07fd27d9955424281df5 7fd3154730d3ce3c443149808bfb298122fc8a95 2cea43f2618bf582034ca1af95fb80cbf45feed9 ad1ebe23c300ea823107494e282d5ac142d6fb80 ddcffdda56999a20eee79409abc0760df5822ee8 7fd74db22a37e9dc246cd0ef81a7061983d83233 551eced91890cf4039912804ba306e2c59fa14ec'.split(' ')
+const pins='9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3 4d4a424611445d0e8fbfca869f34711fe7eb56ff bcade58081dc2076a9cd07fd27d9955424281df5 7fd3154730d3ce3c443149808bfb298122fc8a95 1e4d79da319c1131f15276a76c99ae85b1828d57 ad1ebe23c300ea823107494e282d5ac142d6fb80 a332aede3faeb641bc8eeb7856c87bfd9d73b45f 7fd74db22a37e9dc246cd0ef81a7061983d83233 cb64b75d49efdb553ea86c23324a8529c5e0eb3a'.split(' ')
 assert.deepEqual(index.map(s=>s.sha),pins,'需重核版本、抽查证据与人工分类')
 const audit={v:1,pins:{},pairs:[],sets:[],gaps:[],sections:{}}
 const dups=json('study/data/duplicates.json')
@@ -172,23 +172,40 @@ audit.follow=old.pairs.map(({subject,left,right,category})=>{
   }
   return {subject,left,right,category,separated,edits}
 })
-assert.deepEqual([...changed].sort(),['8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B','EN036-R3','EN187-R3'])
+assert.deepEqual([...changed].sort(),['8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B','9B19-1-B','EN036-R3','EN187-R3'])
 audit.priorSets=old.sets.map(x=>({...x,current:audit.sets.find(y=>y.subject===x.subject&&y.key===x.key)?.hits||[]}))
 assert.equal(audit.priorSets.length,22)
 assert.equal(audit.follow.length,14)
-assert.equal(audit.follow.filter(p=>p.separated).length,6)
+assert.equal(audit.follow.filter(p=>p.separated).length,7)
 assert.equal(audit.gaps.length,0)
-console.log('R5 跟踪 14 对，改动 7 题，6 对分离，8 对仍重合；原 22 套中仍有重合',audit.sets.length)
-// A synonym can hide a repeated fact from the strictly textual measure.
-// Scope this check to the history team's documented example, not a general synonym merger.
-const bandung=['8B04-1','9B19-1'].map(k=>item('history',k))
-const [first,second]=bandung.map(t=>native('history',t))
-assert.notEqual(signature(bandung[0]),signature(bandung[1]))
-assert.equal(first.prompt.replace('召开','举行'),second.prompt)
-assert.deepEqual([...first.answers],['1955年4月'])
-assert.deepEqual([...first.answers],[...second.answers])
-assert.notDeepEqual([...first.options].sort(),[...second.options].sort())
-console.log('另核万隆 A1 同义题对 8B04-1 / 9B19-1，区别于按文字计算的重复')
+console.log('R5 跟踪 14 对，其中 8 题改动，7 对分离，7 对仍重合；原 22 套中仍有重合',audit.sets.length)
+// Reproduce both earlier collisions from their actual subject source, then check
+// each integrated replacement and the 12 B forms that retain a shared place cue.
+const original=load('history','course g7 g8 g9 inquiries exercises','({Course,activities})')
+function originalTask(id,v){return original.activities(original.Course.get(id),original.Course,0,v)[1]}
+const [a1,b1]=[0,1].map(v=>[originalTask('8B04',v),originalTask('9B19',v)])
+assert.equal(a1[0].prompt.replace('召开','举行'),a1[1].prompt)
+assert.equal(a1[0].answers[0],a1[1].answers[0])
+assert.equal(b1[0].prompt,b1[1].prompt)
+assert.equal(b1[0].answers[0].replace('召开','举行'),b1[1].answers[0])
+for(const v of [0,1]){
+  const target=item('history','9B19-1'+(v?'-B':''))
+  const q=native('history',target)
+  assert.equal(q.answers[0],v?'乙 → 甲 → 丙':'1990年')
+  assert.equal(new Set(q.options).size,4)
+  assert(!q.options.includes(a1[0].answers[0]))
+}
+const leaves=new Set()
+for(const p of audit.follow.filter(t=>!t.separated)){
+  const [a,b]=[p.left,p.right].map(k=>item('history',k))
+  const [u,v]=[a,b].map(t=>native('history',t))
+  assert.equal(u.prompt,v.prompt)
+  assert(!v.options.includes(u.answers[0])&&!u.options.includes(v.answers[0]))
+  for(const t of [a,b])leaves.add(t.owner+'/B')
+}
+assert.deepEqual(leaves,new Set(audit.sets.map(x=>x.key)))
+assert.equal(leaves.size,12)
+console.log('万隆原科 A1 同义、B1 同月倒查，集成版两题已改。另 7 对同图签的答案互不在对方选项内，覆盖 12 套 B 组。')
 const file='study/data/review.json'
 const content=JSON.stringify(audit)+'\n'
 assert(Buffer.byteLength(content)<524288)

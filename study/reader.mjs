@@ -29,8 +29,9 @@ async function start(){
     else route+=exam?'-3':level?'-2':''
   }
   const seminar=subject==='civics'&&q?.track==='seminar'
-  const url='../'+s.id+'/'+(seminar?'seminar.html':'')+'#'+route
+  const url=subject==='history'?'history.html#'+route:'../'+s.id+'/'+(seminar?'seminar.html':'')+'#'+route
   $('raw').href=url
+  if(subject==='history')$('raw').textContent='审校页 ↗'
   $('title').textContent=document.title=s.name+' · '+x.title
   if(anchor)remember(store,s,anchor.id,'visit')
   const info=q?'定位至所在课或题组，依原页顺序解锁。':''
@@ -145,7 +146,7 @@ async function start(){
       if(!current||unit&&current.route===x.route||id.startsWith('R')&&!cross&&key===x.route)return
       $('title').textContent=s.name+' · '+current.title
       $('warning').textContent=[current.hold||current.note,info,hint].filter(Boolean).join('　')
-      $('raw').href='../'+s.id+'/#'+hash
+      $('raw').href=subject==='history'?'history.html#'+hash:'../'+s.id+'/#'+hash
       remember(store,s,current.id,'visit')
     }
     const observer=new MutationObserver(update)

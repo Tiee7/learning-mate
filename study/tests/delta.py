@@ -8,7 +8,7 @@ def read(path,rev=None):
     return json.loads(git('show',rev+':'+path) if rev else (root/path).read_bytes())
 old='70fe5379497e598343ad003c97aab9a75ea1002a'
 commits={'history':'674b1dec0170172bc0e16560e9a5755e17458fb4','english':'54052a7bea4ed1eb15c22bcf364675d269036916'}
-updated={'history':{'8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B'},'english':{'EN036-R3','EN187-R3'}}
+updated={'history':{'8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B','9B19-1','9B19-1-B'},'english':{'EN036-R3','EN187-R3'}}
 lock=read('study/lock.json')
 assert __debug__ and len(lock)==9
 old_pin=read('study/lock.json',old)
@@ -31,4 +31,4 @@ for name,pin in lock.items():
         assert changes==(updated.get(name,set()) if row=='tasks' else set())
         assert additions==(({'T28','T29'} if row=='tasks' else {'@T28','@T29'}) if name=='history' else set())
         print(name,row,'revised',sorted(changes),'added',sorted(additions))
-print('All original lessons retained. Seven revised question records, two new topics. No other indexed task changes.')
+print('All original lessons retained. Seven native and two integrated question revisions, two new topics. No other indexed task changes.')

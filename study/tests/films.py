@@ -6,9 +6,9 @@ from functools import lru_cache
 root=Path(__file__).resolve().parents[1]
 repo=Path(sys.argv[1])
 pins=dict(chinese='9a2aa7e4bbe16823f0a7df7ffb4a9d44da3a25b6',english='3b3b42b58275fd5ec9a9dbe5f30690dcaf48ca51',
-          biology='bd95256ae9f2003f785aa0894f1be620978e8349',mathematics='cb0f4c4486a40be268e1fd5cf70c2a6e91fb1eac',
-          physics='3557c9d7ca75953681ffa3c55d007019e2ea8d01',chemistry='3c56fc30c75df2f3fb4684608e23bea2b1a3a30b',
-          history='9b7c5739b1693d8b569a8b8ca3a91e20b2cbc127',civics='0cedc283b05505190d4bb68ee199f537ef7c988e')
+          biology='2be0547b2eb1deac6a22596adfd75b0403b2c5dc',mathematics='1b25aa6799a158001c46dd12b6b0b66da1b7dc2d',
+          physics='3557c9d7ca75953681ffa3c55d007019e2ea8d01',chemistry='ade815737fbd1394fa7c945ec0c525e78e2fe59f',
+          history='9b7c5739b1693d8b569a8b8ca3a91e20b2cbc127',civics='ab6a2a5ca222144d7b782cd99367d0618740bc46')
 def get(path):
     return sp.check_output(['git','-C',str(repo),'show',pins[path.split('/')[0]]+':'+path])
 @lru_cache(None)
@@ -34,7 +34,7 @@ def add(sub,lesson,ver,proof,source,size,digest,ms,path='',frames=None,alias='',
             assert abs(float(v['duration'])-int(ms)/1000)<.08,path
             tail=float(v['duration'])-float(a['duration'])
             if audio is not None:
-                # The twelve physics and chemistry exports hold a final board for half a second.
+                # The physics and chemistry exports hold a final board for half a second.
                 assert abs(float(a['duration'])-float(audio))<.025 and abs(tail-.5)<1/15,path
                 row['tailMs']=round(tail*1000)
             else:assert abs(tail)<.16,path
@@ -45,7 +45,7 @@ def add(sub,lesson,ver,proof,source,size,digest,ms,path='',frames=None,alias='',
     items.append(row)
 def ledgers():
     assert __debug__
-    for sub,ed,n in [('chinese','grade7a-v4',5),('chinese','grade7a-b02-v1',1),('english','B01-v1.1',5),('english','B02-v1.0',1),('biology','grade7a-v5',15)]:
+    for sub,ed,n in [('chinese','grade7a-v4',5),('chinese','grade7a-b02-v1',1),('english','B01-v1.1',5),('english','B02-v1.0',1),('biology','grade7a-v5',15),('biology','grade7b-b02',1)]:
         base=f'{sub}/episodes/{ed}/'
         source=base+'manifest.json'
         doc=json.loads(read(source))
@@ -63,10 +63,11 @@ def ledgers():
                 assert r['MP4_SHA256']==x['video_sha256'] and int(r['时长ms'])==x['duration_ms']
                 if ed=='grade7a-b02-v1':
                     assert name=='EPC009' and x['private_drive_verified'] and r['云端字节比对']=='一致'
-                if sub=='biology' and x['origin']!='v5':proof='biology/episodes/grade7a-v4/README.md'
+                if ed=='grade7b-b02':assert name=='EPB020' and '无配乐' in read(proof) and '云端已核对' in read(proof)
+                if ed=='grade7a-v5' and x['origin']!='v5':proof='biology/episodes/grade7a-v4/README.md'
             assert '听' in read(proof),proof
             add(sub,name,ed+' · '+x['origin'],proof,source,x['bytes'],x['video_sha256'],x['duration_ms'])
-    assert len(items)==27 and len({row['digest'] for row in items})==27
+    assert len(items)==28 and len({row['digest'] for row in items})==28
 
 def physics():
     base='physics/episodes/grade8a-v2/'
@@ -91,22 +92,29 @@ def run():
     ledgers()
     if '--ledgers' in sys.argv:
         assert items==[x for x in json.loads((root/'data/films.json').read_text()) if 'file' not in x]
-        print('Verified all 27 private ledger rows. This mode does not re-decode MP4s.')
+        print('Verified all 28 private ledger rows. This mode does not re-decode MP4s.')
         return
-    for version,pack in [('v2','B01'),('v1','B02')]:
+    for version,pack in [('v2','B01'),('v1','B02'),('v1','B03')]:
         base=f'mathematics/episodes/{pack}-{version}/'
         source=base+'manifest.json'
         data=json.loads(read(source))
+        if pack=='B03':
+            assert '完整复听' in read(base+'README.md') and '无背景音乐' in read(base+'README.md')
+            assert {x['episode'] for x in data if x['cut']}=={'EPM011','EPM012','EPM015'}
         assert data==json.loads((root.parent/f'mathematics/reviews/{pack}-{version}/manifest.json').read_text())
         for x in data:
             k=x['episode']
             add('mathematics',k,pack+' '+version,base+'README.md',source,x['size'],x['sha256'],round(x['duration']*1000),
                 f'mathematics/episodes/{k}/{k}-{version}.mp4',x['frames'])
-    for pack in ('B01','B01-v2','B02'):
+    for pack in ('B01','B01-v2','B02','B02-v2'):
         base=f'civics/remotion/{pack}/'
         source=base+'verified.json'
         for x in json.loads(read(source)):
             k=x['id']
+            if pack=='B02-v2':
+                assert k in ['CIVICS-EPC006','CIVICS-EPC009','CIVICS-EPC010']
+                assert '全量复听' in read(base+'README.md') and '不混配乐' in read(base+'README.md')
+                assert x['video_sha256'] in read(f'civics/episodes/{k}/acceptance-v1.0.md')
             add('civics',k.split('-')[1],pack+' · v1.0',base+'README.md',source,x['video_bytes'],x['video_sha256'],
                 round(x['video_seconds']*1000),f'civics/episodes/{k}/{k}-v1.0.mp4',x['frames'])
     physics()
@@ -119,6 +127,18 @@ def run():
         assert '课题 '+section[-1] in read(path+'brief.md')
         add('chemistry',section,'R01 v2',base+'README.md',source,x['bytes'],x['sha256'],round(float(x['s'])*1000),
             path+k+'_v2.mp4',x['frames'],k,'section',json.loads(read(path+'checks.json'))['source_pcm_seconds'])
+    base='chemistry/episodes/grade9a-r01-v3/'
+    source=base+'validation.csv'
+    assert '独立复听通过' in read(base+'README.md') and '无配乐' in read(base+'README.md')
+    for x in csvrows(source):
+        k=x['id']
+        path=base+'EPC0'+k[1:]+'-v3/'
+        code,scope,topic={'A01':('A01','intro','绪论'),'A04':('1.2-ops','section','课题 2')}[k]
+        assert topic in read(path+'brief.md')
+        check=json.loads(read(path+'checks.json'))
+        assert check['mp4_sha256']==x['mp4_sha256'] and check['id']==k
+        add('chemistry',code,'R01 v3',base+'README.md',source,x['mp4_bytes'],x['mp4_sha256'],round(float(x['video_seconds'])*1000),
+            path+k+'_v3.mp4',x['frames'],k,scope,check['source_pcm_seconds'])
     base='history/seven-lower/H01-v3/'
     source=base+'SHA256SUMS'
     for line in read(source).splitlines():
@@ -128,9 +148,9 @@ def run():
         info=next(t for t in read(base+'README.md').splitlines() if file in t).split('|')
         m,s=info[2].strip().split(':')
         add('history',k,'H01 v3',base+'README.md',source,info[-2].strip(),digest,round((int(m)*60+float(s))*1000),base+file)
-    assert len(set(x['digest'] for x in items))==len(items)==59
-    assert sum('file' in x for x in items)==32
-    print('32 decoded MP4s, 27 ledger-only, 2 chemistry by section only')
+    assert len(set(x['digest'] for x in items))==len(items)==70
+    assert sum('file' in x for x in items)==42
+    print('42 decoded MP4s, 28 ledger-only, 3 chemistry by section only, one standalone introduction')
     output=json.dumps(items,ensure_ascii=False,separators=(',',':'))+'\n'
     dst=root/'data/films.json'
     if '--write' in sys.argv:dst.write_text(output)

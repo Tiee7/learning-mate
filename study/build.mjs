@@ -1,7 +1,9 @@
 // Only load reviewed local subject code at build time. The UI gets text and IDs, never an answer key.
+import './history-reader.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
+import reuse from '../geography/reuse.cjs'
 import {media} from './media.mjs'
 import {makeSubject} from '../biology/adapter.mjs'
 import {Chinese,Study,passages,decisions,writingGuides} from '../chinese/curriculum/load.mjs'
@@ -162,6 +164,10 @@ out.biology=makeSubject(lock.biology.sha)
 for(const l of out.biology.lessons)l.hold='生物纸书节序暂配，待核印本'
 {
   const {group,lesson,task}=subject('geography','learning-mate.geography.xj.v1','EVIDENCE.md')
+  assert.equal(reuse.takes.length,42)
+  assert.deepEqual(reuse.takes.filter(t=>t.batch==='R01').map(t=>[t.slot,...t.ids]),[
+    ['七下01','G15'],['七下02','G08','G10','G12','G15'],['七下03','G25'],['七下04','G19'],['七下05','G20']])
+  out.geography.legacyAudio=reuse.takes
   const {course,labs,bank}=load('geography','catalog labs assessment/7a assessment/7b assessment/8a assessment/8b assessment/core',
     '({course,labs,bank:createAssessment(course,[bank7a,bank7b,bank8a,bank8b])})')
   for(const x of course){
@@ -182,8 +188,8 @@ for(const l of out.biology.lessons)l.hold='生物纸书节序暂配，待核印�
   }
 }
 {
-  const {group,lesson,task}=subject('history','mrcloud.history.study.v1','INDEX.md')
-  const {Course,activities,workshops,Chronology,WorkshopTasks,Connections}=load('history','course g7 g8 g9 inquiries exercises workshops chronology workshop-tasks connections','({Course,activities,workshops,Chronology,WorkshopTasks,Connections})')
+  const {group,lesson,task}=subject('history','learning-mate.history.review.v7','INDEX.md')
+  const {Course,activities,workshops,Chronology,WorkshopTasks,Connections}=load('history','course g7 g8 g9 inquiries exercises workshops chronology workshop-tasks connections ../study/history-layer','({Course,activities,workshops,Chronology,WorkshopTasks,Connections})')
   for(const x of Course.lessons){
     const unit=group(x.book.code+'-'+x.u,x.unitTitle,x.name,'unit',x.id)
     lesson(x.id,x.title,x.name,unit,x.question,short([x.event,x.place,x.date]),x.pre?[x.pre]:[],x.book.code==='9B'?'九下修订目录暂编':'')
@@ -287,7 +293,7 @@ for(const s of Object.values(out)){
     if(s.id==='biology')return '沿用既有资产，须核验稿音与图片版本，禁止重复配音'
     if(existing)return existing
     if(s.id==='geography'&&l.id.startsWith('EPG'))return '先核旧片与复用许可'
-    if((s.id==='physics'&&Number(l.id.slice(3))<=28)||(['mathematics','civics'].includes(s.id)&&Number(l.id.slice(3))<=10))return s.media.status
+    if((s.id==='physics'&&Number(l.id.slice(3))<=28)||(s.id==='mathematics'&&Number(l.id.slice(3))<=15)||(s.id==='civics'&&Number(l.id.slice(3))<=10))return s.media.status
     if(s.id==='chemistry')return s.media.status+' 旧稿须逐课核对，禁止整包送制'
     if(s.id==='english'&&!first?.items.some(i=>i.id===l.id))return '已有 24 份旧稿，核对对应关系与前批回执'
 

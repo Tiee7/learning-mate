@@ -1,6 +1,6 @@
 # 学伴 · 初中课程馆
 
-[课程馆](index.html) · [独立核查](review.html) · [第六轮验收](R6.md) · [第五轮证据](REVIEW.md) · [版本与差错报告](AUDIT.md) · [学科提交](lock.json) · [总览数据](data/index.json) · [五课资料与验收](../platform/README.md) · [许可边界](../platform/SOURCES.md)
+[课程馆](index.html) · [独立核查](review.html) · [第七轮审校与教师指南](R7.md) · [第六轮验收](R6.md) · [第五轮证据](REVIEW.md) · [版本与差错报告](AUDIT.md) · [学科提交](lock.json) · [总览数据](data/index.json) · [五课资料与验收](../platform/README.md) · [许可边界](../platform/SOURCES.md)
 
 在 learning-mate 的集成分支根目录运行 Python 3.11+ 静态服务。打开 `http://127.0.0.1:3177/study/`，按年级、学科、题型或关键词筛选。回到课程馆会保留筛选条件和页码。原地理站仍在仓库根目录，教研室在 `/platform/`。不要从包含私有听审材料的目录提供服务。
 
@@ -17,7 +17,7 @@ python3 -m http.server 3177 --bind 127.0.0.1
 
 ## 独立核查
 
-课程馆右上角进入核查台。跟踪上轮 14 对原题和 22 套五级，另列当前 71 个额外题位、179 条印本限制、22 个重点抽查、59 条成片记录和 1,189 行矩阵。搜索 `=课号` 精确匹配。原题与课组按学科原流程解锁，返回后保留筛选。草记、教师复核和学生作答分开保存。仅本地教师记录可随筛选结果导出，不导出学生作答。归档表内 27 条仅核清单，32 条核文件，其中化学两条只能对应课题。具体范围及未放行原因见 [第六轮验收](R6.md)。
+课程馆右上角进入核查台。跟踪原 14 对题与 22 套五级，目前仍有 7 对、12 套共用图签。另列当前 70 个额外题位、179 条印本限制、22 个重点抽查、70 条成片记录和 1,189 行矩阵。搜索 `=课号` 精确匹配。同号可用 `=chinese/EPC009` 或 `=civics/EPC009` 区分。原题与课组按学科流程解锁，历史两题使用独立审校页，返回后保留筛选。草记、教师复核和学生作答分开保存。教师清单支持本地 CSV 导出、预览、整批导入、撤销与重验，矩阵只读。归档表内 28 条仅核清单，42 条核文件，其中化学三条只能对应课题，另有绪论一条。具体范围及未放行原因见[第七轮审校](R7.md)。
 
 ## 离线运行包
 
@@ -58,6 +58,7 @@ node --test study/tests/*.test.mjs platform/tests/*.test.mjs
 (cd platform && python3 -B -m unittest discover -s tests && python3 -B tests/browser.py && python3 -B tests/standalone.py)
 python3 -B study/tests/browser.py
 python3 -B study/tests/review.py
+python3 -B study/tests/roundtrip.py
 python3 -B study/tests/repeated.py
 python3 -B study/tests/journey.py
 python3 -B study/tests/delta.py
@@ -81,4 +82,4 @@ python3 -B mathematics/remotion/B01/player_test.py /path/to/math-archive
 升级某科时只在新集成工作区检出该科已审核目录，保留各科原分支，写入 lock.json 的精确 SHA。逐科核对来源，再更新 media.mjs 中的证据路径、状态与完整提交号，旧记录不可直接沿用。重新核查数据模型、路由与本地状态适配器，再运行 `python3 -B study/sync.py --write` 和 `node study/build.mjs --write`，审阅实测差异后更新独立期望值及审查报告。历史大幅审查截图不随工作树交付，源分支仍保留。运行包可用 `python3 -B study/package.py /tmp/learning-mate.zip` 生成。
 
 
-跨版本审查逻辑见 [audit.mjs](audit.mjs) 和 [criteria.mjs](criteria.mjs)。新提交要重新审定学科版本、重复分组、风险证据和跨科建议，更新版本键，随后执行 `node study/audit.mjs --write` 刷新数据。用 `node study/tests/export.mjs /tmp/study-r6-lists` 将七份空白复核 CSV 写入仓库外尚不存在的新目录。浏览器草记不会被命令行读取。
+跨版本审查逻辑见 [audit.mjs](audit.mjs) 和 [criteria.mjs](criteria.mjs)。新提交要重新审定学科版本、重复分组、风险证据和跨科建议，更新版本键，随后执行 `node study/audit.mjs --write` 刷新数据。用 `node study/tests/export.mjs /tmp/study-r7-lists` 将七份空白复核 CSV 写入仓库外尚不存在的新目录。浏览器草记不会被命令行读取。

@@ -1,4 +1,4 @@
-// Editorial decisions below apply to the r6 subject pins only. No status here can authorize release.
+// Editorial decisions below apply to the r7 subject pins only. No status here can authorize release.
 export const baseline='70fe5379497e598343ad003c97aab9a75ea1002a'
 export const categories={
   repeat:['同题复现','同一空格、选项与正解，仅反馈措辞不同。保留单元题，建议 EN036 第三级改用另一情境与新的干扰项。复测两处错题独立，不能只换选项顺序。'],
@@ -16,8 +16,8 @@ export const editions={
   mathematics:['人教 · 章次暂配','人教玉成有九下册名。人教社介绍修订思路，不能证明第三方目录 31–34 章的最终节名。','核章名、节号、选学标志和综合实践，检查 EPM175 预告及 B36–40 排序。',pep+'rjyc/kcjc/gjkc/rjbjc/sx9x/',pep+'xw/zt/hd/12/xjcjs/cz/202408/t20240826_1994351.html'],
   english:['人教 · 候选单元','人教社确认九下五个正式单元，另有两部戏剧属选学。单元名和剧名待核，配套页 9x 未提供有效目录。','核 B43–49 的题名、语法栏和选学范围，区分戏剧与必学单元，复查 EN210 预告。',pep+'xw/zt/hd/12/xjcjs/cz/202510/t20251024_2004130.html'],
   biology:['人教 · 节序暂配','人教社框架图可核六单元及 22 章。当前 10 个教学章按依赖重排，64 个定位为项目检索提示。','按 KB 逐个核分册与章节，交叉定位逐项登记。区分教学章测与教材章。另查旧版课号拆分，禁止按同号重配。',pep+'xw/zt/hd/12/xjcjs/cz/202409/t20240914_1995532.html',pep+'xw/zt/hd/12/xjcjs/cz/202409/W020240914365982129156.jpg'],
-  history:['统编 · 试教暂编','试教材料有第 8–11 课的课序线索及个别题名。第 18 课的“和”与“与”有出入。','核 H19–23 全册课序、课名及材料，尤其第 18–22 课。与试教文本并列留证，另核跨册专题。',pep+'xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006777.html',pep+'xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006786.html',news],
-  civics:['统编 · 旧版过渡','原科底本为 2018 年版。11 月 27 日通报不能证明后续配发情况，未获新版正式目录与本校版次。','保留旧版索引，逐框对照新版增删、现行法与案例，复查 EPC133 预告和 B27–30，分开自编项目。',news]
+  history:['统编 · 试教暂编','排除通报中的抢先本。授权旧稿九下列 23 课点，本馆暂列 22 课。人教社试教第 8–11 课顺序与本馆一致。第 18 课的“和”与“与”有出入。','课标第 36–37 页可核世界现代史内容范围。核 H19–23 全册课序、课名及材料，尤其第 18–22 课。与试教文本并列留证，另核跨册专题。',pep+'xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006777.html',pep+'xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006786.html',news],
+  civics:['统编 · 旧版过渡','原科底本为 2018 年版。11 月 27 日通报所涉抢先本排除，通报不能证明后续配发情况，未获新版正式目录与本校版次。','保留旧版索引，逐框对照新版增删、现行法与案例，复查 EPC133 预告和 B27–30，分开自编项目。',news]
 }
 export const paperCheck='补学校选用依据、学制、册名、出版社、ISBN、版次、印次和目录定位，附差异与复核人记录。仅登记定位，不上传书页。'
 export const cautions={

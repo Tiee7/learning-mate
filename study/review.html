@@ -33,6 +33,16 @@
 <div class="line"><h2 id="found" aria-live="polite" tabindex="-1"></h2>
 <button id="export">导出筛选结果</button></div>
 <p id="help">草记仅存本机，不放行。外部出处需联网。</p>
+<details id="batchTools">
+<summary>教师批量复核 · 导入 CSV 与撤销</summary>
+<p>先导出筛选结果。矩阵只读。可在其他设备填写后以 UTF-8 CSV 导回。只改核验日期、依据或版本定位、实际差异、责任学科复核记录、复测结果和独立核对声明六列。请保留课号、版本及固定列原样。</p>
+<p>日期用 YYYY-MM-DD。复核人用代号，复测结果填“待补证据”“退回修订”或“已核对，待终审”。独立核对后才可填“是”。印本确认须有具体版次与印次。未填写的行跳过。请勿录入私人链接、联系方式或学生数据。</p>
+<p>同一项已有不同意见时，整份不写入。先导出留存，再撤回单条记录重验。撤销只针对本页最近一次变更，刷新后失效。所有操作留在本地，均不能放行。</p>
+<div class="transfer"><label>选择第七轮清单<input id="batchFile" type="file" accept=".csv,text/csv"></label>
+<button type="button" class="primary" id="acceptBatch" disabled>确认导入</button>
+<button type="button" id="undoBatch" disabled>撤销上次变更</button></div>
+<p id="transferStatus" role="status"></p>
+</details>
 <div id="cards"></div>
 <div class="pager"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
 </div>
@@ -48,6 +58,6 @@
 <label>依据、差异和复测结果<textarea id="why" minlength="8" maxlength="300" rows="3" required placeholder="说明独立作答依据、选项排除理由或尚缺材料"></textarea></label>
 <label class="attest"><input type="checkbox" id="own" required>我已独立核对该项，并确认没有录入学生或私有交付信息。</label>
 <p id="invalid" role="alert"></p>
-<div class="line"><button type="button" id="cancel">取消</button><button class="primary" type="submit">保存本地记录</button></div>
+<div class="line"><button type="button" id="cancel">取消</button><button type="button" id="withdraw" hidden>撤回记录</button><button class="primary" type="submit">保存本地记录</button></div>
 </form></dialog>
 </main></body></html>

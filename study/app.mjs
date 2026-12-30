@@ -1,5 +1,5 @@
-import {indexFilms,movie} from './film-index.mjs'
-import {validate,inspect,entries,find,release} from './contract.mjs'
+import {indexFilms,movie,mediaSearch} from './film-index.mjs'
+import {normalize,validate,inspect,entries,find,release} from './contract.mjs'
 import {storage,status,remember} from './state.mjs'
 const $=id=>document.getElementById(id)
 const store=storage(()=>localStorage,msg=>{$('storage').hidden=false;$('storage').textContent=msg})
@@ -56,7 +56,8 @@ function renderShelf(){
 function render(reset=false){
   if(reset)page=1
   const query=$('q').value,kind=$('kind').value,book=$('book').value,state=$('state').value
-  const matches=find(rows,{subject:sub,book,state,kind:kind||(!query&&state!=='miss'?'course':''),query},progress)
+  const pool=state.startsWith('video-')?rows.filter(r=>!r.q&&r.video.state===state.slice(6)):rows
+  const matches=find(pool,{subject:sub,book,state,kind:kind||(!query&&state!=='miss'?'course':''),query},progress)
   const pages=Math.max(1,Math.ceil(matches.length/size))
   page=Math.min(page,pages)
   const u=new URLSearchParams()
@@ -73,12 +74,12 @@ function render(reset=false){
   }
   $('list').innerHTML=matches.slice((page-1)*size,page*size).map(({s,x,q,label,parent,local,shared})=>{
     const p=progress.get(s.id),state=p.results.get(x.id),draft=x.kind==='draft',warning=x.hold||x.note
-    const key=x.id.startsWith('@')?'':x.id+'　'
+    const key=x.id.startsWith('@')?'':(x.id.startsWith('EPC')?s.id+'/':'')+x.id+'　'
     const meta=tag(s.name)+key+escape(x.book)+' · '+escape(parent?.title||label)
     const error=q?p.pending.has(q.key):state.wrong.length>0
     const first=meta+'　'+(q?tag(label):draft?'':tag(local?'本课五级':shared?'共享五级':'单课练习'))+tag(warning,true)+tag(error?'待订正':'',true)+tag((state.passed||p.results.get(x.unit)?.passed)?'章测已过':'')
     const video=q?null:movie(movies,s,x),film=video?.f
-    const archive=film?'<a class="film" href="review.html?kind=films&amp;subject='+s.id+'&amp;query='+encodeURIComponent('='+ (film.alias||film.id))+'">'+escape(video.text)+' ↗</a>':tag(video?.text)
+    const archive=film?'<a class="film" href="review.html?kind=films&amp;subject='+s.id+'&amp;query='+encodeURIComponent('='+ (film.alias||film.id))+'">'+escape(video.text+' · '+film.version)+' ↗</a>':tag(video?.text)
     const link='href="'+escape(path(s,x,q))+'"'+(draft?' target="_blank" rel="noopener"':'')
     const track={oral:'本课口语',seminar:'案例研讨',decision:'读句辨意',writing:'双稿自评',map:'地图取证',typed:'单元键入',workshop:'单元读说',reading:'证据定位',B:'B 套',order:'排序挑战',applied:'拓展计算'}[q?.track]
     const desc=q?x.title+' · '+(track?track+' · ':'')+q.key+(q.context?' · '+q.context:''):x.hook||x.context
@@ -107,11 +108,19 @@ async function start(){
   movies=indexFilms(await data('films'),all)
   if(!stats.has(sub))sub=''
   rows=all.flatMap(entries).sort((a,b)=>Number(!!a.q)-Number(!!b.q))
+  for(const r of rows)if(!r.q){
+    r.video=movie(movies,r.s,r.x)
+    r.search+=normalize(mediaSearch(r.video)+' '+r.s.id+'/'+r.x.id)
+  }
   for(const id of ['q','book','kind','state']){
     const node=$(id)
     node.value=params.get(id)||''
     if(node.selectedIndex===-1)node.selectedIndex=0
-    node.oninput=()=>render(true)
+    node.oninput=()=>{
+      if(id==='state'&&node.value.startsWith('video-'))$('kind').value='course'
+      if(id==='kind'&&node.value&&node.value!=='course'&&$('state').value.startsWith('video-'))$('state').value=''
+      render(true)
+    }
   }
   $('shelf').onclick=e=>{
     const b=e.target.closest('button')

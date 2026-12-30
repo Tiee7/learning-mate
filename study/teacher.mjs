@@ -1,4 +1,5 @@
 // A local teacher review note has no authority over grades, signed approvals or production gates.
+export const version='study-review-r7.1'
 export const decisions={compare:'待补证据',revise:'退回修订',checked:'已核对，待终审'}
 export function today(){
   const d=new Date()
@@ -10,6 +11,7 @@ export function record(row,input){
   if(!/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||date>today())throw Error('核验日期无效')
   function value(key,min,max){
     const t=String(input[key]??'').trim()
+    if(/^[=+@＝＋＠－-]|[\u0000-\u001f\u007f]/u.test(t))throw Error('文本含公式前缀或控制符')
     if(t.length<min||t.length>max)throw Error('请补齐代号、证据定位与复核理由')
     // A labelled ISBN-13 is a legitimate book locator, never allow a phone number here.
     const checked=key==='locator'?t.replace(/ISBN(?:-13)?[ ：:]*97[89](?:[ -]?\d){10}(?!\d)/gi,''):t
@@ -18,10 +20,10 @@ export function record(row,input){
   }
   const reviewer=value('reviewer',2,24),locator=value('locator',4,120),reason=value('reason',8,300)
   if(row.kind==='edition'&&decision==='checked'&&!/[0-9一二三四五六七八九十]+\s*版.*[0-9一二三四五六七八九十]+\s*(?:次\s*)?印/.test(locator))throw Error('印本核查需记录具体版次和印次')
-  return {key:row.key,sha:row.s.sha,archive:row.video?.f?.digest,date,decision,reviewer,locator,reason,confirm:true}
+  return {version,key:row.key,sha:row.s.sha,archive:row.video?.f?.digest,date,decision,reviewer,locator,reason,confirm:true}
 }
 export function current(row,book){
   const r=book?.[row.key]
-  if(r?.key!==row.key||r?.sha!==row.s.sha||r?.archive!==row.video?.f?.digest)return null
+  if(r?.version!==version||r?.key!==row.key||r?.sha!==row.s.sha||r?.archive!==row.video?.f?.digest)return null
   try{return record(row,r)}catch{return null}
 }
