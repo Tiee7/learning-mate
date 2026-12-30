@@ -1,0 +1,13 @@
+.episode .mast>span:last-child{font-size:25px}
+.episode .list>div{font-size:32px}
+.episode .choices>div{font-size:30px}
+.episode .prompt{font-size:44px}
+.episode .caution{bottom:104px;font-size:23px}
+.episode .tag.current{background:#ffda88;color:#073835}
+.episode .legend{width:78%;font-size:32px;font-weight:600}
+.episode .legend>div{display:flex;align-items:center;justify-content:space-between;line-height:1.45}
+.episode .ring{width:225px;height:225px;display:grid;place-items:center;border-radius:50%}
+.episode .ring strong{width:138px;height:138px;background:#083937;border-radius:50%;display:grid;place-items:center;font-size:38px}
+.episode .reading{width:88%;font-size:32px;text-align:left}
+.episode .bar{display:flex;width:100%;background:#375d5b;border-radius:12px;overflow:hidden;margin-top:12px}
+.episode .bar span{display:grid;place-items:center;height:70px;font-size:27px;white-space:nowrap;color:#003538;font-weight:700}
