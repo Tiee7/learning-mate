@@ -1,6 +1,6 @@
 # 初中数学实验室
 
-[逐课核查表](AUDIT.md) · [第二轮问题与测试](ROUND2.md) · [六册任务树](INDEX.md) · [十二项综合实践](PROJECTS.md) · [版本与授权](SOURCES.md) · [首批五课资料](batches/B01.md) · [独立复听表](REVIEW.md) · [B01 V1 实听结果](reviews/B01-v1/README.md) · [V2 复听及勘误](reviews/B01-v2/README.md) · [B01 工程](remotion/B01/README.md) · [B02 复听及成片](reviews/B02-v1/README.md) · [B02 工程](remotion/B02/README.md)
+[逐课核查表](AUDIT.md) · [第二轮问题与测试](ROUND2.md) · [六册任务树](INDEX.md) · [十二项综合实践](PROJECTS.md) · [版本与授权](SOURCES.md) · [首批五课资料](batches/B01.md) · [独立复听表](REVIEW.md) · [B01 V1 实听结果](reviews/B01-v1/README.md) · [V2 复听及勘误](reviews/B01-v2/README.md) · [B01 工程](remotion/B01/README.md) · [B02 复听及成片](reviews/B02-v1/README.md) · [B02 工程](remotion/B02/README.md) · [B03 复听和剪辑勘误](reviews/B03-v1/README.md) · [B03 工程](remotion/B03/README.md) · [B04 资料](batches/B04.md)
 
 独立分支 `edu/20261231-math`，入口 [mathematics/index.html](index.html)。只新增或修订数学目录，未改动公共导航或发布流程。
 
@@ -28,7 +28,7 @@
 4. **盲测**　可选本册章练与通关、本册逐课题或本课五级乱序。每次五题，交卷后给出得分与解析，优先抽盲测中未见的题。换范围会重抽。盲测不改变通关或错题本。
 5. **错题本**　日常练习答错自动记录，重做正确即移出。进度只存当前浏览器本机。外链实验的分数独立。
 
-六册共 34 章、200 课、40 个五课资料包。数字题目由 200 道诊断、1,000 道逐课练习、170 道章练和 34 道通关组成。九下按第三方目录暂列，纸书印次、逐条课标、证明过程与作图仍需人工核验。B01 V2 五稿五轨已从 Google Drive 回读。EPM004、005 返修后，五轨均通过模型直接复听，已制作五条无配乐成片，片长合计 12 分 06.40 秒。B02 V1 经模型逐段复听，EPM007 移正了题后停顿。五条无配乐成片共 8 分 51.40 秒，[已在独立分支归档](https://github.com/Tiee7/mrcloud/tree/cb0f4c4486a40be268e1fd5cf70c2a6e91fb1eac/mathematics/episodes/B02-v1)。B03–40 保留原资料，未送制。
+六册共 34 章、200 课、40 个五课资料包。数字题目由 200 道诊断、1,000 道逐课练习、170 道章练和 34 道通关组成。九下按第三方目录暂列，纸书印次、逐条课标、证明过程与作图仍需人工核验。B01 V2 五稿五轨已从 Google Drive 回读。EPM004、005 返修后，五轨均通过模型直接复听，已制作五条无配乐成片，片长合计 12 分 06.40 秒。B02 V1 经模型逐段复听，EPM007 移正了题后停顿。五条无配乐成片共 8 分 51.40 秒，[已在独立分支归档](https://github.com/Tiee7/mrcloud/tree/cb0f4c4486a40be268e1fd5cf70c2a6e91fb1eac/mathematics/episodes/B02-v1)。B03 V1 三课删去有歧义或错误的从句，一课处理非语音短响，五课成片共 8 分 32.28 秒，[成片和时间表](https://github.com/Tiee7/mrcloud/tree/1b25aa6799a158001c46dd12b6b0b66da1b7dc2d/mathematics/episodes/B03-v1)。B04 已核算并补齐备料，待总调度派发。B05–40 保留原资料，未送制。
 
 ## 维护与测试
 
@@ -46,5 +46,5 @@ node standalone.mjs /tmp/math-review.html
 ```
 
 - `lessons.txt` 按章记录诊断，`feedback.txt` 按课号、错项一、提示一、错项二、提示二排列。选项变化会触发内容检查。`drills.txt` 以课号起行，每题按问题、答案、解释用 @ 分隔。修改题目时另行复算并更新 `tests/solutions.mjs`，不可从题库自动填入测试答案。
-- `practice.txt` 按章分组，`exit.txt` 按章排列。两者每行按问题、数值答案、解释用竖线分隔。`build.mjs` 更新 INDEX 和 B03–40，保留已交接的 B01、B02。保留既有 EPM 课号和已交资料。
+- `practice.txt` 按章分组，`exit.txt` 按章排列。两者每行按问题、数值答案、解释用竖线分隔。`build.mjs` 更新 INDEX 和 B05–40，保留已交接的 B01–03 与单独核过的 B04 资料。
 - 单文件导出需使用未占用的 .html 路径。云端已在独立临时 HTTP 目录验证只请求页面自身。云端 Chromium 管理策略限制 file://，未验证直接双击打开。未部署生产。

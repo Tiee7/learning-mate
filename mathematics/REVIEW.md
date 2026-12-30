@@ -1,6 +1,6 @@
 # 数学媒体交接与独立复听
 
-本页保留空白模板。[B01 V1 返修单](reviews/B01-v1/README.md)和 [V2 独立复听及勘误](reviews/B01-v2/README.md)分开保存。[B02 复听和题后停顿勘误](reviews/B02-v1/README.md)已归档。每一批复制本表独立归档，保留各次复核记录，不在公开仓库提交个人 Drive 地址、签名链接、原始音轨或访问凭据。
+本页保留空白模板。[B01 V1 返修单](reviews/B01-v1/README.md)和 [V2 独立复听及勘误](reviews/B01-v2/README.md)分开保存。[B02 复听和题后停顿勘误](reviews/B02-v1/README.md)已归档。[B03 复听和逐轨剪辑处理](reviews/B03-v1/README.md)包含原声与成片两套时间码。每一批复制本表独立归档，保留各次复核记录，不在公开仓库提交个人 Drive 地址、签名链接、原始音轨或访问凭据。
 
 1. 总调度只向 Gemini 提交当批五课学科资料，使用 @oral-script-anti-hedge。逐课核对开头疑问、节号、数字、推导、易错边界和下课预告。资料卡不充当最终口播。
 2. 仅在稿件核对通过后由 Gemini TTS 生成无 BGM 轨；按课号、版本和批次交付 Google Drive。逐个检查文件可播、未截断，版本对应脚本。
