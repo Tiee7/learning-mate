@@ -32,7 +32,7 @@ def connect():
     # Exercise the host packet parser against the submitted commit when available.
     sys.path.insert(0,str(src/'platform/tools'))
     import inventory
-    if subprocess.check_output(['git','-C',bio,'ls-tree','-r',sha,'--','biology/briefs']):
+    if subprocess.check_output(['git','-C',bio.parent,'ls-tree','-r',sha,'--','biology/briefs']):
         p=Path('platform/inventory.json')
         data=json.loads(p.read_text())
         packet=inventory.scan(bio.parent,'biology',sha)
