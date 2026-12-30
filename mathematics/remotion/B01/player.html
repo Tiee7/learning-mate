@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有理数 · 七年级上册</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1380px;padding:30px;background:#fbf8ef;color:#122b39;font:17px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}
+header{color:#006955;font-weight:bold;letter-spacing:.06em;border-bottom:1px solid #a4c1b7;padding-bottom:16px}
+header span{float:right}
+h1{margin:24px 0 16px;font:700 clamp(25px,3vw,41px)/1.4 "Noto Serif CJK SC",serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:24px;align-items:start}
+video{display:block;width:100%;aspect-ratio:16/9;background:#122b39;border-radius:10px}
+nav{display:grid;gap:8px}
+#links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+button{font:inherit;color:inherit;background:#e5edeb;border:0;text-align:left;cursor:pointer;line-height:1.4;padding:12px 15px;border-radius:8px;min-height:46px}
+button span{display:block;font-size:14px;color:#386657;margin-bottom:3px;font-weight:bold}
+button:hover{background:#cadfdb}
+button:focus-visible,a:focus-visible{outline:3px solid #b63c19;outline-offset:2px}
+button[aria-current=true]{background:#006955;color:white}
+button[aria-current=true] span{color:#cfede8}
+#links button{padding:8px 14px;font-size:16px}
+#links button span{font-size:14px;font-variant-numeric:tabular-nums}
+a{display:inline-block;color:#006955;text-underline-offset:4px;margin:6px 20px 6px 0;padding-block:6px}
+@media(max-width:840px){body{padding:16px}main{display:block}nav{margin-top:22px}header{font-size:14px}#links{display:grid;grid-template-columns:repeat(3,1fr)}#links button{padding:8px}h1{margin-top:16px}button{font-size:16px}}
+</style>
+<header>云先生课堂　/　七上数学<span>有理数　01–05</span></header>
+<h1 id="heading"></h1>
+<main>
+<section>
+  <video preload="metadata" controls playsinline aria-labelledby="heading"></video>
+  <div id="links" aria-label="跳转到讲解片段"></div>
+  <a id="mp4" download>下载成片</a><a id="srt" download>下载字幕</a><a id="spoken">口播文本</a>
+  <div role="status"></div>
+</section>
+<nav aria-label="课程列表"></nav>
+</main>
+<script>
+const catalog=/*CATALOG*/
+const one=q=>document.querySelector(q)
+const player=one('video')
+const titles=['开场','重点','练习','答案','预告']
+const format=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')
+const button=(parent,tag,caption,action)=>{
+  const b=document.createElement('button'),small=document.createElement('span')
+  small.textContent=tag
+  b.append(small,caption)
+  b.onclick=action
+  parent.append(b)
+  return b
+}
+function choose(i){
+  const data=catalog[i],file='../'+data.episode+'/'
+  one('#heading').textContent=data.title
+  one('[role=status]').textContent=''
+  one('#mp4').href=player.src=file+data.episode+'-v2.mp4'
+  one('#srt').href=file+'subtitles-v2.srt'
+  one('#spoken').href=file+'narration-v2.txt'
+  one('#links').replaceChildren()
+  data.marks.forEach((t,j)=>button(one('#links'),format(t),titles[j],()=>{
+    player.currentTime=t
+    player.play().catch(()=>{one('[role=status]').textContent='请点击播放键继续。'})
+  }))
+  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))
+}
+player.onerror=()=>{one('[role=status]').textContent='请将 B01-v2 与五个课号文件夹一起解压后打开。'}
+catalog.forEach(({section,title,episode},i)=>button(one('nav'),episode+'　'+section,title,()=>choose(i)))
+choose(0)
+</script>
+</html>
