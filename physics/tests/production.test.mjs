@@ -115,3 +115,61 @@ test('B01 EP04 v3 closes only the repaired selection after source, timing and fi
   assert.match(final,/chéng/);assert.match(final,/声音的产生与传播/);
   assert.doesNotMatch(final,/drive\.google|docs\.google|\/workspace\//);
 });
+
+test('B02 passes five distinct revisions and validates decoded timing and physics geometry',()=>{
+  const films=rows('production/B02-v2.csv'),old=rows('production/INDEX.csv');
+  const total=key=>films.reduce((n,r)=>n+Number(r[key]),0);
+  assert.deepEqual(films.map(r=>r.ep),['EP06','EP07','EP08','EP09','EP10']);
+  assert.deepEqual(films.map(r=>r.answer),[...'BCBCC']);
+  assert.equal(total('checked_frames'),11860);
+  assert.equal(total('sampled_frames'),115);
+  assert.equal(total('geometry_frames'),1020);
+  assert.equal(total('subtitles'),318);
+  assert.equal(total('countdown_frames'),255);
+  assert.equal(Math.round(total('source_seconds')*1000),788072);
+  for(const [i,r] of films.entries()){
+    const src=old[5+i];
+    assert.equal(r.file,src.lesson+'-v2/'+r.ep+'_v2.mp4');
+    assert.equal(r.name,src.subject);
+    assert.equal(r.next_lesson,old[i+6].subject);
+    assert.equal(r.answer,src.keyInScript);
+    assert.ok(Number(r.geometry_frames)>0&&Number(r.geometry_frames)<Number(r.checked_frames));
+    assert.ok(Number(r.audio_similarity)>.995&&Number(r.audio_similarity)<=1);
+    assert.equal(Number(r.checked_frames),Math.round(r.video_seconds*15));
+    assert.ok(r.video_seconds-r.source_seconds>.45&&r.video_seconds-r.source_seconds<.55);
+    assert.ok(r.quiet_end-r.quiet_start>=Number(src.pauseTarget));
+    assert.equal(Number(r.countdown_frames),Number(src.pauseTarget)*15);
+    assert.notEqual(r.source_sha256,src.sha256);
+    for(const key of ['source_sha256','mp4_sha256','srt_sha256'])assert.match(r[key],/^[a-f0-9]{64}$/);
+  }
+});
+
+test('B02 maps all original issue windows to 20 edits and leaves B03 ready for dispatch only',()=>{
+  const films=rows('production/B02-v2.csv'),old=rows('production/remaining/sessions.csv');
+  const checks=rows('production/B02-checks.csv'),issues=content('production/remaining/B02.md');
+  assert.equal(checks.length,22);
+  assert.equal(new Set(checks.map(r=>r.patch)).size,20);
+  const stamp=t=>60*Number(t.split(':')[0])+Number(t.split(':')[1]);
+  for(const [i,row] of checks.entries()){
+    assert.equal(row.id,'W'+String(i+1).padStart(2,'0'));
+    assert.ok(row.patch.split('–').includes(row.id));
+    assert.ok(issues.includes('**'+row.original+'　'+row.kind+'**'));
+    assert.equal(row.result,'pass');
+    assert.ok(row.finding.length>10);
+    const src=old.find(r=>r.ep===row.ep),film=films.find(r=>r.ep===row.ep);
+    for(const field of ['original','old_cut','v2_cut']){
+      const [s,e]=row[field].split('–').map(stamp);
+      assert.ok(s>=0&&s<e&&e<=Number(field==='v2_cut'?film.source_seconds:src.duration));
+    }
+  }
+  for(const [i,r] of films.entries()){
+    const linked=checks.filter(t=>t.ep===r.ep);
+    assert.equal(linked.length,Number(old[i].flags));
+    assert.equal(linked.length,Number(r.resolved));
+    assert.equal(new Set(linked.map(t=>t.patch)).size,Number(r.patches));
+  }
+  const next=content('production/B03-ready.md');
+  assert.match(next,/21 个位置/);
+  assert.match(next,/尚未启动/);
+  assert.doesNotMatch(next+content('production/B02-v2.md')+content('production/B02-checks.csv'),/drive\.google|docs\.google|\/workspace\//);
+});
