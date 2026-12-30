@@ -68,3 +68,21 @@ test('58 section starts from public previews, no guesses for the supplement or v
   assert.equal(verified.find(r=>r.id==='G50').start,128)
   assert.ok(!verified.some(r=>r.id==='EPG013'||r.book==='八年级下册'))
 })
+test('Media routing locks all 56 tasks linked to the three volumes with existing scripts and audio',()=>{
+  const rows=readFileSync(join(__dirname,'../review.template.csv'),'utf8').trim().split('\n').slice(1)
+  assert.equal(rows.length,70)
+  for(const [i,line] of rows.entries()){
+    const r=course[15+i],cells=line.split(',')
+    assert.equal(cells.length,17)
+    assert.deepEqual(cells.slice(0,3),[r.batch,r.id,r.title])
+    assert.equal(cells[16],i<14?'未放行':'禁重配')
+    if(i>=14){
+      const body=readFileSync(join(__dirname,'../briefs',r.batch+'.md'),'utf8')
+      assert.match(body,/禁止重配/)
+      assert.doesNotMatch(body,/Gemini TTS/)
+    }
+  }
+  const tail=readFileSync(join(__dirname,'../briefs/UPPER03.md'),'utf8')
+  assert.deepEqual([...tail.matchAll(/^## (G\w+)｜/gm)].map(m=>m[1]),['G11','G12','G13a','G13b','G14'])
+  assert.doesNotMatch(tail,/G15/)
+})
