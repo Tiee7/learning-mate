@@ -71,11 +71,14 @@ const references={
   ],
   "7B01": [
     "https://zh.wikisource.org/zh-hans/%E6%B1%B4%E6%B2%B3%E6%87%B7%E5%8F%A4",
+    "https://jsgd.jiangsu.gov.cn/art/2026/7/13/art_91546_11803208.html",
+    "https://www.ccdi.gov.cn/2020/202003/t20200327_214363.html",
     "https://zh.wikisource.org/zh-hans/%E9%9A%8B%E6%9B%B8/%E5%8D%B703"
   ],
   "7B05": [
     "https://toutiao.xzdw.gov.cn/ly/202404/t20240418_460033.html",
     "https://www.xizang.gov.cn/xwzx_406/bmkx/201812/t20181216_20480.html",
+    "https://wlt.xizang.gov.cn/xwzx_69/jdxw/201906/t20190624_120099.html",
     "https://minghuaji.dpm.org.cn/paint/detail?id=4b24c04a7a544661a1d523b98f74fdd3&topicType=14",
     "https://www.chnmuseum.cn/zp/zpml/gjwxbt/202008/t20200824_247157.shtml",
     "https://xzmz.cbpt.cnki.net/portal/journal/portal/client/paper/37ea88456291450b816f45b441955e1f"
@@ -112,13 +115,20 @@ const references={
     "https://zh.wikisource.org/zh-hans/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9"
   ],
   "7B02": [
+    "https://dict.revised.moe.edu.tw/dictView.jsp?ID=116368&q=2&word=14",
+    "https://www.nopss.gov.cn/n1/2022/0802/c441752-32492155.html",
     "https://www.shidianguji.com/book/SBCK343/chapter/1j713lo410fm4_6"
   ],
-  "7B03": [
-    "https://zh.wikisource.org/wiki/%E6%86%B6%E6%98%94_%28%E6%9D%9C%E7%94%AB%29"
-  ],
   "7B04": [
+    "https://wxsfj.wuxi.gov.cn/wxpf/doc/2022/03/07/3613027.shtml",
+    "https://www.sxdtdx.edu.cn/news-show-27959.html",
+    "https://www.cssn.cn/mzx/xksy_lswh/202208/t20220803_5447848.shtml",
+    "https://zh.wikisource.org/zh-hans/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7219",
     "https://zh.wikisource.org/zh-hans/%E6%98%A5%E6%9C%9B"
+  ],
+  "7B03": [
+    "https://news.njau.edu.cn/2022/0922/c106a120433/page.htm",
+    "https://zh.wikisource.org/wiki/%E6%86%B6%E6%98%94_%28%E6%9D%9C%E7%94%AB%29"
   ],
   "7B06": [
     "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/02"

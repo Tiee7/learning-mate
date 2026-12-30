@@ -1,0 +1,3 @@
+A C C AB A AC B C AD A
+C A B B BD C C BC B CD
+A A A BD C CD A A B BC
