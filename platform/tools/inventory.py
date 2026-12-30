@@ -74,7 +74,7 @@ def legacy(mr, repo):
 
 # Light structural lint only. It cannot judge the validity of a source or the quality of teaching.
 HEADER = re.compile(r'^##+\s+([A-Z0-9-]*[A-Z][A-Z0-9-]*\d+)[ ｜·　|]+(.+)$', re.M)
-def hints(subject, heading, body):
+def hints(subject, heading, body, intro=''):
     # Only index an explicit term in the lesson header or local context.
     position = ''
     term = ''
@@ -86,18 +86,32 @@ def hints(subject, heading, body):
         position = next((x.split('，')[0][2:] for x in body.splitlines() if re.match(r'- [八九][上下全] ',x)),'')
     elif subject=='chemistry':
         position = next((x.split('教材与课标')[-1].split(' · ')[0].strip() for x in body.splitlines() if '教材与课标' in x),'')
+    elif subject=='chinese':
+        match=re.search(r'《语文》([七八九]年级[上下]册第[一二三四五六]单元)',intro)
+        position=match[1] if match else ''
+    elif subject=='history':
+        match=re.search(r'^教材　(.+?)[。](第[0-9]+单元第[0-9]+课)',body,re.M)
+        if match:
+            position=match[1].split(' · ')[0]+' · '+match[2]
+        elif '前置与取材' in body:
+            position='跨册原创专题'
+    elif subject=='mathematics':
+        match=re.search(r'\[([七八九]年级[上下]册 · [^\]]+)\]',body)
+        position=match[1] if match else ''
     elif subject=='civics':
         position=next((x.split('。')[1] for x in body.splitlines() if x.startswith('- 统编六三制') and '。' in x),'')
     term_match = re.search(r'([七八九])(?:年级)?([上下全])',position or heading)
     if term_match:
         term = ''.join(term_match.groups())
-    elif '跨册实践' in body:
+    elif '跨册实践' in body or '跨册原创' in position:
         term = '跨册'
     elif re.search(r'\b[A-Z]+01\b',heading):
         term = {'history':'七下','geography':'七上','english':'七上','chinese':'七上',
                 'civics':'七上','mathematics':'七上'}.get(subject,'')
     pre = re.search(r'(?:先修|前置)([^。\n]+)',body)
-    refs = re.findall(r'(?<![A-Z])(?:EP[A-Z]+|EN|CH|G|7B)\d+',pre[1]) if pre else []
+    refs = re.findall(r'(?<![A-Z])(?:EP[A-Z]+|EN|CH|G|[789][AB])\d+',pre[1]) if pre else []
+    if '前置与取材' in body:
+        refs.extend(re.findall(r'^([789][AB]\d+) ',body,re.M))
     result=dict(term=term or '待核',chapter=position or heading)
     if refs:
         result['requires']=refs
@@ -105,7 +119,7 @@ def hints(subject, heading, body):
 
 
 def linked(lines, head, intro):
-    return any(head['id'] in line or head['title'] in line or
+    return any(head['id'] in line or head['title'].removesuffix('（跨册原创专题，无教材课号）') in line or
                ('下课问题' in line and line.split('·')[-1].strip() in intro)
                for line in lines)
 
@@ -119,6 +133,8 @@ def packet(md,subject=''):
     items = []
     if '候选待核，禁止提交正式配音' in md:
         flags.append('候选待核，禁配音')
+    if '暂不按新版录制' in md:
+        flags.append('新版待核')
     if len(headers)!=5:
         flags.append('五课标题')
     for i, m in enumerate(headers):
@@ -127,6 +143,8 @@ def packet(md,subject=''):
         checks = [('开头问题',r'[？?]'),('新题','新题|自测|练习|原创题'),
                   ('答案',r'答|参考解|参考判断|参考示例|参考要点'),('素材','素材|板书|画面|图示|路程标记')]
         issues = [name for name, rx in checks if not re.search(rx,body)]
+        if '目录待正式核对' in body or '修订教学目录暂编' in body and key.startswith('9B'):
+            issues.append('目录待核')
         if '旧版过渡' in body:
             issues.append('旧版过渡')
         if '素材' in issues and re.search(r'板书|素材',md[:headers[0].start()]):
@@ -139,7 +157,7 @@ def packet(md,subject=''):
         elif not previews:
             issues.append('下课衔接')
         items.append(dict(id=key,title=title.strip(),line=1+md.count('\n',0,m.start()),flags=issues,
-                          **hints(subject,md.splitlines()[0].lstrip('# '),body)))
+                          **hints(subject,md.splitlines()[0].lstrip('# '),body,md[:headers[0].start()])))
     if len({x['id'] for x in items}) != len(items):
         flags.append('重复编号')
     return dict(flags=flags,items=items,sha256=hashlib.sha256(md.encode()).hexdigest())
@@ -174,7 +192,7 @@ def scan(repo, subject, ref):
         for item in batch['items']:
             if item['id'] in seen:
                 item['flags'].append('跨批重复编号')
-            if any(x not in seen and not x.startswith('EPG') for x in item.get('requires',[])):
+            if any(x not in seen and not x.startswith(('EPG','7A')) for x in item.get('requires',[])):
                 item['flags'].append('前置顺序')
             seen.add(item['id'])
     return dict(**data,**batches[0],later=batches[1:])

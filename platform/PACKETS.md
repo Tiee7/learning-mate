@@ -4,30 +4,30 @@
 
 | 学科 | 五课原件 | 课号范围 | 快照 | 结构待查 |
 | --- | --- | --- | --- | --- |
-| 语文 | [chinese/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/3071c562aae0d9a7939379a6f661d5e74651514b/chinese/briefs/B01.md) | EPC001–EPC005 | 3071c562 | 未触发 |
-| 数学 | [mathematics/batches/B01.md](https://github.com/Tiee7/learning-mate/blob/184aaf74f4627f06e45d58961a4c27b481fdbc35/mathematics/batches/B01.md) | EPM001–EPM005 | 184aaf74 | 未触发 |
-| 英语 | [english/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/8580009ca0b2442bf8fa4f6fc6f1fc31730b6440/english/briefs/B01.md) | EN001–EN005 | 8580009c | 未触发 |
-| 物理 | [physics/batches/B01.md](https://github.com/Tiee7/learning-mate/blob/a802c064cfd232e1c7e20da0c4c88d13e58f2dba/physics/batches/B01.md) | EPP001–EPP005 | a802c064 | 未触发 |
-| 化学 | [chemistry/batches/B01.md](https://github.com/Tiee7/learning-mate/blob/e582c378f9c32446791adc6200c562d23a8ff66c/chemistry/batches/B01.md) | CH01–CH05 | e582c378 | 未触发 |
+| 语文 | [chinese/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/b5b56acbdad5304391d3a4f7659bcd525d4efe86/chinese/briefs/B01.md) | EPC001–EPC005 | b5b56acb | 未触发 |
+| 数学 | [mathematics/batches/B01.md](https://github.com/Tiee7/learning-mate/blob/d1ffa198fd2dc78a992b4bc2d4fbac58d32e448a/mathematics/batches/B01.md) | EPM001–EPM005 | d1ffa198 | 未触发 |
+| 英语 | [english/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/fea1571aa08b32a912b2038c2a4f84a4e5627b7d/english/briefs/B01.md) | EN001–EN005 | fea1571a | 未触发 |
+| 物理 | [physics/batches/B01.md](https://github.com/Tiee7/learning-mate/blob/d6d9d71eae37c84290277a013e050453a7a5c22e/physics/batches/B01.md) | EPP001–EPP005 | d6d9d71e | 未触发 |
+| 化学 | [chemistry/batches/B01.md](https://github.com/Tiee7/learning-mate/blob/f600bd3a263ed271e5e14d7e55ebb63104fdc9d8/chemistry/batches/B01.md) | CH01–CH05 | f600bd3a | 未触发 |
 | 生物 | 未纳入快照 | — | — | 待核分支及路径 |
-| 地理 | [geography/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/9266af92d0c76682a610a9d9a3267029fe901a93/geography/briefs/B01.md) | G01–G05 | 9266af92 | 未触发 |
-| 历史 | [history/batches/H01.md](https://github.com/Tiee7/learning-mate/blob/3f054b1870e7958022245ec04bd006ed9b7cf914/history/batches/H01.md) | 7B01–7B05 | 3f054b18 | 未触发 |
-| 道德与法治 | [civics/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/0489de71bd5de093adff90ad6a5418a79447cd56/civics/briefs/B01.md) | EPC001–EPC005 | 0489de71 | 未触发 |
+| 地理 | [geography/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/5c746797316656de8ec7687bb3a20f58c5dfcefd/geography/briefs/B01.md) | G01–G05 | 5c746797 | 未触发 |
+| 历史 | [history/batches/H01.md](https://github.com/Tiee7/learning-mate/blob/fea2ad30c52bfb217d16c22f9a9d5c4d43a7c3c5/history/batches/H01.md) | 7B01–7B05 | fea2ad30 | 未触发 |
+| 道德与法治 | [civics/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/0309b9001221696ea84b04d9de870d24a1e9150b/civics/briefs/B01.md) | EPC001–EPC005 | 0309b900 | 未触发 |
 
 ## 已收录的备料批次
 
 数量按分支中已识别的 Markdown 原件统计，不等同于学科全册覆盖。首批之外均为备料，前批未通过不得继续送制。
 
-| 学科 | 已收录批次 | 备课条目 | 含禁配音或过渡版本的批次 | 原件目录 |
+| 学科 | 已收录批次 | 备课条目 | 含版本限制的批次 | 原件目录 |
 | --- | ---: | ---: | --- | --- |
-| 语文 | 1 | 5 | — | [核对](https://github.com/Tiee7/learning-mate/tree/3071c562aae0d9a7939379a6f661d5e74651514b/chinese/briefs) |
-| 数学 | 1 | 5 | — | [核对](https://github.com/Tiee7/learning-mate/tree/184aaf74f4627f06e45d58961a4c27b481fdbc35/mathematics/batches) |
-| 英语 | 49 | 245 | B43、B44、B45、B46、B47、B48、B49 | [核对](https://github.com/Tiee7/learning-mate/tree/8580009ca0b2442bf8fa4f6fc6f1fc31730b6440/english/briefs) |
-| 物理 | 19 | 95 | — | [核对](https://github.com/Tiee7/learning-mate/tree/a802c064cfd232e1c7e20da0c4c88d13e58f2dba/physics/batches) |
-| 化学 | 9 | 45 | — | [核对](https://github.com/Tiee7/learning-mate/tree/e582c378f9c32446791adc6200c562d23a8ff66c/chemistry/batches) |
-| 地理 | 14 | 70 | — | [核对](https://github.com/Tiee7/learning-mate/tree/9266af92d0c76682a610a9d9a3267029fe901a93/geography/briefs) |
-| 历史 | 1 | 5 | — | [核对](https://github.com/Tiee7/learning-mate/tree/3f054b1870e7958022245ec04bd006ed9b7cf914/history/batches) |
-| 道德与法治 | 30 | 150 | B27、B28、B29、B30 | [核对](https://github.com/Tiee7/learning-mate/tree/0489de71bd5de093adff90ad6a5418a79447cd56/civics/briefs) |
+| 语文 | 36 | 180 | B31、B32、B33、B34、B35、B36 | [核对](https://github.com/Tiee7/learning-mate/tree/b5b56acbdad5304391d3a4f7659bcd525d4efe86/chinese/briefs) |
+| 数学 | 40 | 200 | B36、B37、B38、B39、B40 | [核对](https://github.com/Tiee7/learning-mate/tree/d1ffa198fd2dc78a992b4bc2d4fbac58d32e448a/mathematics/batches) |
+| 英语 | 49 | 245 | B43、B44、B45、B46、B47、B48、B49 | [核对](https://github.com/Tiee7/learning-mate/tree/fea1571aa08b32a912b2038c2a4f84a4e5627b7d/english/briefs) |
+| 物理 | 19 | 95 | — | [核对](https://github.com/Tiee7/learning-mate/tree/d6d9d71eae37c84290277a013e050453a7a5c22e/physics/batches) |
+| 化学 | 9 | 45 | — | [核对](https://github.com/Tiee7/learning-mate/tree/f600bd3a263ed271e5e14d7e55ebb63104fdc9d8/chemistry/batches) |
+| 地理 | 14 | 70 | — | [核对](https://github.com/Tiee7/learning-mate/tree/5c746797316656de8ec7687bb3a20f58c5dfcefd/geography/briefs) |
+| 历史 | 23 | 115 | H19、H20、H21、H22、H23 | [核对](https://github.com/Tiee7/learning-mate/tree/fea2ad30c52bfb217d16c22f9a9d5c4d43a7c3c5/history/batches) |
+| 道德与法治 | 30 | 150 | B27、B28、B29、B30 | [核对](https://github.com/Tiee7/learning-mate/tree/0309b9001221696ea84b04d9de870d24a1e9150b/civics/briefs) |
 
 ## 总调度核对
 

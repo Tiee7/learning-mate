@@ -19,9 +19,21 @@ python3 -m http.server 3177 --bind 127.0.0.1
 
 目录与验收分开。目录由 Git 快照生成，未接入的学科仍可使用 v1 接口。发布前仍须人工核对教材和原件。教学示例无书目背书，禁止送制。总调度以外的工具不会提交 Gemini、访问用户浏览器、发起 TTS、上传 Drive、签署复听结论或部署站点。
 
+## 单文件与调度包
+
+在 platform 目录运行以下命令，输出位置放在仓库外。单文件包含目录、示例、检查器和审查条目，课程原件、完整文档及原站地图链接仍需联网。单文件测试用隔离的 Chromium 加载文档并断言没有额外网络请求。没有测试用户设备文件管理器或原生浏览器的本地文件策略。
+
+```sh
+python3 tools/standalone.py > /path/to/course-platform.html
+EXPORT=/path/to/course-platform.html python3 -B tests/standalone.py
+python3 -B tools/dispatch.py /path/to/learning-mate /path/to/first-batches.zip
+```
+
+调度包仅含已索引的各科首批原件、分科空白复听表、SHA256SUMS 和 PACKETS.md。需本地 Git 存有索引所列提交。先验证原件摘要，完成后解包复查，每次使用新的输出路径。汇集文件不会触发任何送制动作。
+
 ## 两种接入方式
 
-1. 已有学科可继续维护本学科的 briefs 或 batches 下每批五课的 Markdown，原有课号不变。工具按二级标题、前置编号、题答、素材、衔接和签名提示做启发式筛查，不运行分支脚本。清单源路径和 SHA-256 写入 inventory.json。抽取失败的条目回查原件，不能自动变成已完成。每个资源以学科、批次、课号和版本联合标识。
+1. 已有学科可继续维护本学科的 briefs 或 batches 下每批五课的 Markdown，原有课号不变。工具按二级标题、前置编号、题答、素材、衔接和版本提示做启发式筛查，不运行分支脚本。清单源路径和 SHA-256 写入 inventory.json。抽取失败的条目回查原件，不能自动变成已完成。每个资源以学科、批次、课号和版本联合标识。
 2. 需要严格阶段校验时，由学科的独立适配器提供单科 v1 JSON。参照 [教学示例](examples/demo.json)，不要把真实制作、网盘或审听记录提交到公开仓库。分析和界面共用 [gate.mjs](gate.mjs)，可在其他静态项目直接导入 `audit(course)` 或 `packet(course, number)`。
 
 ### 单科 v1 字段

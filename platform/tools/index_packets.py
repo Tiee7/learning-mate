@@ -24,13 +24,13 @@ print("""
 
 数量按分支中已识别的 Markdown 原件统计，不等同于学科全册覆盖。首批之外均为备料，前批未通过不得继续送制。
 
-| 学科 | 已收录批次 | 备课条目 | 含禁配音或过渡版本的批次 | 原件目录 |
+| 学科 | 已收录批次 | 备课条目 | 含版本限制的批次 | 原件目录 |
 | --- | ---: | ---: | --- | --- |""")
 for key,p in s['packets'].items():
     if not p['items']:
         continue
     batches=[p]+p['later']
-    holds=[Path(b['path']).stem for b in batches if any('禁配音' in flag for flag in b['flags']) or any('旧版过渡' in i['flags'] for i in b['items'])]
+    holds=[Path(b['path']).stem for b in batches if any('禁配音' in flag or '新版待核' in flag for flag in b['flags']) or any({'目录待核','旧版过渡'}.intersection(i['flags']) for i in b['items'])]
     root=f"https://github.com/Tiee7/learning-mate/tree/{p['sha']}/{Path(p['path']).parent}"
     print(f"| {s['subjects'][key]} | {len(batches)} | {sum(len(b['items']) for b in batches)} | {'、'.join(holds) or '—'} | [核对]({root}) |")
 print("""

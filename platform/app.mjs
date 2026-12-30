@@ -75,32 +75,48 @@ function render() {
   $('note').textContent=notes[selected]||'打开条目查看证据。备课包按固定提交链接，完整册次和内容审核仍待补齐。'
   const exact=q && entries.some(r=>r.id.toLowerCase()===q)
   const rows=entries.filter(r=>(!selected||r.subject===selected)&&(!kind||r.kind===kind)&&
-    (!$('phase').value||r.phase===$('phase').value)&&(!term||r.term.includes(term))&&(exact?r.id.toLowerCase()===q:[r.title,r.id,r.batch||'',r.chapter,data.subjects[r.subject],r.term].join(' ').toLowerCase().includes(q)))
+    (!$('phase').value||r.phase===$('phase').value||($('phase').value==='flagged'&&r.flags?.length))&&(!term||r.term.includes(term))&&(exact?r.id.toLowerCase()===q:[r.title,r.id,r.batch||'',r.chapter,data.subjects[r.subject],r.term].join(' ').toLowerCase().includes(q)))
   $('count').textContent=rows.length+' 项记录'
   const results=$('results')
   results.replaceChildren()
   if (!rows.length) results.append(el('p','此范围暂无已索引记录。可切换册次或重置筛选。','empty'))
-  const fragment=document.createDocumentFragment()
-  for (const row of rows) {
-    const d=el('details'), head=el('summary'), title=el('div')
-    title.append(el('small',data.subjects[row.subject]+'　'+row.term+'　/　'+(row.batch?row.batch+' · ':'')+row.id),el('strong',row.title))
-    const tag=el('span',row.flags?.includes('候选待核，禁配音')?'禁配音':row.flags?.includes('旧版过渡')?'旧版过渡':row.flags?.length?'结构待查':row.phase==='later'?'后续备料':kinds[row.kind][1],'tag '+row.kind)
-    head.append(title,tag)
-    const body=el('div','','details')
-    body.append(el('p',row.chapter+(row.points?'　·　'+row.points+' 个知识点':'')))
-    if (row.requires) body.append(el('p','先修　'+(row.requires.join('、')||'无')))
-    if (row.media) body.append(el('p','已有文件　'+row.media))
-    if (row.phase==='later') body.append(el('p','仅供备料。上一批五课独立复听合格前不得送制。'))
-    if (row.flags?.length) body.append(el('p','需核对　'+row.flags.join('、')))
-    if (row.kind==='brief') {
-      const base='https://github.com/Tiee7/learning-mate/blob/'+row.sha+'/'+row.path
-      body.append(link(base+'#L'+row.line,'查看该课资料 ↗'),link(base,'查看本批五课 ↗'))
-    } else if (row.kind==='interactive') body.append(link(row.path,'打开原站学习地图 ↗'))
-    else body.append(link('https://github.com/Tiee7/mrcloud/blob/'+data.archive+'/'+row.path,'查看仓库原件 ↗'))
-    d.append(head,body)
-    fragment.append(d)
+  // Keep the initial DOM small on mobile. Counts and search always cover the full snapshot.
+  let offset=0
+  const more=action('查看更多',appendPage)
+  function appendPage() {
+    const fragment=document.createDocumentFragment()
+    const list=rows.slice(offset,offset+50)
+    for (const row of list) {
+      const d=el('details'), head=el('summary'), title=el('div')
+      title.append(el('small',data.subjects[row.subject]+'　'+row.term+'　/　'+(row.batch?row.batch+' · ':'')+row.id),el('strong',row.title))
+      const state=row.flags?.includes('候选待核，禁配音')?'禁配音':
+        row.flags?.find(f=>['旧版过渡','目录待核','新版待核'].includes(f)) ||
+        (row.flags?.length?'结构待查':row.phase==='later'?'后续备料':kinds[row.kind][1])
+      const tag=el('span',state,'tag '+row.kind)
+      head.append(title,tag)
+      const body=el('div','','details')
+      body.append(el('p',row.chapter+(row.points?'　·　'+row.points+' 个知识点':'')))
+      if (row.requires) body.append(el('p','先修　'+(row.requires.join('、')||'无')))
+      if (row.media) body.append(el('p','已有文件　'+row.media))
+      if (row.phase==='later') body.append(el('p','仅供备料。上一批五课独立复听合格前不得送制。'))
+      if (row.flags?.length) body.append(el('p','需核对　'+row.flags.join('、')))
+      if (row.kind==='brief') {
+        const base='https://github.com/Tiee7/learning-mate/blob/'+row.sha+'/'+row.path
+        body.append(link(base+'#L'+row.line,'查看该课资料 ↗'),link(base,'查看本批五课 ↗'))
+      } else if (row.kind==='interactive') body.append(link(row.path,'打开原站学习地图 ↗'))
+      else body.append(link('https://github.com/Tiee7/mrcloud/blob/'+data.archive+'/'+row.path,'查看仓库原件 ↗'))
+      d.append(head,body)
+      fragment.append(d)
+    }
+    more.remove()
+    results.append(fragment)
+    offset+=list.length
+    if (offset<rows.length) {
+      more.textContent='继续显示 · 还剩 '+(rows.length-offset)+' 项'
+      results.append(more)
+    }
   }
-  results.append(fragment)
+  appendPage()
 }
 function download(name,text) {
   const a=el('a')
@@ -165,7 +181,7 @@ $('import').onchange=async e=>{
 $('demo').onclick=()=>importCourse(()=>load('examples/demo.json'))
 $('report').onclick=()=>download('review.json',report)
 function route() {
-  const id=['batches','quality'].includes(location.hash.slice(1))?location.hash.slice(1):'catalog'
+  const id=['batches','quality','lab'].includes(location.hash.slice(1)) && $(location.hash.slice(1))?location.hash.slice(1):'catalog'
   for (const s of document.querySelectorAll('main>section')) s.hidden=s.id!==id
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash==='#'+id) a.setAttribute('aria-current','page')

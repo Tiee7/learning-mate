@@ -41,6 +41,12 @@ def verify(page, origin, width):
             page.screenshot(path=Path(directory)/f'{name}-{width}.png')
     expect(page.locator('#results details').first).to_be_visible()
     viewport('catalog')
+    page.locator('#results > button').click()
+    expect(page.locator('#results summary')).to_have_count(100)
+    page.locator('#phase').select_option('flagged')
+    page.locator('#search').fill('EPM200')
+    expect(page.locator('#results .tag')).to_have_text('目录待核')
+    page.locator('#reset').click()
     page.locator('#metrics [data-id=video]').click()
     expect(page.locator('#results details')).to_have_count(28)
     if width>720:
