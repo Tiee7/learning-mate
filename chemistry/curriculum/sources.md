@@ -10,9 +10,11 @@
 
 ## 资产核查
 
+**交接更新**　总调度确认九上、九下定稿及配音压缩包已存在，将单独交接。本轮仅改数字教材与审查资料，未访问原设备或读取这些压缩包。原件与 CH 编号、印次、音频版本、逐课质量均待核，不能由下方早期云端检索结果推定缺件或重做。
+
 - [learning-mate 371d135](https://github.com/Tiee7/learning-mate/tree/371d1358d472dbe91912e9311b3ae434d46ab80e) 的 main 与 gh-pages 在核查时同头。文件树和文本搜索未命中化学，原地理页保持不变。
 - [mrcloud 522dfff](https://github.com/Tiee7/mrcloud/tree/522dfffeccebf8eb6860fe92d85edcc921db0ca3/chemistry) 仅有 README、index 和四个说明文件，均标筹备。全树按化学、中英文科目名未发现其他命名文件。preview-media 1191039 的二进制文件名无可核身份，未查看受限内容。遵循[课程目录规范](https://github.com/Tiee7/mrcloud/blob/522dfffeccebf8eb6860fe92d85edcc921db0ca3/COURSE-STRUCTURE.md)，不改旧资源。
-- 已连接 Drive 的文件名检索包含化学、chemistry、九上、九下、氧气、化合价、金属材料等。在有课程记录的空间补查化学和氧气全文。未定位可与这 45 课对应的稿件或配音。未能排除别名文件、未连接空间和无索引媒体。不得写作已丢失或已复听。
+- 已连接 Drive 的文件名检索包含化学、chemistry、九上、九下、氧气、化合价、金属材料等。在有课程记录的空间补查化学和氧气全文。当时未在云端定位可与这 45 课对应的稿件或配音。未能排除别名文件、未连接空间和无索引媒体。不得写作已丢失或已复听。
 - 旧稿音需调度提供旧编号、来源、标题、课标版本、文件版本和位置，逐课标明复用、局部修订或缺件。私有链接仅在受控交付记录保存。重新配音的稿件需先取得 Gemini 按 @oral-script-anti-hedge 的修订，音频只用 Gemini TTS。每批五课在 Drive 归档后，由独立于生成者的复听人逐条记录稿版、音版、时间码、多音字、数字单位、符号读法、断句、口误、缺词和结论。返修要整课重听，五课齐通过才进入视频和下一批。无 BGM，最终新版本归入 mrcloud/chemistry/episodes/ 对应课目录，已有成片保留，不上传原始 WAV、凭据或私密链接。
 - 插画与示意图如需制作须用实际生图模型，并由学科人员复核。精确符号、算式、刻度与数据交互由程序排版。本分支未生成插画、真实实验素材、口播、音频、字幕或成片，也未做生产发布。
 
@@ -35,3 +37,8 @@
 - CH04、CH39 的实验室行为限制与[中国石油大学化学与化工实验中心安全手册第 26 页](https://www.cupk.edu.cn/chem/upload/resources/file/2026/04/19/111759.pdf#page=26)的通用安全要求交叉比照。中学实验的组织和评定仍以学校制度与课标为准。
 - CH05 的近似体积分数采用干空气口径。[NOAA 的大气组成说明](https://www.nesdis.noaa.gov/news/peeling-back-the-layers-of-the-atmosphere)列出氮气和氧气分别约 78.09% 和 20.95%。模拟题明确将后者约为 21%，不据此推算实际空气质量。
 - CH23 不以气味判别一氧化碳，参考[北京市卫生健康委员会的一氧化碳风险提示](https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jzjj/202401/t20240108_3528920.html)。这里只研究分子组成与原子去向，不安排生成或接触。
+
+## 二次审题的事实依据
+
+- CH35 将物质明确为虚拟固体甲。在 20 ℃ 附近，氯化钠在 100 g 水中可溶约 36 g，因此不能把原题余固情境默认为普通食盐。[固体溶解度与温度](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_%28CK-12%29/16%3A_Solutions/16.04%3A_How_Temperature_Influences_Solubility)
+- CH38、CH40 使用 25 ℃、初中近似模型。酚酞变色范围约为 pH 8.2–10.0，pH 8 仍可无色。模型将取值限在 1 至 11，避开高碱度下其他影响。[pH 基准](https://chem.libretexts.org/%40api/deki/pages/557789/pdf/9.6%253A%2BAcids%252C%2BBases%2Band%2BpH.pdf#page=4) · [指示剂数据](https://chem.libretexts.org/Courses/University_of_Toronto/UTSC_First-Year_Chemistry_Version_2/15%3A_Acid-Base_Equilibria_-_A_More_Detailed_Look/15.19%3A_Exercises)

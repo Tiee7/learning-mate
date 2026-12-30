@@ -102,3 +102,57 @@ for(const [key,[message,target]] of Object.entries(chemHints)){
   assert.ok(message&&chemRows[+target-1])
 }
 console.log('Numeric error patterns',Object.keys(chemHints).length)
+const reviewed=require('./answers.cjs')
+let ordinary=0
+for(const [i,row] of chemRows.entries()){
+  const questions=[row.slice(9),...chemPractice[i].items]
+  assert.equal(reviewed[i].length,questions.length)
+  for(const [idx,[prompt,correct,distractor]] of questions.entries()){
+    const key=reviewed[i][idx]
+    const target=distractor==='#'?String(key):[correct,distractor].sort()[['A','B'].indexOf(key)]
+    assert.equal(correct,target,row[0]+'-'+idx+' '+prompt)
+    assert.doesNotMatch(prompt,/上述反应|该反应中进入|相同理想模型|给定电解记录/)
+    ordinary++
+  }
+}
+console.log('Reviewed answer comparison',ordinary)
+assert.equal(modelAt(7,40,0).value,'30 mL')
+assert.equal(modelAt(7,20,1).value,'30 mL')
+assert.equal(modelAt(7,80,0).value,modelAt(7,80,1).value)
+assert.equal(modelAt(22,80,10,0).value,'70 mL')
+assert.notEqual(modelAt(22,80,10,0).table[1][1],modelAt(22,80,10,1).table[1][1])
+assert.equal(modelAt(35,100,15,10).value,'9.09%')
+assert.equal(modelAt(38,8).value,'碱性')
+assert.equal(modelAt(38,8).table[0][1],'无色')
+assert.equal(modelAt(38,10).table[0][1],'粉红色')
+require('../practice/review.js')
+assert.equal(chemReview.length,57)
+assert.equal(reviewed.extra.length,57)
+const hints=new Set(Object.keys(chemHints).map(k=>k.slice(0,4)))
+for(const {id,items} of chemPractice){
+  items.forEach((q,i)=>{if(q[2]==='#')assert.ok(hints.has(id+'-'+(i+1)))})
+}
+let counts={number:0,formula:0,choice:0}
+for(const [i,q] of chemReview.entries()){
+  assert.equal(q.id,'R'+String(i+1).padStart(2,'0'))
+  assert.ok(q.question&&q.category&&q.why&&q.extra)
+  assert.ok(!questions.has(q.question))
+  questions.add(q.question)
+  const subunits=q.links.map(id=>Number(chemRows[+id-1][1].split('.')[0]))
+  if(i<45){
+    assert.equal(q.links.length,1)
+    assert.equal(q.links[0],chemRows[i][0])
+    assert.equal(subunits[0],q.group)
+  }else{
+    assert.equal(q.links.length,2)
+    assert.notEqual(subunits[0],subunits[1])
+    assert.equal(q.group,i<51?12:13)
+  }
+  const kind=['number','formula'].includes(q.kind)?q.kind:'choice'
+  counts[kind]++
+  if(kind==='choice')assert.equal(new Set([q.answer,q.kind,q.extra]).size,3)
+  const choice=[q.answer,q.kind,q.extra].sort()['ABC'.indexOf(reviewed.extra[i])]
+  assert.equal(q.answer,kind==='choice'?choice:String(reviewed.extra[i]),q.id)
+}
+assert.equal(questions.size,327)
+console.log('Unique prompts',questions.size,'numeric variants with targeted tips',hints.size,'new questions',counts)

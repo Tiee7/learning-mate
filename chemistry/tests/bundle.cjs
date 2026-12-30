@@ -10,7 +10,7 @@ function bundle(){
     scripts.push('<script>\n'+script+'\n</script>')
     return ''
   }).replace(/<link rel="stylesheet" href="([^"]+)">/,(_,file)=>'<style>\n'+read(file)+'\n</style>')
-  if(scripts.length!==4||/src=|href=/.test(html))throw Error('Check external references')
+  if(scripts.length!==5||/src=|href=/.test(html))throw Error('Check external references')
   return html.replace('</body>',()=>scripts.join('\n')+'\n</body>')
 }
 module.exports=bundle

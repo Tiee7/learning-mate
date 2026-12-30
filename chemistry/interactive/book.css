@@ -97,3 +97,27 @@ dialog::backdrop{background:#082c29aa}#entries{margin-top:15px}#entries button{m
 @media(max-width:360px){#home .element{display:none}.top{gap:4px}#tabs span{display:none}}
 .switch{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .switch legend{font-size:13px;color:var(--dim)}
+#review-title{outline:none;font-size:19px}#review form.row button{flex-shrink:0}
+#entries h3{font-size:17px;margin:18px 0 10px}
+#entries p{margin:14px 0}
+#entries .subnav{display:flex;gap:8px;flex-wrap:wrap}
+#entries .subnav button,.unit-link{display:inline-block;width:auto;background:#e8ede2;padding:10px 14px;margin:4px 0}
+.unit-link{margin-bottom:16px}
+#entries .subnav button[aria-pressed=true],#entries .primary{background:var(--deep);color:white;text-align:center}
+#entries .primary:hover{background:#2d5951}
+#entries progress{display:block;width:100%;height:7px;accent-color:#59873a;margin-top:10px}
+#quiz-form input{width:100%}
+#quiz-answer:not(:empty){margin-top:15px;border-radius:16px;padding:16px;background:#fcf3de}
+#quiz-answer.yes{background:#eff6dd}
+#quiz-answer .subnav button,#quiz-answer button:not(.primary){background:white}
+#quiz-answer button{padding:10px 12px}
+#review:modal{overscroll-behavior:contain}
+@media(max-width:460px){
+  .top-actions button{padding:9px 6px}
+  #home{font-size:14px}
+  #home .element{display:none}
+  #review{padding:15px}
+  #entries button{padding:13px 15px}
+  .top{gap:6px}
+  .top-actions{flex-shrink:0;gap:4px}
+}

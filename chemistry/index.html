@@ -8,13 +8,14 @@
   <link rel="stylesheet" href="interactive/book.css">
   <script defer src="curriculum/lessons.js"></script>
   <script defer src="practice/variants.js"></script>
+  <script defer src="practice/review.js"></script>
   <script defer src="interactive/models.js"></script>
   <script defer src="interactive/book.js"></script>
 </head>
 <body>
 <header><div class="top">
   <button id="home" aria-label="返回课程起点"><span class="element"><small>6</small>C</span><span>化学自习室<small>云先生课堂</small></span></button>
-  <div class="top-actions"><span id="counter"></span><button id="mistakes">错题本</button><button class="toc-toggle" aria-controls="catalog" aria-expanded="false">目录</button></div>
+  <div class="top-actions"><span id="counter"></span><button data-hub>复习</button><button id="mistakes">错题本</button><button class="toc-toggle" aria-controls="catalog" aria-expanded="false">目录</button></div>
 </div></header>
 <div class="shell">
   <aside id="catalog" aria-label="课程目录">
@@ -30,8 +31,8 @@
     <footer>人教版 · 九年级上下册　/　依据 2022 年版课标修订<br>仅供虚拟探究。实际实验请在学校由教师指导完成。<br>学习记录只保存在当前浏览器。</footer>
   </main>
 </div>
-<dialog id="review" aria-label="错题本">
-  <form method="dialog" class="row"><h2>错题本</h2><button>关闭</button></form>
+<dialog id="review" aria-labelledby="review-title">
+  <form method="dialog" class="row"><h2 id="review-title" tabindex="-1">错题本</h2><button>关闭</button></form>
   <div id="entries"></div>
 </dialog>
 <noscript>请开启 JavaScript 后使用自习室。</noscript>
