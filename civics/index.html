@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>道德与法治 · 情境研习室</title>
+  <link rel="stylesheet" href="interactive/style.css">
+  <script defer src="interactive/course.js"></script>
+  <script defer src="interactive/labs.js"></script>
+  <script defer src="interactive/app.js"></script>
+</head>
+<body>
+  <header><div class="mast">
+    <button id="browse" type="button" aria-controls="library" aria-expanded="false">选课</button>
+    <div class="brand">道德与法治 <span>情境研习室</span></div>
+    <span id="overall"></span>
+  </div></header>
+  <div class="layout">
+    <aside id="library" aria-label="课程目录">
+      <div class="tools">
+        <label for="query">查找课题或知识点</label>
+        <input type="search" id="query" placeholder="如  友谊、法院、EPC080" autocomplete="off">
+        <div class="books" id="books"></div>
+        <label class="toggle"><input type="checkbox" id="missed"> 只看待订正</label>
+      </div>
+      <nav id="contents" aria-label="课时"></nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <noscript>请开启 JavaScript 以运行互动课。</noscript>
+      <section id="heading"></section>
+      <nav id="stages" aria-label="学习步骤"></nav>
+      <article id="workspace"></article>
+      <section id="study"></section>
+      <div id="announce" role="status" aria-live="polite"></div>
+      <footer>原创课堂案例 · 情境均为虚构 · 不输入真实姓名或隐私<br>
+      <span id="storage">学习进度只记在本机浏览器</span></footer>
+    </main>
+  </div>
+</body>
+</html>
