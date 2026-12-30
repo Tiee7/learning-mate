@@ -59,3 +59,12 @@ test('optional independent check on pinned mrcloud checkout', {skip:!process.env
     }
   }
 })
+test('58 section starts from public previews, no guesses for the supplement or volume 4',()=>{
+  const verified=course.filter(r=>r.start)
+  assert.equal(new Set(verified.map(r=>r.toc)).size,58)
+  assert.equal(verified.find(r=>r.id==='G01').start,82)
+  assert.equal(verified.find(r=>r.id==='G04').start,94)
+  assert.equal(verified.find(r=>r.id==='G31').start,124)
+  assert.equal(verified.find(r=>r.id==='G50').start,128)
+  assert.ok(!verified.some(r=>r.id==='EPG013'||r.book==='八年级下册'))
+})

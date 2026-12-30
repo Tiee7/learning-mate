@@ -6,10 +6,10 @@ const pad = n => String(n).padStart(2, '0')
 const std = row => row.std.map(n=>'STD-'+String(n).padStart(3,'0')).join('、')
 const source = row => row.toc+' '+row.refs.map(([range,a,b])=>'[P'+range+']('+archive+'/ALL-NARRATION.md#L'+a+'-L'+b+')').join('、')
 const next = row => course[course.indexOf(row)+1]
-const loc = row => [...new Set([row.book,row.chapter,row.section])].join(' · ')+(row.toc.startsWith('SUPP')?'（关联地形课的课标补充，非独立节）':'')
+const loc = row => [...new Set([row.book,row.chapter,row.section])].join(' · ')+(row.start?' [目录起页 '+row.start+']('+row.preview+')':'')+(row.toc.startsWith('SUPP')?'（关联地形课的课标补充，非独立节）':'')
 const trailer = row => next(row) ? next(row).id+'《'+next(row).title+'》'+next(row).question : '全课程收束。回到 G69 的家乡方案，用两项新证据复核，不编造下一课。'
 const pre = row => row.pre.join('、') || '无'
-const textbook='湖南教育出版社《地理》，依据 2022 年课程标准修订。[湘教四册目录]('+archive+'/xiangjiao-scope.md)核到章、节与实践，教材正文页码待核。[教育部课标](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582354066450.pdf)按[项目核对号]('+archive+'/curriculum-detail-checklist.csv)追溯，STD 不是部颁编号。'
+const textbook='湖南教育出版社《地理》，依据 2022 年课程标准修订。[湘教四册目录]('+archive+'/xiangjiao-scope.md)核到章、节与实践。所列起页来自公开预览的目录，八下待补。正文逐页及实际印次待核。[教育部课标](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582354066450.pdf)按[项目核对号]('+archive+'/curriculum-detail-checklist.csv)追溯，STD 不是部颁编号。'
 const out = (name,s) => {
   const path=join(__dirname,name)
   if(process.argv.includes('--check')){
