@@ -34,6 +34,8 @@ for key,p in s['packets'].items():
     root=f"https://github.com/Tiee7/learning-mate/tree/{p['sha']}/{Path(p['path']).parent}"
     print(f"| {s['subjects'][key]} | {len(batches)} | {sum(len(b['items']) for b in batches)} | {'、'.join(holds) or '—'} | [核对]({root}) |")
 print("""
+生物末三课单列，未计作整批。已有稿音和图片需按版本逐件核对。九科制作进度、返修单与独立证据见[本轮审查](../study/AUDIT.md)。未取得教师整体验收，不能根据备课包条数安排重配。
+
 ## 总调度核对
 
 1. 以学科目录、批次、课号、版本联合定位。语文与道法同用 EPC 编号，文件需分别保存在 chinese 和 civics 下。历史 7B 开头是新课号。地理 G 与已归档 EPG 独立。地理 B03 禁止整包送制，G15 起保留已有稿音，禁止重配。生物旧审稿与成片不得按数字顺序自动对齐。

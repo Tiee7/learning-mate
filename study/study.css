@@ -119,3 +119,6 @@ h2{font-size:1.04rem}
 .shelf button{padding:6px}
 .shelf small{font-size:.68rem}
 }
+
+#media{font-size:.9rem;padding-inline-start:1.3rem;line-height:1.7}#media li{margin-bottom:.35rem}#report h2{margin-top:1rem}
+#notice{text-wrap:balance}

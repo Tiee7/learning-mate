@@ -86,6 +86,9 @@ def hints(subject, heading, body, intro=''):
         position = next((x.split('，')[0][2:] for x in body.splitlines() if re.match(r'- [八九][上下全] ',x)),'')
     elif subject=='chemistry':
         position = next((x.split('教材与课标')[-1].split(' · ')[0].strip() for x in body.splitlines() if '教材与课标' in x),'')
+    elif subject=='biology':
+        line=re.search(r'^([七八][上下] · 第 [0-9]+ 章 · [^。]+)',body,re.M)
+        position=line[1] if line else ''
     elif subject=='chinese':
         match=re.search(r'《语文》([七八九]年级[上下]册第[一二三四五六]单元)',intro)
         position=match[1] if match else ''
@@ -199,6 +202,12 @@ def scan(repo, subject, ref):
             if any(x not in seen and not x.startswith(('EPG','7A')) for x in item.get('requires',[])):
                 item['flags'].append('前置顺序')
             seen.add(item['id'])
+    if subject=='biology' and 'biology/briefs/TAIL.md' in files:
+        tail='biology/briefs/TAIL.md'
+        extra=packet(git(repo,'show',sha+':'+tail),subject)
+        assert [i['id'] for i in extra['items']]==['EPB051','EPB052','EPB053']
+        extra['flags']=['不足五课，禁送制' if f=='五课标题' else f for f in extra['flags']]
+        data['tail']=dict(path=tail,**extra)
     return dict(**data,**batches[0],later=batches[1:])
 
 

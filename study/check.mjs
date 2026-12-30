@@ -19,5 +19,5 @@ for(const row of index){
   if(missing.length)full=false
   console.log(s.name+'　'+(missing.join('，')||'结构齐备，保留学科人工审核'))
 }
-console.log('课程快照校验通过。全覆盖检查'+(full?'通过':'未通过')+'。本命令不授权音视频制作。')
+console.log('课程快照校验通过。全覆盖检查'+(full?'通过':'未通过')+'。纸书及教师验收尚未完成。本命令不授权音视频制作。')
 if(process.argv.includes('--full')&&!full)process.exitCode=1

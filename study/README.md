@@ -8,9 +8,12 @@
 python3 -m http.server 3177 --bind 127.0.0.1
 ```
 
-- 按课号、题名、核心问题、篇目或题干搜索。语文与道法的 EPC 课号可相同，选择学科即可区分。章测从所在章或单元开始，仍按各学科的解锁条件和判题流程进行。语文任务经单元入口定位，历史 R1–R3 通过跨册研习面板定位。原页链接只使用原学科支持的网址。
+- 按课号、题名、核心问题、篇目或题干搜索。语文与道法的 EPC 课号可相同，选择学科即可区分。章测从所在章或单元开始，仍按各学科的解锁条件和判题流程进行。语文任务经单元入口定位，历史 R1–R3 通过跨册研习面板定位。生物可按 EPB 课号、KB 知识点编号或教材节次检索。旧审稿仍在教研室，50 份旧稿与 53 课新教材不可按序号直套。英语五步按每课单列，历史地图从找材料开始，道法研讨使用单独的案例页。
 - “已学”和“待复习”由学生手动切换。章测通关和待订正按学科页读取，均不替代听审。保存位置是当前浏览器、当前站点与端口，换设备不会同步。禁用存储时会提示，临时标记仅在当前页面有效。旧稿、外部引用及来源链接需联网访问。
 - 版本标签随学科记录展示。教研室和命令行依据同一份 [限制表](../platform/snapshot.mjs)，对标记了版本或稿音复用限制的课保留拦截。具体纸书版次、地方教学进度与人工审核请回看各科出处。
+
+- 九下 126 课受版本限制。生物 53 课的册界、节次和印次仍需结合纸书复核。题位含开放任务与自评，各科的本地通关规则见审查报告。教师签审与媒体放行均需另行验收。
+- “版本与覆盖”内可查逐课与共享五级、题位去重、科内重复题和各科返修记录。已存在的影片只链接归档说明，ZIP 不含音视频。外部链接需要网络和相应权限。
 
 ## 离线运行包
 
@@ -45,6 +48,8 @@ python3 -B study/tests/offline.py /tmp/learning-mate.zip
 ```sh
 python3 -B study/sync.py
 node study/check.mjs
+python3 -B study/tests/recount.py
+node biology/tests/check.mjs "$PWD/study/contract.mjs"
 node --test study/tests/*.test.mjs platform/tests/*.test.mjs
 (cd platform && python3 -B -m unittest discover -s tests && python3 -B tests/browser.py && python3 -B tests/standalone.py)
 python3 -B study/tests/browser.py
@@ -57,4 +62,11 @@ node study/check.mjs --full
 
 `check.mjs` 检查快照可复现性，`--full` 额外要求逐课五级、分组章测、无待核重复题位、无版本阻塞且九科都可用。当前快照的完整覆盖检查预期退出 1。生成成功不放行任何音视频批次。
 
-升级某科时只在新集成工作区检出该科已审核目录，保留各科原分支，写入 lock.json 的精确 SHA。重新核查数据模型、路由与本地状态适配器，再运行 `python3 -B study/sync.py --write` 和 `node study/build.mjs --write`，审阅实测差异后更新独立期望值及审查报告。历史大幅审查截图不随工作树交付，源分支仍保留。运行包可用 `python3 -B study/package.py /tmp/learning-mate.zip` 生成。
+[归档检查](tests/archive.py)另需可读取相应 Git 对象的 mrcloud 本地副本。文件只读，视频解码在临时目录完成。数学播放器测试需要独立检出的归档根目录，包含 mathematics/episodes/B01-v2 及分课目录。语文无声排练测试使用仓库外的学科副本，按其 stage/README.md 安装并构建。英语桥接器的外置原型测试只在已提供授权原型且设置 ENGLISH_PROTOTYPE_DIR 时执行。
+
+```sh
+python3 -B study/tests/archive.py /path/to/mrcloud
+python3 -B mathematics/remotion/B01/player_test.py /path/to/math-archive
+```
+
+升级某科时只在新集成工作区检出该科已审核目录，保留各科原分支，写入 lock.json 的精确 SHA。逐科核对来源，再更新 media.mjs 中的证据路径、状态与完整提交号，旧记录不可直接沿用。重新核查数据模型、路由与本地状态适配器，再运行 `python3 -B study/sync.py --write` 和 `node study/build.mjs --write`，审阅实测差异后更新独立期望值及审查报告。历史大幅审查截图不随工作树交付，源分支仍保留。运行包可用 `python3 -B study/package.py /tmp/learning-mate.zip` 生成。

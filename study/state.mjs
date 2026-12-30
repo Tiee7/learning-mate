@@ -57,6 +57,7 @@ export function status(store,s){
           if(i==null?n.review?.[k]?.errors>0&&!n.review[k].solved:n[l]?.pending?.[i]===true)fail(k)
           break
         }
+        case 'biology': if(n.answers?.[k]?.correct===false)fail(k);break
         case 'geography': if(n.errors?.[k]>0)fail(k); break
         case 'history': if(n.wrong?.[k]?.id)fail(k); break
         case 'civics': if(n.miss?.[k])fail(k); break
@@ -75,6 +76,7 @@ export function status(store,s){
           passed=n.revision===2&&score?.total===total&&Number.isInteger(score.first)&&score.first>=0&&score.first<=total
           break
         }
+        case 'biology':passed=n.exams?.[id]===true;break
         case 'geography':passed=n.exams?.[id]?.best===tasks.filter(q=>q.kind==='exam').length;break
         case 'civics':passed=n.exams?.[id]===true;break
       }

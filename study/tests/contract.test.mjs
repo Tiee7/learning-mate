@@ -34,19 +34,19 @@ test('every pinned lesson and exercise belongs to a valid course and is indexed 
 })
 test('scope-aware totals are pinned independently of the generated index',()=>{
   const expected={
-    chinese:[180,180,0,36,36,1080],mathematics:[200,200,34,34,34,1404],
-    english:[245,0,147,49,147,931],physics:[95,95,26,23,118,746],
-    chemistry:[45,45,0,11,45,327],biology:[0,0,0,0,0,0],
-    geography:[85,85,9,18,98,662],history:[136,133,0,34,167,1587],civics:[150,150,0,68,68,939]
+    chinese:[180,180,0,36,36,1131],mathematics:[200,200,34,34,34,1404],
+    english:[245,245,147,49,147,2154],physics:[95,95,26,23,118,746],
+    chemistry:[45,45,0,11,45,327],biology:[53,53,0,10,60,378],
+    geography:[85,85,9,18,98,662],history:[136,136,0,34,167,1644],civics:[150,150,0,68,68,989]
   }
   for(const [id,s] of courses){
     const a=inspect(s)
     assert.deepEqual([a.lessons,a.local,a.shared,a.exams,a.examItems,a.items],expected[id],id)
     assert.equal(s.tasks.filter(q=>q.kind==='level').length,5*(a.localSets+a.shared))
   }
-  assert.equal(select({kind:'course',state:'hold'}).length,126+50)
-  assert.equal(select({kind:'task'}).length,7676)
-  assert.equal(select({kind:'course'}).length,1136+50)
+  assert.equal(select({kind:'course',state:'hold'}).length,126+53)
+  assert.equal(select({kind:'task'}).length,9435)
+  assert.equal(select({kind:'course'}).length,1189)
 })
 test('bad references, repeated levels, empty feedback index and duplicate IDs fail closed',()=>{
   for(const mutate of [
@@ -65,9 +65,11 @@ test('bad references, repeated levels, empty feedback index and duplicate IDs fa
 })
 test('a shared chapter exercise or single exit does not imply an individual five-level set',()=>{
   const m=courses.get('english'),g=courses.get('geography')
-  assert(release(m).some(s=>s.includes('245 课')))
+  const shared=structuredClone(m)
+  shared.tasks=shared.tasks.filter(q=>q.track!=='oral')
+  assert(release(shared).some(s=>s.includes('245 课')))
   assert(!release(g).some(s=>s.includes('章测')))
-  assert(release(courses.get('biology')).some(s=>s.includes('旧审稿')))
+  assert(release(courses.get('biology')).some(s=>s.includes('53 课有版本限制')))
   const p=structuredClone(courses.get('physics'))
   p.tasks=p.tasks.filter(q=>q.kind!=='exam')
   assert(release(p).some(x=>x.includes('章测')))
@@ -90,7 +92,7 @@ test('native corrections are scoped and cleared without overwriting any grade',(
     chinese:['B01',{misses:{'EPC001-1':1}}],mathematics:['',{errors:{EPM001:{count:1}}}],
     english:['',{errors:{'B01-L1':{fixed:false}}}],physics:['',{answers:{EPP001L1:{correct:false}}}],
     chemistry:['',{'01':{pending:[true]}}],geography:['',{errors:{G01:1}}],
-    history:['',{wrong:{'7A01-1':{id:'7A01'}}}],civics:['',{miss:{'EPC001-pre':'错因'}}]
+    biology:['',{answers:{'EPB001-L1':{correct:false}}}],history:['',{wrong:{'7A01-1':{id:'7A01'}}}],civics:['',{miss:{'EPC001-pre':'错因'}}]
   }
   for(const [id,[suffix,record]] of Object.entries(records)){
     const s=courses.get(id),key=s.storage+suffix
@@ -138,7 +140,7 @@ test('production and digital checks use independently verified, subject-scoped e
   assert(geo.brief.some(s=>s.includes('禁')))
   assert(!geo.digital.some(s=>s.includes('该快照缺对应章测')))
   assert(!geo.digital.some(s=>s.includes('禁止重配')))
-  assert(auditOne('english','EN001').digital.some(s=>s.includes('逐课五级')))
+  assert(!auditOne('english','EN001').digital.some(s=>s.includes('逐课五级')))
   assert(!auditOne('physics','EPP001').digital.some(s=>s.includes('逐课五级')))
   assert(auditOne('english','EN245').brief.some(s=>s.includes('禁止配音')))
   assert(auditOne('physics','EPP001',locks.chinese.sha).digital.some(s=>s.includes('集成提交')))
@@ -150,12 +152,12 @@ test('each question is counted once per subject and supporting material survives
   const repeated=read('../data/duplicates.json')
   const total=k=>[...courses.values()].reduce((n,s)=>n+inspect(s)[k],0)
   assert.deepEqual(['lessons','raw','stems','items','local','exclusive','localSets','shared','sharedOwners','units','exams','examItems'].map(total),
-                   [1136,7751,6534,7676,888,886,1021,216,118,273,273,713])
+                   [1189,9512,7964,9435,1189,1185,1335,216,118,283,283,773])
   for(const {id,sha,repeated:groups} of repeated){
     const s=courses.get(id)
     assert.equal(s.sha,sha)
     const tasks=new Map(s.tasks.map(q=>[q.key,q]))
-    assert.equal(groups.reduce((n,g)=>n+g.length-1,0),({history:46,civics:29})[id]||0)
+    assert.equal(groups.reduce((n,g)=>n+g.length-1,0),({history:46,civics:29,english:2})[id]||0)
     for(const g of groups){
       assert.equal(new Set(g.map(k=>signature(tasks.get(k)))).size,1)
       for(const k of g)assert(select({subject:id,kind:'task',query:k}).some(r=>r.q.key===k),k)
@@ -182,17 +184,46 @@ test('shared exercises, additional forms and chapter grades stay independent',()
   db.set(zh.storage+'B01',{passed:{exit:true},checkEdition:2})
   assert.equal(status(db,zh).passed,1)
   assert.equal(inspect(eng).sharedOwners,49)
-  assert.equal(inspect(eng).local,0)
+  assert.equal(inspect(eng).local,245)
   const altered=structuredClone(eng)
   altered.tasks.find(q=>q.track==='typed'&&q.level===1).track='workshop'
   assert.throws(()=>validate(altered))
 })
 test('duplicate positions do not overstate per-lesson coverage or filtered totals',()=>{
   const h=courses.get('history')
-  assert.equal(inspect(h).exclusive,131)
+  assert.equal(inspect(h).exclusive,134)
   assert(release(h).some(m=>m.includes('46 个重复题位')))
   assert(release(h).some(m=>m.includes('2 课的每套五级')))
   const held=select({state:'hold',kind:'task'})
   assert.equal(new Set(held.map(r=>r.s.id+'/'+signature(r.q))).size,held.length)
   assert(held.every(r=>r.x.hold))
+})
+
+test('nine subject revisions pin their actual new routes and teacher review limits',()=>{
+  assert.equal(Object.keys(locks).length,9)
+  const count=(id,track)=>courses.get(id).tasks.filter(t=>t.track===track).length
+  assert.deepEqual([count('chinese','decision'),count('chinese','writing'),count('english','oral'),count('civics','seminar'),count('history','map')],[15,36,1225,50,27])
+  assert.equal(courses.get('history').tasks.filter(q=>q.owner.startsWith('R')&&q.level).length,30)
+  for(const [id,s] of courses){
+    assert(s.media.path&&s.media.status)
+    assert.equal(inspect(s).local,s.lessons.length,id)
+    assert.equal(inspect(s).exams,inspect(s).units,id)
+    for(const key of inventory.packets[id].items.map(x=>x.id))assert(auditOne(id,key,s.sha).brief.includes(id==='biology'?'沿用既有资产，须核验稿音与图片版本，禁止重复配音':['mathematics','physics'].includes(id)?s.media.status:s.media.status+' 整批未放行'),id+' '+key)
+  }
+})
+test('biology tail stays separate, cross-book mapping and paper review holds cannot be dropped',()=>{
+  const p=inventory.packets.biology,s=courses.get('biology')
+  assert.equal(p.later.length,9)
+  assert.deepEqual(p.tail.items.map(i=>i.id),['EPB051','EPB052','EPB053'])
+  const briefs=[p,...p.later,p.tail].flatMap(b=>b.items)
+  assert.deepEqual(briefs.map(i=>[i.id,i.term]),s.lessons.map(l=>[l.id,l.book]))
+  assert.equal(s.tasks.length,378)
+  assert.equal(s.lessons.filter(l=>l.hold).length,53)
+  assert.equal(inventory.legacy.filter(x=>x.subject==='biology').length,50)
+  assert(auditOne('biology','EPB053',s.sha).brief.some(v=>v.includes('禁止重复配音')))
+  const db=local()
+  db.set(s.storage,{exams:{ch2:true},answers:{'EPB001-L1':{correct:false}}})
+  assert(status(db,s).results.get('@ch2').passed)
+  assert.equal(status(db,s).passed,1)
+  assert(status(db,s).pending.has('EPB001-L1'))
 })

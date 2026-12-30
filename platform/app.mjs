@@ -25,7 +25,7 @@ async function load(file) {
 }
 const notes={
   geography:'原站七上地图和湘教版分集分别列出。旧片按教学顺序排列，EPG009 在 EPG006 前。',
-  biology:'旧稿按仓库索引暂配册次，待印本校验。复用成片前按题名和知识点重新比对。',
+  biology:'数字教材 53 课，含尾批 3 课。50 份旧审稿独立列出，编号不可互套。印本待核，禁止重配。',
   history:'七上旧片与七下备课任务分列。旧片第 13 集的教材出处待复核。',
   chinese:'EPC 为语文分支课号，和道法分开归档。',civics:'EPC 为道法分支课号，和语文分开归档。'
 }
@@ -41,7 +41,7 @@ function select(value) {
 }
 function init(s) {
   data=s
-  const briefs=Object.values(s.packets).flatMap(p=>[p,...(p.later||[])].flatMap((b,index)=>
+  const briefs=Object.values(s.packets).flatMap(p=>[p,...(p.later||[]),...(p.tail?[p.tail]:[])].flatMap((b,index)=>
     b.items.map(i=>({
       ...i,subject:p.subject,kind:'brief',batch:b.path.split('/').at(-1).split('.')[0],
       phase:index?'later':'first',path:b.path,sha:p.sha,flags:[...b.flags,...i.flags]

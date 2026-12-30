@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
-import {Chinese,Study,passages} from '../chinese/curriculum/load.mjs'
+import {media} from './media.mjs'
+import {makeSubject} from '../biology/adapter.mjs'
+import {Chinese,Study,passages,decisions,writingGuides} from '../chinese/curriculum/load.mjs'
 import {readDrills} from '../mathematics/progression.mjs'
 import {parseCourse,books as mathBooks} from '../mathematics/course.mjs'
 import {lessons as phys,chapters as physCh,books as physBooks} from '../physics/course.js'
@@ -52,12 +54,17 @@ function subject(id,storage,source) {
     const item=(owner,key,kind,q,level)=>task(owner,u.batch+':'+key,kind,q.question,q.answer,q.why,level)
     item(unit,'diagnostic','diagnostic',u.diagnostic)
     item(unit,'exit','exam',u.exit)
+    const guide=writingGuides[u.index]
+    task(unit,u.batch+':write','practice',u.write,guide.example,guide.goals.join(' '),0,'','writing')
     const passage=passages[u.batch]
     passage.prompts.forEach(([prompt,line,why],i)=>{
       task(unit,u.batch+':read'+(i+1),'practice',prompt,passage.text[line-1],why,0,passage.title,'reading')
     })
     for(const x of u.tasks){
       lesson(x.code,x.name,b,unit,x.question,x.anchor,x.prereq.map(n=>'EPC'+pad(n)),u.book==='9b'?'目录待核，暂停新版录制':'',note,u.batch)
+      if(u.batch==='B01')decisions[x.id-1].cases.forEach((q,i)=>{
+        task(x.code,x.code+'-S'+(i+1),'practice',q.question,q.options[q.key],q.reason,0,q.before+q.evidence+q.after,'decision')
+      })
       const qs=Study.activities(u).filter(q=>q.task===x)
       for(const q of qs)item(x.code,q.key,qs.length>1?'level':'practice',q,qs.length>1?q.level:0)
     }
@@ -98,6 +105,14 @@ function subject(id,storage,source) {
     })
     u.lessons.forEach((x,i)=>{
       lesson(x.id,x.title,u.book,unit,x.ask,x.focus,x.requires||[],u.pending?'候选单元，禁止配音':'')
+      const r=x.rehearsal
+      assert(r.sounds.length===2&&r.chunks.length>1&&r.ipa.length===2&&r.order.length===r.chunks.length)
+      const oral=(n,p,a,f,ctx='')=>task(x.id,x.id+'-R'+n,'level',p,a,f,n,ctx,'oral')
+      oral(1,'先读整句。'+r.word+' 在这里怎么读？',r.ipa[0],r.sounds.join(' / '),r.text+' · '+r.other)
+      oral(2,'如果想'+r.prompt+'，试着点出最想突出的词，再读整句。',r.focus,r.prompt,r.text)
+      oral(3,r.blank,r.fill,r.why)
+      oral(4,'按原句大小写和标点排好词块，连成一句读出来。',r.chunks.join(' '),r.chunks[r.order.findIndex((v,i)=>i!==v)],[...r.chunks].sort().join(' / '))
+      oral(5,r.cue,r.aim,r.tip,r.frame)
       const q=u.drill[i]
       task(unit,q.id,'level',q.prompt,q.accept[0],q.why,i+1,'','typed')
     })
@@ -142,12 +157,9 @@ function subject(id,storage,source) {
     task(unit,q.id,q.group<=11?'exam':'practice',q.question,q.answer,q.why)
   }
 }
-{
-  const {lesson}=subject('biology','','biology/curriculum/COURSE-INDEX.md')
-  for(const x of inventory.legacy.filter(x=>x.subject==='biology')){
-    lesson(x.id,x.title,x.term,'','',x.chapter,x.requires,'旧审稿，教材待核，未接入数字课','',x.path,'draft')
-  }
-}
+// The previous 50 drafts stay in the archive. The split into 53 lessons changes numbering.
+out.biology=makeSubject(lock.biology.sha)
+for(const l of out.biology.lessons)l.hold='生物纸书节序暂配，待核印本'
 {
   const {group,lesson,task}=subject('geography','learning-mate.geography.xj.v1','EVIDENCE.md')
   const {course,labs,bank}=load('geography','catalog labs assessment/7a assessment/7b assessment/8a assessment/8b assessment/core',
@@ -171,7 +183,7 @@ function subject(id,storage,source) {
 }
 {
   const {group,lesson,task}=subject('history','mrcloud.history.study.v1','INDEX.md')
-  const {Course,activities,workshops,Chronology}=load('history','course g7 g8 g9 inquiries exercises workshops chronology','({Course,activities,workshops,Chronology})')
+  const {Course,activities,workshops,Chronology,WorkshopTasks,Connections}=load('history','course g7 g8 g9 inquiries exercises workshops chronology workshop-tasks connections','({Course,activities,workshops,Chronology,WorkshopTasks,Connections})')
   for(const x of Course.lessons){
     const unit=group(x.book.code+'-'+x.u,x.unitTitle,x.name,'unit',x.id)
     lesson(x.id,x.title,x.name,unit,x.question,short([x.event,x.place,x.date]),x.pre?[x.pre]:[],x.book.code==='9B'?'九下修订目录暂编':'')
@@ -191,13 +203,27 @@ function subject(id,storage,source) {
     })
   }
   for(const w of workshops){
-    lesson(w.id,w.title,'跨册','',w.question,w.pair.join(' '),w.pair,'','跨册研习',w.pair[0],'project')
-    task(w.id,w.id,'practice',w.task,w.choices[w.answer],w.why)
+    lesson(w.id,w.title,'跨册','',w.question,w.pair.join(' '),w.pair,'','跨册研习',w.id,'project')
+    task(w.id,w.id+'-0','diagnostic',w.task,w.choices[w.answer],w.why)
+    for(const variant of [0,1])for(let level=1;level<=5;level++){
+      const q=WorkshopTasks.get(w.id,level,variant)
+      assert(q.answers.every(a=>q.options.includes(a)))
+      task(w.id,q.id,'level',q.prompt,q.answers.join(' '),q.why,level,'',variant?'B':'')
+    }
+  }
+  for(const t of Connections.topics){
+    const ref=Course.get(t.target)
+    assert(t.items.every(id=>Course.get(id)))
+    const owner=group(t.id,t.title,'跨册','topic',t.id)
+    // The location and the judgement are the two sequential parts of one task.
+    task(owner,t.id,'practice',t.prompt,t.answer,t.why,0,ref.material,'map')
+    if(t.items.some(id=>id.startsWith('9B')))out.history.groups.at(-1).hold='涉及九下修订目录暂编'
   }
 }
 {
   const {group,lesson,task}=subject('civics','learning-mate.civics.v2','SOURCES.md')
   const {lessons,chapters,task:choice,writing}=load('civics','interactive/course interactive/exercises','({...window.CIVICS,...window.civicsPractice})')
+  const seminars=JSON.parse(read('civics/seminar/cases.json'))
   const app=read('civics/interactive/app.js')
   const qfn=app.slice(app.indexOf('function question(x)'),app.indexOf('function questionHTML(x)'))
   const diagnostic=runInNewContext('const lesson=n=>lessons[n-1],step=0;'+qfn+';question',{lessons,chapters})
@@ -207,6 +233,15 @@ function subject(id,storage,source) {
     task(unit,'exam-'+j,'exam',c.prompt,c.ok,c.because)
     for(const l of lessons.slice(c.start-1,c.start-1+c.count)){
       lesson(l.id,l.title,b,unit,l.hook,short([l.focus,l.map]),l.pre?[lessons[l.pre-1].id]:[],!project&&b==='九下'?'旧版过渡，暂停新版录制':'','',l.id,project?'project':'lesson')
+      const study=seminars.find(row=>row.n===l.n)
+      if(study){
+        const add=(n,p,a,f)=>task(l.id,l.id+'-C'+n,'level',p,a,f,n,study.title+' · '+study.ask,'seminar')
+        add(1,study.claims.map(c=>c[0]).join(' / '),study.claims.map(c=>c[1]).join(' '),study.claims.map(c=>c[2]).join(' '))
+        add(2,...study.proof)
+        add(3,'哪种做法站得住？',study.routes.filter(r=>r[1]==='可').map(r=>r[0]).join(' / '),study.routes.map(r=>r[2]).join(' '))
+        add(4,study.mission,study.edges.join(' '),study.orderNote)
+        add(5,study.change,study.models.join(' '),study.limit)
+      }
       for(let i=-1;i<5;i++){
         const q=i<0?diagnostic(l):i<3?choice(l,i):writing(l,i)
         task(l.id,l.id+'-'+(i<0?'pre':i),i<0?'diagnostic':'level',q.title,q.options?.[0]||q.model,q.why||q.model,i+1,i>=0&&i<2?l.scene:i===4?q.support:'')
@@ -215,10 +250,13 @@ function subject(id,storage,source) {
   }
 }
 for(const [id,s] of Object.entries(out)){
+  const [reviewedSha,path,status]=media[id]
+  assert(s.sha===reviewedSha&&read(id+'/'+path).length>20,id+' media review needs refreshing')
+  s.media={path,status}
   const packet=inventory.packets[id]
   if(packet){
     assert.equal(packet.sha,s.sha)
-    const items=[packet,...packet.later].flatMap(b=>b.items)
+    const items=[packet,...packet.later,...(packet.tail?[packet.tail]:[])].flatMap(b=>b.items)
     assert.equal(new Set(items.map(x=>x.id)).size,items.length)
     for(const x of items)assert(s.lessons.some(l=>l.id===x.id),id+' unlinked brief '+x.id)
   }
@@ -244,8 +282,17 @@ for(const s of Object.values(out)){
     const reasons=pack.flags.filter(f=>f.includes('禁')||f.includes('待核'))
     if(reasons.length)for(const l of pack.items)reserved.set(l.id,reasons.join('、'))
   }
+  const mediaHold=l=>{
+    const existing=reserved.get(l.id)
+    if(s.id==='biology')return '沿用既有资产，须核验稿音与图片版本，禁止重复配音'
+    if(existing)return existing
+    if(s.id==='geography'&&l.id.startsWith('EPG'))return '先核旧片与复用许可'
+    if((s.id==='physics'&&Number(l.id.slice(3))<=28)||(s.id==='mathematics'&&Number(l.id.slice(3))<=5))return s.media.status
+    if(first?.items.some(i=>i.id===l.id))return s.media.status+' 整批未放行'
+    return '待补前批验收及本批查重证据'
+  }
   policy[s.id]={sha:s.sha,items:Object.fromEntries(s.lessons.map(l=>[l.id,[
-    l.hold,reserved.get(l.id)||(s.id==='geography'&&l.id.startsWith('EPG')?'先核旧片与复用许可':''),
+    l.hold,mediaHold(l),
     levels.has(l.id),exams.has(l.unit)
   ]]))}
 }

@@ -13,11 +13,14 @@ def files():
     for group in [*locks,'study','platform']:
         for path in (ROOT/group).rglob('*'):
             parts=path.relative_to(ROOT).parts
-            if not path.is_file() or path.is_symlink() or set(parts)&{'tests','tools','review','portable','private','reports','node_modules','.git'}:continue
-            if path.name in {'build.mjs','load.mjs','standalone.mjs','offline.mjs','check.mjs','package.json','audit.mjs'}:continue
+            if not path.is_file() or path.is_symlink() or set(parts)&{'tests','tools','review','portable','private','reports','node_modules','stage','production','reviews','remotion','.git'}:continue
+            if path.name in {'build.mjs','adapter.mjs','briefs.mjs','load.mjs','standalone.mjs','offline.mjs','check.mjs','package.json','audit.mjs'}:continue
             if path.suffix in {'.mjs','.js','.css','.html','.svg'}:yield path
             elif group=='study' and path.suffix in {'.json','.md'}:yield path
             elif group=='platform' and path.suffix in {'.md','.json'}:yield path
+            elif path.relative_to(ROOT).as_posix() in {'chinese/curriculum/SOURCES.md','chinese/curriculum/TREE.md','history/README.md'}:yield path
+            elif group=='biology' and path.suffix in ('.json','.txt'):yield path
+            elif path.relative_to(ROOT).as_posix()=='civics/seminar/cases.json':yield path
             elif group=='mathematics' and path.name in {'lessons.txt','practice.txt','exit.txt','drills.txt','feedback.txt'}:yield path
             elif group=='history' and path.name=='river.png':yield path
 
@@ -51,7 +54,11 @@ with zipfile.ZipFile(TARGET,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=8
             html=data.decode().replace('</head>','<script type="module" src="install.js"></script></head>')
             html=html.replace('<aside id="resume"></aside>','<div><aside id="resume"></aside><button id="offline" hidden>保存离线课程</button></div>')
             data=html.encode()
-        if name=='platform/inventory.json':
+        if name=='civics/offline/civics-seminar.html':
+            # Hidden online-only links in the standalone export live one directory deeper.
+            data=data.replace(b'href="index.html"',b'href="../index.html"').replace(b'href="offline/civics-seminar.html"',b'href="civics-seminar.html"')
+            data=data.replace(b".href='index.html#'",b".href='../index.html#'")
+        if name in {'platform/inventory.json','geography/index.html'}:
             data=data.replace(b'../index.html#geo-',b'https://tiee7.github.io/learning-mate/#geo-')
         add(name,data)
     add('study/install.js',(ROOT/'study/portable/install.js').read_bytes())

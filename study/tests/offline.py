@@ -1,6 +1,8 @@
 """Verify the exported artifact in an isolated Chromium profile with the server actually stopped."""
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode,urlsplit
+from html.parser import HTMLParser
+import posixpath
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from threading import Thread
@@ -10,10 +12,30 @@ from playwright.sync_api import sync_playwright,expect
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 
+def check_links(z):
+    names=set(z.namelist())
+    assert len(names)==len(z.namelist())
+    assert not any(n.endswith(('.mp3','.wav','.mp4','.mov','.webm','.env','.jsx','.pdf')) or 'node_modules/' in n or '/private/' in n for n in names)
+    checked=set()
+    class Links(HTMLParser):
+        def handle_starttag(self,tag,attrs):
+            for key,value in attrs:
+                if key not in ('src','href') or not value:continue
+                link=urlsplit(value)
+                if link.scheme or link.netloc or not link.path:continue
+                target=posixpath.normpath(posixpath.join(posixpath.dirname(page),link.path))
+                if link.path.endswith('/'):target+='/index.html'
+                assert target in names,(page,key,target)
+                checked.add((page,target))
+    for page in names:
+        if page.endswith('.html'):Links().feed(z.read(page).decode())
+    print('Verified local static HTML links',len(checked),flush=True)
+
 def test(temp,bundle):
     with zipfile.ZipFile(bundle) as z:
         assert z.testzip() is None
         assert all('..' not in Path(k).parts and not Path(k).is_absolute() for k in z.namelist())
+        check_links(z)
         z.extractall(temp)
     lines=(temp/'SHA256SUMS').read_text().splitlines()
     for line in lines:
@@ -52,16 +74,35 @@ def test(temp,bundle):
                 content=x['hook'] if sub in ('physics','civics') else x['title']
                 expect(p.frame_locator('#lesson').locator('body')).to_contain_text(content[:12],timeout=7000)
                 checked=[]
-                for track,level in [('reading',0),('workshop',1),('workshop',4),('typed',2),('scenario',1),('applied',0),('B',1),('order',0)]:
+                for track,level in [('reading',0),('writing',0),('decision',0),('workshop',1),('oral',1),('oral',4),('oral',5),('seminar',2),('seminar',5),('map',0),('workshop',4),('typed',2),('scenario',1),('applied',0),('B',1),('order',0)]:
                     task=next((q for q in s['tasks'] if q.get('track')==track and q['level']==level),None)
                     if not task:continue
                     params=urlencode(dict(s=sub,id=task['owner'],q=task['key']))
                     p.goto(base+'/study/reader.html?'+params)
                     # Chronology opens within the exam only after completing its other questions.
                     needle='另有排序挑战' if track=='order' else task['prompt'][:10]
-                    expect(p.frame_locator('#lesson').get_by_text(needle).first).to_be_visible()
+                    if track=='map':needle='第一步 · 找到材料所属的课签'
+                    print('Checking',width,sub,task['key'],track,flush=True)
+                    expect(p.frame_locator('#lesson').get_by_text(needle).first).to_be_visible(timeout=9000)
                     checked.append(task['key'])
                 print(width,sub,'offline',*checked,flush=True)
+            for sub,owner,task,target in [
+              ('biology','EPB006','EPB006-L0','#task'),('biology','EPB044','EPB044-L5','.steps .cur'),
+              ('biology','@ch10','ch10-Q2','#Q2'),('history','R3','R3-5-B','#casePrompt'),
+              ('chinese','EPC005','EPC005-S3','.case-text')]:
+                entry=json.loads((temp/f'study/data/{sub}.json').read_text())
+                question=next(q for q in entry['tasks'] if q['key']==task)
+                p.goto(base+'/study/reader.html?'+urlencode(dict(s=sub,id=owner,q=task)))
+                f=p.frame_locator('#lesson')
+                expect(f.locator(target).first).to_be_visible()
+                expect(f.locator('body')).to_contain_text(question['prompt'][:12])
+                if task=='EPB044-L5':
+                    f.locator('[data-pick="2"]').click()
+                    expect(f.locator('.feedback.retry')).to_be_visible()
+                    p.reload()
+                    f.locator('[data-pick="0"]').click()
+                    expect(f.locator('.feedback')).to_contain_text('答对了')
+                print(width,sub,task,'offline route and visible prompt OK',flush=True)
             p.goto(base+'/study/reader.html?s=civics&id=EPC001')
             f=p.frame_locator('#lesson')
             f.locator('[data-go=step-0]').first.click()

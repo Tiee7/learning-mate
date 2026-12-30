@@ -17,6 +17,7 @@ async function start(){
   const unit=id.startsWith('@'),anchor=unit?s.lessons.find(l=>l.unit===x.id):x
   const exam=q?.kind==='exam',level=q?.level||0
   let route=x.route
+  if(subject==='biology'&&q)route+='/'+(exam?q.key.split('-')[1]:level?'L'+level:'diagnose')
   if(subject==='physics'&&q&&q.track!=='scenario')route+='/'+(exam?'exam':unit?(level?'unit':'notes'):'practice')
   if(subject==='geography'&&level&&!unit)route='practice/'+id
   if(subject==='english'&&unit&&q){
@@ -25,12 +26,13 @@ async function start(){
     else if(q.track==='workshop')route=lessons[level>3?2:3].id
     else route+=exam?'-3':level?'-2':''
   }
-  const url='../'+s.id+'/#'+route
+  const seminar=subject==='civics'&&q?.track==='seminar'
+  const url='../'+s.id+'/'+(seminar?'seminar.html':'')+'#'+route
   $('raw').href=url
   $('title').textContent=document.title=s.name+' · '+x.title
   if(anchor)remember(store,s,anchor.id,'visit')
   const info=q?'定位至所在课或题组，依原页顺序解锁。':''
-  const warn=()=>{$('warning').textContent=[anchor?.hold||anchor?.note,info,hint].filter(Boolean).join('　')}
+  const warn=()=>{$('warning').textContent=[x.hold||anchor?.hold||anchor?.note,info,hint].filter(Boolean).join('　')}
   warn()
   frame.onload=()=>{
     const d=frame.contentDocument
@@ -39,23 +41,33 @@ async function start(){
     if(subject==='english'&&q){
       if(q.track==='typed')click('[data-act=drill-to][data-value="'+(level-1)+'"]')
       if(q.track==='workshop')click('[data-lab=to][data-index="'+(level-1)+'"]')
-      if(q.track)d.querySelector(q.track==='typed'?'#drill':'english-workshop')?.scrollIntoView()
+      if(q.track==='oral')click('[data-oral=level][data-index="'+(level-1)+'"]')
+      if(q.track)d.querySelector(q.track==='typed'?'#drill':q.track==='oral'?'english-rehearsal':'english-workshop')?.scrollIntoView()
     }
     if(subject==='geography'&&q&&level&&!unit)click('[data-level="'+level+'"]')
     if(subject==='chinese'&&q?.track==='reading'){
       click('#evidence')
+    }else if(subject==='chinese'&&q?.track==='writing'){
+      click('[data-do=step][data-val="3"]')
     }else if(subject==='chinese'){
       click('[data-do=step][data-val="'+(unit?(exam?4:0):2)+'"]')
       if(!unit){
         click('[data-do=lesson][data-val="'+Number(id.slice(3))+'"]')
+        if(q?.track==='decision'){
+          const i=Number(id.slice(3))-1
+          click('.case-entry [data-do=scenario]')
+          click('[data-do=scenario][data-val="'+i+'-0"]')
+          click('[data-do=scenario][data-val="'+i+'-'+(Number(q.key.slice(-1))-1)+'"]')
+        }
         if(level)click('[data-do=jump][data-val="'+id+'-'+level+'"]')
       }
     }
     if(subject==='history'){
-      if(id.startsWith('R')){
-        const cross=d.querySelector('#cross')
-        cross.addEventListener('toggle',()=>click('[data-case="'+(Number(id.slice(1))-1)+'"]'),{once:true})
-        cross.open=true
+      if(id.startsWith('R')&&q){
+        click('[data-caselevel="'+level+'"]')
+        if(level)click('[data-casevariant="'+(q.track==='B'?1:0)+'"]')
+      }else if(q?.track==='map'){
+        d.querySelector('#atlasTask')?.scrollIntoView()
       }else if(q){
         click('[data-tab="'+(exam?3:2)+'"]')
         if(!exam)click('[data-level="'+level+'"]')
@@ -77,7 +89,14 @@ async function start(){
       ready.observe(d.querySelector('#question'),{subtree:true,childList:true})
       choose()
     }
-    if(subject==='civics'&&q){
+    if(seminar){
+      const choose=()=>{
+        const target=d.querySelector('#levels [data-op=level][data-value="'+(level-1)+'"]')
+        if(target){ready.disconnect();target.click()}
+      }
+      const ready=new MutationObserver(choose)
+      ready.observe(d.body,{childList:true,subtree:true});choose()
+    }else if(subject==='civics'&&q){
       click('[data-go="step-'+(exam?3:level?2:0)+'"]')
       if(level)click('[data-go="level-'+(level-1)+'"]')
     }

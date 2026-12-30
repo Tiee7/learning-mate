@@ -30,14 +30,16 @@ function source(s){
 function renderShelf(){
   const real=all.filter(s=>stats.get(s.id).lessons)
   const total=totals(all,'lessons'),holds=totals(all,'holds')
+  const pendingBio=stats.get('biology')?.holds||0
   const n=[...progress.values()].reduce((sum,p)=>sum+p.pending.size,0)
   $('summary').textContent=real.length+' 科已接入 · '+total+' 课时 · '+totals(all,'items')+' 道去重题 · '+n+' 道待订正'
-  $('notice').textContent='版本与覆盖　'+holds+' 课版本待核或沿用旧版'+(real.length<all.length?' · 生物仅旧稿':'')+'　查看明细'
+  $('notice').textContent='版本与覆盖　'+(holds-pendingBio)+' 课九下待核或沿用旧版 · 生物 '+pendingBio+' 课节序暂配 · 教师待验收　查看明细'
   $('audit').innerHTML=all.map(s=>{
     const a=stats.get(s.id),issues=release(s)
     return '<tr><td><a target="_blank" rel="noopener" href="'+source(s)+'">'+s.name+' · '+s.sha.slice(0,8)+'</a></td>'+
       [a.lessons,a.items+' / '+a.raw,a.local+' / '+a.exclusive,a.shared,a.exams+' / '+a.units,a.examItems,issues.join(' · ')||'题组齐，待教研审核'].map(t=>'<td>'+escape(t)+'</td>').join('')+'</tr>'
   }).join('')
+  $('media').innerHTML=all.map(s=>'<li><a target="_blank" rel="noopener" href="https://github.com/Tiee7/learning-mate/blob/'+s.sha+'/'+s.id+'/'+escape(s.media.path)+'">'+escape(s.name)+' ↗</a>　'+escape(s.media.status)+'</li>').join('')
   $('shelf').innerHTML=[null,...all].map(s=>{
     const key=s?.id||'',pool=s?[s]:real,number=totals(pool,'lessons'),done=pool.reduce((n,t)=>n+progress.get(t.id).count,0)
     const problems=pool.reduce((n,t)=>n+progress.get(t.id).pending.size,0)
@@ -60,11 +62,11 @@ function render(reset=false){
   history.replaceState(null,'',location.pathname+(u.size?'?'+u:''))
   renderShelf()
   const s=all.find(s=>s.id===sub)
-  $('results').textContent=!sub&&!kind&&!query&&!state&&!book?totals(all,'lessons')+' 课时 · '+totals(all,'drafts')+' 份旧稿':(s?.name||'全部学科')+' · '+matches.length+' 项'
+  $('results').textContent=!sub&&!kind&&!query&&!state&&!book?totals(all,'lessons')+' 课时 · '+totals(all,'exams')+' 组章测':(s?.name||'全部学科')+' · '+matches.length+' 项'
   $('scope').hidden=!s
   if(s){
     const a=stats.get(sub)
-    $('scope').textContent=a.lessons?'去重题 '+a.items+' / '+a.raw+'　逐课五级 '+a.local+' / '+a.lessons+'（其中全组无重复 '+a.exclusive+' 课）　共享五级 '+a.shared+' 组　章测通关 '+progress.get(sub).passed+' / '+a.exams+' 组　'+(a.holds?a.holds+' 课版本待核。':'')+(s.id==='geography'?'七下、八年级旧稿音禁止重配。':'')+(s.id==='civics'?'第 4、5 级含自评。':s.id==='english'?'每单元共享选择、键入和读说各一组。':s.id==='geography'?'章测按历史满分计。':s.id==='history'?'历史 A、B 两套合计 '+a.localSets+' 组。':''):'仅供查阅旧稿，暂缺可验证的数字教材。'
+    $('scope').textContent=a.lessons?'去重题 '+a.items+' / '+a.raw+'　逐课五级 '+a.local+' / '+a.lessons+'（其中全组无重复 '+a.exclusive+' 课）　共享五级 '+a.shared+' 组　章测通关 '+progress.get(sub).passed+' / '+a.exams+' 组　'+(a.holds?a.holds+' 课版本待核。':'')+(s.id==='geography'?'七下、八年级旧稿音禁止重配。':'')+(s.id==='biology'?'教材节次暂配，既有稿音禁止重配。':s.id==='civics'?'第 4、5 级含自评，另有 10 组案例研讨。':s.id==='english'?'口语五步逐课练，末步自评。单元另有选择、键入和读说各一组。':s.id==='geography'?'章测按历史满分计。':s.id==='history'?'历史 A、B 两套合计 '+a.localSets+' 组。':''):'仅供查阅旧稿，暂缺可验证的数字教材。'
   }
   $('list').innerHTML=matches.slice((page-1)*size,page*size).map(({s,x,q,label,parent,local,shared})=>{
     const p=progress.get(s.id),state=p.results.get(x.id),draft=x.kind==='draft',warning=x.hold||x.note
@@ -73,7 +75,8 @@ function render(reset=false){
     const error=q?p.pending.has(q.key):state.wrong.length>0
     const first=meta+'　'+(q?tag(label):draft?'':tag(local?'本课五级':shared?'共享五级':'单课练习'))+tag(warning,true)+tag(error?'待订正':'',true)+tag((state.passed||p.results.get(x.unit)?.passed)?'章测已过':'')
     const link='href="'+escape(path(s,x,q))+'"'+(draft?' target="_blank" rel="noopener"':'')
-    const desc=q?x.title+' · '+q.key+(q.context?' · '+q.context:''):x.hook||x.context
+    const track={oral:'本课口语',seminar:'案例研讨',decision:'读句辨意',writing:'双稿自评',map:'地图取证',typed:'单元键入',workshop:'单元读说',reading:'证据定位',B:'B 套',order:'排序挑战',applied:'拓展计算'}[q?.track]
+    const desc=q?x.title+' · '+(track?track+' · ':'')+q.key+(q.context?' · '+q.context:''):x.hook||x.context
     return '<article class="row" data-sub="'+s.id+'" data-id="'+x.id+'"><div><p class="meta">'+first+'</p><a class="title" '+link+'>'+escape(q?.prompt||x.title)+'</a><p class="hint">'+escape(desc)+'</p></div>'+
       '<div class="actions">'+(!q&&!draft?'<button data-action="review" '+pressed(state.review)+'>'+(state.review?'已列复习':'待复习')+'</button><button data-action="mark" '+pressed(state.marked)+'>'+(state.marked?'✓ 已学':'标记已学')+'</button>':'')+
       '<a class="primary" '+link+'>'+(draft?'原稿 ↗':q?'去练习 →':'进入 →')+'</a></div></article>'
