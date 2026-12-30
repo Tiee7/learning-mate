@@ -44,7 +44,7 @@ for(const id of [72,73,74,75]){
     return [s+dot(...C,orange),main,note]
   },nudge)
 }
-register([78],'转动一边，固定夹角',[slider('两边的夹角',20,140,55,5),slider('镜像翻折',0,1,0)],(angle,flip)=>{
+register([78],'固定两边，改变夹角',[slider('两边的夹角',20,140,55,5),slider('镜像翻折',0,1,0)],(angle,flip)=>{
   const r=deg(angle),base=112,other=82,dx=other*Math.cos(r),dy=other*Math.sin(r)
   const s=poly(pts([88,143],[88+base,143],[88+dx,143-dy]))+
     poly(pts([274,122],[274+base,122],[274+dx,122+(flip?dy:-dy)]),orange)+label(145,222,'原图')+label(331,222,'对应图')
@@ -70,7 +70,7 @@ for(const id of [117,118,119,120,121]){
     const A=[145,207],B=[295,207],C=[295+x*30,207-h*30],D=[145+x*30,207-h*30]
     const {kind,area,side,diagonals:[d1,d2]}=quadStats(x,h)
     const s=poly(pts(A,B,C,D))+line(...A,...C,orange)+line(...B,...D,green)+dot(...center(A,C))+
-      label(145,232,'A')+label(295,232,'B')+label(C[0],C[1]-10,'C')+label(D[0],D[1]-10,'D')+dot(...D,orange)
+      label(145,232,'A')+label(295,232,'B')+label(C[0]+10,C[1]-5,'C')+label(D[0]-10,D[1]-5,'D')+dot(...D,orange)
     return [s,kind+'　面积 '+f(area),'AB = 5，AD ≈ '+f(side)+'。AC ≈ '+f(d1)+'，BD ≈ '+f(d2)+'。拖 D，试试偏移 0 与高度 5。']
   },(x,y)=>[(x-145)/30,(207-y)/30])
 }
