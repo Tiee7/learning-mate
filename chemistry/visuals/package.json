@@ -1,0 +1,27 @@
+{
+  "name": "chemistry-visual-notes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "test": "node --test tests/models.test.mjs",
+    "check:browser": "node tests/browser.mjs",
+    "preview:build": "node tests/build.mjs",
+    "preview": "node tests/preview.mjs",
+    "stills": "node tests/stills.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.553",
+    "@remotion/cli": "4.0.553",
+    "@remotion/player": "4.0.553",
+    "@remotion/renderer": "4.0.553",
+    "esbuild": "0.27.3",
+    "playwright-core": "1.62.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.553"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3"
+  }
+}
