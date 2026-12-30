@@ -41,7 +41,23 @@ def source_rows():
             assert all(v for line in fields for v in line), fields[0]
             yield fields
 
+def typed_drills():
+    groups = {}
+    for grade in (7,8,9):
+        for line in (ROOT/'practice'/f'g{grade}.tsv').read_text().splitlines():
+            if not line.strip():
+                continue
+            bid, prompt, answers, hint, why = line.split('\t')
+            accept = [item.strip() for item in answers.split('|')]
+            assert all([prompt, hint, why, *accept]) and '___' in prompt, line
+            group = groups.setdefault(bid, [])
+            group.append(dict(id=f'{bid}-K{len(group)+1}',prompt=prompt,accept=accept,hint=hint,why=why))
+    assert set(groups)=={f'B{i:02}' for i in range(1,50)}
+    assert all(len(drills)==5 for drills in groups.values())
+    return groups
+
 def compile_course():
+    drills = typed_drills()
     units = []
     for n, rows in enumerate(source_rows(),1):
         book, unit, title, prereq = rows[0]
@@ -60,7 +76,7 @@ def compile_course():
         qs = [question(f'{bid}-{name}', row) for name,row in zip(('D','L1','L2','L3','L4','L5','T1','T2','T3'),rows[8:])]
         units.append(dict(id=bid,book=book,unit=unit,title=title,pending=book=='九下',prereq=prereq,
                           task=task,speak=speak,listen=listen,sound=sound,demo=demo.split('~'),demoNote=note,
-                          lessons=lessons,diagnosis=qs[0],levels=qs[1:6],exam=qs[6:]))
+                          lessons=lessons,drill=drills[bid],diagnosis=qs[0],levels=qs[1:6],exam=qs[6:]))
     all_lessons = [l for u in units for l in u['lessons']]
     for i,l in enumerate(all_lessons):
         l['next'] = all_lessons[i+1]['ask'] if i+1<len(all_lessons) else ''
@@ -78,7 +94,7 @@ def generate_brief(u):
     out=[f"# 英语 {u['id']} · {heading_line}",'',f"**{guard}**",'',
          '交 Gemini 使用 @oral-script-anti-hedge 分五课独立创作。每课以核心疑问开篇，呈现场景，给思考停顿，讲清证据，换条件再试，收尾接下一课。知识卡不是逐字稿，不念编号、音标、出处、答案标签或画面说明。禁用教材正文、歌曲、BGM 与合成替代音。只用 Gemini TTS。每课单独交 Drive，独立复听前不进下批和视频。','',
          f"人民教育出版社《义务教育教科书 英语》新修订六册系列 · {heading_line}。{sources(u)}。版权页印次、逐页对应待核。自拟拆课，非原教材课时。[课标三级]({STANDARD}#page={dict(七=34,八=35,九=37)[book[0]]})，另参照印刷页 19–23。",'',
-         f"前置能力为{u['prereq']}。口头任务为{u['speak']}。待审听辨任务为{u['listen']}。写作成果为{u['task']}。",'',
+         f"前置 · {u['prereq']}。口头任务 · {u['speak']}。听辨目标 · {u['listen']}。写作成果 · {u['task']}。",'',
          f"复听重点 · {u['sound']}。核对中英切换、专名、数字、时态词尾、多音字和意群。板书仅逐步显示下列必要例句、词块与证据，配图另用实际生图模型，文字后排。",'']
     for l,q in zip(u['lessons'],u['levels']):
         a=q['options'][q['answer']]
@@ -94,7 +110,7 @@ def generate_brief(u):
 def generate_index(units):
     out=['# 英语 · 六册课程任务树','',
          '每行是一批五课。课号可从同目录的静态服务直达。点资料包查看各课疑问、知识边界、例题、复听要求和下一课。电子版完整字段见 [course.js](../course.js)。前置建议仅用于补学。','',
-         '每批均已编写五张知识卡、一次前置诊断、一次词块演示、五级变式与三道通关题，含错因与口笔任务。文字练习可运行。待完成项适用于每一课，包括正式印次核实、学科教师终审、Gemini 稿、Gemini TTS、Drive、复听、字幕、无 BGM 成片、归档和媒体时间码。口笔表达为自评，不以选择题代替听说验收。','']
+         '每批均已编写五张知识卡、一次前置诊断、一次词块演示、五道键入变式、五级选择练习与三道通关题，含错因与口笔任务。文字练习可运行。待完成项适用于每一课，包括正式印次核实、学科教师终审、Gemini 稿、Gemini TTS、Drive、复听、字幕、无 BGM 成片、归档和媒体时间码。口笔表达为自评，不以选择题代替听说验收。','']
     for book in BOOKS:
         out += [f'## {book}', '', '九下仅有数量获官方证实。所有标题、对应关系和次序待核，暂缓送配音。' if book=='九下' else '单元顺序按出版社配套目录。细目为自拟教学路径。','',
                 '|批次与资料|教材位置|前置与诊断|单元交付|','|---|---|---|---|']

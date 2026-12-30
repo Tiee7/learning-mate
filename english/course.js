@@ -82,6 +82,53 @@ window.ENGLISH = [
         "next": "捡到一支笔和两支笔，指着它们提问时，哪些词要一起变？"
       }
     ],
+    "drill": [
+      {
+        "id": "B01-K1",
+        "prompt": "门口时钟指向上午八点。补全含时段的问候 Good ___, Ms Wu!",
+        "accept": [
+          "morning"
+        ],
+        "hint": "先想上午和晚上分别用什么词。",
+        "why": "早上见面可以用 Good morning。"
+      },
+      {
+        "id": "B01-K2",
+        "prompt": "名牌读作 Eve。把字母序列补完整 E-V-___。",
+        "accept": [
+          "E"
+        ],
+        "hint": "核对最后一个字母，可能与开头重复。",
+        "why": "Eve 以字母 E 开头，也以 E 结尾。"
+      },
+      {
+        "id": "B01-K3",
+        "prompt": "同伴刚报了姓名。How do you ___ it? 要问拼写，只填一个动词。",
+        "accept": [
+          "spell"
+        ],
+        "hint": "需要的是逐个说字母的动作。",
+        "why": "spell 表示拼写，do 后面用原形。"
+      },
+      {
+        "id": "B01-K4",
+        "prompt": "晚间见面想说 Good night!，保留 Good，改成含时段的开场语 Good ___!",
+        "accept": [
+          "evening"
+        ],
+        "hint": "夜间告别语不适合开场。",
+        "why": "Good evening 用于晚间相见。"
+      },
+      {
+        "id": "B01-K5",
+        "prompt": "迎新台听到 L-E-E。把名牌上的三个字母连起来写成姓名 ___。",
+        "accept": [
+          "Lee"
+        ],
+        "hint": "重复的字母要写足两次。",
+        "why": "完整姓名为 Lee，正常书写时首字母大写。"
+      }
+    ],
     "diagnosis": {
       "id": "B01-D",
       "prompt": "说话人正要离开，用哪句？",
@@ -262,6 +309,53 @@ window.ENGLISH = [
           "EN009"
         ],
         "next": "一只羊是 sheep，多只羊还要加 s 吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B02-K1",
+        "prompt": "近处一枚硬币。___ is a coin. 从 this 和 that 选。",
+        "accept": [
+          "This"
+        ],
+        "hint": "判断距离，再判断数量。",
+        "why": "this 指近处单个事物。"
+      },
+      {
+        "id": "B02-K2",
+        "prompt": "仍在近处，改成多枚硬币。___ are coins. 用对应的复数指示词。",
+        "accept": [
+          "These"
+        ],
+        "hint": "不能只改名词和 be 动词。",
+        "why": "these 与 this 对应，指近处多个。"
+      },
+      {
+        "id": "B02-K3",
+        "prompt": "把 These are clips. 改为一般疑问句。___ these clips?",
+        "accept": [
+          "Are"
+        ],
+        "hint": "将原句中的 be 移到开头。",
+        "why": "are 与 these 配合，即便提到句首也不变。"
+      },
+      {
+        "id": "B02-K4",
+        "prompt": "改错 Those is my keys. 只替换 is。Those ___ my keys.",
+        "accept": [
+          "are"
+        ],
+        "hint": "主语指向多个钥匙。",
+        "why": "those 代指多个物品，用 are。"
+      },
+      {
+        "id": "B02-K5",
+        "prompt": "远处桌上有一支笔。用指示词提问 What is ___ over there?",
+        "accept": [
+          "that"
+        ],
+        "hint": "over there 表示远处，is 表示单个。",
+        "why": "远处的单个物品用 that。"
       }
     ],
     "diagnosis": {
@@ -450,6 +544,53 @@ window.ENGLISH = [
         "next": "在报名卡上，怎么知道哪部分是姓？"
       }
     ],
+    "drill": [
+      {
+        "id": "B03-K1",
+        "prompt": "问鸭子的数量。How ___ ducks can you see?",
+        "accept": [
+          "many"
+        ],
+        "hint": "按只计数的名词是可数名词。",
+        "why": "How many 配可数名词复数。"
+      },
+      {
+        "id": "B03-K2",
+        "prompt": "How many ___ are here? 用 horse 的适当形式填空。",
+        "accept": [
+          "horses"
+        ],
+        "hint": "数量问句里的可数名词要用复数。",
+        "why": "horse 的复数在词尾加 s。"
+      },
+      {
+        "id": "B03-K3",
+        "prompt": "问羊的数量。How many ___ are on the hill? 用 sheep。",
+        "accept": [
+          "sheep"
+        ],
+        "hint": "这种动物名的单复数同形。",
+        "why": "sheep 是不规则复数。"
+      },
+      {
+        "id": "B03-K4",
+        "prompt": "纠正 How much hens ...，只替换 much。How ___ hens are there?",
+        "accept": [
+          "many"
+        ],
+        "hint": "hens 是可数名词复数。",
+        "why": "数鸡的只数用 how many。"
+      },
+      {
+        "id": "B03-K5",
+        "prompt": "导游问 How many geese? 你只看见一只。只用 one 和 goose 的合适形式回答 ___。",
+        "accept": [
+          "one goose"
+        ],
+        "hint": "答案按实际数量决定名词形式。",
+        "why": "即使问句用了 geese，回答一只也用 goose。"
+      }
+    ],
     "diagnosis": {
       "id": "B03-D",
       "prompt": "___ are my apples. 空格指手边多个苹果。",
@@ -634,6 +775,53 @@ window.ENGLISH = [
           "EN019"
         ],
         "next": "只看到 cousin 一词，能确定长幼和性别吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B04-K1",
+        "prompt": "I ___ the host today. 填完整的 be 动词。",
+        "accept": [
+          "am"
+        ],
+        "hint": "先看第一人称单数。",
+        "why": "I 在现在时搭配 am。"
+      },
+      {
+        "id": "B04-K2",
+        "prompt": "The name on the cards ___ Sam. 填 be 的现在时形式。",
+        "accept": [
+          "is"
+        ],
+        "hint": "找中心词，别让 cards 干扰。",
+        "why": "主语中心词 name 是单数。"
+      },
+      {
+        "id": "B04-K3",
+        "prompt": "把 Our friends are here. 改成问句。___ our friends here?",
+        "accept": [
+          "Are"
+        ],
+        "hint": "把 be 调到主语前。",
+        "why": "friends 是复数，疑问句保留 are。"
+      },
+      {
+        "id": "B04-K4",
+        "prompt": "修正 He aren't in our class. 填一个否定缩写 He ___ in our class.",
+        "accept": [
+          "isn't"
+        ],
+        "hint": "先判断 he 的 be 动词，再与 not 合写。",
+        "why": "he 用 is，is not 缩写成 isn't。"
+      },
+      {
+        "id": "B04-K5",
+        "prompt": "大家问你和搭档 Are you two ready? 请用完整形式肯定简答 Yes, ___.",
+        "accept": [
+          "we are"
+        ],
+        "hint": "两人在回答自己的情况，不要照搬 you。",
+        "why": "说话者代表两个人，用 we，肯定简答不能省去 are。"
       }
     ],
     "diagnosis": {
@@ -822,6 +1010,53 @@ window.ENGLISH = [
         "next": "across from 和 next to 都在说明位置，含义一样吗？"
       }
     ],
+    "drill": [
+      {
+        "id": "B05-K1",
+        "prompt": "Sam ___ after school. 用 read 表示日常习惯。",
+        "accept": [
+          "reads"
+        ],
+        "hint": "一个人的名字充当第三人称单数。",
+        "why": "read 在第三人称单数后加 s。"
+      },
+      {
+        "id": "B05-K2",
+        "prompt": "Sam and Pat ___ books every day. 用 read。",
+        "accept": [
+          "read"
+        ],
+        "hint": "两个人作并列主语时看整体。",
+        "why": "并列主语是复数，用原形。"
+      },
+      {
+        "id": "B05-K3",
+        "prompt": "改成问句。___ Kim play chess on Fridays? 用 do 的适当形式。",
+        "accept": [
+          "Does"
+        ],
+        "hint": "Kim 是第三人称单数。",
+        "why": "疑问句由 does 标记第三人称单数。"
+      },
+      {
+        "id": "B05-K4",
+        "prompt": "纠正 Does Bo has a camera? 只改动原句中的 has。Does Bo ___ a camera?",
+        "accept": [
+          "have"
+        ],
+        "hint": "助动词已经变过形式。",
+        "why": "does 后用动词原形 have。"
+      },
+      {
+        "id": "B05-K5",
+        "prompt": "两人都不弹琴。用 not 与 play，填两个词，助动词与 not 缩写。My cousins ___ the piano.",
+        "accept": [
+          "don't play"
+        ],
+        "hint": "复数主语要选对助动词。",
+        "why": "my cousins 是复数，否定用 don't 加原形。"
+      }
+    ],
     "diagnosis": {
       "id": "B05-D",
       "prompt": "哪个主语明确指两个人？",
@@ -1006,6 +1241,53 @@ window.ENGLISH = [
           "EN029"
         ],
         "next": "说 I like art 就一定表示美术排第一吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B06-K1",
+        "prompt": "There ___ a garden near the school. 填 be 的现在时。",
+        "accept": [
+          "is"
+        ],
+        "hint": "后面只有一个花园。",
+        "why": "a garden 是单数，前面用 is。"
+      },
+      {
+        "id": "B06-K2",
+        "prompt": "There ___ three gates. 填 be 的现在时。",
+        "accept": [
+          "are"
+        ],
+        "hint": "three gates 是多个。",
+        "why": "存在句中的复数名词搭配 are。"
+      },
+      {
+        "id": "B06-K3",
+        "prompt": "There is a gym. 改成问句 ___ there a gym?",
+        "accept": [
+          "Is"
+        ],
+        "hint": "移动 be，保留 there。",
+        "why": "Is there 可问一个事物是否存在。"
+      },
+      {
+        "id": "B06-K4",
+        "prompt": "改错 There have two rooms. 只换 have。There ___ two rooms.",
+        "accept": [
+          "are"
+        ],
+        "hint": "别把存在句和拥有关系混用。",
+        "why": "there be 表存在，two rooms 对应 are。"
+      },
+      {
+        "id": "B06-K5",
+        "prompt": "访客问 Are there any labs? 实际有两间。用两个词补全简答 Yes, ___.",
+        "accept": [
+          "there are"
+        ],
+        "hint": "顺序恢复成陈述语序。",
+        "why": "用 there 加复数 be 回答。"
       }
     ],
     "diagnosis": {
@@ -1195,6 +1477,53 @@ window.ENGLISH = [
         "next": "join a club 和 play a game 中，哪个词表示加入组织？"
       }
     ],
+    "drill": [
+      {
+        "id": "B07-K1",
+        "prompt": "音乐和美术都喜欢。I like music ___ art. 填一个表示并列的词。",
+        "accept": [
+          "and"
+        ],
+        "hint": "两个项目都保留。",
+        "why": "and 表并列。"
+      },
+      {
+        "id": "B07-K2",
+        "prompt": "任务难却有趣。It's hard ___ fun. 从 and、but、because 选表示转折的词。",
+        "accept": [
+          "but"
+        ],
+        "hint": "前后的评价构成反差。",
+        "why": "but 强调反差。"
+      },
+      {
+        "id": "B07-K3",
+        "prompt": "把理由补上。We love science ___ we do experiments. 从 and、but、because 选。",
+        "accept": [
+          "because"
+        ],
+        "hint": "后半句回答为什么。",
+        "why": "because 引导原因。"
+      },
+      {
+        "id": "B07-K4",
+        "prompt": "改正 Because I like art, so I draw every day. 保留 so，首词改成主语，填完整主语 ___ like art, so I draw every day.",
+        "accept": [
+          "I"
+        ],
+        "hint": "去掉前面重复的原因连接词。",
+        "why": "保留 so 时前一个分句可直接从 I 开始。"
+      },
+      {
+        "id": "B07-K5",
+        "prompt": "“课很早，但我喜欢，因为能唱歌。”根据转折填空 The class starts early, ___ I like it because we can sing. 选 and、but 或 because。",
+        "accept": [
+          "but"
+        ],
+        "hint": "句末已经解释原因，此处还要突出反差。",
+        "why": "but 突出时间早却仍然喜欢，because 补充理由。"
+      }
+    ],
     "diagnosis": {
       "id": "B07-D",
       "prompt": "Which day comes right after Monday?",
@@ -1377,6 +1706,53 @@ window.ENGLISH = [
           "EN039"
         ],
         "next": "wake up 和 get up 一定发生在同一分钟吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B08-K1",
+        "prompt": "I ___ skate. 从 can 和 must 里选一个表示能力的词。",
+        "accept": [
+          "can"
+        ],
+        "hint": "是会滑冰，不是必须滑冰。",
+        "why": "can 和动词原形构成能力表达。"
+      },
+      {
+        "id": "B08-K2",
+        "prompt": "He can ___ fast. 用 swim 的适当形式。",
+        "accept": [
+          "swim"
+        ],
+        "hint": "can 后不再变化人称。",
+        "why": "情态动词后接原形。"
+      },
+      {
+        "id": "B08-K3",
+        "prompt": "把 You can sing. 改成一般疑问句。___ you sing?",
+        "accept": [
+          "Can"
+        ],
+        "hint": "将情态动词移到主语前。",
+        "why": "can 自己就能提问。"
+      },
+      {
+        "id": "B08-K4",
+        "prompt": "改错 She doesn't can dance. 用一个含撇号的否定缩写 She ___ dance.",
+        "accept": [
+          "can't"
+        ],
+        "hint": "一般不再给 can 加 do。",
+        "why": "can 与 not 缩写成 can't。"
+      },
+      {
+        "id": "B08-K5",
+        "prompt": "两位同伴都会下棋。Can they play chess? 补全肯定简答 Yes, ___.",
+        "accept": [
+          "they can"
+        ],
+        "hint": "保留原问题中的复数代词与情态动词。",
+        "why": "能力简答保留 can。"
       }
     ],
     "diagnosis": {
@@ -1565,6 +1941,53 @@ window.ENGLISH = [
         "next": "three 和 third 都与三有关，写日期用哪个？"
       }
     ],
+    "drill": [
+      {
+        "id": "B09-K1",
+        "prompt": "The train leaves ___ 7:05. 按中学常规写法填时间介词。",
+        "accept": [
+          "at"
+        ],
+        "hint": "这是具体钟点。",
+        "why": "at 引出具体时刻。"
+      },
+      {
+        "id": "B09-K2",
+        "prompt": "I have art ___ Friday morning. 填时间介词。",
+        "accept": [
+          "on"
+        ],
+        "hint": "这是具体某天的早上。",
+        "why": "指定星期几的早晨用 on。"
+      },
+      {
+        "id": "B09-K3",
+        "prompt": "想问准确钟点，用两个词补全 ___ does the match start? 要含 time。",
+        "accept": [
+          "What time"
+        ],
+        "hint": "询问的是几点钟。",
+        "why": "What time 明确询问具体时刻。"
+      },
+      {
+        "id": "B09-K4",
+        "prompt": "只改错误介词。We read on the evening. → We read ___ the evening.",
+        "accept": [
+          "in"
+        ],
+        "hint": "此处没有限定具体哪一天。",
+        "why": "泛指晚上用 in the evening。"
+      },
+      {
+        "id": "B09-K5",
+        "prompt": "会面在 8:45。用 a quarter 开头填空 Let's meet at ___ nine.",
+        "accept": [
+          "a quarter to"
+        ],
+        "hint": "离下个整点还差十五分钟。",
+        "why": "八点四十五是差一刻九点。"
+      }
+    ],
     "diagnosis": {
       "id": "B09-D",
       "prompt": "6:00 对应哪个表达？",
@@ -1748,6 +2171,53 @@ window.ENGLISH = [
           "EN049"
         ],
         "next": "看见一群老鼠，标签能写成 mouses 吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B10-K1",
+        "prompt": "写出 1st 的英文单词 ___。",
+        "accept": [
+          "first"
+        ],
+        "hint": "这是序数形式。",
+        "why": "one 的序数词是不规则的 first。"
+      },
+      {
+        "id": "B10-K2",
+        "prompt": "写出 3rd 的英文单词 ___。",
+        "accept": [
+          "third"
+        ],
+        "hint": "表示第三，不能直接加 th。",
+        "why": "three 对应 third。"
+      },
+      {
+        "id": "B10-K3",
+        "prompt": "用 fifth 的数字缩写填日期 March ___。",
+        "accept": [
+          "5th"
+        ],
+        "hint": "数字后仍需保留序数词最后两个字母。",
+        "why": "fifth 对应 5th。"
+      },
+      {
+        "id": "B10-K4",
+        "prompt": "请把 12th 的错误拼写 twelveth 改成正确的单词 ___。",
+        "accept": [
+          "twelfth"
+        ],
+        "hint": "注意末尾 ve 的变化。",
+        "why": "twelve 去掉 ve 再加 fth。"
+      },
+      {
+        "id": "B10-K5",
+        "prompt": "准备第 22 张邀请卡，用英文单词补全 the ___ card，按规范加连字符。",
+        "accept": [
+          "twenty-second"
+        ],
+        "hint": "只把末位数字改成序数词。",
+        "why": "二十二的序数形式是 twenty-second。"
       }
     ],
     "diagnosis": {
@@ -1937,6 +2407,53 @@ window.ENGLISH = [
         "next": "No running 和 Run 表达同一个要求吗？"
       }
     ],
+    "drill": [
+      {
+        "id": "B11-K1",
+        "prompt": "I like ___ . 用 panda 表示泛指这一类动物，填一个词。",
+        "accept": [
+          "pandas"
+        ],
+        "hint": "可数动物名泛指全类，试用复数。",
+        "why": "不带冠词的复数可作泛指。"
+      },
+      {
+        "id": "B11-K2",
+        "prompt": "Why ___ Jun like tigers? 用 do 的适当形式。",
+        "accept": [
+          "does"
+        ],
+        "hint": "Jun 是单个人名。",
+        "why": "第三人称单数的实义动词疑问句借助 does。"
+      },
+      {
+        "id": "B11-K3",
+        "prompt": "要知道他喜欢鸟的理由，___ does he like birds? 填一个疑问词。",
+        "accept": [
+          "Why"
+        ],
+        "hint": "关注原因，不问日期和地点。",
+        "why": "why 提问原因。"
+      },
+      {
+        "id": "B11-K4",
+        "prompt": "改正 Why does she likes mice? 只替换 likes。Why does she ___ mice?",
+        "accept": [
+          "like"
+        ],
+        "hint": "第三人称形式已经体现在 does。",
+        "why": "does 后面用 like 的原形。"
+      },
+      {
+        "id": "B11-K5",
+        "prompt": "向导问 Why do they like seals? 用一个连接词开头，回答理由 ___ they are playful.",
+        "accept": [
+          "Because"
+        ],
+        "hint": "回应 why 时需要原因连接词。",
+        "why": "because 可以引出简短的原因答复。"
+      }
+    ],
     "diagnosis": {
       "id": "B11-D",
       "prompt": "one bird 变成 three ___。",
@@ -2120,6 +2637,53 @@ window.ENGLISH = [
           "EN059"
         ],
         "next": "twice a week 和 every two weeks 相差在哪里？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B12-K1",
+        "prompt": "Please ___ here. 用 wait 的适当形式写指令。",
+        "accept": [
+          "wait"
+        ],
+        "hint": "指令直接用动词原形。",
+        "why": "please 后可以用原形开头的祈使句。"
+      },
+      {
+        "id": "B12-K2",
+        "prompt": "用 run 补全禁止标牌 No ___.",
+        "accept": [
+          "running"
+        ],
+        "hint": "No 后用动名词，注意双写。",
+        "why": "run 变为 running。"
+      },
+      {
+        "id": "B12-K3",
+        "prompt": "把 Open the gate. 改成禁止打开门，首词使用缩写 ___ open the gate.",
+        "accept": [
+          "Don't"
+        ],
+        "hint": "把否定助动词放在动词原形前。",
+        "why": "Don't 加动词原形可以表示禁止。"
+      },
+      {
+        "id": "B12-K4",
+        "prompt": "纠正 Don't talking here. 只改 talking。Don't ___ here.",
+        "accept": [
+          "talk"
+        ],
+        "hint": "Don't 后面要用原形。",
+        "why": "talk 是 talking 的原形。"
+      },
+      {
+        "id": "B12-K5",
+        "prompt": "工作人员说值日可以自愿参加。用 have to 的否定形式补三个词，使用缩写。You ___ come today.",
+        "accept": [
+          "don't have to"
+        ],
+        "hint": "这是不必来，仍然可以来。",
+        "why": "don't have to 表示不必。"
       }
     ],
     "diagnosis": {
@@ -2308,6 +2872,53 @@ window.ENGLISH = [
         "next": "为什么 chicken 有时能数，有时按份点？"
       }
     ],
+    "drill": [
+      {
+        "id": "B13-K1",
+        "prompt": "This is ___ towel. 选 my 或 mine。",
+        "accept": [
+          "my"
+        ],
+        "hint": "后面紧跟名词。",
+        "why": "my 可以限定 towel。"
+      },
+      {
+        "id": "B13-K2",
+        "prompt": "This towel is ___ . 选 my 或 mine。",
+        "accept": [
+          "mine"
+        ],
+        "hint": "空格处没有再重复 towel。",
+        "why": "mine 可以代替 my towel。"
+      },
+      {
+        "id": "B13-K3",
+        "prompt": "把 Is this your bike? 改成 Is this bike ___? 用一个词保留原意。",
+        "accept": [
+          "yours"
+        ],
+        "hint": "名词已经放到前面。",
+        "why": "yours 可独立表示你的东西。"
+      },
+      {
+        "id": "B13-K4",
+        "prompt": "改错 This bag is her. 意为她的。只改 her，写 This bag is ___.",
+        "accept": [
+          "hers"
+        ],
+        "hint": "需要可独立表示所属的代词。",
+        "why": "hers 等同于 her bag。"
+      },
+      {
+        "id": "B13-K5",
+        "prompt": "两组同学在核对球拍。A 组说 These are our rackets. 描述 B 组的球拍，把 their rackets 换成一个词 Those are ___.",
+        "accept": [
+          "theirs"
+        ],
+        "hint": "由 their 变成能独立使用的形式。",
+        "why": "theirs 代替 their rackets。"
+      }
+    ],
     "diagnosis": {
       "id": "B13-D",
       "prompt": "这是我的球。This is ___ ball.",
@@ -2492,6 +3103,53 @@ window.ENGLISH = [
           "EN069"
         ],
         "next": "为什么 write 要去掉 e，run 却要再写一个 n？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B14-K1",
+        "prompt": "How ___ milk do you want? 在 much 与 many 中选。",
+        "accept": [
+          "much"
+        ],
+        "hint": "milk 作饮品不可数。",
+        "why": "how much 问不可数名词的量。"
+      },
+      {
+        "id": "B14-K2",
+        "prompt": "How ___ cups of milk do you need? 在 much 与 many 中选。",
+        "accept": [
+          "many"
+        ],
+        "hint": "看量词 cups，而不是只看 milk。",
+        "why": "cups 是可数名词复数。"
+      },
+      {
+        "id": "B14-K3",
+        "prompt": "把一碗米饭改成三碗，填 bowl 的适当形式 three ___ of rice。",
+        "accept": [
+          "bowls"
+        ],
+        "hint": "复数标记在计量单位上。",
+        "why": "three 对应 bowls。"
+      },
+      {
+        "id": "B14-K4",
+        "prompt": "改错 Two slices of breads. 表示两片面包，只改最后的词。Two slices of ___.",
+        "accept": [
+          "bread"
+        ],
+        "hint": "计算份量时已由 slices 表示复数。",
+        "why": "bread 表示食物总量，用原形。"
+      },
+      {
+        "id": "B14-K5",
+        "prompt": "厨师问要打几个鸡蛋，用两个词加 eggs 完成提问。___ eggs do we need?",
+        "accept": [
+          "How many"
+        ],
+        "hint": "询问可数食品的数量。",
+        "why": "eggs 可数，提问用 How many。"
       }
     ],
     "diagnosis": {
@@ -2680,6 +3338,53 @@ window.ENGLISH = [
         "next": "It's rainy 和 It's raining 的侧重点相同吗？"
       }
     ],
+    "drill": [
+      {
+        "id": "B15-K1",
+        "prompt": "Look! I ___ waving. 填 be 的现在时形式。",
+        "accept": [
+          "am"
+        ],
+        "hint": "主语是 I。",
+        "why": "第一人称单数配 am。"
+      },
+      {
+        "id": "B15-K2",
+        "prompt": "They are ___ now. 填 write 的进行形式。",
+        "accept": [
+          "writing"
+        ],
+        "hint": "先处理不发音的 e。",
+        "why": "write 去 e 再加 ing。"
+      },
+      {
+        "id": "B15-K3",
+        "prompt": "将 He is running. 改为一般疑问句 ___ he running?",
+        "accept": [
+          "Is"
+        ],
+        "hint": "把 be 移到主语之前。",
+        "why": "he 对应 is。"
+      },
+      {
+        "id": "B15-K4",
+        "prompt": "纠正 The kids are swiming. 只改最后的单词 The kids are ___.",
+        "accept": [
+          "swimming"
+        ],
+        "hint": "swim 要先双写末尾辅音字母。",
+        "why": "swim 的现在分词为 swimming。"
+      },
+      {
+        "id": "B15-K5",
+        "prompt": "现场解说中，两个队员此刻正在传球。用 pass 写出完整进行形式，不缩写。Two players ___ the ball right now.",
+        "accept": [
+          "are passing"
+        ],
+        "hint": "先按复数选 be，再加分词。",
+        "why": "are passing 表现在正在传球。"
+      }
+    ],
     "diagnosis": {
       "id": "B15-D",
       "prompt": "The boys ___ in the yard.",
@@ -2864,6 +3569,53 @@ window.ENGLISH = [
           "EN079"
         ],
         "next": "都写 ed，为什么 visited 要多读一个音节？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B16-K1",
+        "prompt": "It usually ___ here in May. 用 rain。",
+        "accept": [
+          "rains"
+        ],
+        "hint": "usually 提示常态，主语是 it。",
+        "why": "一般现在时第三人称单数用 rains。"
+      },
+      {
+        "id": "B16-K2",
+        "prompt": "Look outside! It ___ now. 用 rain 的进行形式，不缩写。",
+        "accept": [
+          "is raining"
+        ],
+        "hint": "强调动作正在发生。",
+        "why": "it 配 is，加上 raining。"
+      },
+      {
+        "id": "B16-K3",
+        "prompt": "用 what 开头补全问句中缺少的一个词。What's the weather ___ today?",
+        "accept": [
+          "like"
+        ],
+        "hint": "what 提问时还需要放在名词后的搭配词。",
+        "why": "What's the weather like? 询问天气。"
+      },
+      {
+        "id": "B16-K4",
+        "prompt": "改错 It is wind today. 把 wind 换成相应形容词 It is ___ today.",
+        "accept": [
+          "windy"
+        ],
+        "hint": "形容词描述天气特征。",
+        "why": "wind 加 y 变为 windy。"
+      },
+      {
+        "id": "B16-K5",
+        "prompt": "电话里先说常态，再报告今天现场。We often walk, but today we ___ the bus. 用 take 的进行形式，不缩写。",
+        "accept": [
+          "are taking"
+        ],
+        "hint": "第二个分句描述此刻，主语 we 为复数。",
+        "why": "are taking 与前面的习惯表达形成对照。"
       }
     ],
     "diagnosis": {
@@ -3053,6 +3805,53 @@ window.ENGLISH = [
         "next": "found、lost 和 brought 分别藏着哪些动词原形？"
       }
     ],
+    "drill": [
+      {
+        "id": "B17-K1",
+        "prompt": "Last Sunday we ___ in town. 用 be。",
+        "accept": [
+          "were"
+        ],
+        "hint": "时间过去，主语是 we。",
+        "why": "we 的 be 动词过去式是 were。"
+      },
+      {
+        "id": "B17-K2",
+        "prompt": "Our team ___ the game yesterday. 用 win。",
+        "accept": [
+          "won"
+        ],
+        "hint": "win 是不规则动词。",
+        "why": "win 的过去式为 won。"
+      },
+      {
+        "id": "B17-K3",
+        "prompt": "把 She visited the zoo. 改为一般疑问句 ___ she visit the zoo?",
+        "accept": [
+          "Did"
+        ],
+        "hint": "实义动词疑问句要有过去时助动词。",
+        "why": "过去时由 Did 表达。"
+      },
+      {
+        "id": "B17-K4",
+        "prompt": "改错 Did he saw the horse? 只替换 saw。Did he ___ the horse?",
+        "accept": [
+          "see"
+        ],
+        "hint": "助动词后还原。",
+        "why": "saw 的原形是 see。"
+      },
+      {
+        "id": "B17-K5",
+        "prompt": "昨天没赶上校车。用 catch 写出否定形式，助动词与 not 缩写。I ___ the school bus yesterday.",
+        "accept": [
+          "didn't catch"
+        ],
+        "hint": "先用过去时助动词表示否定，再接原形。",
+        "why": "didn't catch 表示没有赶上。"
+      }
+    ],
     "diagnosis": {
       "id": "B17-D",
       "prompt": "哪一个时间表达指过去？",
@@ -3240,6 +4039,53 @@ window.ENGLISH = [
         "next": "说一趟旅行和在旅行中拍的照片，trip 和 photo 怎么分？"
       }
     ],
+    "drill": [
+      {
+        "id": "B18-K1",
+        "prompt": "Once a boy ___ a map. 用 find 讲过去的故事。",
+        "accept": [
+          "found"
+        ],
+        "hint": "要用不规则动词的过去式。",
+        "why": "find 对应 found。"
+      },
+      {
+        "id": "B18-K2",
+        "prompt": "The girl ___ the map home that day. 用 bring。",
+        "accept": [
+          "brought"
+        ],
+        "hint": "注意不要与 buy 的过去式混淆。",
+        "why": "bring 变为 brought，保留字母 r。"
+      },
+      {
+        "id": "B18-K3",
+        "prompt": "用 happen 的过去式追问接下来的情节。What ___ next?",
+        "accept": [
+          "happened"
+        ],
+        "hint": "what 在句中作主语，直接补动词。",
+        "why": "happen 是规则动词，直接加 ed。"
+      },
+      {
+        "id": "B18-K4",
+        "prompt": "改正故事里的时态 Yesterday he loses his key. 只改 loses。Yesterday he ___ his key.",
+        "accept": [
+          "lost"
+        ],
+        "hint": "yesterday 表明是过去事件。",
+        "why": "lose 的过去式是 lost。"
+      },
+      {
+        "id": "B18-K5",
+        "prompt": "先讲昨天的故事，再说现在的看法。He shared his food yesterday. I ___ he's kind. 按题意用 think 的现在时。",
+        "accept": [
+          "think"
+        ],
+        "hint": "注意切换到讲述者当前的评价。",
+        "why": "think 表示现在的看法，主语 I 后用原形。"
+      }
+    ],
     "diagnosis": {
       "id": "B18-D",
       "prompt": "Last night a rabbit ___ across the road.",
@@ -3423,6 +4269,53 @@ window.ENGLISH = [
           "EN094"
         ],
         "next": "叠毛巾和扫地能都用 sweep 吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B19-K1",
+        "prompt": "海滩上有件奇怪的东西。用 strange 和 something 组成两词短语。I saw ___ on the beach.",
+        "accept": [
+          "something strange"
+        ],
+        "hint": "先找表示未知事物的词，再考虑形容词的位置。",
+        "why": "形容词 strange 修饰复合不定代词 something 时后置。"
+      },
+      {
+        "id": "B19-K2",
+        "prompt": "问有没有新发现。用 new 和 anything 填两词。Did you discover ___ on the trip?",
+        "accept": [
+          "anything new"
+        ],
+        "hint": "普通名词前的修饰词位置不能直接照搬到复合不定代词上。",
+        "why": "anything 指不确定的事物，new 放在其后说明特点。"
+      },
+      {
+        "id": "B19-K3",
+        "prompt": "把 Did you meet anyone interesting? 改成肯定句。把 anyone 换成 someone，保留修饰词，填两词。I met ___ at the camp.",
+        "accept": [
+          "someone interesting"
+        ],
+        "hint": "先换表示人的代词，再保留描述那个人的词。",
+        "why": "someone 指某个人，interesting 后置，说明那个人有趣。"
+      },
+      {
+        "id": "B19-K4",
+        "prompt": "改正词序，沿用原词。There was unusual nothing in the bag. → There was ___ in the bag.",
+        "accept": [
+          "nothing unusual"
+        ],
+        "hint": "找到包含否定含义的那个代词，把描述特征的词放在合适位置。",
+        "why": "nothing 自带否定意义，unusual 放在后面，不另加否定词。"
+      },
+      {
+        "id": "B19-K5",
+        "prompt": "旅行日志要说“我们想去安静的地方”。只用 quiet 和 somewhere。We wanted to go ___ after lunch.",
+        "accept": [
+          "somewhere quiet"
+        ],
+        "hint": "先写地点，再补这个地点的特点。",
+        "why": "somewhere 表某个地方，修饰它的 quiet 同样后置。"
       }
     ],
     "diagnosis": {
@@ -3611,6 +4504,53 @@ window.ENGLISH = [
         "next": "quiet 和 quietly 都表示安静，为什么位置不同？"
       }
     ],
+    "drill": [
+      {
+        "id": "B20-K1",
+        "prompt": "请求同桌帮你开窗，用 I 或 you 填一词。Could ___ open the window for me?",
+        "accept": [
+          "you"
+        ],
+        "hint": "想清楚谁伸手去开窗。",
+        "why": "请求听者行动，动作发出者是 you。"
+      },
+      {
+        "id": "B20-K2",
+        "prompt": "你自己想借篮子，征求对方许可。用 I 或 you。Could ___ borrow your basket?",
+        "accept": [
+          "I"
+        ],
+        "hint": "先确认借入物品的人是哪一方。",
+        "why": "说话人希望自己借用，Could I 用来征求许可。"
+      },
+      {
+        "id": "B20-K3",
+        "prompt": "把 Please move this chair. 改成请对方行动的问句。用 could 开头，空内填三词。___ this chair, please?",
+        "accept": [
+          "Could you move"
+        ],
+        "hint": "先放情态动词，再指明听者并保留原动作。",
+        "why": "Could you 后直接接动词原形 move，表示礼貌请求。"
+      },
+      {
+        "id": "B20-K4",
+        "prompt": "纠正请求中的动词形式，只用 carry 的正确形式。Could you to carry this box? → Could you ___ this box?",
+        "accept": [
+          "carry"
+        ],
+        "hint": "情态动词后不带不定式标记，也不加人称词尾。",
+        "why": "could 已经承担情态功能，后接原形 carry。"
+      },
+      {
+        "id": "B20-K5",
+        "prompt": "你在厨房，想问“我可以使用这把刀吗？”用 could、use 和人称代词填三词。___ this knife?",
+        "accept": [
+          "Could I use"
+        ],
+        "hint": "说话人自己要使用工具，注意疑问句中的词序。",
+        "why": "Could I use 说明自己想获得使用许可，use 保留原形。"
+      }
+    ],
     "diagnosis": {
       "id": "B20-D",
       "prompt": "Can he ___ the table?",
@@ -3794,6 +4734,53 @@ window.ENGLISH = [
           "EN104"
         ],
         "next": "树长得高，藤蔓伸得长，英文选词有何不同？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B21-K1",
+        "prompt": "比较两个包，用 heavy 的比较级。The red bag is ___ than the blue one.",
+        "accept": [
+          "heavier"
+        ],
+        "hint": "辅音字母加 y 结尾，先处理词尾再加比较级标记。",
+        "why": "heavy 先把 y 变成 i，再加 er。"
+      },
+      {
+        "id": "B21-K2",
+        "prompt": "比较做题方式，用 carefully 的比较级。Ben checks his work ___ than I do.",
+        "accept": [
+          "more carefully"
+        ],
+        "hint": "长副词通常不在词尾加 er，需要在前面表达程度。",
+        "why": "carefully 是多音节副词，比较级为 more carefully。"
+      },
+      {
+        "id": "B21-K3",
+        "prompt": "把 Tara is taller than Lee. 改为以 Lee 为主语的反向比较。用 short 的比较级。Lee is ___ than Tara.",
+        "accept": [
+          "shorter"
+        ],
+        "hint": "交换比较对象以后，表示身高的方向也要反过来。",
+        "why": "Tara 更高，所以 Lee 更矮。short 加 er 构成比较级。"
+      },
+      {
+        "id": "B21-K4",
+        "prompt": "改正双重比较标记，填一词。Max runs more faster than Jo. → Max runs ___ than Jo.",
+        "accept": [
+          "faster"
+        ],
+        "hint": "比较程度只标记一次，保留原副词的比较形式。",
+        "why": "fast 的比较级是 faster，前面不再叠加 more。"
+      },
+      {
+        "id": "B21-K5",
+        "prompt": "同一轮投篮，A 队投中 12 次，B 队投中 9 次。用 many 的比较级填一词。Team A made ___ shots than Team B.",
+        "accept": [
+          "more"
+        ],
+        "hint": "比较投中次数，先判断哪队更多，再想不规则比较级。",
+        "why": "12 大于 9，many 的比较级是 more。"
       }
     ],
     "diagnosis": {
@@ -3980,6 +4967,53 @@ window.ENGLISH = [
         "next": "taste 和 stir 哪个是拿勺搅拌？"
       }
     ],
+    "drill": [
+      {
+        "id": "B22-K1",
+        "prompt": "三棵树中这一棵最高。用 tall 的最高级。This is the ___ tree of the three.",
+        "accept": [
+          "tallest"
+        ],
+        "hint": "看范围是三棵中的第一名，留意空前已有冠词。",
+        "why": "tall 加 est 构成最高级 tallest。"
+      },
+      {
+        "id": "B22-K2",
+        "prompt": "写五个花盆中最大的一个。用 big 的最高级。This is the ___ pot of the five.",
+        "accept": [
+          "biggest"
+        ],
+        "hint": "重读短元音后只有一个词尾辅音字母，注意双写。",
+        "why": "big 双写 g 再加 est。"
+      },
+      {
+        "id": "B22-K3",
+        "prompt": "把 No other bird here is as colourful as this one. 改为最高级句，沿用 colourful。This is the ___ bird here.",
+        "accept": [
+          "most colourful"
+        ],
+        "hint": "多音节形容词常在前面另加一个词表示最高程度。",
+        "why": "没有其他鸟同样多彩，说明这只最为多彩，使用 most colourful。"
+      },
+      {
+        "id": "B22-K4",
+        "prompt": "纠正最高级的重复标记，填一词。It is the most longest leaf. → It is the ___ leaf.",
+        "accept": [
+          "longest"
+        ],
+        "hint": "long 可以在词尾表示最高程度，不必再加前置标记。",
+        "why": "long 的最高级是 longest，不再叠加 most。"
+      },
+      {
+        "id": "B22-K5",
+        "prompt": "三枚种子的质量分别为 3 克、7 克、4 克。用 heavy 的最高级描述第二枚。The second seed is the ___ of the three.",
+        "accept": [
+          "heaviest"
+        ],
+        "hint": "先确定质量最大的一枚，再处理形容词的 y 词尾。",
+        "why": "7 克最大，heavy 变 y 为 i 加 est。"
+      }
+    ],
     "diagnosis": {
       "id": "B22-D",
       "prompt": "第一片叶子长 5 厘米，第二片长 7 厘米，第二片比第一片怎样？",
@@ -4161,6 +5195,53 @@ window.ENGLISH = [
           "EN114"
         ],
         "next": "提高写作是目标，每天写一句又是什么？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B23-K1",
+        "prompt": "用 What 或 How 补全感叹句。___ a tasty pie this is!",
+        "accept": [
+          "What"
+        ],
+        "hint": "看感叹部分是否含有冠词和名词。",
+        "why": "a tasty pie 是名词短语，前面用 What。"
+      },
+      {
+        "id": "B23-K2",
+        "prompt": "用 What 或 How 补全感叹句。___ smooth the soup is!",
+        "accept": [
+          "How"
+        ],
+        "hint": "the soup 是句子主语，空后先出现单独的形容词。",
+        "why": "How 直接修饰 smooth，主语和谓语跟在后面。"
+      },
+      {
+        "id": "B23-K3",
+        "prompt": "把 The biscuits are crisp. 改为保留原主语和谓语的感叹句，填两词。___ the biscuits are!",
+        "accept": [
+          "How crisp"
+        ],
+        "hint": "形容词要移到主语前面，前面再加感叹词。",
+        "why": "How 修饰形容词 crisp，后接 the biscuits are。"
+      },
+      {
+        "id": "B23-K4",
+        "prompt": "改正错误的感叹词，只换一个词。How delicious bread this is! → ___ delicious bread this is!",
+        "accept": [
+          "What"
+        ],
+        "hint": "观察形容词后是否还有被修饰的名词，注意面包在这里不可数。",
+        "why": "delicious bread 是不可数名词短语，用 What 引出，不加 a。"
+      },
+      {
+        "id": "B23-K5",
+        "prompt": "赞叹厨师切菜速度。用 quickly 和恰当的感叹词填两词。___ the cook chops the onions!",
+        "accept": [
+          "How quickly"
+        ],
+        "hint": "要修饰的是切菜的动作，找能引出副词的感叹词。",
+        "why": "How 加副词 quickly 描写切菜有多快，后接陈述语序。"
       }
     ],
     "diagnosis": {
@@ -4349,6 +5430,53 @@ window.ENGLISH = [
         "next": "听见 I predict，明年骑车的人会增加是预测还是已定安排？"
       }
     ],
+    "drill": [
+      {
+        "id": "B24-K1",
+        "prompt": "用 be 的正确形式填空。I ___ going to start a diary tonight.",
+        "accept": [
+          "am"
+        ],
+        "hint": "根据第一人称单数选择系动词。",
+        "why": "主语 I 搭配 am，构成 am going to。"
+      },
+      {
+        "id": "B24-K2",
+        "prompt": "根据复数主语填 be 的正确形式。My friends ___ going to visit the library.",
+        "accept": [
+          "are"
+        ],
+        "hint": "判断主语中心词的单复数，不要受 my 影响。",
+        "why": "friends 是复数，使用 are going to。"
+      },
+      {
+        "id": "B24-K3",
+        "prompt": "把 Sam is going to draw a map. 改成一般疑问句，空内填两词。___ going to draw a map?",
+        "accept": [
+          "Is Sam"
+        ],
+        "hint": "把陈述句中的系动词移到主语前，主语保留原名。",
+        "why": "be going to 提问时将 is 提前，后接主语 Sam。"
+      },
+      {
+        "id": "B24-K4",
+        "prompt": "只改动词形式。Rin is going to joins us. → Rin is going to ___ us.",
+        "accept": [
+          "join"
+        ],
+        "hint": "主语人称变化已经在系动词上体现。",
+        "why": "be going to 后面跟原形 join。"
+      },
+      {
+        "id": "B24-K5",
+        "prompt": "写计划“我们下周要练习演讲”。只用 be going to 的完整形式填三词。We ___ practise public speaking next week.",
+        "accept": [
+          "are going to"
+        ],
+        "hint": "用完整的计划表达，先看复数主语，再检查空格后的动作。",
+        "why": "We 后用 are，接 going to 和原形 practise。"
+      }
+    ],
     "diagnosis": {
       "id": "B24-D",
       "prompt": "My classmates ___ ready.",
@@ -4532,6 +5660,53 @@ window.ENGLISH = [
           "EN124"
         ],
         "next": "hear 和 listen to 都有“听”的意思，区别在哪？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B25-K1",
+        "prompt": "用 be 的正确形式表示“将有”。There will ___ a new park here.",
+        "accept": [
+          "be"
+        ],
+        "hint": "情态动词后留原形，不随名词数量改变。",
+        "why": "there will be 表示将有，will 后用 be 原形。"
+      },
+      {
+        "id": "B25-K2",
+        "prompt": "把“将有一座体育馆”改为“将有两座体育馆”。用 there、will 和 be，填三词。___ two gyms at our new school.",
+        "accept": [
+          "There will be"
+        ],
+        "hint": "改变数量不改变情态动词后面的动词形式。",
+        "why": "There will be 不随单复数变化，two gyms 也用 be。"
+      },
+      {
+        "id": "B25-K3",
+        "prompt": "把 There will be a robot in the hall. 改成一般疑问句。空内填三词。___ a robot in the hall?",
+        "accept": [
+          "Will there be"
+        ],
+        "hint": "把表示将来的情态动词提前，保留其余结构。",
+        "why": "there will be 提问时，will 提到 there 的前面。"
+      },
+      {
+        "id": "B25-K4",
+        "prompt": "纠正存在句，保留 will，空内填一词。There will have more lifts. → There will ___ more lifts.",
+        "accept": [
+          "be"
+        ],
+        "hint": "先区分某个主体拥有物品和某处出现物品。",
+        "why": "there 引出未来存在的事物，用 will be，不用 will have。"
+      },
+      {
+        "id": "B25-K5",
+        "prompt": "预测五年后社区将没有露天停车场。把 there will be 变成完整否定式，不缩写，填四词。___ an outdoor car park here in five years.",
+        "accept": [
+          "There will not be"
+        ],
+        "hint": "否定词放在情态动词之后，存在结构中的原形要保留。",
+        "why": "在 will 后加 not，再接 be，构成 There will not be。"
       }
     ],
     "diagnosis": {
@@ -4720,6 +5895,53 @@ window.ENGLISH = [
         "next": "活动令人放松，自己感到放松，词尾怎么选？"
       }
     ],
+    "drill": [
+      {
+        "id": "B26-K1",
+        "prompt": "用 call 的正确形式补全未来条件。If Jo ___ tomorrow, I'll explain.",
+        "accept": [
+          "calls"
+        ],
+        "hint": "看从句主语的人称，未来条件通常用一般现在时。",
+        "why": "Jo 是第三人称单数，call 加 s。"
+      },
+      {
+        "id": "B26-K2",
+        "prompt": "用 be 的正确形式填空。If my friends ___ free tonight, we'll talk.",
+        "accept": [
+          "are"
+        ],
+        "hint": "未来条件从句看眼前的主语形式，不要照搬主句的时态。",
+        "why": "friends 是复数，条件从句用一般现在时 are。"
+      },
+      {
+        "id": "B26-K3",
+        "prompt": "把 If you agree, I'll send the message. 的条件改为“如果他同意”并移到后面，沿用 if 和 agree，填三词。I'll send the message ___.",
+        "accept": [
+          "if he agrees"
+        ],
+        "hint": "把原来的条件移到主句后面，根据新主语调整动词。",
+        "why": "if 从句后置仍用一般现在时，he 后用 agrees。"
+      },
+      {
+        "id": "B26-K4",
+        "prompt": "改正从句的将来表达，用 arrive 的适当形式。If he will arrive early, we'll chat. → If he ___ early, we'll chat.",
+        "accept": [
+          "arrives"
+        ],
+        "hint": "这里是普通未来条件，主句已有将来标记，注意从句人称。",
+        "why": "if 从句用一般现在时，he 后接 arrives。"
+      },
+      {
+        "id": "B26-K5",
+        "prompt": "在晚间留言中写“如果她没有回复，我就明天再问”。用 not 和 reply 构成完整否定，不缩写。If she ___ tonight, I'll ask again tomorrow.",
+        "accept": [
+          "does not reply"
+        ],
+        "hint": "从句用一般现在时，否定需要与第三人称单数匹配的助动词。",
+        "why": "she 对应 does，否定词后接原形 reply。"
+      }
+    ],
     "diagnosis": {
       "id": "B26-D",
       "prompt": "She ___ my messages every day. 描述现在的习惯。",
@@ -4906,6 +6128,53 @@ window.ENGLISH = [
         "next": "闭眼歇五分钟就一定睡着了吗？"
       }
     ],
+    "drill": [
+      {
+        "id": "B27-K1",
+        "prompt": "用 join 的适当形式补全邀请。We invited Lee ___ our chess club.",
+        "accept": [
+          "to join"
+        ],
+        "hint": "动词 invite 后已经有受邀人，还需要补充受邀做的动作。",
+        "why": "invite someone to do 表示邀请某人做某事，使用 to join。"
+      },
+      {
+        "id": "B27-K2",
+        "prompt": "表达老师允许我们在外面玩。用 play 的正确形式。Our teacher let us ___ outside.",
+        "accept": [
+          "play"
+        ],
+        "hint": "主动语态中，允许某人做某事的这个动词后有特殊搭配。",
+        "why": "let someone do 采用不带 to 的原形 play。"
+      },
+      {
+        "id": "B27-K3",
+        "prompt": "把 “Please wait outside,” Amy said to me. 改为转述。用 ask 的过去式和 wait，填四词。Amy ___ outside.",
+        "accept": [
+          "asked me to wait"
+        ],
+        "hint": "被请求的人要换成宾格，随后补上请求的动作。",
+        "why": "asked 后接 me，动作采用带 to 的不定式 to wait。"
+      },
+      {
+        "id": "B27-K4",
+        "prompt": "改正使役结构，保留动词 laugh。The joke made us to laugh. → The joke made us ___.",
+        "accept": [
+          "laugh"
+        ],
+        "hint": "检查主动语态中 make 后面的补语是否应含不定式标记。",
+        "why": "make someone do 使用不带 to 的动词原形 laugh。"
+      },
+      {
+        "id": "B27-K5",
+        "prompt": "转述同伴的请求“请不要打断我”。用 ask 的过去式、me、not 和 interrupt，按否定词在不定式前的写法填五词。Jo ___ her.",
+        "accept": [
+          "asked me not to interrupt"
+        ],
+        "hint": "先说向谁提出要求，再用否定形式说明要求避免的动作。",
+        "why": "ask someone not to do 中，not 放在 to 前面。"
+      }
+    ],
     "diagnosis": {
       "id": "B27-D",
       "prompt": "Please ___ a seat by the window.",
@@ -5089,6 +6358,53 @@ window.ENGLISH = [
           "EN139"
         ],
         "next": "决定做一件事，decide 和 decision 能直接换位吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B28-K1",
+        "prompt": "填反身代词，表示“我自己”。I made ___ a sandwich.",
+        "accept": [
+          "myself"
+        ],
+        "hint": "找到句中做三明治的人，受益者与说话人相同。",
+        "why": "I 对应第一人称单数反身代词 myself。"
+      },
+      {
+        "id": "B28-K2",
+        "prompt": "主语是 we，给我们自己一些休息时间。We gave ___ a short break.",
+        "accept": [
+          "ourselves"
+        ],
+        "hint": "反身代词要与动作发出者的人称和数一致。",
+        "why": "We 是第一人称复数，使用 ourselves。"
+      },
+      {
+        "id": "B28-K3",
+        "prompt": "要询问“Leo 是自学游泳的吗？”Leo 的主格代词为 he，填反身代词。Did Leo teach ___ how to swim?",
+        "accept": [
+          "himself"
+        ],
+        "hint": "先确认前后是同一人，再选与 he 对应的形式。",
+        "why": "前后均指 Leo，he 的反身代词为 himself。"
+      },
+      {
+        "id": "B28-K4",
+        "prompt": "改正指代错误。Mia 用 she。Mia looked after himself. → Mia looked after ___.",
+        "accept": [
+          "herself"
+        ],
+        "hint": "照顾者和被照顾者都是 Mia，按题面给出的人称选词。",
+        "why": "she 的反身代词是 herself。"
+      },
+      {
+        "id": "B28-K5",
+        "prompt": "教练对整支队伍说“你们要照顾好自己”。填一个反身代词。Players, please take care of ___.",
+        "accept": [
+          "yourselves"
+        ],
+        "hint": "说话对象是多名听者，按祈使句省略的第二人称复数来选。",
+        "why": "向多人发出提醒，you 对应复数反身代词 yourselves。"
       }
     ],
     "diagnosis": {
@@ -5277,6 +6593,53 @@ window.ENGLISH = [
         "next": "同一条河有三个数字，怎样区分长、宽、深？"
       }
     ],
+    "drill": [
+      {
+        "id": "B29-K1",
+        "prompt": "用 although 或 until 表示“虽然”。___ I was nervous, I tried again.",
+        "accept": [
+          "Although"
+        ],
+        "hint": "困难没有阻止后面的行动，判断两个分句是让步还是时间界限。",
+        "why": "前半句说明有困难，后半句表示仍然行动，although 引出让步。"
+      },
+      {
+        "id": "B29-K2",
+        "prompt": "想表达“虽然她个子小，但她能搬这个箱子”。从 although 和 because 选词。She can carry this box ___ she is small.",
+        "accept": [
+          "although"
+        ],
+        "hint": "身材这一点不是解释她能搬箱子的原因，而是让结果有些出乎意料。",
+        "why": "although 引出让步从句，放到主句后面也可以。"
+      },
+      {
+        "id": "B29-K3",
+        "prompt": "把 It was late, but we kept practising. 改为 although 引导的句子，保留原词，空内填四词。___, we kept practising.",
+        "accept": [
+          "Although it was late"
+        ],
+        "hint": "把第一件事放进让步从句，主句不用再添加转折连接词。",
+        "why": "Although 后接 it was late，构成完整的让步从句。"
+      },
+      {
+        "id": "B29-K4",
+        "prompt": "改正重复转折，删掉一个连接词，保留原词序。Although I was tired, but I kept going. → I was tired, ___ I kept going.",
+        "accept": [
+          "but"
+        ],
+        "hint": "开头的让步词已删掉，保留另一个能表达转折的词。",
+        "why": "两个独立分句可用 but 连接，前面不再用 although。"
+      },
+      {
+        "id": "B29-K5",
+        "prompt": "成长日记写“虽然我输了，但我学到了很多”。用 although、I 和 lose 的一般过去式填三词。___, I learned a lot.",
+        "accept": [
+          "Although I lost"
+        ],
+        "hint": "先用让步关系引出失利，注意不规则动词的过去式。",
+        "why": "although 引出困难，lose 变为过去式 lost，主句直接说收获。"
+      }
+    ],
     "diagnosis": {
       "id": "B29-D",
       "prompt": "I tried again because the first plan failed. because 后交代什么？",
@@ -5459,6 +6822,53 @@ window.ENGLISH = [
           "EN149"
         ],
         "next": "看到一道光和听到一声响，分别用哪个词？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B30-K1",
+        "prompt": "用 wide 的正确形式表示等宽。Path A is as ___ as Path B.",
+        "accept": [
+          "wide"
+        ],
+        "hint": "观察形容词两边相同的比较标记，想想是否还要加比较级词尾。",
+        "why": "同级比较中两个 as 之间使用形容词原级 wide。"
+      },
+      {
+        "id": "B30-K2",
+        "prompt": "用 deep 的适当形式写深度比。This pool is twice as ___ as that one.",
+        "accept": [
+          "deep"
+        ],
+        "hint": "倍数放在整组比较结构前面，不改变中间形容词的形式。",
+        "why": "twice as deep as 表示深度是对方的两倍。"
+      },
+      {
+        "id": "B30-K3",
+        "prompt": "把 The two trails are equally long. 改成同级比较。用 long 和两个相同的比较词，填三词。Trail A is ___ Trail B.",
+        "accept": [
+          "as long as"
+        ],
+        "hint": "长度相同，用成对的词包住原级形容词。",
+        "why": "as long as 在此表示两条步道长度相同。"
+      },
+      {
+        "id": "B30-K4",
+        "prompt": "改正重复比较标记，保留 tall。Tree A is three times as taller as Tree B. → Tree A is three times as ___ as Tree B.",
+        "accept": [
+          "tall"
+        ],
+        "hint": "周围已有成对的同级比较标记，检查中间的词尾。",
+        "why": "倍数加 as ... as 中仍用原级 tall。"
+      },
+      {
+        "id": "B30-K5",
+        "prompt": "甲峡谷宽 60 米，乙峡谷宽 20 米。只用英文表达倍数，含 wide 和 as，填五词。Canyon A is ___ Canyon B.",
+        "accept": [
+          "three times as wide as"
+        ],
+        "hint": "先把两处宽度相除，再把倍数放在完整的同级比较结构之前。",
+        "why": "60 除以 20 是 3，three times as wide as 表示宽度是三倍。"
       }
     ],
     "diagnosis": {
@@ -5647,6 +7057,53 @@ window.ENGLISH = [
         "next": "一场表演让人惊喜，表演和观众能都用 surprised 吗？"
       }
     ],
+    "drill": [
+      {
+        "id": "B31-K1",
+        "prompt": "用 be 的过去式填空。I ___ watching the clouds at seven yesterday.",
+        "accept": [
+          "was"
+        ],
+        "hint": "定位昨天的时刻，再按第一人称单数选择系动词。",
+        "why": "I 后用 was，加 watching 表示当时正在观察。"
+      },
+      {
+        "id": "B31-K2",
+        "prompt": "描述昨晚开始下雨那一刻的活动。用 run 的过去进行时。The children ___ home when it began to rain.",
+        "accept": [
+          "were running"
+        ],
+        "hint": "主语是复数，别忘记处理动作词词尾的单个辅音字母。",
+        "why": "children 搭配 were，run 双写 n 后接 ing。"
+      },
+      {
+        "id": "B31-K3",
+        "prompt": "把 You were sleeping when I called. 改成一般疑问句，填原句中的两词。___ sleeping when I called?",
+        "accept": [
+          "Were you"
+        ],
+        "hint": "过去进行时提问，前移系动词，保留原主语。",
+        "why": "把 were 提到 you 前面，sleeping 不变。"
+      },
+      {
+        "id": "B31-K4",
+        "prompt": "改正进行时的动词形式，只改 write。She was write a report at eight. → She was ___ a report at eight.",
+        "accept": [
+          "writing"
+        ],
+        "hint": "系动词已经给出，再检查实义动词不发音的尾字母。",
+        "why": "write 去掉不发音的 e 再加 ing 变成 writing。"
+      },
+      {
+        "id": "B31-K5",
+        "prompt": "目击记录要写“停电时我们没有在看电视”。用 watch 的过去进行时，完整否定，不缩写。We ___ TV when the lights went out.",
+        "accept": [
+          "were not watching"
+        ],
+        "hint": "先找复数主语对应的过去式系动词，把否定放在动作词前。",
+        "why": "we 对应 were，在其后加 not，再加 watching。"
+      }
+    ],
     "diagnosis": {
       "id": "B31-D",
       "prompt": "The windows ___ open yesterday.",
@@ -5831,6 +7288,53 @@ window.ENGLISH = [
           "EN159"
         ],
         "next": "review 和 ending 哪个能告诉读者评论者的看法？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B32-K1",
+        "prompt": "用 unless 或 as soon as 填空，表示“除非受到邀请”。Please don't enter ___ you're invited.",
+        "accept": [
+          "unless"
+        ],
+        "hint": "从句给出禁止进入的例外条件。",
+        "why": "unless 在这里表示除非受到邀请，否则请勿进入。"
+      },
+      {
+        "id": "B32-K2",
+        "prompt": "主人说“除非客人提出要求，否则我不发照片”。用 ask 的适当形式补全未来条件。I won't share the photos unless my guest ___.",
+        "accept": [
+          "asks"
+        ],
+        "hint": "看从句的单数主语。未来的现实条件通常不用将来时。",
+        "why": "unless 从句用一般现在时，单数 my guest 后的 ask 变为 asks。"
+      },
+      {
+        "id": "B32-K3",
+        "prompt": "把 If you don't ask, you won't know. 改用一个表示“除非”的连词，填两词。___ ask, you won't know.",
+        "accept": [
+          "Unless you"
+        ],
+        "hint": "把原条件里已有的否定意思并入连词，主语要保留。",
+        "why": "unless 在这里相当于 if ... not，后接肯定形式 you ask。"
+      },
+      {
+        "id": "B32-K4",
+        "prompt": "改正多余的否定，使句子表示“除非收到邀请，否则我不去”。I won't go unless I don't get an invitation. → I won't go unless I ___ an invitation. 用 get 填一词。",
+        "accept": [
+          "get"
+        ],
+        "hint": "连接词本身已经含有否定条件，别再把例外反过来。",
+        "why": "unless 已有“如果不”的含义，从句使用肯定形式 I get。"
+      },
+      {
+        "id": "B32-K5",
+        "prompt": "你答应没有主人许可就不拍照。用 unless 和 agree 的正确形式，保留 the host，填四词。I won't take photos ___.",
+        "accept": [
+          "unless the host agrees"
+        ],
+        "hint": "写出唯一允许拍照的条件。主语是单数，不要再添加否定。",
+        "why": "unless 引出例外，the host 是第三人称单数，后接 agrees。"
       }
     ],
     "diagnosis": {
@@ -6018,6 +7522,53 @@ window.ENGLISH = [
         "next": "学生捐书、社团收书，两个动作是同一方向吗？"
       }
     ],
+    "drill": [
+      {
+        "id": "B33-K1",
+        "prompt": "用 finish 的一般过去时或现在完成时。I ___ the book last Friday.",
+        "accept": [
+          "finished"
+        ],
+        "hint": "先看是否有明确结束的过去时间。",
+        "why": "last Friday 明确标出过去时间，用一般过去时 finished。"
+      },
+      {
+        "id": "B33-K2",
+        "prompt": "用 read 的现在完成时，不缩写。She ___ this novel twice so far.",
+        "accept": [
+          "has read"
+        ],
+        "hint": "先按主语选助动词，再考虑这个不规则动词的过去分词拼写。",
+        "why": "she 配 has，read 的过去分词和原形拼写相同，读音不同。"
+      },
+      {
+        "id": "B33-K3",
+        "prompt": "把 You have read this story. 改为询问至今是否有过此经历的一般疑问句，加入 ever，空内填三词。___ read this story?",
+        "accept": [
+          "Have you ever"
+        ],
+        "hint": "把现在完成时的助动词提前，再放主语和经历副词。",
+        "why": "Have 提到 you 前，ever 放在过去分词 read 之前。"
+      },
+      {
+        "id": "B33-K4",
+        "prompt": "保留 yesterday，改正时态。We have written a review yesterday. → We ___ a review yesterday. 用 write 的适当形式填一词。",
+        "accept": [
+          "wrote"
+        ],
+        "hint": "明确结束的时间要求过去式，注意与过去分词区分。",
+        "why": "write 的一般过去式是 wrote，written 是过去分词。"
+      },
+      {
+        "id": "B33-K5",
+        "prompt": "读书会问进度，你想说“我还没读完”。用 finish 的现在完成时，完整否定，不缩写。I ___ the book yet.",
+        "accept": [
+          "have not finished"
+        ],
+        "hint": "题目关注截至当前的进度，否定词放在助动词和过去分词之间。",
+        "why": "主语 I 后使用 have not，再接过去分词 finished，yet 表示尚未。"
+      }
+    ],
     "diagnosis": {
       "id": "B33-D",
       "prompt": "write 的过去分词是哪一个？",
@@ -6200,6 +7751,53 @@ window.ENGLISH = [
           "EN169"
         ],
         "next": "桥头标牌上的 replace 和 repair，哪一个说明换了桥？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B34-K1",
+        "prompt": "从 for 和 since 中选一词。We have volunteered here ___ two years.",
+        "accept": [
+          "for"
+        ],
+        "hint": "数字加时间单位说明持续多久。",
+        "why": "two years 是时长，前面用 for。"
+      },
+      {
+        "id": "B34-K2",
+        "prompt": "把持续时长换成开始时间，从 for 和 since 中选择。We have volunteered here ___ last May.",
+        "accept": [
+          "since"
+        ],
+        "hint": "这里给的是从哪个月份开始，而非经过了多少个月。",
+        "why": "last May 标出时间起点，用 since 引出。"
+      },
+      {
+        "id": "B34-K3",
+        "prompt": "改写 I joined the club in 2024 and I'm still a member. 从 for 和 since 中选一个词，再填原年份。I have been a member ___.",
+        "accept": [
+          "since 2024"
+        ],
+        "hint": "要说明持续身份的开始年份，不要再添加表示年份的介词。",
+        "why": "since 直接接起点 2024，搭配 have been a member。"
+      },
+      {
+        "id": "B34-K4",
+        "prompt": "只改错用的介词，从 for 和 since 中选择。Jo has worked here since six weeks. → Jo has worked here ___ six weeks.",
+        "accept": [
+          "for"
+        ],
+        "hint": "先判断六周描述的是持续时间还是某次事件发生的时刻。",
+        "why": "six weeks 是一段时长，用 for 引出。"
+      },
+      {
+        "id": "B34-K5",
+        "prompt": "记录“自从我们毕业以来，她一直在这里帮忙”。从 for 和 since 中选一个词，加上 we 和 graduate 的过去式，共填三词。She has helped here ___.",
+        "accept": [
+          "since we graduated"
+        ],
+        "hint": "用引出起点的连词连接两个分句，毕业是过去发生的一次事件。",
+        "why": "since 后的从句 we graduated 使用过去式，主句表示延续至今。"
       }
     ],
     "diagnosis": {
@@ -6388,6 +7986,53 @@ window.ENGLISH = [
         "next": "同伴没替你完成作品，也可能 encourage 你吗？"
       }
     ],
+    "drill": [
+      {
+        "id": "B35-K1",
+        "prompt": "过去常坐船，现在改乘公交。用 use 的适当形式填一词。We ___ to travel by boat.",
+        "accept": [
+          "used"
+        ],
+        "hint": "找表示过去习惯的固定结构，留意句中没有助动词。",
+        "why": "过去常做某事用 used to 加动词原形。"
+      },
+      {
+        "id": "B35-K2",
+        "prompt": "The old cinema used to ___ cartoons on Sundays. 填 show 的适当形式。",
+        "accept": [
+          "show"
+        ],
+        "hint": "过去的含义由前面的结构表达，留意 to 后的动词形式。",
+        "why": "used to 后接原形 show，不重复标过去。"
+      },
+      {
+        "id": "B35-K3",
+        "prompt": "把 Mo used to walk here. 改成一般疑问句，按学校常规写法补 use 的形式。Did Mo ___ to walk here?",
+        "accept": [
+          "use"
+        ],
+        "hint": "看看哪一个词已承担过去时标记。",
+        "why": "用了 Did，规范书面练习中后面写 use to。"
+      },
+      {
+        "id": "B35-K4",
+        "prompt": "修正 did not used to 的错误，保留 did not，填后面两词。The square did not ___ have a fountain.",
+        "accept": [
+          "use to"
+        ],
+        "hint": "否定句的助动词已带过去时，不要再标一次。",
+        "why": "did not 后用动词原形，所以写 did not use to。"
+      },
+      {
+        "id": "B35-K5",
+        "prompt": "用 use 和 to 两词的适当形式写老照片图注，表示旧常态。Before the tunnel opened, the journey ___ take two hours. Now it takes twenty minutes.",
+        "accept": [
+          "used to"
+        ],
+        "hint": "比较隧道开通前后的用时，判断是过去常态还是已习惯某事。",
+        "why": "过去常常需要两小时，后接 take 原形，填 used to。"
+      }
+    ],
     "diagnosis": {
       "id": "B35-D",
       "prompt": "哪组词把时间限定在已结束的过去？",
@@ -6572,6 +8217,53 @@ window.ENGLISH = [
           "EN179"
         ],
         "next": "试了一种新 method，就说明成绩 improve 了吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B36-K1",
+        "prompt": "It was kind ___ Tess to carry my bag. 在 for 和 of 中选一词。",
+        "accept": [
+          "of"
+        ],
+        "hint": "kind 在评价谁的做法？",
+        "why": "kind 评价 Tess 的体贴，用 of 引出行为者。"
+      },
+      {
+        "id": "B36-K2",
+        "prompt": "把评价换成任务难度。It was difficult ___ Tess to carry both bags. 在 for 和 of 中选一词。",
+        "accept": [
+          "for"
+        ],
+        "hint": "判断 difficult 描述行为者的品格还是任务难度。",
+        "why": "difficult 说明提两个包对 Tess 有难度，使用 for。"
+      },
+      {
+        "id": "B36-K3",
+        "prompt": "按 It was ... to ... 改写 Ada was brave to speak up. 用介词和人名补两词。It was brave ___ to speak up.",
+        "accept": [
+          "of Ada"
+        ],
+        "hint": "先判断 brave 评价谁，再把这个人的名字放在介词后。",
+        "why": "brave 评价 Ada 的行为，故填 of Ada。"
+      },
+      {
+        "id": "B36-K4",
+        "prompt": "改正 It was careless for him to leave the tap on. 中的介词，只填一词。It was careless ___ him to leave the tap on.",
+        "accept": [
+          "of"
+        ],
+        "hint": "这里是在说忘关水龙头的人粗心，还是关水龙头有难度？",
+        "why": "careless 评价行为者，所以用 of him。"
+      },
+      {
+        "id": "B36-K5",
+        "prompt": "教室太暗，阅读小字对我们来说很难。用 for 或 of 加 we 的正确形式补两词。It was hard ___ to read the small print.",
+        "accept": [
+          "for us"
+        ],
+        "hint": "先辨别 hard 的评价对象，再检查介词后的人称代词。",
+        "why": "hard 表任务难度，用 for 引出对象，介词后的 we 变为 us。"
       }
     ],
     "diagnosis": {
@@ -6760,6 +8452,53 @@ window.ENGLISH = [
         "next": "我想让同伴提醒我带钥匙，该用 remember 还是 remind？"
       }
     ],
+    "drill": [
+      {
+        "id": "B37-K1",
+        "prompt": "用 that 或 whether 表达肯定看法。I believe ___ practice helps.",
+        "accept": [
+          "that"
+        ],
+        "hint": "判断说话人在陈述看法还是询问两种可能。",
+        "why": "believe 后的内容是一项肯定看法，显式连接词用 that。"
+      },
+      {
+        "id": "B37-K2",
+        "prompt": "改成尚未确定的问题。I wonder ___ or not the chart helps. 用 if 或 whether 补一词。",
+        "accept": [
+          "whether"
+        ],
+        "hint": "注意表示两种可能的短语紧接在空格之后。",
+        "why": "直接接 or not 时用 whether，不能写 if or not。"
+      },
+      {
+        "id": "B37-K3",
+        "prompt": "把 Do the cards work? 改为宾语从句。只用 if、cards、the、work 各一次。Please check ___.",
+        "accept": [
+          "if the cards work"
+        ],
+        "hint": "从句先引出是否，再按主语和谓语的顺序排列。",
+        "why": "独立问句变为从句后去掉提问用的 do，保留复数谓语 work。"
+      },
+      {
+        "id": "B37-K4",
+        "prompt": "修正 I wonder whether does the video help. 的语序。用 the、video 和 help 的正确形式补三词。I wonder whether ___.",
+        "accept": [
+          "the video helps"
+        ],
+        "hint": "去掉独立问句的助动词后，注意主语的单复数。",
+        "why": "宾语从句用陈述语序，the video 是单数，故用 helps。"
+      },
+      {
+        "id": "B37-K5",
+        "prompt": "小组还不知道新方法能否奏效。用 whether、it、work 三词的适当形式补全。We need to find out ___ or not.",
+        "accept": [
+          "whether it works"
+        ],
+        "hint": "从已知结论与未决问题中选对语气，再核对单数主语。",
+        "why": "whether 引出是否，it 后用 works，末尾的 or not 保留两种可能。"
+      }
+    ],
     "diagnosis": {
       "id": "B37-D",
       "prompt": "哪句是一个能用 yes 或 no 回答的问题？",
@@ -6944,6 +8683,53 @@ window.ENGLISH = [
           "EN189"
         ],
         "next": "发现了一块磁铁，能说自己 invented it 吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B38-K1",
+        "prompt": "把 Where is the exit? 放进 I know 后。I know where the exit ___. 填 be 的适当形式。",
+        "accept": [
+          "is"
+        ],
+        "hint": "从句中地点词后先写主语，看看主语是单数还是复数。",
+        "why": "the exit 是单数，现时状态用 is，放在主语后。"
+      },
+      {
+        "id": "B38-K2",
+        "prompt": "把失物改成复数。I remember where the tickets ___. 用 be 的现在时填一词。",
+        "accept": [
+          "are"
+        ],
+        "hint": "动词的形式取决于内层主语，别按句首的 I 选词。",
+        "why": "从句主语 tickets 为复数，搭配 are。"
+      },
+      {
+        "id": "B38-K3",
+        "prompt": "When did Amy arrive? 改成间接提问。请用 Amy 和 arrive 的正确形式补两词。Can you recall when ___?",
+        "accept": [
+          "Amy arrived"
+        ],
+        "hint": "外层可以提问，内层不倒装。保留原问题的时间。",
+        "why": "去掉 did 后由 arrived 表示过去，主语 Amy 在前。"
+      },
+      {
+        "id": "B38-K4",
+        "prompt": "修正 I forget where is my seat. 的语序。只重排 is、my、seat。I forget where ___.",
+        "accept": [
+          "my seat is"
+        ],
+        "hint": "找出完整的名词短语，把它作为内层主语。",
+        "why": "my seat 是从句主语，放在 is 前。"
+      },
+      {
+        "id": "B38-K5",
+        "prompt": "同学想问哪位老师找到了笔。把 Who found the pen? 嵌入句中，只用原句四个词。Do you remember ___?",
+        "accept": [
+          "who found the pen"
+        ],
+        "hint": "疑问词自己承担动作时，不再补第二个主语。",
+        "why": "who 已经是 found 的主语，词序保持不变。"
       }
     ],
     "diagnosis": {
@@ -7132,6 +8918,53 @@ window.ENGLISH = [
         "next": "新闻里的 launch 和 land 分别放在任务的哪一端？"
       }
     ],
+    "drill": [
+      {
+        "id": "B39-K1",
+        "prompt": "标签每天被检查。Each label ___ checked daily. 用 be 的一般现在时填一词。",
+        "accept": [
+          "is"
+        ],
+        "hint": "找主语中心词，注意每一张标签的数量含义。",
+        "why": "Each label 按单数处理，现在时被动用 is checked。"
+      },
+      {
+        "id": "B39-K2",
+        "prompt": "换成复数和昨天。The labels ___ checked yesterday. 填 be 的适当形式。",
+        "accept": [
+          "were"
+        ],
+        "hint": "同时看时间词和 labels 的数。",
+        "why": "过去时的复数被动结构用 were 加过去分词。"
+      },
+      {
+        "id": "B39-K3",
+        "prompt": "将 The club built two shelves. 改为被动语态，用 be 和 build 的正确形式补两词。Two shelves ___ by the club.",
+        "accept": [
+          "were built"
+        ],
+        "hint": "新主语是复数，动作发生在过去，第二词须用过去分词。",
+        "why": "two shelves 配 were，build 的过去分词为 built。"
+      },
+      {
+        "id": "B39-K4",
+        "prompt": "修正 The lid can replaced. 的缺词错误。The lid can ___ replaced. 只填一词。",
+        "accept": [
+          "be"
+        ],
+        "hint": "盖子承受动作。情态动词后要保留被动结构中的助动词。",
+        "why": "情态动词被动结构为 can be 加过去分词。"
+      },
+      {
+        "id": "B39-K5",
+        "prompt": "展签要求说明“这些布袋可以再用”。用 can、be、reuse 的正确形式补三词。These cloth bags ___.",
+        "accept": [
+          "can be reused"
+        ],
+        "hint": "把材料放在主语位置后，想一想是谁承受重复使用这个动作。",
+        "why": "情态动词后接 be，reuse 的过去分词是 reused。"
+      }
+    ],
     "diagnosis": {
       "id": "B39-D",
       "prompt": "The students designed the box. 谁承受设计动作？",
@@ -7316,6 +9149,53 @@ window.ENGLISH = [
           "EN199"
         ],
         "next": "拍子的快慢一样，长短组合不同，还算同一种节奏吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B40-K1",
+        "prompt": "探测器明天将被检查。The probe will ___ tested tomorrow. 填 be 的正确形式。",
+        "accept": [
+          "be"
+        ],
+        "hint": "看空格前面的情态动词，而非单数主语。",
+        "why": "will 后用 be 原形，tested 是过去分词。"
+      },
+      {
+        "id": "B40-K2",
+        "prompt": "把主语换成三张地图。Three maps will be ___ to the crew. 填 send 的正确形式。",
+        "accept": [
+          "sent"
+        ],
+        "hint": "地图是被送出的物品。检查这个动词的不规则变化。",
+        "why": "将来被动用 will be 加过去分词，send 变为 sent。"
+      },
+      {
+        "id": "B40-K3",
+        "prompt": "改成一般疑问句。The hatch will be closed. → Will the hatch ___? 用 be 和 close 的正确形式补两词。",
+        "accept": [
+          "be closed"
+        ],
+        "hint": "只把将来的标志词移到主语前，其他部分保留。",
+        "why": "将来被动的一般疑问句中，主语后保留 be closed。"
+      },
+      {
+        "id": "B40-K4",
+        "prompt": "修正 The results will are shared. 只改 are。The results will ___ shared.",
+        "accept": [
+          "be"
+        ],
+        "hint": "复数主语不会改变情态动词后动词的形式。",
+        "why": "will 后不用 are，改为 be 即可构成将来被动。"
+      },
+      {
+        "id": "B40-K5",
+        "prompt": "任务表写着 The crew will take two samples. 简报改用样品作主语，以 will 开头补三词。Two samples ___ by the crew.",
+        "accept": [
+          "will be taken"
+        ],
+        "hint": "保留将来时间，改为被动后检查 take 的过去分词。",
+        "why": "样品是被采集的，will be 加 taken 构成将来被动。"
       }
     ],
     "diagnosis": {
@@ -7504,6 +9384,53 @@ window.ENGLISH = [
         "next": "relay 指的是传递的那根棒，还是整场接力赛？"
       }
     ],
+    "drill": [
+      {
+        "id": "B41-K1",
+        "prompt": "The player ___ starts the show is Ava. 在 who 和 which 中选一词。",
+        "accept": [
+          "who"
+        ],
+        "hint": "找被修饰的名词，先判断它指人还是物。",
+        "why": "player 指人，关系代词作从句主语，给定两词中用 who。"
+      },
+      {
+        "id": "B41-K2",
+        "prompt": "改为限定乐器。The bell ___ hangs by the door is old. 从 who 和 which 中选一词。",
+        "accept": [
+          "which"
+        ],
+        "hint": "这次被修饰的是乐器，关系代词还承担悬挂这个动作。",
+        "why": "bell 指物，给定两词中选 which。"
+      },
+      {
+        "id": "B41-K3",
+        "prompt": "合并 I met a pianist. He writes songs. 用 who 和 write 的正确形式补两词。I met a pianist ___ songs.",
+        "accept": [
+          "who writes"
+        ],
+        "hint": "前句的人物是后句的主语。保留原来的现在时。",
+        "why": "先行词 a pianist 为单数，who 在从句中作主语，谓语用 writes。"
+      },
+      {
+        "id": "B41-K4",
+        "prompt": "修正 I liked the song that you chose it. 中重复的宾语。去掉多余代词后把 that 后的两词填入。I liked the song that ___.",
+        "accept": [
+          "you chose"
+        ],
+        "hint": "关系代词已经补上了选择的对象，不必再用代词重复。",
+        "why": "that 作 chose 的宾语，删掉 it，留下 you chose。"
+      },
+      {
+        "id": "B41-K5",
+        "prompt": "节目单写着 The group won a prize. We invited the group. 合并并省略作宾语的关系代词，用原句两词补空。The group ___ won a prize.",
+        "accept": [
+          "we invited"
+        ],
+        "hint": "找出邀请动作的发出者和动词，别重复被邀请者。",
+        "why": "group 在从句中作 invited 的宾语，省略关系代词后留下 we invited。"
+      }
+    ],
     "diagnosis": {
       "id": "B41-D",
       "prompt": "I like the band. 在这句中，the band 是什么成分？",
@@ -7687,6 +9614,53 @@ window.ENGLISH = [
           "EN209"
         ],
         "next": "celebrate 和 celebration 放在同一处都能用吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B42-K1",
+        "prompt": "Each runner ___ a number. 填 have 的一般现在时。",
+        "accept": [
+          "has"
+        ],
+        "hint": "找表示逐一看待队员的限定词。",
+        "why": "Each runner 是单数主语，have 变为 has。"
+      },
+      {
+        "id": "B42-K2",
+        "prompt": "把主语换成两位队员。Both runners ___ numbers. 用 have 的一般现在时填空。",
+        "accept": [
+          "have"
+        ],
+        "hint": "看主语是把两人合在一起，还是只说其中一人。",
+        "why": "Both runners 是复数，谓语用 have。"
+      },
+      {
+        "id": "B42-K3",
+        "prompt": "把 Every swimmer is ready. 改写成 Each of the swimmers ___ ready. 填 be 的一般现在时。",
+        "accept": [
+          "is"
+        ],
+        "hint": "别让介词短语中的复数名词干扰主语判断。",
+        "why": "Each 是主语核心，of the swimmers 交代范围，用 is。"
+      },
+      {
+        "id": "B42-K4",
+        "prompt": "改正 Everybody on these teams train here. 中动词的错误。Everybody on these teams ___ here. 用 train 的一般现在时。",
+        "accept": [
+          "trains"
+        ],
+        "hint": "遮住 on 引出的介词短语，再看主语。",
+        "why": "Everybody 按第三人称单数处理，谓语加 s。"
+      },
+      {
+        "id": "B42-K5",
+        "prompt": "值班表上教练或两名队长负责计时。按就近一致原则填 keep 的一般现在时。Either the coach or the two captains ___ time.",
+        "accept": [
+          "keep"
+        ],
+        "hint": "先定位离谓语最近的并列主语，再判断它的数。",
+        "why": "最近的一项 the two captains 是复数，使用原形 keep。"
       }
     ],
     "diagnosis": {
@@ -7874,6 +9848,53 @@ window.ENGLISH = [
         "next": "旧箱子上的一个字母，是 clue 还是完整答案？"
       }
     ],
+    "drill": [
+      {
+        "id": "B43-K1",
+        "prompt": "选择 and 或 because，用一词并列两个动作。We smiled ___ waved.",
+        "accept": [
+          "and"
+        ],
+        "hint": "第二个动作和第一个动作共用主语，没有交代原因。",
+        "why": "and 连接两个并列谓语，整句仍是简单句。"
+      },
+      {
+        "id": "B43-K2",
+        "prompt": "改成两个独立分句，明确表达转折。在 but 和 because 中选一词。It rained, ___ the fair went ahead.",
+        "accept": [
+          "but"
+        ],
+        "hint": "下雨和活动照常举行之间是预期与实际的反差。",
+        "why": "but 表转折，连接两个可以独立成句的分句。"
+      },
+      {
+        "id": "B43-K3",
+        "prompt": "把两个动作合成简单句，删掉重复主语。We made flags, and we hung them up. → We made flags ___ them up. 保留原词，填两词。",
+        "accept": [
+          "and hung"
+        ],
+        "hint": "保留并列标记和第二个过去式动词，只删重复的人称代词。",
+        "why": "两个动作共用 We，留下 and hung。"
+      },
+      {
+        "id": "B43-K4",
+        "prompt": "修正 Because it was cold, so we moved inside. 保留原因从句，去掉多余连词后照抄主句前两词。Because it was cold, ___ inside.",
+        "accept": [
+          "we moved"
+        ],
+        "hint": "先数一数主句里承担主语和动作的词，不要重复标记因果。",
+        "why": "保留 Because 引导的从句，主句无需再以 so 开头，应填 we moved。"
+      },
+      {
+        "id": "B43-K5",
+        "prompt": "邀请函要写“我们提前到场，因为需要布置大厅”。在 and、but、because 中选择表示原因的词。We arrived early ___ we needed to decorate the hall.",
+        "accept": [
+          "because"
+        ],
+        "hint": "后半句回答为什么提前到达，留意原因从句的标记。",
+        "why": "because 引出提前到场的原因，构成主从复合句。"
+      }
+    ],
     "diagnosis": {
       "id": "B43-D",
       "prompt": "The children painted stars. 哪项是谓语动词？",
@@ -8057,6 +10078,55 @@ window.ENGLISH = [
           "EN219"
         ],
         "next": "看见 gallery 就知道展的是哪类画吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B44-K1",
+        "prompt": "只表达一种可能，在 must 和 might 中选一词。This mark ___ be a date, but I'm not sure.",
+        "accept": [
+          "might"
+        ],
+        "hint": "后半句说明说话人没有把握。",
+        "why": "might 保留其他解释，表示可能。"
+      },
+      {
+        "id": "B44-K2",
+        "prompt": "限定两种材质，已经排除木头。用 must 或 might 写确定推断。It is either wood or stone. It isn't wood, so it ___ be stone.",
+        "accept": [
+          "must"
+        ],
+        "hint": "只有两个候选且其中一个被排除，判断还剩几种可能。",
+        "why": "唯一剩下的可能是石头，用 must 表示有把握的推断。"
+      },
+      {
+        "id": "B44-K3",
+        "prompt": "把 It is impossible for this to be the original. 改成用 can 的否定式推断。This ___ be the original. 用一个词或缩写。",
+        "accept": [
+          "cannot",
+          "can't"
+        ],
+        "hint": "要排除一种解释，别把它写成禁止做某事的规定。",
+        "why": "cannot 和 can't 都能表示经过推理认为不可能。"
+      },
+      {
+        "id": "B44-K4",
+        "prompt": "有人误写 This badge might is old. 保留不确定程度，只改 is。This badge might ___ old.",
+        "accept": [
+          "be"
+        ],
+        "hint": "情态动词会影响紧跟着的动词形式。",
+        "why": "might 后用动词原形，is 改为 be。"
+      },
+      {
+        "id": "B44-K5",
+        "prompt": "学校成立于 1995 年，一张照片拍于 1980 年。用 must、might 或 can't 作排除性推断。This ___ be a photo of the school's opening day.",
+        "accept": [
+          "can't",
+          "cannot"
+        ],
+        "hint": "把照片年代与建校年份先后排序，判断该说法还可能成立吗。",
+        "why": "照片早于建校年份，用 can't 或 cannot 排除学校开办当天拍摄的可能。"
       }
     ],
     "diagnosis": {
@@ -8244,6 +10314,53 @@ window.ENGLISH = [
         "next": "把旧盒子直接当笔筒，为什么更接近 reuse？"
       }
     ],
+    "drill": [
+      {
+        "id": "B45-K1",
+        "prompt": "I decided ___ a mask. 用 make 的不定式补两词。",
+        "accept": [
+          "to make"
+        ],
+        "hint": "判断表示决定的动词后采用什么结构。",
+        "why": "decide 后用带 to 的不定式作宾语。"
+      },
+      {
+        "id": "B45-K2",
+        "prompt": "改用不定式作宾补。The artist asked Jo ___ a mask. 用 paint 的正确形式填两词。",
+        "accept": [
+          "to paint"
+        ],
+        "hint": "先找出画面具的人，再检查 ask 后的动词搭配。",
+        "why": "ask sb to do 表示请某人做事，Jo 后用 to paint。"
+      },
+      {
+        "id": "B45-K3",
+        "prompt": "把目的从句缩成不定式。I bought paint so that I could decorate the box. → I bought paint ___ the box. 沿用 decorate，填两词。",
+        "accept": [
+          "to decorate"
+        ],
+        "hint": "两个动作由同一人完成，后一个动作说明购买目的。",
+        "why": "to decorate 作目的状语，回答为什么买颜料。"
+      },
+      {
+        "id": "B45-K4",
+        "prompt": "修正 The guide asked us not touch the frame. 只补缺失的一词。The guide asked us not ___ touch the frame.",
+        "accept": [
+          "to"
+        ],
+        "hint": "注意 ask 后否定的不定式不能丢掉结构标记。",
+        "why": "ask sb not to do 的否定词放在 to 前。"
+      },
+      {
+        "id": "B45-K5",
+        "prompt": "展厅请观众不要倚靠墙面。用 lean 的否定不定式补三词。The staff asked visitors ___ against the wall.",
+        "accept": [
+          "not to lean"
+        ],
+        "hint": "把否定词放到整个不定式前，动作由参观者执行。",
+        "why": "not to lean 作为 visitors 的宾语补足语，表示被要求不要倚靠。"
+      }
+    ],
     "diagnosis": {
       "id": "B45-D",
       "prompt": "Nora asked Max to sit still. 谁要坐着不动？",
@@ -8427,6 +10544,53 @@ window.ENGLISH = [
           "EN229"
         ],
         "next": "同样写 graduate，放在 will 后和 a 后读法一样吗？"
+      }
+    ],
+    "drill": [
+      {
+        "id": "B46-K1",
+        "prompt": "想知道商店是否收罐子。用 if 或 because 补一词。I wonder ___ the shop accepts jars.",
+        "accept": [
+          "if"
+        ],
+        "hint": "想知道的是问题的答案，句中没有给出原因。",
+        "why": "if 在这里引导宾语从句，意思是是否。"
+      },
+      {
+        "id": "B46-K2",
+        "prompt": "商店如果收罐子，我就把自己的带来。用 if 或 whether 补一词。___ the shop accepts jars, I'll bring mine.",
+        "accept": [
+          "if"
+        ],
+        "hint": "检查后半句的行动是否取决于前半句条件。",
+        "why": "这里需要条件状语从句，表示如果，用 if。"
+      },
+      {
+        "id": "B46-K3",
+        "prompt": "改为包含宾语从句的句子。Does the centre collect paper? → I wonder if the centre ___ paper. 用 collect 的一般现在时填一词。",
+        "accept": [
+          "collects"
+        ],
+        "hint": "转述疑问时去掉提问用的助动词，检查内层主语的数。",
+        "why": "if 表示是否，从句为陈述语序，单数 centre 搭配 collects。"
+      },
+      {
+        "id": "B46-K4",
+        "prompt": "改正未来条件从句 If it will rain tomorrow, we will meet inside. 用 rain 的适当形式补一词。If it ___ tomorrow, we will meet inside.",
+        "accept": [
+          "rains"
+        ],
+        "hint": "区分表达将来安排的主句和说明天气条件的从句。",
+        "why": "条件从句用一般现在时表将来，it 后用 rains。"
+      },
+      {
+        "id": "B46-K5",
+        "prompt": "回收站明天是否开门还不确定。用 open 的适当形式补出宾语从句中的将来时，两词，以 will 开头。I don't know if the station ___ tomorrow. If it opens, I'll take the cans there.",
+        "accept": [
+          "will open"
+        ],
+        "hint": "两个从句中，哪一个是在转述问题，哪一个在说明行动条件？",
+        "why": "第一个 if 表示是否，转述未来问题可用 will open。第二个 if 表示如果，条件从句用 opens。"
       }
     ],
     "diagnosis": {
@@ -8617,6 +10781,54 @@ window.ENGLISH = [
         "next": "剧本里方括号中的 turns away，要让角色自己念出来吗？"
       }
     ],
+    "drill": [
+      {
+        "id": "B47-K1",
+        "prompt": "毕业相册记录一次结束的活动。We ___ our first class play last year. 用 perform 的适当形式填一词。",
+        "accept": [
+          "performed"
+        ],
+        "hint": "看时间有没有结束，找出过去的具体时段。",
+        "why": "last year 是明确过去时间，使用一般过去时 performed。"
+      },
+      {
+        "id": "B47-K2",
+        "prompt": "改为强调当时正在进行的动作。We ___ our last scene when the bell rang. 用 practise 的过去进行时补两词。",
+        "accept": [
+          "were practising",
+          "were practicing"
+        ],
+        "hint": "先判断主语的数，再检查动词变形时是否需要去掉尾字母。",
+        "why": "we 配 were，加 practising 构成过去进行时，美式拼写 practicing 也可。"
+      },
+      {
+        "id": "B47-K3",
+        "prompt": "把 I joined the club in March and I'm still a member. 改成现在完成时，用 be 的正确形式补两词。I ___ a member since March.",
+        "accept": [
+          "have been"
+        ],
+        "hint": "强调持续至今的身份，检查助动词与过去分词的搭配。",
+        "why": "since March 标记起点，主语 I 后用 have been 表持续状态。"
+      },
+      {
+        "id": "B47-K4",
+        "prompt": "改正 I have won a prize last Friday. 保留时间词，填 win 的标准形式一词。I ___ a prize last Friday.",
+        "accept": [
+          "won"
+        ],
+        "hint": "明确结束的过去时间不能和这里的现在完成时搭配。",
+        "why": "last Friday 锁定过去事件，win 的过去式是 won。"
+      },
+      {
+        "id": "B47-K5",
+        "prompt": "给未来的自己写计划。用 will 和 send 的正确形式补两词。Next June I ___ this letter to my old class.",
+        "accept": [
+          "will send"
+        ],
+        "hint": "找未来时间标志，再检查情态动词后接什么形式。",
+        "why": "Next June 给出未来时间，用 will send 表示安排。"
+      }
+    ],
     "diagnosis": {
       "id": "B47-D",
       "prompt": "Which expression points to the future?",
@@ -8803,6 +11015,53 @@ window.ENGLISH = [
         "next": "一张卡片写着 prop，能据此认定物品的材质吗？"
       }
     ],
+    "drill": [
+      {
+        "id": "B48-K1",
+        "prompt": "I promised ___ the poster safe. 用 keep 的不定式填两词。",
+        "accept": [
+          "to keep"
+        ],
+        "hint": "承诺之后的动作由说话者本人完成，注意动词搭配。",
+        "why": "promise 后接带 to 的不定式，故填 to keep。"
+      },
+      {
+        "id": "B48-K2",
+        "prompt": "承诺变成不展示。I promised ___ the poster before the fair. 用 show 的否定不定式补三词，按课内常规把否定词放最前。",
+        "accept": [
+          "not to show"
+        ],
+        "hint": "否定的是展示动作，留下承诺本身。",
+        "why": "承诺不做某事用 promise not to do。"
+      },
+      {
+        "id": "B48-K3",
+        "prompt": "把直接引语 “I will wait for Kit,” Jo promised. 改成不定式结构，用原动词补两词。Jo promised ___ for Kit.",
+        "accept": [
+          "to wait"
+        ],
+        "hint": "说话人和等待的人相同，不再保留直接引语里的主语和将来标记。",
+        "why": "promised 后接 to wait，表示承诺等待。"
+      },
+      {
+        "id": "B48-K4",
+        "prompt": "修正 Ben promised not open the case. 只填缺少的一词。Ben promised not ___ open the case.",
+        "accept": [
+          "to"
+        ],
+        "hint": "看看否定词和动作之间是否缺少不定式标记。",
+        "why": "not 后保留 to，才能构成 promised not to open。"
+      },
+      {
+        "id": "B48-K5",
+        "prompt": "原创小剧中，角色立下“不泄露结尾”的承诺。用 reveal 的否定不定式补三词，否定词置于开头。I promised ___ the ending.",
+        "accept": [
+          "not to reveal"
+        ],
+        "hint": "保留肯定的承诺，否定的是里面的动作。",
+        "why": "not to reveal 表示承诺会保守结尾的秘密。"
+      }
+    ],
     "diagnosis": {
       "id": "B48-D",
       "prompt": "哪一项写的是演员能直接表演的动作？",
@@ -8986,6 +11245,53 @@ window.ENGLISH = [
           "EN244"
         ],
         "next": ""
+      }
+    ],
+    "drill": [
+      {
+        "id": "B49-K1",
+        "prompt": "舞台提示说纸盒是空的。角色误以为里面有奖品。用 think 的过去式填一词。Jay ___ there was a prize inside.",
+        "accept": [
+          "thought"
+        ],
+        "hint": "报告当时的看法，不直接断言奖品确实存在。",
+        "why": "think 的过去式是 thought，用来引出人物的想法。"
+      },
+      {
+        "id": "B49-K2",
+        "prompt": "还是报告角色当时的想法，把一件道具换为多件。Jo thought the coins ___ real. 用 be 的一般过去时填一词。",
+        "accept": [
+          "were"
+        ],
+        "hint": "注意 thought 后小句自己的主语和数量。",
+        "why": "coins 是复数，表示当时的状态用 were。"
+      },
+      {
+        "id": "B49-K3",
+        "prompt": "把角色当时的想法 “The crown is gold.” 改为过去视角转述，用 be 的一般过去时和原句中表示材质的词填两词。Lee thought the crown ___.",
+        "accept": [
+          "was gold"
+        ],
+        "hint": "需要转述材质判断，不要把人物的猜想写成舞台事实。",
+        "why": "当时的主观判断用 thought 引出，单数 crown 后接 was gold。"
+      },
+      {
+        "id": "B49-K4",
+        "prompt": "修正 Kai thought was the bag empty. 将 was、the、bag 重新排序。Kai thought ___ empty.",
+        "accept": [
+          "the bag was"
+        ],
+        "hint": "这是转述看法，不要套用直接疑问句语序。",
+        "why": "宾语从句中 the bag 是主语，放在 was 前。"
+      },
+      {
+        "id": "B49-K5",
+        "prompt": "观众看见盒中装着纸花，Mia 没看见，断定那是真花。用 think 和 be 的一般过去时补全转述，补入原词组 the flowers，共四词。Mia ___ real.",
+        "accept": [
+          "thought the flowers were"
+        ],
+        "hint": "先写人物的判断动作，再放入从句的复数主语和相应系动词。",
+        "why": "thought 表明这只是 Mia 的判断，从句用 the flowers were，保留人物与观众掌握信息的差异。"
       }
     ],
     "diagnosis": {

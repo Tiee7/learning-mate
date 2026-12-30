@@ -80,6 +80,9 @@
   let state = restore();
   let unit, record, selectedBook, feedback, reviewId;
   let draft = '';
+  // Typed drills are intentionally kept outside the persisted quiz record.
+  let drillIndex = 0;
+  let attempts = [];
   let placed = [];
   let result = '';
   let order;
@@ -102,6 +105,8 @@
   function selectUnit(index) {
     if (state.current !== index || !unit) {
       draft = '';
+      drillIndex = 0;
+      attempts = (units[index].drill || []).map(() => ({text: '', status: ''}));
       placed = [];
       result = '';
     }
@@ -193,6 +198,70 @@
       <div class="actions"><span class="hint">${placed.length} / ${unit.demo.length} 个词块</span>
         ${primary('judge', '核对语序', '', !complete)}</div>`;
   }
+  function normalizeFill(value) {
+    return value.normalize('NFKC').toLowerCase()
+      .replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"')
+      .replace(/^[\p{P}\s]+|[\p{P}\s]+$/gu, '')
+      .replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ');
+  }
+  function fillExercise() {
+    const q = unit.drill[drillIndex];
+    const {text, status} = attempts[drillIndex];
+    const done = attempts.filter(a => a.status === 'ok').length;
+    const last = drillIndex === attempts.length - 1;
+    const chinese = q.accept.some(value => /\p{Script=Han}/u.test(value));
+    const variants = q.accept.filter((value, i, all) =>
+      all.findIndex(v => normalizeFill(v) === normalizeFill(value)) === i);
+    const message = status === 'wrong'
+      ? '<strong>还没匹配到答案</strong>' + line(q.hint)
+      : status ? '<strong>' + (status === 'ok' ? '填对了' : '参考答案') + '</strong>' +
+        line(variants.join(' / ')) + line(q.why) : '';
+    return `<div class="row"><h3>五级键入训练</h3><small id="drill-progress">已答对 ${done} / ${attempts.length}</small></div>
+      ${line('选做，不影响单元通关。输入不上传，切换单元或刷新后清空。', 'hint')}
+      <nav class="chips" aria-label="选择填空题">${attempts.map((a, i) =>
+        btn('drill-to', (a.status === 'ok' ? '✓' : '第') + (i + 1) + '级', i, '',
+          `aria-current="${i === drillIndex ? 'step' : 'false'}"`)).join('')}</nav>
+      <label class="copy" id="drill-prompt" for="fill">${html(q.prompt)}</label>
+      <input id="fill" value="${html(text)}" lang="${chinese ? 'zh-CN' : 'en'}" maxlength="240" autocomplete="off" autocapitalize="off"
+        autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${chinese ? '用中文填写空缺' : 'Fill in the blank'}" aria-describedby="fill-note">
+      <small id="fill-note">${chinese ? '按题意填写中文含义。' : '仅填空缺部分，忽略大小写、多余空格和首尾标点。缩写中间的撇号要保留。'}</small>
+      <div class="actions">
+        ${btn('drill-answer', '看答案', '', 'link')}
+        ${btn('drill-retry', '重试')}
+        ${primary('drill-check', '核对填空', '', !normalizeFill(text))}
+      </div>
+      <div role="status" id="fill-result"${status ? ' class="feedback' + (status === 'wrong' ? ' bad' : '') + '"' : ''}>${message}</div>
+      <div class="row">
+        ${btn('drill-to', '上一题', drillIndex - 1, 'subtle', drillIndex ? '' : 'disabled')}
+        ${btn('drill-to', '下一题', drillIndex + 1, 'subtle', last ? 'disabled' : '')}
+      </div>`;
+  }
+  function showFill(inputFocus = false) {
+    const section = $('#drill');
+    section.innerHTML = fillExercise();
+    const target = inputFocus ? $('#fill') : $('#fill-result');
+    if (inputFocus) target.focus({preventScroll:true});
+    else {
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+    }
+    const visible = inputFocus ? $('#drill-prompt') : target;
+    visible.scrollIntoView({block:'nearest'});
+  }
+  function editFill(text) {
+    const attempt = attempts[drillIndex];
+    attempt.text = text;
+    if (attempt.status) {
+      attempt.status = '';
+      const page = $('#drill [aria-current="step"]');
+      page.textContent = '第' + (drillIndex + 1) + '级';
+      $('#drill-progress').textContent = '已答对 ' + attempts.filter(a => a.status === 'ok').length + ' / ' + attempts.length;
+      $('#fill-result').replaceChildren();
+      $('#fill-result').className = '';
+    }
+    $('#drill [data-act="drill-check"]').disabled = !normalizeFill(text);
+  }
+
   // Starter activities are deliberately text-only. No synthetic listening score.
   function starter() {
     switch (record.lesson) {
@@ -307,6 +376,7 @@
     </section>
     ${unit.id === 'B01' ? starter() : ''}
     ${i === 1 || (unit.id === 'B01' && i === 0) ? '<section class="panel stack" id="demo">' + demo() + '</section>' : ''}
+    ${i === 1 && attempts.length ? '<section class="panel stack" id="drill">' + fillExercise() + '</section>' : ''}
     ${i === 2 ? '<section class="panel stack"><h3>口头试说</h3>' + line(unit.speak) +
       '<div class="note"><h3>听辨目标 · 待配音</h3>' + line(unit.listen) + '</div></section>' : ''}
     ${last ? tasks() : ''}
@@ -457,6 +527,27 @@
     catalog() { selectedBook = unit.book; openSheet('catalog', '选择单元', catalog()); },
     close() { sheet.close(); },
     settings, errors,
+    'drill-to'(value) {
+      if (!valid(Number(value), attempts)) return;
+      drillIndex = Number(value);
+      showFill(true);
+    },
+    'drill-answer'() {
+      const attempt = attempts[drillIndex];
+      if (attempt.status !== 'ok') attempt.status = 'shown';
+      showFill();
+    },
+    'drill-retry'() {
+      attempts[drillIndex] = { text: '', status: '' };
+      showFill(true);
+    },
+    'drill-check'() {
+      const entry = normalizeFill($('#fill').value);
+      if (!entry) return;
+      const match = unit.drill[drillIndex].accept.some(option => normalizeFill(option) === entry);
+      attempts[drillIndex].status = match ? 'ok' : 'wrong';
+      showFill();
+    },
     time(_, __, button) { changeScene('time', button); },
     intent(_, __, button) { changeScene('intent', button); },
     letter(value) { showLetter(value); },
@@ -585,9 +676,14 @@
     }
   });
   document.addEventListener('input', event => {
+    if (event.target.id === 'fill') editFill(event.target.value);
     if (event.target.id === 'draft') draft = event.target.value;
   });
   document.addEventListener('keydown', event => {
+    if (event.target.id === 'fill' && event.key === 'Enter' && !event.isComposing && !event.repeat) {
+      event.preventDefault();
+      handlers['drill-check']();
+    }
     if (event.repeat && event.key === 'Enter' && event.target.matches('button')) event.preventDefault();
   });
   document.addEventListener('click', event => {

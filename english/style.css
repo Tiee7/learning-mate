@@ -176,3 +176,10 @@ body:has(dialog[open]) { overflow: hidden; }
 .passage button { font: 500 1.25rem var(--serif); padding: 4px 6px; border-radius: 5px; }
 .passage [aria-pressed=true], .passage [aria-pressed=true]:hover { background: var(--gold); }
 .panel .panel { padding: .95rem; }
+#drill-prompt { display: block; font-weight: 600; font-size: 1.1rem; }
+#fill { width: 100%; min-width: 0; padding: .68rem .9rem; border-radius: 9px; background: white; border: 1px solid var(--quiet); }
+#fill-note { margin-top: .5rem; }
+#fill-result:empty { display: none; }
+#fill-result:focus { outline: none; }
+#drill .row button:disabled { background: var(--bg); color: var(--quiet); opacity: .7; }
+#drill .link { margin-right: auto; }

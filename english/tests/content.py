@@ -69,7 +69,15 @@ def verify(catalog_dir=None):
                 assert '答案 “'+q['options'][q['answer']]+'”' in brief
     assert len(set(q['id'] for q in questions))==len(questions)==441
     assert len(set(q['prompt'] for q in questions))==441
-    assert all('pending' not in q['prompt'] for q in questions)
+    typed = [q for u in units for q in u['drill']]
+    assert len({q['id'] for q in typed})==len(typed)==245
+    assert len({q['prompt'] for q in typed+questions})==686
+    assert all(len(u['drill'])==5 for u in units)
+    for q in typed:
+        assert q['prompt'].count('___')==1 and len(set(q['accept']))==len(q['accept']),q
+        assert all(any(ch.isalnum() for ch in a) for a in q['accept']), q
+        assert q['hint'].strip()!=q['why'].strip()
+    print('PASS 49 groups of 5 typed transformations, 245 unique prompts')
     print('PASS 49 batches, 245 opening questions,',sum(len(x['requires']) for x in lessons),
           'prerequisites, 244 previews, 441 unique questions and all handoff packets')
 

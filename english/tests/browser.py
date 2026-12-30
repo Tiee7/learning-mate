@@ -225,6 +225,26 @@ SWEEP = """all => {
         unit.demo.forEach((word, j) => button('add', j));
         button('judge');
         verify(l.id, unit.demoNote);
+        if (unit.drill.length !== 5) throw Error(unit.id + ' needs five typed drills');
+        unit.drill.forEach((q, i) => {
+          button('drill-to', i, document.querySelector('#drill .chips'));
+          verify(unit.id, q.prompt);
+          const lang = q.accept.some(v => /[一-龥]/.test(v)) ? 'zh-CN' : 'en';
+          if (document.querySelector('#fill').lang !== lang) throw Error(unit.id + ' input language');
+          const fill = text => {
+            const input = document.querySelector('#fill');
+            input.value = text;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            button('drill-check');
+          };
+          fill('zzz_unmatched');
+          verify(unit.id, q.hint);
+          for (const accepted of q.accept) {
+            fill(accepted);
+            verify(unit.id, q.why);
+          }
+        });
+        verify(unit.id, '已答对 5 / 5');
       }
       if (i === 3) button('mark');
       if (i === 4) verify(l.id, unit.task);
@@ -279,6 +299,65 @@ def keyboard_and_navigation(page, base, bank):
     check_width(page)
 
 
+def drill_controls(page, base):
+    page.set_viewport_size({'width': 320, 'height': 680})
+    page.goto(base + '#B02')
+    # A one-page fixture keeps normalization checks independent of future wording.
+    page.evaluate("""() => {
+      ENGLISH[0].drill = Array.from({length: 5}, (_, i) => ({
+        prompt: (i + 1) + '. They ___ here.',
+        accept: ["aren't staying", "are not staying"],
+        hint: 'Check the contraction.',
+        why: 'A negative verb is needed.'
+      }));
+      ENGLISH[0].drill[2] = {prompt: '用中文填入 if 的含义 ___', accept: ['是否'], hint: '这里引导宾语从句。', why: '表示疑问。'};
+      location.hash = '#EN002';
+    }""")
+    fill = page.locator('#fill')
+    fill.wait_for()
+    before = page.evaluate("JSON.stringify(localStorage)")
+    fill.fill('  ！。， ')
+    assert action(page, 'drill-check').is_disabled()
+    fill.fill('arent staying')
+    fill.press('Enter')
+    assert 'Check the contraction.' in page.locator('#fill-result').inner_text()
+    assert '0 / 5' in page.locator('#drill-progress').inner_text()
+    fill.fill('  “AREN’T   staying!”   ')
+    fill.press('Enter')
+    assert '填对了' in page.locator('#fill-result').inner_text()
+    assert '1 / 5' in page.locator('#drill-progress').inner_text()
+    page.get_by_role('button', name='下一题', exact=True).click()
+    assert fill.input_value() == ''
+    action(page, 'drill-answer').click()
+    assert 'are not staying' in page.locator('#fill-result').inner_text()
+    assert '1 / 5' in page.locator('#drill-progress').inner_text()
+    action(page, 'drill-retry').click()
+    assert fill.input_value() == ''
+    fill.fill('Are Not Staying.')
+    action(page, 'drill-check').click()
+    assert '2 / 5' in page.locator('#drill-progress').inner_text()
+    page.get_by_role('button', name='上一题', exact=True).click()
+    assert 'AREN’T' in fill.input_value()
+    action(page, 'drill-to', 2, '#drill .chips').click()
+    assert fill.get_attribute('lang') == 'zh-CN'
+    fill.fill('“是否”')
+    fill.press('Enter')
+    assert '填对了' in page.locator('#fill-result').inner_text()
+    action(page, 'drill-to', 4, '#drill .chips').click()
+    assert fill.get_attribute('lang') == 'en'
+    assert page.get_by_role('button', name='下一题', exact=True).is_disabled()
+    fill.fill('"><em>123</em>')
+    action(page, 'drill-check').click()
+    assert page.locator('#drill em').count() == 0
+    assert fill.input_value() == '"><em>123</em>'
+    assert before == page.evaluate("JSON.stringify(localStorage)")
+    check_width(page)
+    action(page, 'phase', 3).click()
+    assert '先完成五级练习' in page.locator('main').inner_text()
+    page.reload()
+    assert page.locator('#count').inner_text() == '0'
+
+
 def run():
     with local_server() as base, sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROMIUM, headless=True)
@@ -301,6 +380,10 @@ def run():
         keyboard_and_navigation(page, base, bank)
         print('PASS keyboard, prerequisite links, back navigation, untrusted text and narrow layout')
         page.close()
+        page = new_page()
+        drill_controls(page, base)
+        print('PASS typed drills, punctuation and contractions, hints, answers, navigation, independent in-memory state')
+        page.close()
         for w, h, zoom, all_units in [
             (320, 680, 1, True), (390, 844, 1, False), (812, 375, 1, False),
             (1280, 850, 1, True), (1280, 850, 2, False),
@@ -310,7 +393,7 @@ def run():
             page.goto(base)
             page.evaluate('(zoom) => document.body.style.zoom = zoom', zoom)
             n = page.evaluate(SWEEP, all_units)
-            print(f'PASS {w}x{h}, CSS zoom {zoom}x, {n} units, {n * 5} lessons, {n * 9} questions')
+            print(f'PASS {w}x{h}, CSS zoom {zoom}x, {n} units, {n * 5} lessons, {n * 9} choices, {n * 5} typed drills')
             page.close()
 
         page = new_page()
