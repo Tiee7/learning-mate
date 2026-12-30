@@ -1,0 +1,1610 @@
+{
+  "base": "371d1358d472dbe91912e9311b3ae434d46ab80e",
+  "archive": "522dfffeccebf8eb6860fe92d85edcc921db0ca3",
+  "subjects": {
+    "chinese": "语文",
+    "mathematics": "数学",
+    "english": "英语",
+    "physics": "物理",
+    "chemistry": "化学",
+    "biology": "生物",
+    "geography": "地理",
+    "history": "历史",
+    "civics": "道德与法治"
+  },
+  "legacy": [
+    {
+      "subject": "geography",
+      "id": "geo-1-1",
+      "title": "地图三要素",
+      "term": "七上",
+      "chapter": "地图基础",
+      "kind": "interactive",
+      "points": 5,
+      "path": "../index.html#geo-1-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-2-1",
+      "title": "比例尺与图例",
+      "term": "七上",
+      "chapter": "地图基础",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-2-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-3-1",
+      "title": "地球与宇宙",
+      "term": "七上",
+      "chapter": "地球与运动",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-3-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-4-1",
+      "title": "地球的大小与模型",
+      "term": "七上",
+      "chapter": "地球与运动",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-4-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-5-1",
+      "title": "经线与纬线",
+      "term": "七上",
+      "chapter": "地球与运动",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-5-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-6-1",
+      "title": "经度与纬度",
+      "term": "七上",
+      "chapter": "地球与运动",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-6-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-7-1",
+      "title": "纬度带与半球",
+      "term": "七上",
+      "chapter": "地球与运动",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-7-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-8-1",
+      "title": "地球自转",
+      "term": "七上",
+      "chapter": "地球与运动",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-8-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-9-1",
+      "title": "地球公转",
+      "term": "七上",
+      "chapter": "地球与运动",
+      "kind": "interactive",
+      "points": 4,
+      "path": "../index.html#geo-9-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-10-1",
+      "title": "四季与五带",
+      "term": "七上",
+      "chapter": "地球与运动",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-10-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-11-1",
+      "title": "海陆分布",
+      "term": "七上",
+      "chapter": "海陆与地形",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-11-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-12-1",
+      "title": "大洋与洲界",
+      "term": "七上",
+      "chapter": "海陆与地形",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-12-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-13-1",
+      "title": "陆地地形",
+      "term": "七上",
+      "chapter": "海陆与地形",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-13-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-14-1",
+      "title": "海底地形",
+      "term": "七上",
+      "chapter": "海陆与地形",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-14-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-15-1",
+      "title": "等高线地形图",
+      "term": "七上",
+      "chapter": "海陆与地形",
+      "kind": "interactive",
+      "points": 4,
+      "path": "../index.html#geo-15-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-16-1",
+      "title": "海陆变迁",
+      "term": "七上",
+      "chapter": "海陆与地形",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-16-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-17-1",
+      "title": "世界人口增长",
+      "term": "七上",
+      "chapter": "人口与文化",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-17-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-18-1",
+      "title": "世界人口分布",
+      "term": "七上",
+      "chapter": "人口与文化",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-18-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-19-1",
+      "title": "世界的聚落",
+      "term": "七上",
+      "chapter": "人口与文化",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-19-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-20-1",
+      "title": "世界文化",
+      "term": "七上",
+      "chapter": "人口与文化",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-20-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-21-1",
+      "title": "天气与气候",
+      "term": "七上",
+      "chapter": "天气与气候",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-21-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-22-1",
+      "title": "气温变化",
+      "term": "七上",
+      "chapter": "天气与气候",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-22-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-23-1",
+      "title": "降水规律",
+      "term": "七上",
+      "chapter": "天气与气候",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-23-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-24-1",
+      "title": "热带气候",
+      "term": "七上",
+      "chapter": "天气与气候",
+      "kind": "interactive",
+      "points": 4,
+      "path": "../index.html#geo-24-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-25-1",
+      "title": "亚热带与海洋性气候",
+      "term": "七上",
+      "chapter": "天气与气候",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-25-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-26-1",
+      "title": "温带与寒带气候",
+      "term": "七上",
+      "chapter": "天气与气候",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-26-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-27-1",
+      "title": "气候分布读图",
+      "term": "七上",
+      "chapter": "天气与气候",
+      "kind": "interactive",
+      "points": 2,
+      "path": "../index.html#geo-27-1"
+    },
+    {
+      "subject": "geography",
+      "id": "geo-28-1",
+      "title": "国家与发展",
+      "term": "七上",
+      "chapter": "世界发展",
+      "kind": "interactive",
+      "points": 3,
+      "path": "../index.html#geo-28-1"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG001",
+      "title": "下过雨，不同地方为什么变化不一样？",
+      "term": "七上",
+      "chapter": "第一章 让我们走进地理 · 第一节 我们身边的地理",
+      "kind": "video",
+      "path": "geography/episodes/EPG001/brief.md",
+      "media": "EPG001-v1.2.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG002",
+      "title": "学地理，怎样从一个问题找到可信答案？",
+      "term": "七上",
+      "chapter": "第一章 让我们走进地理 · 第二节 我们怎样学地理",
+      "kind": "video",
+      "path": "geography/episodes/EPG002/brief.md",
+      "media": "EPG002-v1.2.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG003",
+      "title": "地图看着简单，方向、距离和选图怎样一次读准？",
+      "term": "七上",
+      "chapter": "第一章 让我们走进地理 · 探究与实践 学会正确使用地图",
+      "kind": "video",
+      "path": "geography/episodes/EPG003/brief.md",
+      "media": "EPG003-v1.2.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG004",
+      "title": "地球在宇宙哪里，地球仪怎样表示它？",
+      "term": "七上",
+      "chapter": "第二章 认识地球 · 第一节 地球与地球仪",
+      "kind": "video",
+      "path": "geography/episodes/EPG004/brief.md",
+      "media": "EPG004-v1.2.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG005",
+      "title": "纬线与经线：方向、形状和长短",
+      "term": "七上",
+      "chapter": "第二章 认识地球 · 第一节 地球与地球仪",
+      "kind": "video",
+      "path": "geography/episodes/EPG005/brief.md",
+      "media": "EPG005-v1.2.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG009",
+      "title": "特殊纬线、纬度带和半球界线",
+      "term": "七上",
+      "chapter": "第二章 认识地球 · 第一节 地球与地球仪",
+      "kind": "video",
+      "path": "geography/episodes/EPG009/brief.md",
+      "media": "EPG009-v1.1.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG006",
+      "title": "先看坐标标注，再用经纬网定位",
+      "term": "七上",
+      "chapter": "第二章 认识地球 · 第一节 地球与地球仪",
+      "kind": "video",
+      "path": "geography/episodes/EPG006/brief.md",
+      "media": "EPG006-v1.2.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG007",
+      "title": "地球自转：一天、昼夜和地方时差",
+      "term": "七上",
+      "chapter": "第二章 认识地球 · 第二节 地球的运动",
+      "kind": "video",
+      "path": "geography/episodes/EPG007/brief.md",
+      "media": "EPG007-v1.2.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG010",
+      "title": "地球公转、四季和五带",
+      "term": "七上",
+      "chapter": "第二章 认识地球 · 第二节 地球的运动",
+      "kind": "video",
+      "path": "geography/episodes/EPG010/brief.md",
+      "media": "EPG010-v1.1.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG008",
+      "title": "中国太空探索：月球、火星和空间站任务",
+      "term": "七上",
+      "chapter": "第二章 认识地球 · 探究与实践 探索太空，筑梦航天",
+      "kind": "video",
+      "path": "geography/episodes/EPG008/brief.md",
+      "media": "EPG008-v1.2.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG011",
+      "title": "世界海陆分布：从比例到位置",
+      "term": "七上",
+      "chapter": "第三章 地球的面貌 · 第一节 世界的海陆分布",
+      "kind": "video",
+      "path": "geography/episodes/EPG011/brief.md",
+      "media": "EPG011-v1.2.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG012",
+      "title": "陆地五种地形与起伏的海底",
+      "term": "七上",
+      "chapter": "第三章 地球的面貌 · 第二节 世界的地形",
+      "kind": "video",
+      "path": "geography/episodes/EPG012/brief.md",
+      "media": "EPG012-v1.1.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG013",
+      "title": "等高线、地形剖面与分层设色图",
+      "term": "七上",
+      "chapter": "地图工具补点 · 等高线与地形图判读",
+      "kind": "video",
+      "path": "geography/episodes/EPG013/brief.md",
+      "media": "EPG013-v1.1.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG014",
+      "title": "海陆变迁：把证据放回时间里",
+      "term": "七上",
+      "chapter": "第三章 地球的面貌 · 第三节 海陆变迁",
+      "kind": "video",
+      "path": "geography/episodes/EPG014/brief.md",
+      "media": "EPG014-v1.1.mp4"
+    },
+    {
+      "subject": "geography",
+      "id": "EPG015",
+      "title": "板块运动、火山地震与避险",
+      "term": "七上",
+      "chapter": "第三章 地球的面貌 · 探究与实践 板块运动与地震",
+      "kind": "video",
+      "path": "geography/episodes/EPG015/brief.md",
+      "media": "EPG015-v1.2.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "01",
+      "title": "远古人类与原始农业",
+      "term": "七上",
+      "chapter": "史前 · 七上第1、2课",
+      "kind": "video",
+      "path": "history/episodes/01/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "02",
+      "title": "中华文明的起源",
+      "term": "七上",
+      "chapter": "文明起源 · 七上第3课",
+      "kind": "video",
+      "path": "history/episodes/02/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "03",
+      "title": "夏商周的兴亡",
+      "term": "七上",
+      "chapter": "夏商周 · 七上第4、8课",
+      "kind": "video",
+      "path": "history/episodes/03/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "04",
+      "title": "从争霸到变法",
+      "term": "七上",
+      "chapter": "春秋战国 · 七上第5课",
+      "kind": "video",
+      "path": "history/episodes/04/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "05",
+      "title": "百家争鸣",
+      "term": "七上",
+      "chapter": "春秋战国 · 七上第7课",
+      "kind": "video",
+      "path": "history/episodes/05/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "06",
+      "title": "秦的统一与灭亡",
+      "term": "七上",
+      "chapter": "秦朝 · 七上第6、9课",
+      "kind": "video",
+      "path": "history/episodes/06/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "07",
+      "title": "西汉走向强盛",
+      "term": "七上",
+      "chapter": "西汉 · 七上第11课",
+      "kind": "video",
+      "path": "history/episodes/07/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "08",
+      "title": "张骞与丝绸之路",
+      "term": "七上",
+      "chapter": "西汉 · 七上第14课",
+      "kind": "video",
+      "path": "history/episodes/08/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "09",
+      "title": "两汉兴衰与科技文化",
+      "term": "七上",
+      "chapter": "东汉 · 七上第15课",
+      "kind": "video",
+      "path": "history/episodes/09/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "10",
+      "title": "从三国到西晋",
+      "term": "七上",
+      "chapter": "三国两晋 · 七上第16课",
+      "kind": "video",
+      "path": "history/episodes/10/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "11",
+      "title": "江南开发与北魏改革",
+      "term": "七上",
+      "chapter": "魏晋南北朝 · 七上第17、18课",
+      "kind": "video",
+      "path": "history/episodes/11/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "12",
+      "title": "魏晋南北朝的科技与艺术",
+      "term": "七上",
+      "chapter": "魏晋南北朝 · 七上第20课",
+      "kind": "video",
+      "path": "history/episodes/12/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "history",
+      "id": "13",
+      "title": "材料大题与小短文答题法",
+      "term": "七上",
+      "chapter": "期末加餐 · 课标第12至13页学业质量要求",
+      "kind": "video",
+      "path": "history/episodes/13/brief.md",
+      "media": "final.mp4"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB001",
+      "title": "石头旁边那颗豆子还活着吗",
+      "term": "七上",
+      "chapter": "七上1.1.1 七上1.1.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [],
+      "path": "biology/ALL-NARRATION.md#EPB001"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB002",
+      "title": "玻片往左推，字为什么往右跑",
+      "term": "七上",
+      "chapter": "七上1.2.1",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB001"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB002"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB003",
+      "title": "洋葱和口腔里的两幅地图",
+      "term": "七上",
+      "chapter": "七上1.2.2 七上1.2.3",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB002"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB003"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB004",
+      "title": "番茄汁原来装在哪里",
+      "term": "七上",
+      "chapter": "七上1.2.2 七上1.2.3 七上1.2.4",
+      "kind": "draft",
+      "points": 7,
+      "requires": [
+        "EPB003"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB004"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB005",
+      "title": "根尖里的一分为二",
+      "term": "七上",
+      "chapter": "七上1.3.1 七上1.3.3",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB002",
+        "EPB004"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB005"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB006",
+      "title": "胃和草履虫各在哪个结构层次",
+      "term": "七上",
+      "chapter": "七上1.3.2 七上1.3.3 七上1.3.4",
+      "kind": "draft",
+      "points": 6,
+      "requires": [
+        "EPB001",
+        "EPB005"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB006"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB007",
+      "title": "水边的绿色，谁有真正的根",
+      "term": "七上",
+      "chapter": "七上2.1.1 七上2.1.2",
+      "kind": "draft",
+      "points": 6,
+      "requires": [
+        "EPB004"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB007"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB008",
+      "title": "蜗牛、蚯蚓和蜈蚣，谁的身体分了节",
+      "term": "七上",
+      "chapter": "七上2.2.1",
+      "kind": "draft",
+      "points": 7,
+      "requires": [
+        "EPB001"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB008"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB009",
+      "title": "鲸浮出水面，鱼留在水下",
+      "term": "七上",
+      "chapter": "七上2.2.2",
+      "kind": "draft",
+      "points": 6,
+      "requires": [
+        "EPB008"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB009"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB010",
+      "title": "一只小鸟怎样学会找食物",
+      "term": "七上",
+      "chapter": "七上2.2.2",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB001",
+        "EPB008",
+        "EPB009"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB010"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB011",
+      "title": "细菌、霉菌和病毒，三张身份证",
+      "term": "七上",
+      "chapter": "七上2.3.1 七上2.3.2 七上2.3.3 七上2.3.4",
+      "kind": "draft",
+      "points": 6,
+      "requires": [
+        "EPB002",
+        "EPB003"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB011"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB012",
+      "title": "面包的孔和酸奶的稠",
+      "term": "七上",
+      "chapter": "七上2.3.2 七上2.3.3",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB011"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB012"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB013",
+      "title": "给校园生物做一把检索钥匙",
+      "term": "七上",
+      "chapter": "七上2.4.1 七上2.4.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB007",
+        "EPB008",
+        "EPB009",
+        "EPB011"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB013"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB014",
+      "title": "一粒种子，第一顿饭吃什么",
+      "term": "七下",
+      "chapter": "七下3.1.1",
+      "kind": "draft",
+      "points": 6,
+      "requires": [
+        "EPB001",
+        "EPB003",
+        "EPB005",
+        "EPB007"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB014"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB015",
+      "title": "树枝从哪里长出来",
+      "term": "七下",
+      "chapter": "七下3.1.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB005",
+        "EPB014"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB015"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB016",
+      "title": "一朵花怎样结出一荚豆",
+      "term": "七下、八下",
+      "chapter": "七下3.1.3 八下6.1.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB007",
+        "EPB014",
+        "EPB015"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB016"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB017",
+      "title": "水往高处走，糖往哪里去",
+      "term": "七下",
+      "chapter": "七下3.2.1",
+      "kind": "draft",
+      "points": 7,
+      "requires": [
+        "EPB003",
+        "EPB004",
+        "EPB005",
+        "EPB015"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB017"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB018",
+      "title": "一片叶子上的两种颜色",
+      "term": "七下",
+      "chapter": "七下3.2.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB004",
+        "EPB014",
+        "EPB017"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB018"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB019",
+      "title": "白天的叶片也在呼吸吗",
+      "term": "七下",
+      "chapter": "七下3.2.3 七下3.2.4",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB004",
+        "EPB017",
+        "EPB018"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB019"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB020",
+      "title": "给阳台番茄设计一间实验室",
+      "term": "七下",
+      "chapter": "七下3.1.2 七下3.2.4",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB016",
+        "EPB017",
+        "EPB019"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB020"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB021",
+      "title": "早餐的能量写在什么地方",
+      "term": "七下",
+      "chapter": "七下4.2.1 七下4.2.3",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB014",
+        "EPB019"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB021"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB022",
+      "title": "馒头为什么越嚼越甜",
+      "term": "七下",
+      "chapter": "七下4.2.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB006",
+        "EPB018",
+        "EPB021"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB022"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB023",
+      "title": "吸气的时候，谁先动",
+      "term": "七下",
+      "chapter": "七下4.3.1 七下4.3.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB019"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB023"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB024",
+      "title": "一滴血里的运输队",
+      "term": "七下",
+      "chapter": "七下4.4.1 七下4.4.2",
+      "kind": "draft",
+      "points": 6,
+      "requires": [
+        "EPB022",
+        "EPB023"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB024"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB025",
+      "title": "从左心室出发，怎样回到起点",
+      "term": "七下",
+      "chapter": "七下4.4.3",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB006",
+        "EPB023",
+        "EPB024"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB025"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB026",
+      "title": "一天的原尿为什么装不进水桶",
+      "term": "七下",
+      "chapter": "七下4.5整章",
+      "kind": "draft",
+      "points": 7,
+      "requires": [
+        "EPB024",
+        "EPB025"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB026"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB027",
+      "title": "手已缩回，疼痛才到",
+      "term": "八上",
+      "chapter": "八上4.6.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB006",
+        "EPB025"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB027"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB028",
+      "title": "为什么眯眼看黑板",
+      "term": "八上",
+      "chapter": "八上4.6.1",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB027"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB028"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB029",
+      "title": "听见哨声，抬手接球",
+      "term": "八上",
+      "chapter": "八上4.6.1 八上4.6.3",
+      "kind": "draft",
+      "points": 6,
+      "requires": [
+        "EPB006",
+        "EPB025",
+        "EPB027"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB029"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB030",
+      "title": "饭后和起跑时，血液里有什么信号",
+      "term": "八上",
+      "chapter": "八上4.6.4",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB022",
+        "EPB025",
+        "EPB027"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB030"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB031",
+      "title": "一张请假条能说明流感暴发吗",
+      "term": "八上",
+      "chapter": "八上4.7.1",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB008",
+        "EPB011",
+        "EPB023"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB031"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB032",
+      "title": "疫苗留下了什么记忆",
+      "term": "八上",
+      "chapter": "八上4.7.2",
+      "kind": "draft",
+      "points": 6,
+      "requires": [
+        "EPB024",
+        "EPB031"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB032"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB033",
+      "title": "没有症状的时候，血管也会改变吗",
+      "term": "八上",
+      "chapter": "八上4.7.4",
+      "kind": "draft",
+      "points": 6,
+      "requires": [
+        "EPB005",
+        "EPB023",
+        "EPB024",
+        "EPB025",
+        "EPB027"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB033"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB034",
+      "title": "两盒感冒药为什么要读同一行",
+      "term": "八上",
+      "chapter": "八上4.7.3",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB011",
+        "EPB031",
+        "EPB032"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB034"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB035",
+      "title": "球场上的第一通急救电话",
+      "term": "八上",
+      "chapter": "八上4.7.3",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB023",
+        "EPB024",
+        "EPB025"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB035"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB036",
+      "title": "从一个细胞到第一次呼吸",
+      "term": "七下",
+      "chapter": "七下4.1.1 七下4.1.2",
+      "kind": "draft",
+      "points": 6,
+      "requires": [
+        "EPB005",
+        "EPB025",
+        "EPB030"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB036"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB037",
+      "title": "青春期的日历为什么不一样",
+      "term": "七下",
+      "chapter": "七下4.1.2",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB036"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB037"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB038",
+      "title": "一棵苹果树能结两种苹果吗",
+      "term": "八下",
+      "chapter": "八下6.1.1",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB015",
+        "EPB016",
+        "EPB017",
+        "EPB036"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB038"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB039",
+      "title": "蚕的四个阶段，鸡蛋里的一个小点",
+      "term": "八下",
+      "chapter": "八下6.1.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB009",
+        "EPB036"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB039"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB040",
+      "title": "一粒豌豆怎样继承形状",
+      "term": "八下",
+      "chapter": "八下6.2.1 八下6.2.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB004",
+        "EPB005",
+        "EPB014",
+        "EPB036"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB040"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB041",
+      "title": "两株高茎豌豆能产生矮茎后代吗",
+      "term": "八下",
+      "chapter": "八下6.2.3",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB040"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB041"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB042",
+      "title": "一半的机会，两次就能各占一次吗",
+      "term": "八下",
+      "chapter": "八下6.2.4",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB040",
+        "EPB041"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB042"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB043",
+      "title": "大花生的后代一定大吗",
+      "term": "八下",
+      "chapter": "八下6.2.5",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB020",
+        "EPB040"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB043"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB044",
+      "title": "岩层里的一根羽毛能证明什么",
+      "term": "八下",
+      "chapter": "八下6.3.1 八下6.3.2 八下6.3.4",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB009",
+        "EPB013",
+        "EPB043"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB044"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB045",
+      "title": "浅色小虫为什么越来越少",
+      "term": "八下",
+      "chapter": "八下6.3.3 八下6.4.1",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB013",
+        "EPB043",
+        "EPB044"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB045"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB046",
+      "title": "翻开一块石头，怎样研究阴暗和潮湿",
+      "term": "八上",
+      "chapter": "八上5.1.1",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB001",
+        "EPB010",
+        "EPB017"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB046"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB047",
+      "title": "一片落叶怎样回到树上",
+      "term": "八上",
+      "chapter": "八上5.1.2",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB011",
+        "EPB019",
+        "EPB046"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB047"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB048",
+      "title": "怎样让生态瓶多维持几周",
+      "term": "八上",
+      "chapter": "八上5.1.2",
+      "kind": "draft",
+      "points": 4,
+      "requires": [
+        "EPB019",
+        "EPB020",
+        "EPB047"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB048"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB049",
+      "title": "小池塘变绿，为什么鱼反而少了",
+      "term": "八上",
+      "chapter": "八上5.1.2 八上5.1.3 八上5.2.1 八上5.2.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB046",
+        "EPB047",
+        "EPB048"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB049"
+    },
+    {
+      "subject": "biology",
+      "id": "EPB050",
+      "title": "保护一只江豚，需要多大一片水",
+      "term": "八上、八下",
+      "chapter": "八上5.2.2 八下6.4.1 八下6.4.2",
+      "kind": "draft",
+      "points": 5,
+      "requires": [
+        "EPB013",
+        "EPB045",
+        "EPB049"
+      ],
+      "path": "biology/ALL-NARRATION.md#EPB050"
+    }
+  ],
+  "packets": {
+    "chinese": {
+      "sha": "3071c562aae0d9a7939379a6f661d5e74651514b",
+      "subject": "chinese",
+      "path": "chinese/briefs/B01.md",
+      "flags": [],
+      "items": [
+        {
+          "id": "EPC001",
+          "title": "读出一句话的重心",
+          "line": 11,
+          "flags": []
+        },
+        {
+          "id": "EPC002",
+          "title": "一个动词里的变化",
+          "line": 22,
+          "flags": []
+        },
+        {
+          "id": "EPC003",
+          "title": "辨清雨声里的比喻",
+          "line": 33,
+          "flags": []
+        },
+        {
+          "id": "EPC004",
+          "title": "从两处景物读出心情",
+          "line": 44,
+          "flags": []
+        },
+        {
+          "id": "EPC005",
+          "title": "把一句感叹改成现场",
+          "line": 55,
+          "flags": []
+        }
+      ],
+      "sha256": "e9841ba90eb53466c330e564782be25c262a996794825263558e2ef37ae286c7"
+    },
+    "mathematics": {
+      "sha": "184aaf74f4627f06e45d58961a4c27b481fdbc35",
+      "subject": "mathematics",
+      "path": "mathematics/batches/B01.md",
+      "flags": [],
+      "items": [
+        {
+          "id": "EPM001",
+          "title": "水位低于零，河里还有水吗？",
+          "line": 11,
+          "flags": []
+        },
+        {
+          "id": "EPM002",
+          "title": "写成分数就一定不是整数吗？",
+          "line": 20,
+          "flags": []
+        },
+        {
+          "id": "EPM003",
+          "title": "三小格一定表示 3 吗？",
+          "line": 29,
+          "flags": []
+        },
+        {
+          "id": "EPM004",
+          "title": "一个负号就能判定负数吗？",
+          "line": 38,
+          "flags": []
+        },
+        {
+          "id": "EPM005",
+          "title": "知道离零多远，能确定位置吗？",
+          "line": 47,
+          "flags": []
+        }
+      ],
+      "sha256": "645a9175d64d4c4d1e37dfd468dce61baef1fa22e848b142bbe5a37e2a60eeb6"
+    },
+    "english": {
+      "sha": "5664426d44c5f70d9f285f037feb04a82cdd5896",
+      "subject": "english",
+      "path": "english/briefs/B01.md",
+      "flags": [],
+      "items": [
+        {
+          "id": "EN001",
+          "title": "早上见面，先说什么？",
+          "line": 12,
+          "flags": []
+        },
+        {
+          "id": "EN002",
+          "title": "字母名里的共同声音",
+          "line": 20,
+          "flags": []
+        },
+        {
+          "id": "EN003",
+          "title": "把名字拼给对方听",
+          "line": 28,
+          "flags": []
+        },
+        {
+          "id": "EN004",
+          "title": "接住对方的问话",
+          "line": 36,
+          "flags": []
+        },
+        {
+          "id": "EN005",
+          "title": "完成第一张迎新卡",
+          "line": 44,
+          "flags": []
+        }
+      ],
+      "sha256": "fd3250e641a661fdf84933f457652922518db07bba8704dee2d5964b1dd71b49"
+    },
+    "physics": {
+      "sha": "ea91fc9701b0d15bff7756d8e5db2ff746cde158",
+      "subject": "physics",
+      "path": "physics/batches/B01.md",
+      "flags": [],
+      "items": [
+        {
+          "id": "EPP001",
+          "title": "磨损的尺也能量准吗",
+          "line": 12,
+          "flags": []
+        },
+        {
+          "id": "EPP002",
+          "title": "坐着的乘客到底动没动",
+          "line": 23,
+          "flags": []
+        },
+        {
+          "id": "EPP003",
+          "title": "跑得更远就更快吗",
+          "line": 33,
+          "flags": []
+        },
+        {
+          "id": "EPP004",
+          "title": "让尺和表量同一段路",
+          "line": 43,
+          "flags": []
+        },
+        {
+          "id": "EPP005",
+          "title": "声音从哪来，又怎样到耳朵",
+          "line": 53,
+          "flags": []
+        }
+      ],
+      "sha256": "032556eebddd2f68e8819af09807826215e276315aab6e20ec1cf6242fd4fbdd"
+    },
+    "chemistry": {
+      "sha": "fc13d16174c2cfac7bfe878b7f649ec63c03d535",
+      "subject": "chemistry",
+      "path": "chemistry/batches/B01.md",
+      "flags": [],
+      "items": [
+        {
+          "id": "CH01",
+          "title": "气泡能证明发生了反应吗",
+          "line": 11,
+          "flags": []
+        },
+        {
+          "id": "CH02",
+          "title": "“能生锈”和“生了锈”",
+          "line": 24,
+          "flags": []
+        },
+        {
+          "id": "CH03",
+          "title": "怎样让对照组说出真话",
+          "line": 37,
+          "flags": []
+        },
+        {
+          "id": "CH04",
+          "title": "量筒里的读数可信吗",
+          "line": 50,
+          "flags": []
+        },
+        {
+          "id": "CH05",
+          "title": "空气里约五分之一是什么",
+          "line": 63,
+          "flags": []
+        }
+      ],
+      "sha256": "f467cdd2992c4f084900d9a4a7d211e6898bc3389959b815da71e23a30136943"
+    },
+    "geography": {
+      "sha": "38b405f229562a3a8a519a8c47341460d7ad961e",
+      "subject": "geography",
+      "path": "geography/briefs/B01.md",
+      "flags": [],
+      "items": [
+        {
+          "id": "G01",
+          "title": "天气图上的风从哪里来",
+          "line": 11,
+          "flags": []
+        },
+        {
+          "id": "G02",
+          "title": "气温曲线上的两个差值",
+          "line": 24,
+          "flags": []
+        },
+        {
+          "id": "G03",
+          "title": "同样的年雨量，不同的雨季",
+          "line": 37,
+          "flags": []
+        },
+        {
+          "id": "G04",
+          "title": "一座山怎样改变风和雨",
+          "line": 50,
+          "flags": []
+        },
+        {
+          "id": "G05",
+          "title": "在热带，用雨季辨认气候",
+          "line": 63,
+          "flags": []
+        }
+      ],
+      "sha256": "eafe2971ff83c914a585d6ab14b0f94de76598dd074b02b6d05ffa009c0a786a"
+    },
+    "history": {
+      "sha": "b68a874ac5848251717238399dc112bb48a510c3",
+      "subject": "history",
+      "path": "history/batches/H01.md",
+      "flags": [],
+      "items": [
+        {
+          "id": "7B01",
+          "title": "隋朝统一与灭亡",
+          "line": 12,
+          "flags": []
+        },
+        {
+          "id": "7B02",
+          "title": "唐朝建立与“贞观之治”",
+          "line": 23,
+          "flags": []
+        },
+        {
+          "id": "7B03",
+          "title": "“开元盛世”",
+          "line": 34,
+          "flags": []
+        },
+        {
+          "id": "7B04",
+          "title": "安史之乱与唐朝衰亡",
+          "line": 45,
+          "flags": []
+        },
+        {
+          "id": "7B05",
+          "title": "隋唐时期的民族交往与交融",
+          "line": 56,
+          "flags": []
+        }
+      ],
+      "sha256": "859b46197fcb33a4dcc0d95c09caa257c1c79f665913684cc1a0a922bac38670"
+    },
+    "civics": {
+      "sha": "98ba4d93cb5ad6db65d511ebe67a727350f59e5f",
+      "subject": "civics",
+      "path": "civics/briefs/B01.md",
+      "flags": [],
+      "items": [
+        {
+          "id": "EPC001",
+          "title": "从一张社团报名表看初中生活",
+          "line": 10,
+          "flags": []
+        },
+        {
+          "id": "EPC002",
+          "title": "把愿望排进一周",
+          "line": 20,
+          "flags": []
+        },
+        {
+          "id": "EPC003",
+          "title": "别人眼中的我可信吗",
+          "line": 30,
+          "flags": []
+        },
+        {
+          "id": "EPC004",
+          "title": "接纳自己以后还要改吗",
+          "line": 40,
+          "flags": []
+        },
+        {
+          "id": "EPC005",
+          "title": "一个愿望能帮到谁",
+          "line": 50,
+          "flags": []
+        }
+      ],
+      "sha256": "997d1eded183b144e9bc3ee4b1f1d3387fedde1f643e4488e6e947f28bf30139"
+    }
+  }
+}

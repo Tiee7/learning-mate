@@ -1,0 +1,54 @@
+{
+  "schema": 1, "mode": "example", "subject": "demo", "version": "demo.1", "terminal": true,
+  "sources": [
+    {"id":"local", "kind":"book", "edition":"虚构的阅读打卡记录", "verified":false},
+    {"id":"scope", "kind":"standard", "edition":"跨学科学习示例，未对应课标", "verified":false}
+  ],
+  "lessons":[
+    {
+      "id":"D01","grade":7,"term":"上","chapter":"读懂一份记录","title":"先问记录里有谁",
+      "book":{"id":"local","locator":"记录对象"},"standard":{"id":"scope","locator":"示例"},
+      "points":[{"id":"scope","name":"统计范围"}],"prerequisites":[],
+      "opening":"小组的打卡表能代表全校吗？",
+      "focus":["确认记录对象和日期","找到未记录的人"],"boundary":"小组结果不能直接推及全校。","materials":"匿名小组文字记录",
+      "exercise":{"question":"红组 5 人，有 4 人打卡。哪句能确定？","options":["红组 4 人打卡","全校 4 人打卡"],"answer":"红组 4 人打卡","reason":"表格只记录了红组，不能代表其他组。","original":true},
+      "preview":{"id":"D02","question":"同一个人打卡两次，算几人？"}
+    },
+    {
+      "id":"D02","grade":7,"term":"上","chapter":"读懂一份记录","title":"次数和人数",
+      "book":{"id":"local","locator":"记录口径"},"standard":{"id":"scope","locator":"示例"},
+      "points":[{"id":"unit","name":"人数与人次"}],"prerequisites":["D01"],
+      "opening":"同一个人打卡两次，算几人？",
+      "focus":["按人或按条计数"],"boundary":"不能把记录条数当成人数。","materials":"重复编号数据",
+      "exercise":{"question":"三条记录的编号是甲、乙、甲。有多少人参与？","options":["3 人","2 人"],"answer":"2 人","reason":"甲记录了两次，统计人数时只计一次。","original":true},
+      "preview":{"id":"D03","question":"人数不同，怎样比较参与情况？"}
+    },
+    {
+      "id":"D03","grade":7,"term":"上","chapter":"可比的证据","title":"谁是分母",
+      "book":{"id":"local","locator":"参与率"},"standard":{"id":"scope","locator":"示例"},
+      "points":[{"id":"ratio","name":"参与比例"}],"prerequisites":["D02"],
+      "opening":"人数不同，怎样比较参与情况？",
+      "focus":["在相同统计口径下用参与人数除以总人数"],"boundary":"分母是全组人数。","materials":"可调人数的比较条",
+      "exercise":{"question":"蓝组共 10 人，打卡 6 人。参与率是多少？","options":["60%","40%"],"answer":"60%","reason":"6 ÷ 10 = 60%。40% 是未参与者的比例。","original":true},
+      "preview":{"id":"D04","question":"打卡人数多，参与率就高吗？"}
+    },
+    {
+      "id":"D04","grade":7,"term":"上","chapter":"可比的证据","title":"人数和比例会反转吗",
+      "book":{"id":"local","locator":"两组对照"},"standard":{"id":"scope","locator":"示例"},
+      "points":[{"id":"compare","name":"跨组比较"}],"prerequisites":["D03"],
+      "opening":"打卡人数多，参与率就高吗？",
+      "focus":["同时比较人数和比例"],"boundary":"两组总人数不同，不能只看分子。","materials":"人数与比例切换",
+      "exercise":{"question":"红组 5 人中 4 人打卡，蓝组 10 人中 6 人打卡。哪组参与率高？","options":["蓝组","红组"],"answer":"红组","reason":"红组 80%，蓝组 60%。蓝组参与人数更多。","original":true},
+      "preview":{"id":"D05","question":"换一个日期，结论还成立吗？"}
+    },
+    {
+      "id":"D05","grade":7,"term":"上","chapter":"可比的证据","title":"结论的条件",
+      "book":{"id":"local","locator":"日期限制"},"standard":{"id":"scope","locator":"示例"},
+      "points":[{"id":"condition","name":"结论适用条件"}],"prerequisites":["D01","D04"],
+      "opening":"换一个日期，结论还成立吗？",
+      "focus":["识别时间范围不同","说明补证方法"],"boundary":"今天的数据不能推出往后每一天。","materials":"带日期的记录条",
+      "exercise":{"question":"红组给的是周一记录，蓝组给的是周二记录。想比较周一的参与率，还缺什么？","options":["蓝组周一的记录","红组周三的记录"],"answer":"蓝组周一的记录","reason":"先统一到周一，再用两组同日人数计算。","original":true},
+      "preview":null
+    }
+  ]
+}
