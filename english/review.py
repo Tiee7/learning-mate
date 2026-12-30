@@ -34,14 +34,23 @@ def first_open(rows):
         if batch[0]['book_status']=='候选待核':
             return batch[0]['batch']+' 题名和细目待一手教材复核，暂缓送配音'
         errors=[]
+        revisions=[]
         for row in batch:
             identify=lambda k: (row.get(k) or '').strip().casefold()
             if (not all(identify(k) for k in DETAILS)
                 or identify('producer')==identify('reviewer')
-                or any(identify(k)!='pass' for k in DETAILS[4:9])):
+                or any(identify(k) not in ('pass', 'fail') for k in DETAILS[4:9])):
                 errors.append(row['lesson'])
-        if errors:
-            return batch[0]['batch']+' 尚未完成独立复听记录 · '+', '.join(errors)+'。暂缓下一批及本批视频。'
+            elif any(identify(k)=='fail' for k in DETAILS[4:9]):
+                revisions.append(row['lesson'])
+        if errors or revisions:
+            message=[]
+            if errors:
+                message.append('尚未完成独立复听记录 · '+', '.join(errors))
+            if revisions:
+                message.append('复听退修 · '+', '.join(revisions))
+            return (batch[0]['batch']+' '+'。'.join(message)+
+                    '。暂缓下一批。未通过的课不能制片，已通过的课须有总调度明确授权方可单独制片。')
     return '所有批次记录齐备。请由总调度核对实物与独立复听证据。'
 
 if __name__=='__main__':
