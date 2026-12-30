@@ -83,3 +83,35 @@ test('B01 v2 archives only four accepted episodes with fresh sources, timed ques
   assert.match(pending,/chéng/);
   assert.doesNotMatch(pending+content('production/B01-v2.md'),/drive\.google|docs\.google|\/workspace\//);
 });
+
+test('B01 EP04 v3 closes only the repaired selection after source, timing and final-video review',()=>{
+  const [row]=rows('production/EP04-v3.csv');
+  const comp=JSON.parse(content('production/EP04-v3-comparison.json'));
+  assert.equal(row.ep,'EP04');assert.equal(row.answer,'B');
+  assert.equal(row.file,'EPP004-v3/EP04_v3.mp4');
+  assert.equal(row.source_sha256,comp.revision_sha256);
+  assert.ok(comp.script_paragraphs_equal);
+  assert.notEqual(comp.original_sha256,comp.revision_sha256);
+  assert.ok(content('production/EP04-v2.md').includes(comp.original_sha256));
+  assert.equal(comp.decoded_seconds,comp.pcm_samples/comp.pcm_rate);
+  assert.equal(Number(row.source_seconds),comp.decoded_seconds);
+  assert.ok(comp.pre_correlation>.995&&comp.post_correlation>.995);
+  assert.ok(Number(row.audio_similarity)>.995);
+  comp.replacement_reported_v3_s.forEach((cut,i)=>{
+    const [a,b]=comp.joins_in_silence[i];assert.ok(a<cut&&cut<b);
+  });
+  const [start,end]=comp.detected_quiet_s;
+  assert.ok(end-start>=5&&start>=130&&end<=137);
+  assert.equal(Number(row.countdown_frames),75);
+  assert.equal(Number(row.subtitles),65);
+  assert.equal(Number(row.sampled_frames),36);
+  assert.equal(Number(row.checked_frames),Math.round(Number(row.video_seconds)*15));
+  for(const k of ['source_sha256','mp4_sha256','srt_sha256'])assert.match(row[k],/^[a-f0-9]{64}$/);
+  const all=rows('production/B01-v2.csv').concat(row);
+  assert.deepEqual(all.map(x=>x.ep).sort(),['EP01','EP02','EP03','EP04','EP05']);
+  assert.equal(all.reduce((t,r)=>t+Number(r.checked_frames),0),11131);
+  assert.equal(all.reduce((t,r)=>t+Number(r.subtitles),0),286);
+  const final=content('production/EP04-v3.md');
+  assert.match(final,/chéng/);assert.match(final,/声音的产生与传播/);
+  assert.doesNotMatch(final,/drive\.google|docs\.google|\/workspace\//);
+});
