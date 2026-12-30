@@ -1,0 +1,14 @@
+{
+  "name": "epm-b04",
+  "type": "module",
+  "private": true,
+  "scripts": {"test":"node --test tests.mjs"},
+  "dependencies": {
+    "@remotion/bundler": "4.0.553",
+    "esbuild": "0.28.1",
+    "@remotion/renderer": "4.0.553",
+    "remotion": "4.0.553",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  }
+}

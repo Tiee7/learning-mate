@@ -7,7 +7,7 @@ const preview=i=>lessons[i.n] ? lessons[i.n].id+'《'+lessons[i.n].title+'》' :
 const location=(i,c)=>books[c.book]+' · 第'+c.id+'章 '+c.name+' · '+i.section+(c.book===5?'（目录待正式核对）':'')
 const index=['# 初中数学任务树','',
 '六三制人教修订版。200 个原创微课任务、40 个五课批次。每课有诊断、错项反馈、五级练习和资料卡，每章另有章练与通关题。见[逐课核查表](AUDIT.md)。课次是编排单元，不代表已录制或逐条课标验收。九下目录暂定。详见[证据与缺口](SOURCES.md)。','',
-'**制作状态**　[B01 V2 五轨均通过模型复听，五课无配乐成片已验件](reviews/B01-v2/README.md)。[Remotion 工程及复核说明](remotion/B01/README.md)。[B02 V1 五课通过复听并完成成片](reviews/B02-v1/README.md)，[工程及复现说明](remotion/B02/README.md)。[B03 五课剪辑后通过复核](reviews/B03-v1/README.md)，[工程及复现说明](remotion/B03/README.md)。[B04 已补齐备料，待总调度派发](batches/B04.md)。B05–40 仅备料。批间须五轨全部合格。无凭据不得改为已通过。','',
+'**制作状态**　[B01 V2 五轨均通过模型复听，五课无配乐成片已验件](reviews/B01-v2/README.md)。[Remotion 工程及复核说明](remotion/B01/README.md)。[B02 V1 五课通过复听并完成成片](reviews/B02-v1/README.md)，[工程及复现说明](remotion/B02/README.md)。[B03 五课剪辑后通过复核](reviews/B03-v1/README.md)，[工程及复现说明](remotion/B03/README.md)。[B04 五课剪辑后通过复核](reviews/B04-v1/README.md)，[工程及复现说明](remotion/B04/README.md)。[B05 资料就绪，待总调度派发](batches/B05.md)。B06–40 仅备料。批间须五轨全部合格。无凭据不得改为已通过。','',
 '**读法**　每章列出知识前置，章内按序学习，可按诊断结果跳转。题号对应知识任务，链接打开五课资料，内含逐课新题、答案和讲解。']
 for(const c of chapters){
   if((c.id-1)%6===0) index.push('','## '+books[c.book]+(c.book===5?'（暂定）':''))
@@ -16,8 +16,8 @@ for(const c of chapters){
   for(const i of c.items) index.push('|'+[i.id,i.section,i.title,i.trap,lessons[i.n]?.id??'收束','['+i.batch+'](batches/'+i.batch+'.md)'].join('|')+'|')
 }
 write('INDEX.md',index)
-// Preserve the delivered B01–03 briefs and manually reviewed B04 packet.
-for(let start=20;start<200;start+=5){
+// Preserve the delivered B01–04 briefs and manually reviewed B05 packet.
+for(let start=25;start<200;start+=5){
   const code=batch(start+1)
   const lines=['# 数学 '+code+' ｜ '+ep(start+1)+'–'+ep(start+5),'',
     '备料，前一批独立复听全通过前不得送制。由总调度提交 Gemini，以 @oral-script-anti-hedge 逐课独立写稿。只用本批五节，标题疑问开头，解释后给新题留思考时间，核算后揭示，尾句按紧邻课次预告。下列为教学资料，非逐字稿。','',

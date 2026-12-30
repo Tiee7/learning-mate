@@ -2,7 +2,7 @@
 
 六三制人教修订版。200 个原创微课任务、40 个五课批次。每课有诊断、错项反馈、五级练习和资料卡，每章另有章练与通关题。见[逐课核查表](AUDIT.md)。课次是编排单元，不代表已录制或逐条课标验收。九下目录暂定。详见[证据与缺口](SOURCES.md)。
 
-**制作状态**　[B01 V2 五轨均通过模型复听，五课无配乐成片已验件](reviews/B01-v2/README.md)。[Remotion 工程及复核说明](remotion/B01/README.md)。[B02 V1 五课通过复听并完成成片](reviews/B02-v1/README.md)，[工程及复现说明](remotion/B02/README.md)。[B03 五课剪辑后通过复核](reviews/B03-v1/README.md)，[工程及复现说明](remotion/B03/README.md)。[B04 已补齐备料，待总调度派发](batches/B04.md)。B05–40 仅备料。批间须五轨全部合格。无凭据不得改为已通过。
+**制作状态**　[B01 V2 五轨均通过模型复听，五课无配乐成片已验件](reviews/B01-v2/README.md)。[Remotion 工程及复核说明](remotion/B01/README.md)。[B02 V1 五课通过复听并完成成片](reviews/B02-v1/README.md)，[工程及复现说明](remotion/B02/README.md)。[B03 五课剪辑后通过复核](reviews/B03-v1/README.md)，[工程及复现说明](remotion/B03/README.md)。[B04 五课剪辑后通过复核](reviews/B04-v1/README.md)，[工程及复现说明](remotion/B04/README.md)。[B05 资料就绪，待总调度派发](batches/B05.md)。B06–40 仅备料。批间须五轨全部合格。无凭据不得改为已通过。
 
 **读法**　每章列出知识前置，章内按序学习，可按诊断结果跳转。题号对应知识任务，链接打开五课资料，内含逐课新题、答案和讲解。
 
