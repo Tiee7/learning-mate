@@ -1,0 +1,131 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+
+process.chdir(fileURLToPath(new URL('.', import.meta.url)));
+const read = path => readFileSync(path, 'utf8').trim();
+const checks = read('practice/checkpoints.txt').split('\n').map(line => line.split('|'));
+const sources = JSON.parse(read('curriculum/sources.json'));
+const version = '统编六三制 · 人教社 · 依 2022 年课标修订';
+const legacy = '统编六三制 · 人教社 · 2018 年 12 月第 1 版，2022 年 1 月第 5 次印刷（旧版过渡）';
+const lessons = [], chapters = [];
+const code = n => 'EPC'+String(n).padStart(3,'0');
+const batch = n => 'B'+String(Math.ceil(n/5)).padStart(2,'0');
+const groups = [
+  [14,'健全人格与社会关系','14–15、34'], [20,'生命安全与健康','34–35'],
+  [26,'人生观、劳动与责任','35、41'], [38,'青春、自我认同与情绪','34–35'],
+  [44,'中华优秀传统文化','38'],[52,'法治教育与未成年人保护','35、37'],
+  [58,'社会角色与媒介素养','34、37'], [63,'交往规范与公德','35'],
+  [69,'依法办事、公平与正义','35–37'], [71,'亲社会行为与责任','34–35'],
+  [77,'国家利益与安全','37'], [86,'宪法与基本权利义务','35–36'],
+  [90,'国家政治制度','36'], [93,'国家制度与发展（延展）','36、41'],
+  [105,'国家机关及权力约束','36'],[109,'法治思想与法治建设','35–36'],
+  [115,'革命传统与党的领导','39–40'],[119,'新时代与指导思想','40–41'],
+  [129,'发展格局与现代化建设','37、41'], [131,'民族团结与国家统一','36'],
+  [133,'民族复兴与个人理想','41'], [141,'国际组织与人类命运共同体','37、41'],
+  [147,'责任担当与生涯规划','14–15、41'], [150,'跨册综合实践（自编）','34–37、41']
+];
+// Source ranges are editorial pointers, not claims about the exact text of a textbook.
+const evidence = [
+  [1,2,'A'],[12,12,'14'],[18,18,'11'],[29,29,'14 39'],[44,44,'38'],
+  [45,45,'8 17 3'],[46,46,'44 14 3'],[47,49,'1'],[48,48,'38'],
+  [50,52,'13 3 7'],[51,51,'44'],[52,52,'14'],[58,58,'39 38'],
+  [64,64,'1 38'],[65,65,'22'],[66,69,'12'],[72,73,'5'],[74,75,'10 16'],
+  [76,77,'5 12'],[78,109,'12'],[78,78,'28'],[79,81,'41'],[85,85,'38'],
+  [86,86,'1'],[88,88,'21'],[91,93,'26'],[95,97,'41'],[102,103,'6'],
+  [104,105,'27'],[106,109,'31 25'],[108,108,'23'],[110,111,'29'],
+  [110,133,'16'],[114,115,'12'],[116,117,'33'],[118,119,'30 12'],
+  [124,124,'8'],[130,131,'12'],[136,139,'32'],[148,150,'38 39 44 13']
+];
+const constitutional = [[78,78,'序言及第 62、64 条'],[79,81,'序言及第 5、27、64 条'],
+  [82,86,'第 33–56 条'],[87,90,'序言及第 1–4、30、57、95、111–112 条'],
+  [91,93,'第 6–7、11、15 条'],[94,95,'第 57–58、62、96、99、104 条'],
+  [96,97,'第 79–81 条'],[98,99,'第 85、89、105、107、110 条'],
+  [100,101,'第 62、67、93–94 条'],[102,103,'第 123–127 条'],[104,105,'第 128–140 条']];
+const catalog = {
+  七上:'七上 七上1 七上2 B',七下:'七下 七下1 七下2',八上:'八上 八上1 八上2 八上3 八上4',
+  八下:'八下 八下1 八下2 八下3 C',九上:'九上 九上5 九上6 九上1 九上2 九上3 九上4',九下:'九下 九下1 D'
+};
+function material(n) {
+  if(n>=148) return '匿名问卷、座位安排及异议记录，避免呈现可识别学生的信息';
+  if(n>=134) return '对照两个主体的需求和证据，模拟材料必须标明虚构，旧版不替代新目录';
+  if(n>=110) return '列资料出处与时间，区分目标、事实与判断，禁造史料、统计或引语';
+  if(n>=78) return '用文字分栏列主体、职权和程序，标明规范名称与条次，不仿制公文印章';
+  if(n>=72) return '仅用已公开的制度材料和虚构场景，避免敏感细节';
+  if((n>=45&&n<=52)||n===64||n===65) return '匿名事实卡、法源与施行日，区分待核事实和判断，不替案件定性';
+  if(n>=39&&n<=44) return '比较价值与行为，不给虚构人物安上真实名人身份';
+  if((n>=15&&n<=20)||(n>=27&&n<=32)) return '只用文字讨论安全求助，不复演危险动作，不要求披露个人经历';
+  return '并列展示两种选择及其理由，使用虚构角色，不引入真人隐私';
+}
+let book,unit,chapter,unitNo,chapterNo;
+for(const line of read('curriculum/cases.txt').split('\n')){
+  if(line.startsWith('# ')){ book=line.slice(2);unitNo=chapterNo=0;continue; }
+  if(line.startsWith('@ ')){ unit=line.slice(2);unitNo++;continue; }
+  if(line.startsWith('+ ')){
+    const [prior,prompt,ok,bad,because]=checks[chapters.length];
+    chapter={book,unit,unitNo,chapterNo:++chapterNo,name:line.slice(2),prior:+prior,
+      prompt,ok,bad,because,start:lessons.length+1,count:0};
+    chapters.push(chapter);
+    continue;
+  }
+  const n=lessons.length+1;
+  const fields=line.split('|');
+  assert.equal(fields.length,10,'检查 '+n);
+  const [focus,title,hook,rule,trap,scene,action,error,transfer,key]=fields;
+  const [,theme,pages]=groups.find(([end])=>n<=end);
+  const pre=chapter.count?n-1:chapter.prior;
+  const laws=evidence.filter(([a,b])=>a<=n&&n<=b).flatMap(x=>x[2].split(' '));
+  const refs=[...new Set(['S','43','P',...(n>147?[]:catalog[book].split(' ')),...laws])];
+  assert(refs.every(k=>sources[k]));
+  const article=constitutional.find(([a,b])=>a<=n&&n<=b)?.[2];
+  const map=n>147?'自编实践 · '+focus:`${book} · 第${unitNo}单元 ${unit} / 第${chapterNo}课 ${chapter.name} / ${focus}`;
+  lessons.push({n,id:code(n),batch:batch(n),book,ch:chapters.length-1,pre,map,theme,pages,refs,
+    article,version:n>147?'跨册实践，非教材章节':n>133?legacy:version,material:material(n),
+    focus,title,hook,rule,trap,scene,action,error,transfer,key});
+  chapter.count++;
+}
+assert.equal(lessons.length,150);
+assert.equal(chapters.length,checks.length);
+const link=k=>`[${sources[k][0]}](${sources[k][1]})`;
+const preTitle=l=>l.pre?`${code(l.pre)} ${lessons[l.pre-1].focus}`:'小学集体活动经验';
+const preview=l=>l.n===150?'终课收束，回看阅读角项目并复盘，无虚构下集':
+  `${code(l.n+1)}《${lessons[l.n].title}》——${lessons[l.n].hook}`;
+const artifacts = new Map();
+artifacts.set('interactive/course.js','// Generated by node build.mjs. Do not edit.\nwindow.CIVICS = '+
+ JSON.stringify({lessons,chapters,sources},null,1)+';\n');
+const index=['# 道德与法治任务树','',
+ '每行是一项原创课时任务，前置用于建议复习，非强制锁课。课程名右侧是可点击的本地入口，批号链接到资料包。页面在本地打开或经静态服务器访问。','',
+ '全表统一进度：映射、案例、诊断、互动、变式、章测与资料卡已编写。逐条课标修订差异、教材逐页复校、逐题教师审定未完成。所有行均待 Gemini 稿、TTS、Drive 交付、独立复听、字幕、成片与归档，无媒体时间码。九下只作旧版过渡。','',
+ '课标栏为教学关联，页码属 2022 原件。参见 [来源及冲突](../SOURCES.md) 与各批资料链接。',''];
+for(let page=0;page<30;page++){
+  const items=lessons.slice(page*5,page*5+5);
+  const id=items[0].batch;
+  const pack=[`# 道德与法治 ${id} · ${items[0].id}–${items.at(-1).id}`,'',
+  '备课资料，非逐字稿。前批五课全部交付 Google Drive 并独立复听合格后方可由总调度启动。请 Gemini 用 @oral-script-anti-hedge 分课写原创中文口播，每课从核心疑问开始，让学生先判断，解释选择及边界，最后使用下列真实预告。审稿后只用 Gemini TTS 制作纯人声，不加 BGM。不得念出处、编号和编辑备注。逐句复听多音字、专名、漏增字、断句及预告，错处返修重听。','',
+  '统编六三制，以下案例均虚构，答案为有依据的示例，允许其他合理做法。课标页码对应教育部 2022 原件，2025 修订差异尚待逐条核验。教材仅作章框定位，不声称逐页审校。法律按中国内地 2026-12-31 核对快照处理，发布前复核适用规则，不给个案定罪。若需配图，只能用真实生图模型并另行校验标注。',''];
+  if(items.some(x=>x.n>=134&&x.n<=147))pack.push('**暂停送配**。九下按旧版过渡，待核正式修订目录。跨册预告不得声称已对齐九下新版。','');
+  for(const l of items){
+    if(l.n===1||lessons[l.n-2].book!==l.book||l.n===148)index.push(`## ${l.n===148?'自编实践':l.book+' · '+l.version}`,'',
+      '| 任务 | 批次 | 单元、课与框 | 前置 | 课标关联 |','|---|---|---|---|---|');
+    index.push(`| [${l.id} ${l.title}](../index.html#${l.id}) | [${id}](../briefs/${id}.md) | ${l.map} | ${preTitle(l)} | ${l.theme} · ${l.pages} |`);
+    pack.push(`## ${l.id} ${l.title}`,'',`**${l.hook}**`,'',
+      `- ${l.version}。${l.map}。前置为 ${preTitle(l)}。`,
+      `- 第四学段 · ${l.theme}（${l.pages} 页）。${l.article?'宪法定位 '+l.article+'。':''}证据号 ${l.refs.join('、')}。`,
+      `- 讲解重点：${l.rule}。要辨析的误解为“${l.trap}”。`,
+      `- 例题：${l.scene}。比较“${l.action}”和“${l.error}”。前者较恰当，理由联系上述原则。`,
+      `- 原创新题：${l.transfer} 参考判断：${l.key}。`,
+      `- 制作素材：${l.material}。复听时特别核对“${l.focus}”。`,
+      `- ${preview(l)}`,'');
+  }
+  pack.push('## 依据索引','',...[...new Set(items.flatMap(x=>x.refs))].map(k=>`- ${k} · ${link(k)}`));
+  if(page)artifacts.set('briefs/'+id+'.md',pack.join('\n')+'\n');
+}
+artifacts.set('curriculum/TREE.md',index.join('\n').replace(/\n## /g,'\n\n## ')+'\n');
+artifacts.set('curriculum/EVIDENCE.md',['# 核对资料链接','',
+  '用于定位书目、概念、法源和版本。范围与缺口详见 [核对记录](../SOURCES.md)。','',
+  ...Object.keys(sources).map(k=>`- ${k} · ${link(k)}`)].join('\n')+'\n');
+for(const [path,contents] of artifacts) {
+ if(process.argv.includes('--check')) assert.equal(read(path),contents.trim(),path+' 与源数据不符');
+ else writeFileSync(path,contents);
+}
+console.log(lessons.length,'课时，',chapters.length,'章，',artifacts.size,'份生成物');
