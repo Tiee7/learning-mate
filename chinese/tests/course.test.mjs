@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Chinese as C, Study as S, extensions, passages, writingGuides, read } from '../curriculum/load.mjs';
+import { Chinese as C, Study as S, extensions, passages, decisions, writingGuides, read } from '../curriculum/load.mjs';
 
 const quizzes = u => [{ ...u.diagnostic, key: "diagnostic" }, ...S.activities(u), { ...u.exit, key: "exit" }];
 
@@ -211,4 +211,20 @@ test("九下仅作旧版回看，索引、备课、学生界面共用版本状�
     assert.match(packet,/教育辟谣平台/);
     for(const t of u.tasks) assert.ok(t.anchor.startsWith(u.batch==="B36"?"旧九上第六单元·":"旧九下·"));
   }
+});
+
+test("B01 语境拓展与五课一一对应，三选项，逐题独立提示和证据", () => {
+  assert.equal(decisions.length,5);
+  const prompts=new Set();
+  for(const [i,topic] of decisions.entries()) {
+    assert.equal(topic.code,C.units[0].tasks[i].code);
+    assert.equal(topic.cases.length,3);
+    for(const q of topic.cases){
+      assert.equal(new Set(q.options).size,3);
+      assert.ok(q.options[q.key] && q.hint && q.evidence && q.reason);
+      assert.ok(!/[<>]/.test(JSON.stringify(q)));
+      prompts.add(q.question);
+    }
+  }
+  assert.equal(prompts.size,15);
 });
