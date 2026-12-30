@@ -1,0 +1,13 @@
+/* Thermal activities reuse the virtual notebook layout in electricity.css. */
+.ec-lab.thermal-lab {
+  --ec-pale: #fff8ef;
+  --ec-border: #e6d9c5;
+}
+.ec-lab.thermal-lab .ec-view { background: linear-gradient(160deg, #fffcf7, var(--ec-pale)); }
+.ec-lab.thermal-lab .ec-goal { background: #edf8f7; border-left-color: var(--ec-teal); }
+.ec-lab.thermal-lab .ec-goal strong { color: var(--ec-teal); }
+.ec-lab.thermal-lab .ec-track { background: #ebe2d6; }
+.ec-lab.thermal-lab .ec-alt { background: #c55326; }
+.ec-lab.thermal-lab dl div { background: #f5ecdf; }
+.ec-lab.thermal-lab .ec-bar { grid-template-columns: 4.4em 1fr 4.4em; }
+.ec-lab.thermal-lab dd { color: #73411d; }

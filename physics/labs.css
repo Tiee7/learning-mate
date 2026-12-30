@@ -1,0 +1,121 @@
+.plab {
+  --pl-ink: #172e43;
+  --pl-teal: #006e6a;
+  --pl-orange: #b34619;
+  --pl-fine: #506477;
+  --pl-border: #ccdadf;
+  color: var(--pl-ink);
+  font-size: 15px;
+  line-height: 1.6;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.plab *, .plab *::before, .plab *::after { box-sizing: border-box; }
+.plab .plab-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0; padding: 0; background: none; position: static; }
+.plab .plab-header > span { color: var(--pl-teal); font-weight: 700; font-size: 13px; }
+.plab .plab-header h3 { margin: 0; font-size: 18px; line-height: 1.45; }
+.plab .plab-tip { margin: 6px 0 12px; color: var(--pl-fine); font-size: 14px; }
+.plab .plab-stage {
+  background: linear-gradient(180deg, #f4faf9, #fbfdfd);
+  border: 1px solid #d8e7e5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.plab .plab-plot svg { display: block; width: 100%; height: auto; max-width: 474px; margin: 0 auto; }
+.plab .plab-plot text { fill: var(--pl-ink); font-family: inherit; font-size: 12.5px; }
+.plab .plab-plot line { stroke: var(--pl-ink); stroke-width: 1; }
+.plab .plab-plot .plab-grid { stroke: #c9d9db; }
+.plab .plab-plot .plab-dash { stroke: var(--pl-fine); stroke-width: 1.3; stroke-dasharray: 4 3; }
+.plab .plab-plot .plab-teal { fill: var(--pl-teal); }
+.plab .plab-plot .plab-orange { fill: var(--pl-orange); }
+.plab .plab-plot :is(line, polyline).plab-teal { stroke: var(--pl-teal); stroke-width: 2; }
+.plab .plab-plot line.plab-orange { stroke: var(--pl-orange); stroke-width: 2; }
+.plab .plab-plot .plab-area { fill: #b8e4df; }
+.plab .plab-plot .plab-curve { fill: none; stroke-linejoin: round; }
+.plab .plab-plot .plab-cursor { fill: white; stroke: var(--pl-teal); stroke-width: 3; }
+.plab .plab-results { display: grid; grid-template-columns: 1fr 1fr; background: #e8f4f2; margin: 0; }
+.plab .plab-results > div { padding: 8px 12px; }
+.plab .plab-results > div + div { border-left: 1px solid #c8e4df; }
+.plab .plab-results dt { color: var(--pl-fine); font-size: 13px; }
+.plab .plab-results dd { margin: 0; font-size: 17px; font-weight: 700; color: var(--pl-teal); }
+
+.plab :is(button, input, select) {
+  display: inline-block;
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 16px;
+  color: var(--pl-ink);
+  background-color: #fff;
+  border: 1px solid var(--pl-border);
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+.plab :is(button, input, select):focus-visible { outline: 3px solid var(--pl-orange); outline-offset: 2px; }
+.plab button {
+  cursor: pointer;
+  width: auto;
+  color: var(--pl-teal);
+  border-color: #9ecac7;
+  font-size: 14px;
+  font-weight: 650;
+}
+.plab button:is(:hover, :active) { background-color: #e1f1ef; }
+.plab button.plab-play, .plab button[data-check="number"] { color: #fff; background-color: var(--pl-teal); border-color: transparent; }
+.plab button.plab-play:is(:hover, :active), .plab button[data-check="number"]:is(:hover, :active) { background-color: #005550; }
+.plab input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+  accent-color: var(--pl-teal);
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+.plab .plab-clock { margin: 10px 0; }
+.plab .plab-clock:empty, .plab .plab-results:empty { display: none; }
+.plab .plab-seek { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 8px; }
+.plab .plab-seek strong { white-space: nowrap; font-size: 14px; color: var(--pl-teal); }
+.plab .plab-clock small { display: block; color: var(--pl-fine); font-size: 13px; margin-top: 4px; }
+.plab .plab-stops, .plab .plab-fields { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-top: 8px; }
+.plab .plab-stops button { flex: 1 1 auto; }
+.plab .plab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  align-items: end;
+  gap: 6px 16px;
+  margin: 14px 0;
+}
+.plab .plab-controls label, .plab .plab-answer {
+  margin: 0;
+  font-size: 14px;
+  display: grid;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.plab .plab-select select { width: 100%; }
+.plab .plab-slider { grid-template-columns: 1fr auto; }
+.plab .plab-slider strong { color: var(--pl-teal); white-space: nowrap; }
+.plab .plab-slider input { grid-column: 1 / -1; }
+.plab .plab-task { background: #f6f8fa; border-radius: 12px; padding: 14px; }
+.plab .plab-task p { margin: 0; color: var(--pl-ink); }
+.plab .plab-question { font-weight: 600; }
+.plab .plab-answer { flex: 1 1 115px; grid-template-columns: minmax(60px, 1fr) auto; }
+.plab .plab-answer input { width: 100%; }
+.plab .plab-answer span:first-child { grid-column: 1 / -1; }
+.plab .plab-fields button { min-width: 64px; }
+.plab .plab-task .plab-feedback:not(:empty) { margin-top: 12px; color: var(--pl-orange); }
+.plab .plab-task .plab-feedback[data-pass="true"] { color: var(--pl-teal); }
+@container (max-width: 340px) {
+  .plab .plab-fields:has(.plab-answer + .plab-answer) .plab-answer { flex-basis: 100%; }
+  .plab .plab-stops button { font-size: 13px; padding: 5px; }
+  .plab .plab-plot text { font-size: 13.5px; }
+}
+@media (forced-colors: active) {
+  .plab .plab-plot :is(text, circle) { fill: CanvasText; }
+  .plab .plab-plot :is(line, polyline) { stroke: CanvasText; }
+}

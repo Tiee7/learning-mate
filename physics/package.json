@@ -1,0 +1,11 @@
+{
+  "name": "learning-mate-physics",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "offline": "node offline.mjs",
+    "check": "node --test tests/*.test.mjs && node build.mjs --check",
+    "build": "node build.mjs",
+    "test": "npm run check && python3 tests/browser.py"
+  }
+}
