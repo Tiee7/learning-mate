@@ -1,3 +1,4 @@
+import {readDrills,isRight,explainMiss,blindSet} from './progression.mjs'
 import {parseCourse,books,sources,oldLabs,numberInput,correctNumber} from './course.mjs'
 import {config,draw,walkDiagram} from './labs.mjs'
 
@@ -27,7 +28,9 @@ const trainKey=(c,i)=>'L'+c.id+'-'+i
 const exitKey=c=>'X'+c.id
 const nextLevel=c=>c.levels.findIndex((_,i)=>!saved.ok[trainKey(c,i)])
 const passed=c=>!!saved.ok[exitKey(c)] && nextLevel(c)<0
-const itemKey=()=>tab==='learn'?current.id:tab==='train'?trainKey(chapter,level):exitKey(chapter)
+const progressKey=(i)=>tab==='lesson'?current.drills[i].id:trainKey(chapter,i)
+const missingStep=()=>tab==='lesson'?current.drills.findIndex(q=>!saved.ok[q.id]):nextLevel(chapter)
+const itemKey=()=>tab==='learn'?current.id:tab==='lesson'?progressKey(level):tab==='train'?trainKey(chapter,level):exitKey(chapter)
 function save(){
   try { localStorage.setItem(key,JSON.stringify(saved)) } catch {persistent=false}
   const n=chapters.filter(passed).length
@@ -86,7 +89,8 @@ function renderNav(){
     return btn
   }))
   el('lessons').replaceChildren(...chapter.items.map((i,j)=>{
-    const btn=action('第'+(j+1)+'课'+(saved.ok[i.id]?' ✓':''),()=>jump(i.n),i===current?'active':'')
+    const count=i.drills.filter(q=>saved.ok[q.id]).length
+    const btn=action('第'+(j+1)+'课'+(count?' '+count+'/5':saved.ok[i.id]?' ✓':''),()=>jump(i.n),i===current?'active':'')
     btn.title=i.title; btn.setAttribute('aria-label',btn.textContent+' '+i.title)
     return btn
   }))
@@ -176,7 +180,7 @@ function renderLab(){
 }
 function choose(t,i){
   tab=t
-  level=i??(nextLevel(chapter)<0?4:nextLevel(chapter))
+  level=i??(missingStep()<0?4:missingStep())
   attempt=null
   for(const btn of el('tabs').children)btn.classList.toggle('active',btn.dataset.tab===tab)
   renderQuestion()
@@ -198,25 +202,26 @@ function renderQuestion(){
   const box=el('question'),diagnosis=tab==='learn'
   box.replaceChildren()
   if(tab==='exit' && nextLevel(chapter)>=0){
-    box.innerHTML='<h2>先完成本章的五级变式</h2><p>通关时有一道独立新题。答对后，进度条才会增加。</p>'
+    box.innerHTML='<h2>先完成本章的五级变式</h2><p>本课五级单独记录。完成五级章练，再答对本章独立通关题，章进度才会增加。</p>'
     box.append(action('去第 '+(nextLevel(chapter)+1)+' 级',()=>choose('train'),'cta'))
     return
   }
-  const item=diagnosis?current:tab==='train'?chapter.levels[level]:chapter.exit
-  if(tab==='train'){
+  const item=diagnosis?current:tab==='lesson'?current.drills[level]:tab==='train'?chapter.levels[level]:chapter.exit
+  if(tab==='train'||tab==='lesson'){
     const nav=document.createElement('div')
     nav.id='levels'
-    chapter.levels.forEach((_,i)=>{
-      const done=saved.ok[trainKey(chapter,i)]
-      const btn=action((i+1)+(done?' ✓':''),()=>choose('train',i),i===level?'active':'')
-      btn.disabled=i>nextLevel(chapter) && nextLevel(chapter)>=0 && !done
+    const group=tab==='lesson'?current.drills:chapter.levels
+    group.forEach((_,i)=>{
+      const done=saved.ok[progressKey(i)]
+      const btn=action((i+1)+(done?' ✓':''),()=>choose(tab,i),i===level?'active':'')
+      btn.disabled=i>missingStep() && missingStep()>=0 && !done
       btn.setAttribute('aria-label','第'+(i+1)+'级')
       nav.append(btn)
     })
     box.append(nav)
   }
   const prompt=document.createElement('div')
-  prompt.innerHTML='<small>'+(diagnosis?'本课诊断 · 单选':tab==='train'?'本章变式 · 第 '+(level+1)+' 级':'本章通关 · 独立作答')+
+  prompt.innerHTML='<small>'+(diagnosis?'本课诊断 · 单选':tab==='lesson'?'本课递进 · 第 '+(level+1)+' 级':tab==='train'?'本章变式 · 第 '+(level+1)+' 级':'本章通关 · 独立作答')+
     (saved.ok[itemKey()]?'　✓ 已答对':'')+'</small><h2>'+item.question+'</h2>'
   box.append(prompt)
   if(diagnosis){
@@ -233,6 +238,8 @@ function renderQuestion(){
       btn.disabled=!!attempt
       box.append(btn)
     })
+  }else if(item.binary && !attempt){
+    for(const pick of ['是','否'])box.append(action(pick,()=>mark(isRight(item,pick),pick),'choice'))
   }else if(!attempt){
     const form=document.createElement('form')
     form.innerHTML='<input aria-label="数值答案" placeholder="只填数值，例如 −2 或 3/4" autocomplete="off" maxlength="32" required><p class="note">支持负数、小数和分数，省略单位。</p><button class="cta">检验答案</button>'
@@ -252,6 +259,11 @@ function renderQuestion(){
   feedback.className='feedback '+(attempt.ok?'good':'bad')
   const lines=[attempt.ok?(tab==='exit'?'本章已通关':'答对了'):'再试一次 · 已加入错题本',
     '你的答案　'+attempt.answer+'　正确答案　'+item.answer,item.explain]
+  if(!diagnosis && !attempt.ok){
+    const hint=explainMiss(item,attempt.answer,current)
+    if(item.binary)lines.pop()
+    if(tab==='lesson' || !hint.startsWith('回到本课'))lines.push(hint)
+  }
   if(diagnosis){
     const feedbackByChoice={
       1:['先看约定的正方向。水面在参考线下，符号应取负。','水面与警戒线重合时才记零。'],
@@ -279,10 +291,15 @@ function renderQuestion(){
   box.append(feedback)
   if(!attempt.ok) {
     box.append(action('重新作答',()=>choose(tab,level),'cta'))
-    const prerequisite=diagnosis?chapter.items[chapter.items.indexOf(current)-1]:current
+    const prerequisite=diagnosis?chapter.items[chapter.items.indexOf(current)-1]:tab==='lesson'?current:null
     if(prerequisite)box.append(action('回看 '+prerequisite.id+' · '+prerequisite.title,()=>jump(prerequisite.n),'note'))
   }
-  else if(diagnosis)box.append(action('进入本章五级变式',()=>choose('train'),'cta'))
+  else if(diagnosis)box.append(action('开始本课五级',()=>choose('lesson'),'cta'))
+  else if(tab==='lesson'){
+    const n=missingStep()
+    box.append(action(n<0?'本课完成 · 去章练':'继续第 '+(n+1)+' 级',()=>choose(n<0?'train':'lesson'),'cta'))
+    if(n<0 && lessons[current.n])box.append(action('下一课　'+lessons[current.n].title,()=>jump(current.n+1),'note'))
+  }
   else if(tab==='train')box.append(action(nextLevel(chapter)<0?'挑战通关题':'继续第 '+(nextLevel(chapter)+1)+' 级',()=>choose(nextLevel(chapter)<0?'exit':'train'),'cta'))
   else {
     const next=chapters[chapter.id]
@@ -293,7 +310,7 @@ function review(){
   const entries=Object.values(saved.errors)
   el('list').replaceChildren(...entries.map(entry=>{
     const i=lessons[entry.n-1],c=chapters[i.chapter-1]
-    const task=entry.tab==='learn'?i:entry.tab==='train'?c.levels[entry.level]:c.exit
+    const task=entry.tab==='learn'?i:entry.tab==='lesson'?i.drills[entry.level]:entry.tab==='train'?c.levels[entry.level]:c.exit
     const btn=action('',()=>{el('review').close();jump(entry.n,entry.tab,entry.level);el('tabs').scrollIntoView({block:'nearest'})})
     btn.innerHTML='<small>'+c.name+' · '+entry.count+' 次答错</small>'+task.question
     return btn
@@ -301,7 +318,53 @@ function review(){
   if(!entries.length)el('list').textContent='还没有待重做的题。'
   el('review').showModal()
 }
+function startExam(){
+  stopWalk()
+  const paper=el('paper'),sheet=el('sheet'),graded=el('graded')
+  sheet.replaceChildren();graded.replaceChildren()
+  saved.blind??={}
+  const tests=blindSet(chapters,chapter.book,saved.blind)
+  el('examTitle').textContent=books[chapter.book]+' · 五题盲测'
+  el('examNotice').textContent='从本册章练和通关题中抽取，优先抽取盲测未见题。只填数值，全部交卷后讲解。盲测不修改章练进度。'
+  tests.forEach((task,i)=>{
+    const label=document.createElement('label')
+    label.textContent=(i+1)+'．'+task.question
+    const field=document.createElement('input')
+    field.required=true; field.maxLength=32; field.autocomplete='off'
+    field.oninput=()=>field.setCustomValidity('')
+    label.append(field);sheet.append(label)
+  })
+  const finish=document.createElement('button')
+  finish.className='cta'; finish.textContent='交卷并查看解析';sheet.append(finish)
+  sheet.onsubmit=e=>{
+    e.preventDefault()
+    const values=Array.from(sheet.querySelectorAll('input'))
+    for(const field of values){
+      if(!Number.isFinite(numberInput(field.value))){
+        field.setCustomValidity('请填有效数值或分数，分母不能为零。');field.reportValidity();return
+      }
+    }
+    let score=0
+    tests.forEach((q,i)=>{
+      const given=values[i].value,correct=isRight(q,given)
+      if(correct)score++
+      const result=document.createElement('div')
+      result.className='feedback '+(correct?'good':'bad')
+      result.textContent=(i+1)+'．'+q.question+'　作答 '+given+'，答案 '+q.answer+'。'+q.explain
+      saved.blind[q.key]=(saved.blind[q.key]||0)+1
+      graded.append(result)
+    })
+    sheet.replaceChildren()
+    el('examNotice').textContent='本次答对 '+score+' / 5。结果单独计分。'
+    graded.append(action('再测一组',startExam,'cta'))
+    save();paper.scrollTop=0
+  }
+  if(!paper.open)paper.showModal()
+  paper.scrollTop=0
+}
 function bind(){
+  el('blind').onclick=startExam
+  el('endExam').onclick=()=>el('paper').close()
   el('search').oninput=e=>{
     const query=e.target.value.trim().toLowerCase(),panel=el('results')
     panel.hidden=!query
@@ -322,14 +385,15 @@ function bind(){
   window.addEventListener('hashchange',openRoute)
 }
 try {
-  const [content,practice,exits]=await Promise.all(['lessons','practice','exit'].map(read))
+  const [content,practice,exits,drills]=await Promise.all(['lessons','practice','exit','drills'].map(read))
   ;({chapters,lessons}=parseCourse(content,practice))
   exits.trim().split(/\r?\n/).forEach((row,index)=>{
     const [question,answer,explain]=row.split('|')
     chapters[index].exit={question,answer,explain}
   })
+  readDrills(drills,lessons)
   bind();openRoute()
 } catch(error){
-  el('question').textContent='未能载入数学课程。请用 HTTP 服务打开，检查三个题目文件。'
+  el('question').textContent='未能载入数学课程。请用 HTTP 服务打开，检查课程文件。'
   console.error(error)
 }
