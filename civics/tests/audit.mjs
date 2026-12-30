@@ -1,3 +1,4 @@
+import { readyForB02 } from '../curriculum/media.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -85,7 +86,7 @@ console.log('150 nodes, 68 checks, 30 packs, '+Object.keys(sources).length+' sou
 const rows=read('curriculum/MEDIA-TEMPLATE.csv').trim().split('\n');
 assert.equal(rows.length,151);
 for(const x of all)assert(rows[x.n].startsWith('"'+x.id+'","'+x.batch+'"'));
-for(const file of ['README.md','SOURCES.md','QA.md','B01-MEDIA.md','SEMINAR.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
+for(const file of ['README.md','SOURCES.md','QA.md','B01-MEDIA.md','B01-MEDIA-V2.md','SEMINAR.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
   for(const [,href] of read(file).matchAll(/\]\(([^)]+)\)/g)){
     if(href.startsWith('https://')||href.startsWith('http://127.0.0.1:'))continue;
     const url=new URL(href,new URL('../'+file,import.meta.url));
@@ -185,14 +186,43 @@ for(const [label,pairs] of [
 }
 console.log('450 choices, 300 written tasks, 150 follow-ups, 8 blind pools, 9 revision topics and legal regression checks OK');
 
-const review=JSON.parse(read('curriculum/B01-review.json'));
-const media=read('B01-MEDIA.md');
-assert(media.includes(review.revision));
-for(const [i,entry] of review.episodes.entries()){
- const id='CIVICS-'+entry.id;
- assert(media.includes(id));
- assert(rows[i+1].includes(entry.status==='pass'?id+'-v1.0':'待新音重听'));
- assert.equal(media.includes(id+'-v1.0.mp4'),entry.status==='pass');
+const old=JSON.parse(read('curriculum/B01-review.json'));
+const review=JSON.parse(read('curriculum/B01-review-v2.json'));
+const media=read('B01-MEDIA-V2.md');
+const prior=read('B01-MEDIA.md');
+assert(prior.includes(old.revision));
+assert.equal(review.previous,old.revision);
+assert.equal(review.episodes.length,5);
+assert(!media.includes('drive.google.com'));
+const digests=new Set();
+for(const [i,e] of review.episodes.entries()){
+ const id='CIVICS-'+e.id;
+ const reuse=old.episodes[i].status==='pass';
+ assert.equal(old.episodes[i].id,e.id);
+ assert.equal(prior.includes(id+'-v1.0.mp4'),reuse);
+ assert.equal(e.source,reuse?'沿用首版':'返修版');
+ if(reuse)for(const key of ['audio','pause','video','captions','panels'])assert.equal(e[key],old.episodes[i][key]);
+ assert.equal(e.status,'pass');
+ assert.equal(e.driveVerified,true);
+ assert.match(e.sha256,/^[0-9a-f]{64}$/);
+ digests.add(e.sha256);
+ assert(media.includes(`/blob/${review.revision}/civics/episodes/${id}/${id}-v1.0.mp4`));
+ assert(media.includes(`${e.pause.toFixed(2)}–${(e.pause+5).toFixed(2)} | ${e.panels} / ${e.captions}`));
+ for(const term of [id+'-v1.0',e.source+'已归档','本轮通过','配音与成片已回读'])assert(rows[i+1].includes(term));
 }
-assert(rows[6].includes('等前批复听合格'));
-console.log('B01 public receipt + course ID links OK');
+assert.equal(digests.size,5);
+assert(readyForB02(review.episodes));
+assert(!readyForB02(review.episodes.slice(0,4)));
+assert(!readyForB02(old.episodes));
+for(const i of review.episodes.keys()){
+ for(const change of [{status:'revise'},{driveVerified:false},{driveVerified:'true'},
+                       {id:review.episodes[(i+1)%5].id}]){
+   const trial=structuredClone(review.episodes);
+   Object.assign(trial[i],change);
+   assert(!readyForB02(trial));
+ }
+}
+for(let n=6;n<=10;n++)assert(rows[n].includes('资料已就绪，待总调度')&&rows[n].includes('未接收'));
+for(let n=11;n<=150;n++)assert(!rows[n].includes('资料已就绪，待总调度'));
+assert(rows[11].includes('等前批复听合格'));
+console.log('B01 v1 and v2 checks, five archived episodes and B02 handoff OK');
