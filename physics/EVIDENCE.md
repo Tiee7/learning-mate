@@ -6,8 +6,8 @@
 
 - [learning-mate 基线](https://github.com/Tiee7/learning-mate/tree/371d1358d472dbe91912e9311b3ae434d46ab80e) 的文件列表和正文查询没有命中 physics 或物理，原有地理入口和资源未改。
 - [mrcloud 物理目录](https://github.com/Tiee7/mrcloud/tree/522dfffeccebf8eb6860fe92d85edcc921db0ca3/physics) 的 index、README、curriculum、episodes、interactive 和 practice 共六个文件为筹备说明。遵照[归档约定](https://github.com/Tiee7/mrcloud/blob/522dfffeccebf8eb6860fe92d85edcc921db0ca3/COURSE-STRUCTURE.md)，将来仅归档验收过的无 BGM 成片、审核后的稿件和索引，旧版另保留。本轮未写此仓库。
-- 第二轮调度回报用户本地有八上 28 课稿音 ZIP。EPP001–028 仅作为候选，没有收到逐课清单、媒体与独立复听结论。调度负责上传匹配，不以数量相同认定一一对应，B01–B06 涉及的八上课位不安排重复配音。此状态与首轮网盘文件名检查分开记录。
-- 仅在项目作者的已授权 Drive 账户中只读检查文件名「物理」「physics」「八上」「初中」「云先生」「EPP」「初中物理」「八年级物理」「机械运动」「长度和时间」「力学」「声现象」「EPHYS」和相关返回目录，未发现明确匹配物理的备课或成片文件。未核查其他账户、任意命名的远端文件或 Gemini 内部记录。不能据此断言全部缺失。
+- 调度随后把用户本地八上 28 课稿音 ZIP 转入已授权的 Drive。2026-12-30 UTC 按[文件清单](production/INDEX.csv)逐项核查，首五课实听结论见[生产验收](production/STATUS.md)。不重复配音。以下是首次去重时的查询范围。
+- 首轮仅在项目作者的已授权 Drive 账户中只读检查文件名「物理」「physics」「八上」「初中」「云先生」「EPP」「初中物理」「八年级物理」「机械运动」「长度和时间」「力学」「声现象」「EPHYS」和相关返回目录，未发现明确匹配物理的备课或成片文件。未核查其他账户、任意命名的远端文件或 Gemini 内部记录。不能据此断言全部缺失。
 - [cn-math-taxonomy README](https://github.com/xiaoyang111222/cn-math-taxonomy/blob/64a16147a8e5def12e77d294da428a672781e772/README.md) 自述版本 v2026.12.11，许可 CC BY-NC 4.0。只阅读说明中的册别、数量与授权条件，不导入或改写该项目的题库、节点、依赖或数据映射。本站文本、算例和实验独立编写。
 
 ## 教材定位
