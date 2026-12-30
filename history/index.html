@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#133f39">
+  <title>云先生课堂 · 历史</title>
+  <link rel="icon" href="identity.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="course.js"></script>
+  <script defer src="g7.js"></script>
+  <script defer src="g8.js"></script>
+  <script defer src="g9.js"></script>
+  <script defer src="references.js"></script>
+  <script defer src="workshops.js"></script>
+  <script defer src="land.js"></script>
+  <script defer src="exercises.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><img alt="" src="identity.svg" width="36" height="36">云先生课堂<span>历史</span></div>
+  <nav aria-label="教材分册" id="books"></nav>
+  <button class="wrong" data-action="errors" id="wrong"></button>
+</div></header>
+<div class="layout">
+  <aside id="sidebar">
+    <div class="sidehead"><strong id="bookName"></strong><span id="progress"></span></div>
+    <progress max="100" aria-label="本册练习完成度"></progress>
+    <input type="search" placeholder="搜索六册 · 人物、事件、地名" aria-label="搜索六册" id="search">
+    <nav aria-label="章节目录" id="toc"></nav>
+  </aside>
+  <main id="main">
+    <button id="drawer" data-action="contents" aria-expanded="false">展开目录与搜索</button>
+    <section class="hero" aria-label="课程封面"><div id="intro"></div></section>
+    <div id="path"></div>
+    <nav id="tabs" aria-label="学习环节"></nav>
+    <article id="panel"></article>
+    <div id="after"></div>
+    <details class="reference" id="cross"><summary>跨册研习 · 三道综合材料题</summary><div id="cases"></div></details>
+    <footer><span id="storage"></span> · 封面为 AI 情境画 · <a href="README.md">版本与来源</a></footer>
+  </main>
+</div>
+<dialog id="review"><div class="line"><h2>错题回看</h2><button data-action="close">关闭</button></div><div id="mistakes"></div></dialog>
+<noscript>请在浏览器启用 JavaScript 后使用交互教材。</noscript>
+</body>
+</html>

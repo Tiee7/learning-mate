@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数学实验室 · 初中数学</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><span>∑</span>数学实验室</div>
+  <label class="search"><input id="search" type="search" aria-label="搜索课程" placeholder="搜索知识点或课号" autocomplete="off"><span>⌕</span><div id="results" hidden></div></label>
+  <button id="errors">错题本 <b>0</b></button>
+</div></header>
+<main class="wrap">
+  <aside><section class="progress"><div class="row"><b>我的进度</b><span id="count"></span></div>
+    <progress id="done" max="34" value="0"></progress>
+    <small id="status">本机保存 · 无需登录</small></section>
+    <div id="books" aria-label="选择册次"></div>
+    <nav id="chapters" aria-label="选择章节"></nav>
+    <div id="source"></div>
+  </aside>
+  <article>
+    <div id="intro"></div>
+    <nav id="lessons" aria-label="选择课次"></nav>
+    <div class="columns">
+      <section class="panel" id="lab">
+        <div class="row"><span class="tag">动手实验</span><button id="reset">↺ 复位</button></div>
+        <h2 id="labName"></h2><div id="modes"></div>
+        <svg id="scene" viewBox="0 0 440 242" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="numbers"></div><div id="controls"></div>
+        <div id="links"></div>
+      </section>
+      <section class="panel study">
+        <nav id="tabs" aria-label="学习环节"><button data-tab="learn">诊断</button><button data-tab="train">五级变式</button><button data-tab="exit">通关</button></nav>
+        <div id="question" aria-live="polite">正在读取课程…</div>
+      </section>
+    </div>
+    <footer id="preview"></footer>
+  </article>
+</main>
+<dialog id="review"><div class="row"><h2>错题本</h2><button id="close">关闭</button></div><p>重做正确后自动移出。只保存在当前浏览器。</p><div id="list"></div></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#113d38">
+  <title>化学自习室 · 云先生课堂</title>
+  <link rel="stylesheet" href="interactive/book.css">
+  <script defer src="curriculum/lessons.js"></script>
+  <script defer src="practice/variants.js"></script>
+  <script defer src="practice/review.js"></script>
+  <script defer src="interactive/models.js"></script>
+  <script defer src="interactive/book.js"></script>
+</head>
+<body>
+<header><div class="top">
+  <button id="home" aria-label="返回课程起点"><span class="element"><small>6</small>C</span><span>化学自习室<small>云先生课堂</small></span></button>
+  <div class="top-actions"><span id="counter"></span><button data-hub>复习</button><button id="mistakes">错题本</button><button class="toc-toggle" aria-controls="catalog" aria-expanded="false">目录</button></div>
+</div></header>
+<div class="shell">
+  <aside id="catalog" aria-label="课程目录">
+    <div class="row"><h2>课程目录</h2><button class="toc-toggle">收起</button></div>
+    <div class="filter"><input id="search" placeholder="搜索课名或知识点" aria-label="搜索课名或知识点"><button id="clear" aria-label="清空搜索">清空</button></div>
+    <nav id="tree" aria-label="教材单元"></nav>
+  </aside>
+  <main>
+    <div id="warning" role="status"></div>
+    <div id="lesson"></div>
+    <section id="stage" tabindex="-1" aria-label="本课学习内容"></section>
+    <div id="following"></div>
+    <footer>人教版 · 九年级上下册　/　依据 2022 年版课标修订<br>仅供虚拟探究。实际实验请在学校由教师指导完成。<br>学习记录只保存在当前浏览器。</footer>
+  </main>
+</div>
+<dialog id="review" aria-labelledby="review-title">
+  <form method="dialog" class="row"><h2 id="review-title" tabindex="-1">错题本</h2><button>关闭</button></form>
+  <div id="entries"></div>
+</dialog>
+<noscript>请开启 JavaScript 后使用自习室。</noscript>
+</body></html>

@@ -1,0 +1,34 @@
+{
+  "chinese": {
+    "branch": "edu/20261231-chinese",
+    "sha": "dd590ca76e1f1dea62af26002c4e69180a339146"
+  },
+  "mathematics": {
+    "branch": "edu/20261231-math",
+    "sha": "d1ffa198fd2dc78a992b4bc2d4fbac58d32e448a"
+  },
+  "english": {
+    "branch": "edu/20261231-english",
+    "sha": "fea1571aa08b32a912b2038c2a4f84a4e5627b7d"
+  },
+  "physics": {
+    "branch": "edu/20261231-physics",
+    "sha": "3f595931c53cc3ded7ee4dd0e8c21cf412963d10"
+  },
+  "chemistry": {
+    "branch": "edu/20261231-chemistry",
+    "sha": "b9c85581d9f66a04951c22872ba9a11d19084ad9"
+  },
+  "geography": {
+    "branch": "edu/20261231-geography",
+    "sha": "7a7052028ddcd434c281b0aed8db6cdf6db947e7"
+  },
+  "history": {
+    "branch": "edu/20261231-history",
+    "sha": "fea2ad30c52bfb217d16c22f9a9d5c4d43a7c3c5"
+  },
+  "civics": {
+    "branch": "edu/20261231-morality-law",
+    "sha": "0309b9001221696ea84b04d9de870d24a1e9150b"
+  }
+}

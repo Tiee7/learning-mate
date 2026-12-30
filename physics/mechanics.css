@@ -1,0 +1,97 @@
+.mech {
+  --mech-ink: #172e43;
+  --mech-teal: #006e6a;
+  --mech-slate: #485e70;
+  --mech-rule: #c8ddde;
+  font-size: 15px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  color: var(--mech-ink);
+  overflow-wrap: anywhere;
+  min-width: 0;
+  container-type: inline-size;
+}
+.mech * { box-sizing: border-box; }
+.mech h3 { margin: 0; font-size: 18px; line-height: 1.45; color: var(--mech-ink); }
+.mech .mech-goal { margin: 5px 0 12px; color: var(--mech-ink); }
+.mech .mech-stage {
+  overflow: hidden;
+  border: 1px solid var(--mech-rule);
+  border-radius: 12px;
+  background: linear-gradient(#f4faf9, #fbfdfd);
+}
+.mech .mech-plot svg { display: block; width: 100%; height: auto; max-width: 620px; margin: auto; }
+.mech .mech-plot text { font-family: inherit; font-size: 12px; font-weight: 500; }
+.mech .mech-readings {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  background: #e8f4f2;
+}
+.mech .mech-readings > div { padding: 8px; }
+.mech .mech-readings > div + div { border-left: 1px solid var(--mech-rule); }
+.mech .mech-readings dt { color: var(--mech-slate); font-size: 13px; }
+.mech .mech-readings dd { margin: 0; font-size: 17px; font-weight: 700; color: var(--mech-teal); }
+.mech .mech-readings small { font-size: 13px; font-weight: 600; }
+.mech .mech-conditions { margin: 10px 0 14px; color: var(--mech-slate); font-size: 14px; }
+.mech .mech-controls { display: grid; gap: 12px; align-items: start; }
+.mech .mech-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 4px 9px; }
+.mech .mech-row > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; grid-column: 1 / -1; }
+.mech .mech-row strong { color: var(--mech-teal); }
+.mech .mech-select { display: grid; gap: 4px; }
+.mech :is(button, select, input) {
+  display: inline-block;
+  margin: 0;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  background: #fff;
+  color: var(--mech-ink);
+  border-radius: 8px;
+  border: 1px solid #a8c5c8;
+  cursor: pointer;
+}
+.mech :is(button, select, input):focus-visible { outline: 3px solid #c55326; outline-offset: 2px; }
+.mech button:disabled { cursor: default; opacity: .48; }
+.mech .mech-row button { padding: 0; font-size: 20px; color: var(--mech-teal); }
+.mech input[type="range"] {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--mech-teal);
+  background: transparent;
+  border: 0;
+}
+.mech .mech-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 0; }
+.mech .mech-actions button { padding: 8px; font-size: 15px; font-weight: 600; flex: 1 0 auto; }
+.mech button[data-action="check"] { color: #fff; background: var(--mech-teal); border-color: var(--mech-teal); }
+.mech button:enabled:hover { box-shadow: 0 0 0 2px #96c9c5; }
+.mech .mech-status:not(:empty) {
+  color: #953817;
+  border-left: 3px solid #c55326;
+  background: #fff4e9;
+  padding: 8px 10px;
+  margin-top: 12px;
+}
+.mech .mech-status[data-success="true"] { color: #005952; background: #e8f4f2; border-color: var(--mech-teal); }
+.mech .mech-explanation { margin: 12px 0 0; color: var(--mech-slate); }
+.mech .mech-history { margin-top: 16px; font-size: 14px; }
+.mech .mech-history ol { padding-left: 1.5em; margin: 6px 0; }
+.mech .mech-history li { padding: 8px 0; border-top: 1px solid var(--mech-rule); }
+.mech .mech-history strong { display: block; color: var(--mech-teal); }
+@container (min-width: 510px) {
+  .mech .mech-controls { grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+  .mech .mech-controls > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mech .mech-readings > div { padding: 10px 16px; }
+  .mech .mech-actions button { flex: 0 1 auto; padding-inline: 18px; }
+}
+@container (max-width: 310px) {
+  .mech .mech-readings > div { padding-inline: 6px; }
+  .mech .mech-readings dd { font-size: 15px; }
+  .mech .mech-readings dt { font-size: 12px; }
+  .mech .mech-actions button { font-size: 14px; padding-inline: 6px; }
+}

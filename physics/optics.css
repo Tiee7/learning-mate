@@ -1,0 +1,14 @@
+/* Shared controls, feedback and typography come from labs.css. */
+.op-lab .plab-plot .op-bar { stroke: #38667a; stroke-width: 2.5; }
+.op-lab .plab-plot .op-screen { stroke: #796579; stroke-width: 4; }
+.op-lab .plab-plot .op-replica { stroke: #765778; stroke-width: 2.5; stroke-dasharray: 4 2; }
+.op-lab .plab-plot .op-arc { fill: none; stroke: #526a80; stroke-width: 1.2; }
+.op-lab .plab-plot .op-ring { stroke: var(--pl-orange); fill: white; stroke-width: 2; }
+.op-lab .plab-plot line.op-thick { stroke-width: 5; stroke-linecap: round; }
+.op-lab .plab-plot .op-caption { font-weight: 600; }
+.op-lab .op-log { margin-top: 12px; }
+.op-lab .op-log ol { font-size: 14px; margin: 8px 0 0; padding: 0; list-style: none; }
+.op-lab .op-log li { padding: 7px 0; border-bottom: 1px solid var(--pl-border); }
+@media (forced-colors: active) {
+  .op-lab .plab-plot .op-ring { stroke: CanvasText; fill: Canvas; }
+}
