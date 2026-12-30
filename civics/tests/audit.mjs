@@ -86,7 +86,7 @@ console.log('150 nodes, 68 checks, 30 packs, '+Object.keys(sources).length+' sou
 const rows=read('curriculum/MEDIA-TEMPLATE.csv').trim().split('\n');
 assert.equal(rows.length,151);
 for(const x of all)assert(rows[x.n].startsWith('"'+x.id+'","'+x.batch+'"'));
-for(const file of ['README.md','SOURCES.md','QA.md','B01-MEDIA.md','B01-MEDIA-V2.md','B02-MEDIA.md','SEMINAR.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
+for(const file of ['README.md','SOURCES.md','QA.md','B01-MEDIA.md','B01-MEDIA-V2.md','B02-MEDIA.md','B02-MEDIA-V2.md','B03-HANDOFF.md','SEMINAR.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
   for(const [,href] of read(file).matchAll(/\]\(([^)]+)\)/g)){
     if(href.startsWith('https://')||href.startsWith('http://127.0.0.1:'))continue;
     const url=new URL(href,new URL('../'+file,import.meta.url));
@@ -222,55 +222,70 @@ for(const i of review.episodes.keys()){
    assert(!readyForB02(trial));
  }
 }
-const review2=JSON.parse(read('curriculum/B02-review.json'));
+const first2=JSON.parse(read('curriculum/B02-review.json'));
+const review2=JSON.parse(read('curriculum/B02-review-v2.json'));
 const entries=review2.episodes;
-const media2=read('B02-MEDIA.md');
-assert(!media2.includes('drive.google.com'));
+const round1=read('B02-MEDIA.md');
+const media2=read('B02-MEDIA-V2.md');
+assert(![round1,media2,JSON.stringify(review2)].some(t=>t.includes('drive.google.com')));
 assert.match(review2.revision,/^[0-9a-f]{40}$/);
-assert.deepEqual(entries.map(e=>e.status),['revise','pass','pass','revise','revise']);
+assert.equal(review2.previous,first2.revision);
+assert.deepEqual(first2.episodes.map(e=>e.status),['revise','pass','pass','revise','revise']);
+assert(!readyForB03(first2.episodes));
+assert(readyForB03(entries));
 for(const [i,e] of entries.entries()){
  const n=i+6;
  const id='CIVICS-'+e.id;
- const pass=e.status==='pass';
+ const historical=first2.episodes[i];
+ const reuse=historical.status==='pass';
  assert.equal(e.id,all[n-1].id);
- assert.equal(e.source,'首版');
+ assert.equal(historical.id,e.id);
+ assert.equal(e.source,reuse?'沿用首版':'返修版');
  assert.equal(e.driveVerified,true);
- assert(rows[n].includes(e.note));
- assert(tree.split('\n').some(row=>row.includes('index.html#'+e.id)&&row.includes('../B02-MEDIA.md')));
- assert(media2.includes(`${e.id}《${all[n-1].title}》 | ${e.audio.toFixed(2)} | ${e.pause.toFixed(2)}–${(e.pause+5).toFixed(2)} |`));
- assert.equal(media2.includes(`/blob/${review2.revision}/civics/episodes/${id}/${id}-v1.0.mp4`),pass);
- assert.equal(rows[n].includes(id+'-v1.0'),pass);
- if(pass){
-   assert.match(e.sha256,/^[0-9a-f]{64}$/);
-   digests.add(e.sha256);
-   assert(media2.includes(`| ${e.video.toFixed(2)} | ${e.panels} / ${e.captions} |`));
-   for(const term of ['首版已归档','配音与成片已回读','本轮通过'])assert(rows[n].includes(term));
+ assert.equal(e.status,'pass');
+ assert.equal(round1.includes(`/blob/${first2.revision}/civics/episodes/${id}/${id}-v1.0.mp4`),reuse);
+ assert(tree.split('\n').some(row=>row.includes('index.html#'+e.id)&&row.includes('../B02-MEDIA-V2.md')));
+ assert(media2.includes(`${e.id}《${all[n-1].title}》 | ${e.source} | ${e.audio.toFixed(3)} / ${e.video.toFixed(2)} | ${e.pause.toFixed(3)}–${(e.pause+5).toFixed(3)} | ${e.panels} / ${e.captions} |`));
+ assert(media2.includes(`/blob/${review2.revision}/civics/episodes/${id}/${id}-v1.0.mp4`));
+ assert.match(e.sha256,/^[0-9a-f]{64}$/);
+ digests.add(e.sha256);
+ for(const term of [e.note,id+'-v1.0',e.source+'已归档','配音与成片已回读','本轮通过'])assert(rows[n].includes(term));
+ if(reuse){
+   for(const key of ['audio','pause','video','captions','panels','sha256','note'])assert.equal(e[key],historical[key]);
  }else{
-   assert(!e.video&&!e.sha256&&!e.captions&&!e.panels);
-   const interval=e.note.split(' ')[0];
-   assert.match(interval,/^\d\d:\d\d\.\d\d–\d\d:\d\d\.\d\d$/);
-   assert(media2.includes(interval));
-   for(const term of ['待返修复听，未制片','配音已回读','待新音重听','未归档'])assert(rows[n].includes(term));
-   assert(!rows[n].includes('配音与成片已回读'));
+   assert(!historical.video&&!historical.sha256);
+   const repaired=e.note.split(' ')[0], original=historical.note.split(' ')[0];
+   assert(round1.includes(original)&&media2.includes(original)&&media2.includes(repaired));
+   assert.match(repaired,/^\d\d:\d\d\.\d\d–\d\d:\d\d\.\d\d$/);
+   const [start,end]=repaired.split('–').map(t=>Number(t.slice(0,2))*60+Number(t.slice(3)));
+   assert(start<end&&end<e.audio);
+   assert(end<e.pause||start>e.pause+5);
+   const delta=e.audio-historical.audio;
+   assert(Math.abs(e.pause-historical.pause-(start<e.pause?delta:0))<.00001);
+   assert(e.note.includes(({6:'做得是否到位',9:'语文老师',10:'同学之间'})[n]));
  }
 }
-assert.equal(digests.size,7);
-assert(!readyForB03(entries));
+assert.equal(digests.size,10);
 assert(!readyForB03(review.episodes));
-const fixture=entries.map(({id})=>({id,status:'pass',driveVerified:true}));
-assert(readyForB03(fixture));
-assert(!readyForB02(fixture));
-assert(!readyForB03(fixture.slice(1)));
-assert(!readyForB03([...fixture,fixture[0]]));
-assert(!readyForB03([...fixture].reverse()));
-for(const i of fixture.keys()){
+assert(!readyForB02(entries));
+assert(!readyForB03(entries.slice(1)));
+assert(!readyForB03([...entries,entries[0]]));
+assert(!readyForB03([...entries].reverse()));
+for(const i of entries.keys()){
  for(const change of [{status:'revise'},{driveVerified:false},{driveVerified:'true'},
-                       {id:fixture[(i+1)%5].id}]){
-   const trial=structuredClone(fixture);
+                       {id:entries[(i+1)%5].id}]){
+   const trial=structuredClone(entries);
    Object.assign(trial[i],change);
    assert(!readyForB03(trial));
  }
 }
-for(let n=11;n<=150;n++)assert(!rows[n].includes('资料已就绪，待总调度'));
-for(let n=11;n<=15;n++)assert(rows[n].includes('等前批复听合格')&&rows[n].includes('未接收'));
-console.log('B01 v1/v2 and B02 v1 checked, 7 films, 3 revisions pending, B03 on hold');
+const dispatch=read('B03-HANDOFF.md');
+assert(!dispatch.includes('drive.google.com'));
+for(let n=11;n<=15;n++){
+ const x=all[n-1];
+ assert(rows[n].includes('资料已就绪，待总调度')&&rows[n].includes('未接收')&&rows[n].includes('未复听'));
+ assert(dispatch.includes(x.id+' '+x.title));
+}
+for(const n of [11,16])assert(dispatch.includes(all[n-1].hook));
+for(let n=16;n<=150;n++)assert(!rows[n].includes('资料已就绪，待总调度'));
+console.log('B01/B02 v1 and v2 checks, 10 unique films, reuse and repair timing, B03 handoff only OK');
