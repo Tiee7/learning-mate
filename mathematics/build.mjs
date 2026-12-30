@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {books,sources,standard,parseCourse,batch,ep} from './course.mjs'
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
-const write=(file,lines)=>writeFileSync(new URL(file,import.meta.url),lines.join('\n')+'\n')
+const write=(file,lines)=>writeFileSync(new URL(file,import.meta.url),lines.join('\n').trimEnd()+'\n')
 const {chapters,lessons}=parseCourse(read('lessons.txt'),read('practice.txt'))
 const preview=i=>lessons[i.n] ? lessons[i.n].id+'《'+lessons[i.n].title+'》' : '全程收束，回看错题与分支实验，无下一课。'
 const location=(i,c)=>books[c.book]+' · 第'+c.id+'章 '+c.name+' · '+i.section+(c.book===5?'（目录待正式核对）':'')
