@@ -91,14 +91,14 @@ function packet(l){
 const index=['# 历史 · 课程与交付索引',
  '七上 13 集为旧片。其余按新版教学课号重新整理，由总调度分批交接。旧合讲稿只作核对，不能算作已由指定模型完成。课程页面入口为 [index.html](index.html)。',
  '未授权公开的旧稿不进入本仓库。目录与页次核验范围、审查意见、测试命令见 [README](README.md)。',
- '按主题查 [跨册地图和研习](TRAILS.md)，按课号查 [材料链接与使用范围](review/SOURCES.md)。首批 [H01 独立听审与返修时间码](review/H01-v2.md)。',
+ '按主题查 [跨册地图和研习](TRAILS.md)，按课号查 [材料链接与使用范围](review/SOURCES.md)。首批 [H01 独立听审与返修时间码](review/H01-v3.md)。',
  '## 五课交接顺序',
  '|批次|分课顺序|材料状态|音频复听 / 影片|','|---|---|---|---|'];
 for(const [id,group] of groups){
   if(group.length!==5)throw Error(id+' 不是五课');
   const hold=group.some(l=>l.name==='九下');
-  const state=id==='H01'?'v2 五课均已复听，待局部修复':hold?'九下版本待核，暂缓投产':'待前批通过';
-  index.push('|['+id+'](batches/'+id+'.md)|'+group.map(label).join(' → ')+'|'+state+'|'+(id==='H01'?'[v2 复听待修](review/H01-v2.md) / 未制作':'待交付 / 未制作')+'|');
+  const state=id==='H01'?'v3 五课已复听，第 1、5 课待局部修音':hold?'九下版本待核，暂缓投产':'待前批通过';
+  index.push('|['+id+'](batches/'+id+'.md)|'+group.map(label).join(' → ')+'|'+state+'|'+(id==='H01'?'[v3 通过 3/5](review/H01-v3.md) / 第 2—4 课已归档':'待交付 / 未制作')+'|');
   if(id==='H01')continue;
   const pre='H'+String(Number(id.slice(1))-1).padStart(2,'0');
   output('batches/'+id+'.md',[
@@ -122,7 +122,7 @@ for(const b of course.books){
         '- 史料类型与追问　'+evidence[l.id].label+' · '+evidence[l.id].more,
         '- 单元辨析　'+inquiries[l.id].error+' · '+inquiries[l.id].prompt,
         '- 素材　'+media(l),
-        '- 状态　数字课、例题、诊断、五级练习、单元测验已实现。'+l.related+'。'+(l.batch==='H01'?'[已收稿音，v2 复听待修，待复验，未制片](review/H01-v2.md)。':l.batch?'[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。':'[原课程]('+l.video+') · 保持原片。'),
+        '- 状态　数字课、例题、诊断、五级练习、单元测验已实现。'+(l.batch==='H01'?l.related.replace('待按新课核改','已按新课分讲'):l.related)+'。'+(l.batch==='H01'?(['7B02','7B03','7B04'].includes(l.id)?'[v3 已复听通过，已归档无背景音乐成片](review/H01-v3.md)。':'[v3 待局部修音和复听，未制片](review/H01-v3.md)。'):l.batch?'[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。':'[原课程]('+l.video+') · 保持原片。'),
         '- 出处　'+citing(l),'');
     }
   }

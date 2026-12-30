@@ -7,6 +7,7 @@ const {readFileSync}=require('node:fs');
 const {resolve}=require('node:path');
 const initial=require('../review/H01-fingerprints.json');
 const revised=require('../review/H01-v2-fingerprints.json');
+const v3=require('../review/H01-v3-fingerprints.json');
 const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 function assess({think,endCue,firstAnswer},pauses){
   // Allow for decoded MP3 frame edges and annotation rounding. The silence must
@@ -51,18 +52,20 @@ function test(){
   assert.equal(assess({...cue,firstAnswer:126.46},[[124.46,126.46]]),false);
   assert.equal(assess(cue,[]),false);
   assert.equal(assess(cue,[[100,103]]),false);
-  assert.deepEqual(Object.keys(initial),Object.keys(revised));
-  for(const [id,row] of Object.entries(revised)){
-    assert.equal(row.think,initial[id].think);
-    assert.notEqual(row.audio,initial[id].audio);
-    assert.notEqual(row.script,initial[id].script);
-    assert(assess(row,[[row.endCue,row.firstAnswer]]));
-    assert(!assess(row,[[row.endCue+1,row.firstAnswer+1]]));
+  for(const [prev,next] of [[initial,revised],[revised,v3]]){
+    assert.deepEqual(Object.keys(prev),Object.keys(next));
+    for(const [id,row] of Object.entries(next)){
+      assert.equal(row.think,prev[id].think);
+      assert.notEqual(row.audio,prev[id].audio);
+      assert.notEqual(row.script,prev[id].script);
+      assert(assess(row,[[row.endCue,row.firstAnswer]]));
+      assert(!assess(row,[[row.endCue+1,row.firstAnswer+1]]));
+    }
   }
-  console.log('7 original timing checks and 5 revised version pairs passed.');
+  console.log('7 original timing checks and 10 revised version pairs passed.');
 }
 if(process.argv[2]==='--test')test();
-else if(process.argv[2]&&(!process.argv[3]||process.argv[3]==='--v2')){
-  check(process.argv[2],process.argv[3]?revised:initial);
+else if(process.argv[2]&&[undefined,'--v2','--v3'].includes(process.argv[3])){
+  check(process.argv[2],process.argv[3]==='--v3'?v3:process.argv[3]?revised:initial);
 }
-else throw Error('Usage: node tools/check-audio.cjs --test | DIRECTORY_WITH_7B01_TO_7B05 [--v2]');
+else throw Error('Usage: node tools/check-audio.cjs --test | DIRECTORY_WITH_7B01_TO_7B05 [--v2|--v3]');
