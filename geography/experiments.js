@@ -64,7 +64,8 @@ function experiment(root,key) {
   }
   function grid(){
     const lon=value('lon'),lat=value('lat')
-    caption('lon',coord(lon));caption('lat',coord(lat,true))
+    const polar=Math.abs(lat)===90
+    caption('lon',polar?'极点无唯一经度':coord(lon));caption('lat',coord(lat,true))
     // Orthographic projection looking at the equator. Clip at the visible limb.
     const center=lon-35
     const x=(dl,y)=>200+108*Math.cos(y*rad)*Math.sin(dl*rad)
@@ -80,17 +81,17 @@ function experiment(root,key) {
       const delta=geo.wrap(i-center)
       if(Math.abs(delta)<90)svg+=meridian(delta,'grid')
     }
-    svg+=meridian(35,'highlight')+line(x(-90,lat),y(lat),x(90,lat),y(lat),'warm')
+    if(!polar)svg+=meridian(35,'highlight')+line(x(-90,lat),y(lat),x(90,lat),y(lat),'warm')
     svg+='<circle cx="'+x(35,lat)+'" cy="'+y(lat)+'" r="5" fill="#fff"/>'
     svg+=label(200,14,'北极')+label(200,255,'南极')+label(45,132,'赤道')
     const [ns,ew]=geo.hemispheres(lon,lat)
-    draw(stats([['南北',ns],['东西',ew],['纬线圈长／赤道',(100*Math.cos(lat*rad)).toFixed(1)+'%']]),plot(svg,264,'经线高亮，交点为所选位置')+'<div class="legend"><b>经线 '+coord(lon)+'</b>　<em>纬线 '+coord(lat,true)+'</em></div>',
+    draw(stats([['南北',ns],['东西',ew],['纬线圈长／赤道',(100*Math.cos(lat*rad)).toFixed(1)+'%']]),plot(svg,264,polar?'全部经线汇聚于极点':'经线高亮，交点为所选位置')+'<div class="legend"><b>'+(polar?'全部经线在此汇聚':'经线 '+coord(lon))+'</b>　<em>'+coord(lat,true)+'</em></div>',
       '球面正投影跟随所选经线转动。20°W 和 160°E 分东西半球，赤道分南北。两极的纬线圈缩为点。')
   }
   function spin(){
     const h=value('hour'),lon=value('lon'), t=geo.clock(h,lon)
     const time=t.hours+':'+String(t.minutes).padStart(2,'0')
-    caption('hour',h+':00');caption('lon',coord(lon))
+    caption('hour',h+':00');caption('lon',Math.abs(lon)===180?(lon>0?'向东算 180°':'向西算 180°'):coord(lon))
     let svg='<path d="M100 123 A100 100 0 0 1 300 123Z" fill="#39786c"/><circle cx="200" cy="123" r="100" class="grid"/>'
     for(let i=0;i<360;i+=15){
       const a=(i+15*h-180)*rad
@@ -104,7 +105,7 @@ function experiment(root,key) {
     svg+=label(200,15,'正午')+label(200,242,'午夜')+label(61,128,'06:00')+label(339,128,'18:00')
     const m=t.hours*60+t.minutes
     draw(stats([['地方平均太阳时',(t.day<0?'前日 ':t.day?'次日 ':'')+time],['理想赤道站',m===360||m===1080?'晨昏交界':m>360&&m<1080?'白昼':'黑夜']]),plot(svg,252,'南极上空看赤道，亮半圆为昼，测站以金色点表示'),
-    '从南极上空看，地球顺时针自转。以二分日赤道为例，忽略均时差和折射。经度每向东 1°，地方平均太阳时快 4 分钟。')
+    '从南极上空看，地球顺时针自转。以二分日赤道为例，忽略均时差和折射。经度每向东 1°，地方平均太阳时快 4 分钟。'+(Math.abs(lon)===180?'东西经 180° 是同一条经线。两个端点按相反方向累计，钟点相同，日期标记相差一天。模型不表示法定日期界线。':''))
   }
   function orbit(){
     const a=value('angle'),lat=value('lat'),delta=geo.declination(a),day=geo.daylight(lat,delta)

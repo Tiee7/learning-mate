@@ -204,3 +204,33 @@ details a{text-decoration:underline}
   .symbols .buttons{grid-template-columns:repeat(5,minmax(0,1fr))}
   .symbols .buttons button{font-size:14px}
 }
+
+/* Chapter tests and individual five-level practice. */
+.compact{max-width:760px;margin-inline:auto}
+.chapter-head,.task-actions,.submit-bar,.number-form{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.task-actions{padding-top:16px;margin-top:20px;border-top:1px solid var(--line)}
+.task-actions .primary{margin:0;display:inline-block}
+.levels{grid-template-columns:repeat(5,minmax(0,1fr))}
+.levels button{min-height:44px}
+.numeric{width:100%;flex:1 1 185px;min-width:0;min-height:48px;border:1px solid #83a39c;background:#fbfdfc;border-radius:10px;padding:9px 12px;font-size:16px}
+.numeric[aria-invalid=true],.exam-item.missing{border:2px solid #aa5427}
+.exam-item,.answer-card{margin:16px 0}
+.exam-item h3,.answer-card h3{margin:8px 0 14px;font-size:18px}
+.exam-item button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.exam-item button[aria-pressed=true] span{color:white;background:var(--green)}
+.submit-bar{position:sticky;bottom:0;background:var(--board);padding:12px 16px;border-radius:14px;color:white;box-shadow:0 4px 18px #17382b22}
+.submit-bar .primary,.submit-bar .primary:hover{background:#d7f2d7;color:var(--board);font-weight:700}
+.right>strong{color:var(--green)}
+.wrong>strong{color:#984522}
+.answer-card .text-link{margin-top:10px}
+.answer-card p{margin-top:6px}
+@media(max-width:400px){
+  nav{gap:2px;justify-content:space-between}
+  nav a{font-size:13px}
+  .levels button{font-size:13px}
+  .submit-bar{gap:4px;padding:10px 12px;font-size:14px}
+  .status{white-space:nowrap}
+}
+.submit-bar .primary,.number-form .primary{width:auto;margin:0}
+.exam-item :is(input,button){scroll-margin-block:90px}
+@media(max-height:530px){.submit-bar{position:static}}

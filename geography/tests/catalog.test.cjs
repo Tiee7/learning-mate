@@ -59,14 +59,17 @@ test('optional independent check on pinned mrcloud checkout', {skip:!process.env
     }
   }
 })
-test('58 section starts from public previews, no guesses for the supplement or volume 4',()=>{
+test('78 section starts from public TOCs, no guesses for the supplement',()=>{
   const verified=course.filter(r=>r.start)
-  assert.equal(new Set(verified.map(r=>r.toc)).size,58)
+  assert.equal(new Set(verified.map(r=>r.toc)).size,78)
   assert.equal(verified.find(r=>r.id==='G01').start,82)
   assert.equal(verified.find(r=>r.id==='G04').start,94)
   assert.equal(verified.find(r=>r.id==='G31').start,124)
   assert.equal(verified.find(r=>r.id==='G50').start,128)
-  assert.ok(!verified.some(r=>r.id==='EPG013'||r.book==='八年级下册'))
+  assert.ok(!verified.some(r=>r.id==='EPG013'))
+  assert.deepEqual(verified.filter(r=>r.book==='八年级下册').map(r=>r.start),
+    [2,7,16,25,28,36,41,46,50,57,61,68,75,78,88,95,103,110,117,119])
+  for(const r of verified)assert.match(r.preview,/^https:\/\//)
 })
 test('Media routing locks all 56 tasks linked to the three volumes with existing scripts and audio',()=>{
   const rows=readFileSync(join(__dirname,'../review.template.csv'),'utf8').trim().split('\n').slice(1)
