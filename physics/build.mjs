@@ -1,4 +1,5 @@
 import {lessons,chapters,books,code,batchCode} from './course.js';
+import {reportFor,practical} from './practical.js';
 import {authority,editions,editionIds} from './sources.js';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -19,6 +20,7 @@ const series = [
   '# 物理任务树 · 课程与制作顺序','',
   '六三制。七上、七下无本套独立物理册，不虚设章节。先修准备为小数运算、比与单位换算、读取坐标。八上 28 节，八下 24 节，九全 40 节，另有 3 节原创综合复习。章节点按实册，编号与批次为本项目约定。九全不预设学期断点。','',
   '每行关联的备课包列出问题、边界、原创新题与解、素材要求及预告。第 1 批另有独立手编算例。每章在数字教材中设前测、模型、变式和通关。详细交付及未完成状态见 [项目索引](README.md) 和 [核验表](EVIDENCE.md)。','',
+  '调度已报告用户本地有八上 28 课稿音 ZIP。EPP001–028 仅按册别候选匹配，B01–B06 涉及的八上素材等待调度上传、逐课对齐与复听，不重复配音。','',
   '| 批次 | 范围 | 任务 | 口播、TTS、Drive、独立复听、成片 |','|---|---|---|---|'
 ];
 for (let i=0;i<lessons.length;i+=5) {
@@ -29,6 +31,7 @@ for (let i=0;i<lessons.length;i+=5) {
   if (!i) continue;
   const files = [
     '# 物理 '+slot+' · '+part[0].code+'–'+part.at(-1).code+'｜Gemini 备课资料','',
+    ...(i<28?['**八上暂停新制**　用户本地已有八上 28 课稿音 ZIP，EPP001–028 由调度上传并逐课对齐、独立听审，禁止重复配音。B06 还含 EPP029–030，保持原批次核验顺序。','']:[]),
     '下列为原创学科资料。先按主题和编号查重，上一批五课独立听审全部合格才可启动。请 Gemini 使用 @oral-script-anti-hedge 写稿、Gemini TTS 配音，以每课疑问开头，按真实下节预告收束。提交 Google Drive，独立复听多音字、公式、单位、断句、漏读与口误，任一退回须重听。通过才可做无 BGM 成片和开下一批。','',
     '情境为教学模拟，禁止当作实测发布。图像示意须用真实生图模型并校对，精确原理可用程序动态演示。热源、用电等环节不引导学生做危险操作。','',
     '## 版本与定位','',
@@ -61,4 +64,14 @@ for (const l of lessons) for (const t of l.standard.split(' ')) {
 }
 for(const t of [...tags.keys()].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))) matrix.push('- '+t+'　'+tags.get(t).join('、'));
 emit('STANDARDS.md',matrix);
+const practicalPages=['# 实验记录与现场复核','',
+  '以下为原创教师追问和预习提示。采用[2022 年版课标]('+authority.standard+')的条目编号，版本与适用范围见[核验记录](EVIDENCE.md)。9 项测量、12 项探究分别列出，均待真人现场验收。','',
+  '学生先保留原始记录，再解释计算、对照和偏差来源。仿真数据单独标记，不能抄作实测。实物器材、操作条件和安全要求由学校教师确认。带电、加热、光源场景在本软件中仅供模拟。','',
+  '建议教师按操作是否独立规范、原始数据能否复算、结论是否说明条件和误差三方面分别记录观察结果。出现缺项，保留原记录并写明复测安排。',''];
+for (const [tag,[name,raw,probe,argument]] of Object.entries(practical)) {
+  const pageLinks=lessons.filter(l=>reportFor(l).includes(tag)).map(l=>'['+l.code+' '+l.title+'](index.html#'+l.code+'/notes)');
+  practicalPages.push('## '+tag+'　'+name,'',pageLinks.join(' · '),'',
+    '- 记录　'+raw,'- 追问　'+probe,'- 解释　'+argument,'');
+}
+emit('PRACTICAL.md',practicalPages);
 console.log(lessons.length+' tasks, '+chapters.length+' units, '+tags.size+' referenced standards.');

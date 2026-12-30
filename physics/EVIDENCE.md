@@ -6,6 +6,7 @@
 
 - [learning-mate 基线](https://github.com/Tiee7/learning-mate/tree/371d1358d472dbe91912e9311b3ae434d46ab80e) 的文件列表和正文查询没有命中 physics 或物理，原有地理入口和资源未改。
 - [mrcloud 物理目录](https://github.com/Tiee7/mrcloud/tree/522dfffeccebf8eb6860fe92d85edcc921db0ca3/physics) 的 index、README、curriculum、episodes、interactive 和 practice 共六个文件为筹备说明。遵照[归档约定](https://github.com/Tiee7/mrcloud/blob/522dfffeccebf8eb6860fe92d85edcc921db0ca3/COURSE-STRUCTURE.md)，将来仅归档验收过的无 BGM 成片、审核后的稿件和索引，旧版另保留。本轮未写此仓库。
+- 第二轮调度回报用户本地有八上 28 课稿音 ZIP。EPP001–028 仅作为候选，没有收到逐课清单、媒体与独立复听结论。调度负责上传匹配，不以数量相同认定一一对应，B01–B06 涉及的八上课位不安排重复配音。此状态与首轮网盘文件名检查分开记录。
 - 仅在项目作者的已授权 Drive 账户中只读检查文件名「物理」「physics」「八上」「初中」「云先生」「EPP」「初中物理」「八年级物理」「机械运动」「长度和时间」「力学」「声现象」「EPHYS」和相关返回目录，未发现明确匹配物理的备课或成片文件。未核查其他账户、任意命名的远端文件或 Gemini 内部记录。不能据此断言全部缺失。
 - [cn-math-taxonomy README](https://github.com/xiaoyang111222/cn-math-taxonomy/blob/64a16147a8e5def12e77d294da428a672781e772/README.md) 自述版本 v2026.12.11，许可 CC BY-NC 4.0。只阅读说明中的册别、数量与授权条件，不导入或改写该项目的题库、节点、依赖或数据映射。本站文本、算例和实验独立编写。
 
@@ -27,7 +28,9 @@
 [教育部课标通知](https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html)对应[教育科学出版社 2022 年版课标正文](https://www.esph.com.cn/docs/2025-03/60a0fe4a92c8437a9a6032808610e662.pdf)。已逐号对比 89 个三级条目编号和[反查索引](STANDARDS.md)。这是相关性索引，不能作为全部学业要求或实验已经达成的证明。
 
 - 2.4.6 在小孔一课仅用于关联可见光，直线传播的课位取自教材 4.1。1.3.3 宇宙探索史、5.3.3 科技成就、1.1.4 本地水资源、5.3.2 材料调查仅作引入，仍缺调查材料和评价量规。
+- [《物理教师》对照分析](https://physicsteacher.suda.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=415#page=2)交叉核对 2022 年版实验条目定位。第二轮增加[实验复核表](PRACTICAL.md)，9 项测量和 12 项探究分别列出原始记录、追问及可检验的解释。每项均待教师验收。
 - 4.1 和 4.2 的指向为测量或探究准备。程序模拟和给定数据不能替代实物操作、原始观察、班级报告或教师验收。课内提到的温标、气压、声速、g 等以题设为准。例题与模型可用不同数值，均为教学假设。
+- [福州市教育局 2026 年实验考查方案](https://jyj.fuzhou.gov.cn/zwgk/cswz/fzygzz/zbwj/202603/P020260323384894353810.pdf#page=1)引用 2022 年版 2025 年修订课标并提到 21 个实验。地方方案使用沪科版教材，此处只作修订存在和实验要求的旁证，不作为人教版目录或修订正文的替代。
 - [高等教育出版社修订版解读](https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=697a4254e119ac972922bf54)与[修订版发布线索](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511641.htm)表明已有 2025 修订版。后者 PDF 请求返回 HTTP 403，未核准修订全文，不以 2025 条目对齐名义发布。
 - 家庭电路、安全、机械、光学与热机实践仅做虚拟数据与原理判断，不指导市电施工、危险光源观察、受压加热或明火操作。无静态插图替代物，精确刻度、坐标和物理模型用程序更新。后续情境插画需实际生图并单独核验。
 

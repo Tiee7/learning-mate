@@ -84,14 +84,17 @@ test('short circuit stops simulation, opening just one branch never breaks its p
 });
 
 test('series and parallel networks conserve power across every resistance pair',()=>{
-  for(let a=5;a<=30;a+=5) for(let b=5;b<=30;b+=5) for(let u=1;u<=6;u++) {
+  for(let a=5;a<=30;a+=5) for(let b=5;b<=30;b+=5) for(let u=0;u<=6;u++) {
     for(const parallel of [false,true]) for(const cut of [false,true]) {
-      const {i,ia,ib,ua,ub,r}=network({a,b,u,parallel,cut});
+      const {i,ia,ib,ua,ub,us,r}=network({a,b,u,parallel,cut});
+      close(us,cut ? u : 0);
+      close(ua+us+(parallel?0:ub),u);
       close(i*u,ia*ua+ib*ub);
       close(i,u/r);
       if(parallel) {
         close(i,ia+ib);
         close(ub,u);
+        close(1/r,(cut?0:1/a)+1/b);
         if(!cut) assert.ok(r<Math.min(a,b));
       } else {
         close(ia,ib);
@@ -113,6 +116,32 @@ test('meter readings must use the intended component, polarity and range',()=>{
     assert.equal(read(id,{...ok,reverse:1}).chart.count,null);
     assert.equal(read(id,{...ok,wiring:1}).chart.count,null);
   }
+});
+
+test('both simulated loads produce exact meter divisions and distinct whole-circuit readings',()=>{
+  // Expected by independent branch current and series voltage division calculations.
+  for(const [id,testCases] of [[63,[[0.4,0.5],[0.2,0.3]]],[65,[[2.5,3],[1.5,3]]]]) {
+    for(const [pair,[target,whole]] of testCases.entries()) {
+      for(const scale of [0,1]) {
+        for(const wiring of [0,2]) {
+          const answer = wiring===0 ? target : whole;
+          const state = {pair,wiring,scale,answer};
+          const {chart,pass} = read(id,state);
+          close(chart.count*chart.limit/30,answer);
+          assert.equal(pass,scale===0 && wiring===0);
+          assert.equal(read(id,{...state,reverse:1}).chart.count,null);
+          assert.equal(read(id,{...state,wiring:1}).chart.count,null);
+        }
+      }
+      assert.equal(read(id,{pair,scale:0,wiring:0,answer:whole}).pass,false);
+    }
+  }
+  assert.match(read(63,{wiring:1}).hint,/短路/);
+  assert.match(read(65,{wiring:1}).hint,/电流为零/);
+  assert.equal(stat(62,'开关两端',{cut:1,parallel:0}),'6 V');
+  assert.equal(stat(62,'开关两端',{cut:1,parallel:1}),'6 V');
+  assert.equal(stat(62,'开关两端',{cut:0,parallel:1}),'0 V');
+  assert.equal(stat(66,'测量节点',{parallel:1}),'甲乙均跨 P、Q');
 });
 
 test('conductors, rheostat connections and virtual lamp limit',()=>{
@@ -149,6 +178,9 @@ test('electrical energy units, relative power, heating and service time',()=>{
 
 test('household scenarios distinguish abnormal current, shared switch and separate budgets',()=>{
   assert.equal(read(78,{caseId:2,answer:1}).pass,false);
+  assert.equal(stat(78,'两者之差',{caseId:0}),'0 mA');
+  assert.equal(stat(78,'两者之差',{caseId:1}),'100 mA');
+  assert.equal(stat(78,'两者之差',{caseId:2}),'100 mA');
   assert.equal(stat(79,'风扇',{main:0,fan:1}),'停止');
   for(const a of [0,1]) for(const b of [0,1]) {
     const [x,y]=read(80,{a,b}).chart.entries;
@@ -173,6 +205,11 @@ test('magnetism changes sign with one reversal, commutation preserves rotation',
   assert.equal(stat(85,'静止起动',{angle:90,mode:2,friction:100}),'不能');
   assert.equal(read(85,{mode:2,angle:270},{mode:2,angle:90,friction:0}).pass,false);
   for(const angle of [0,180,360]) close(read(85,{mode:1,angle}).chart.y,0);
+  // Zero torque at a dead centre is not sufficient to infer zero current.
+  assert.equal(stat(85,'线圈供电',{angle:180,mode:0}),'正向通电');
+  assert.equal(stat(85,'线圈供电',{angle:180,mode:1}),'反向通电');
+  assert.equal(stat(85,'线圈供电',{angle:180,mode:2}),'断电');
+  assert.equal(stat(85,'线圈供电',{angle:360,mode:2}),'正向通电');
   assert.equal(stat(86,'感应电流',{v:1,on:1}),'逆时针');
   assert.equal(stat(86,'感应电流',{v:1,on:1,field:1}),'顺时针');
   assert.equal(stat(86,'感应电流',{v:0,on:1}),'无');

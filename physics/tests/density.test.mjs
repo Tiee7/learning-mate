@@ -157,3 +157,33 @@ test('所有阶段覆盖窄屏和桌面，全部标量控制组合的图像都�
   }
   t.diagnostic(`检查 ${combinations} 组实验控制量，每组 4 种宽度`);
 });
+
+test('每一档显示的实际砝码组合都能组成所选质量，包括 40 g 和 45 g', () => {
+  const empty = submit(begin(25), {rider: 0, trim: 2});
+  const weights = densityView(empty).controls.find(c => c.key === 'weights');
+  for (let g = weights.min; g <= weights.max; g += weights.step) {
+    const view = densityView(set(empty, {weights: g}));
+    const parts = view.rows[0][1].match(/\d+/g)?.map(Number) ?? [];
+    assert.equal(parts.reduce((sum, v) => sum + v, 0), g, '当前档位 ' + g + ' g');
+    const available = [50, 20, 20, 10, 5];
+    for (const part of parts) {
+      const pos = available.indexOf(part);
+      assert.notEqual(pos, -1, '砝码超过可用数量');
+      available.splice(pos, 1);
+    }
+    assert.ok(view.note.includes(view.rows[1][1]), '指针解读须与横梁趋势一致');
+  }
+  assert.match(densityView(set(empty, {weights: 45})).rows[0][1], /20 \+ 20 \+ 5 g/);
+  const balanced = densityView(set(empty, {weights: 25, rider: 2.4}));
+  assert.match(balanced.note, /横梁已平衡/);
+});
+
+test('超量程液位高于末刻线，图上不伪读成 100 mL', () => {
+  const state = set(begin(27), {start: 80, bubble: 1});
+  const {chart} = densityView(state);
+  assert.deepEqual(chart.levels, [80, 102]);
+  const svg = densityPlot(chart, 260);
+  assert.match(svg, /超量程/);
+  const surface = Number(svg.match(/<rect x="[^"]+" y="([^"]+)"[^>]*fill="#b5e5e2"\/><line[^>]*stroke="#b84b22"/)?.[1]);
+  assert.ok(surface < 211 - 1.7 * 100);
+});

@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "offline": "node offline.mjs",
+    "review": "node review/pack.mjs",
     "check": "node --test tests/*.test.mjs && node build.mjs --check",
     "build": "node build.mjs",
-    "test": "npm run check && python3 tests/browser.py"
+    "test": "npm run check && python3 -B tests/browser.py"
   }
 }

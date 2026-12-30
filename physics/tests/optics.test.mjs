@@ -155,3 +155,42 @@ test('all optical experiments expose at least one physical control and an answer
     assert.ok(task.fields?.(task.initial) || task.choices?.(task.initial));
   }
 });
+
+test('EPP016 · each arc ends at the normal, rather than spanning both angles', () => {
+  for (let surface=10; surface<=90; surface+=5) {
+    const svg=diagram(16,{surface});
+    const arcs=[...svg.matchAll(/<path class="op-arc" d="([^"]+)"/g)];
+    assert.equal(arcs.length, surface===90 ? 0 : 2);
+    if (surface!==90) {
+      assert.match(arcs[0][1],/160 119$/);
+      assert.match(arcs[1][1],/^M 160 108 /);
+    }
+  }
+});
+
+test('EPP022 · actual light stops at an opaque screen and predicted paths continue dashed', () => {
+  for (const object of [5, 10, 11, 15, 20, 30, 40]) {
+    const svg = diagram(22, {object,screen:5});
+    const screenX=Number(svg.match(/<line class="op-screen" x1="([^"]+)"/)[1]);
+    const rays=[...svg.matchAll(/<line class="plab-orange" x1="160" y1="[^"]+" x2="([^"]+)"/g)];
+    assert.equal(rays.length,2);
+    for (const ray of rays) close(+ray[1],screenX);
+    const continuations=[...svg.matchAll(/<line class="plab-dash" x1="([^"]+)" y1="[^"]+" x2="([^"]+)"/g)]
+      .filter(m=>Math.abs(+m[1]-screenX)<1e-9 && Number(m[2])>screenX);
+    assert.equal(continuations.length,2);
+  }
+});
+
+test('EPP018 · virtual position is above the object only for rays leaving water obliquely', () => {
+  for (let angle=0;angle<=75;angle++) {
+    const svg=diagram(18,{source:'water',angle});
+    const ring=svg.match(/<circle class="op-ring" cx="([^"]+)" cy="([^"]+)"/);
+    assert.equal(!!ring, angle>0 && angle<49);
+    if(ring) {
+      const object=svg.match(/<circle class="plab-teal" cx="([^"]+)" cy="([^"]+)"/);
+      close(+ring[1],+object[1]);
+      assert.ok(+ring[2]>100 && +ring[2]<+object[2]);
+    }
+    assert.doesNotMatch(diagram(18,{source:'air',angle}),/op-ring/);
+  }
+});

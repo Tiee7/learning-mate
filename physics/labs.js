@@ -87,7 +87,7 @@ const signed = n => Math.abs(n) < 0.05 ? '0.0' : n > 0 ? '+' + n.toFixed(1) : n.
 
 const ruler = {
   name: '换个起点量一量',
-  tip: '尺的零刻线已磨损。平移卡片，看放大的两格，估读右端位置。再读数字表的起止时刻，算出用时。',
+  tip: '尺的零刻线已磨损。平移卡片，看放大的两格，估读右端位置。宽度允许估读偏差 ±0.02 cm。再读数字表的起止时刻，算出用时。',
   initial: { start: 120, width: 563, before: 72, after: 97 },
   controls: s => [
     select('width', '测量对象', [[563, '卡片甲'], [346, '卡片乙'], [470, '卡片丙']], s.width),
@@ -257,14 +257,19 @@ const propagation = {
   draw(s) {
     const { distance, displacement, leadingEdge } = echo(s);
     const x = d => 24 + 272 * d / distance;
-    const source = 24 + 3 * burst(s.t);
+    // Show the same exaggerated displacement in metres at every zoom. A fixed
+    // pixel offset would make the dots cross the rigid wall on longer tracks.
+    // Each pulse has |du/dt| ≤ 50π + π/0.08. Even during reflection this gives
+    // |du/dx| ≤ 0.65 * 2 * (50π + π/0.08) / 340 < 1, preserving particle order.
+    const displayAmplitude = distance ? 0.65 * 272 / distance : 3;
+    const source = 24 + displayAmplitude * burst(s.t);
     const returning = s.t >= s.delay / 200;
     return plot(142, distance ? `波前${returning ? '返回' : '传向墙面'}，声源${s.t < 0.08 ? '振动' : '已停'}` : '真空中没有传声介质',
       label(12, 21, '声源与接收端', '', 'start') + label(306, 21, '墙', '', 'end') +
       line(source, 46, source, 97, 'plab-teal') + line(296, 46, 296, 97) +
       (distance ? ticks(95, i => {
         const at = (i + 1) / 96 * distance;
-        const offset = 3 * displacement(at);
+        const offset = displayAmplitude * displacement(at);
         return dot(x(at) + offset, 71, 1.15, 'plab-teal');
       }) + dot(x(leadingEdge), 42, 4, 'plab-orange') +
         label(160, 125, s.t >= s.delay / 100 ? '波前已返回' : returning ? '← 反射波向左传播' : '入射波向右传播 →')

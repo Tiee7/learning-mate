@@ -1,0 +1,708 @@
+C1L0	B	72
+C1L1	B	3.5 s
+C1L2	A	静止
+C1L3	A	1.6 m/s
+C1L4	B	偏大
+C1L5	A	0.60 m/s
+C2L0	B	34 m
+C2L1	B	抑制鼓面振动
+C2L2	B	50 Hz
+C2L3	B	0.060 s
+C2L4	B	缝隙未控制
+C2L5	B	多频率下分别做同条件对照
+C3L0	B	增加 5
+C3L1	B	保持浸没平视
+C3L2	A	固液共存阶段保持不变
+C3L3	A	蒸发
+C3L4	A	起点是液体
+C3L5	B	1 g
+C4L0	B	90°
+C4L1	B	光线通过小孔交叉
+C4L2	A	70°
+C4L3	A	1 m
+C4L4	A	不能
+C4L5	A	再叠加适当绿光
+C5L0	A	不能
+C5L1	A	厚于边缘
+C5L2	A	投影仪
+C5L3	A	等大倒立
+C5L4	B	不会，需先发散
+C5L5	B	约 46 cm
+C13L0	A	15 ℃
+C13L1	A	较小
+C13L2	B	微粒在运动
+C13L3	A	做功改变内能
+C13L4	A	质量和微粒数量不同
+C13L5	A	相同
+C14L0	A	总功
+C14L1	A	热水把能量传给冷杯
+C14L2	B	5
+C14L3	B	15 MJ
+C14L4	A	输入与有用输出
+C14L5	A	40%
+C23L0	B	1 kW·h
+C23L1	B	计时是否包含往返
+C23L2	B	1.2 g/cm³
+C23L3	A	75%
+C23L4	B	不能排除共同偏差
+C23L5	A	乙
+EPP001L1	B	时间间隔
+EPP001L2	A	1 mm
+EPP001L3	A	1.50 s
+EPP001L4	B	偏小
+EPP001L5	B	量一叠平整纸再除以张数
+EPP002L1	A	码头
+EPP002L2	B	静止
+EPP002L3	A	向西
+EPP002L4	B	不能，中途方位在变
+EPP002L5	B	滑板与固定路标的连续相对位置
+EPP003L1	B	速度
+EPP003L2	A	乙
+EPP003L3	A	300 m
+EPP003L4	B	不是，全程为 4 m/s
+EPP003L5	A	按相等时间间隔比较各段路程
+EPP004L1	A	同一标记通过两线的时间差
+EPP004L2	B	1.00 s
+EPP004L3	A	0.50 m/s
+EPP004L4	B	相同偏移互相抵消
+EPP004L5	B	记录同一趟车通过三条标线的时刻
+EPP005L1	B	振动的琴弦
+EPP005L2	A	此次声速在金属杆中更大
+EPP005L3	B	1.5 s
+EPP005L4	A	能，先发出的声仍在传播
+EPP005L5	A	用柔软悬挂减少刚性接触
+EPP006L1	B	响度
+EPP006L2	B	600 Hz
+EPP006L3	A	乙
+EPP006L4	A	不可以，接收距离改变了
+EPP006L5	B	让它们演奏同一音高并匹配响度
+EPP007L1	B	超声波
+EPP007L2	A	缺陷
+EPP007L3	A	1.7 m
+EPP007L4	A	偏小
+EPP007L5	A	0.15 s
+EPP008L1	B	声源处
+EPP008L2	A	15 dB
+EPP008L3	A	在工地与图书室之间设置隔声屏障
+EPP008L4	B	不能，分贝差不能这样换成响度倍数
+EPP008L5	B	在两室相应座位同时段多日记录
+EPP009L1	B	同一接收位置的声级读数
+EPP009L2	A	甲
+EPP009L3	B	甲
+EPP009L4	A	不能，残余声可能被背景掩盖
+EPP009L5	A	同一纸盒只改变接缝的密封状态
+EPP010L1	B	细管内液柱长度的变化
+EPP010L2	A	−6 ℃
+EPP010L3	B	量程 −10～50 ℃，每格 0.5 ℃
+EPP010L4	B	不能，先前的冷热会影响感觉
+EPP010L5	B	设相同初温和环境，比较等时降温量
+EPP011L1	A	凝固
+EPP011L2	A	5 分钟
+EPP011L3	A	48 ℃
+EPP011L4	A	不能，非晶体也能在吸热中软化
+EPP011L5	B	固体是否仍存在
+EPP012L1	A	蒸发
+EPP012L2	A	96 ℃
+EPP012L3	B	空气中的水蒸气液化
+EPP012L4	A	汽化吸热不保证剩余液体升温
+EPP012L5	B	保持水温、空气流动和湿度一致，只改变液面面积
+EPP013L1	A	升华
+EPP013L2	B	升华、凝华
+EPP013L3	B	周围物体向升华的固体传热
+EPP013L4	A	形成前是否出现液滴
+EPP013L5	A	全程低于熔点，无风、无液态水且雪质量减小
+EPP014L1	A	降水
+EPP014L2	A	3.5 g
+EPP014L3	A	75%
+EPP014L4	B	不能，称量边界改变了
+EPP014L5	B	等量同温水、相同盖材和时长，只改变盖温
+EPP015L1	B	三块卡纸的孔对齐后才能透过它们看见小灯
+EPP015L2	B	蓝点
+EPP015L3	A	3 cm
+EPP015L4	B	每个物点形成的光斑变宽并相互重叠
+EPP015L5	B	同一地点竖直固定同一根杆，地面水平
+EPP016L1	A	通过入射点并垂直于镜面
+EPP016L2	A	不能，读数差可能来自测量误差
+EPP016L3	A	25°
+EPP016L4	A	否，各处小面的法线不同
+EPP016L5	B	沿原反射光路反向射向原入射点
+EPP017L1	B	反射光线的反向延长线
+EPP017L2	A	52 cm
+EPP017L3	A	10 cm
+EPP017L4	B	不能，看到像的视角增大了
+EPP017L5	B	从不同方向观察两者是否仍重合
+EPP018L1	A	进入水中的部分
+EPP018L2	A	42°
+EPP018L3	A	40°
+EPP018L4	A	不一定，可能发生全反射
+EPP018L5	A	眼睛、杯子和硬币的位置
+EPP019L1	A	光的色散
+EPP019L2	A	青色
+EPP019L3	A	绿色
+EPP019L4	B	白光里有纸片能反射的蓝光
+EPP019L5	A	将分出的色光重新会聚到同一白屏区域，看能否合成白光
+EPP020L1	A	凹透镜
+EPP020L2	A	15 cm
+EPP020L3	B	沿入射方向直线延伸
+EPP020L4	A	不能，它减弱了原有的发散趋势
+EPP020L5	A	用同样的近轴平行光比较焦距，越短作用越强
+EPP021L1	B	实像
+EPP021L2	B	四分之一
+EPP021L3	B	朝下
+EPP021L4	B	幕布上得到放大的清晰投影
+EPP021L5	A	让邮票位于透镜和前焦点之间，从另一侧观察
+EPP022L1	B	透镜光心所在的平面
+EPP022L2	A	有限距离内找不到
+EPP022L3	B	12 cm
+EPP022L4	B	不对，应把屏移得更远
+EPP022L5	A	仍有完整的像，但变暗
+EPP023L1	B	视网膜
+EPP023L2	B	视网膜后方 2 mm
+EPP023L3	B	适当的凸透镜
+EPP023L4	A	没有保持接收面位置不变来检验镜片
+EPP023L5	A	固定远物、眼模型与屏，只更换镜片
+EPP024L1	A	目镜
+EPP024L2	B	4 cm 的透镜
+EPP024L3	B	6 cm
+EPP024L4	B	不能，物镜先形成倒立的中间像
+EPP024L5	B	检查同一远物点的出射光是否平行
+EPP053L1	B	温度差
+EPP053L2	A	11 ℃
+EPP053L3	A	1600 J
+EPP053L4	A	还要比较散热和容器吸热
+EPP053L5	B	比热容较大者
+EPP054L1	B	分子的无规则运动
+EPP054L2	A	1000 nm
+EPP054L3	B	35 ℃ 的水
+EPP054L4	B	不能，搅拌也影响混合
+EPP054L5	A	微粒间平均距离减小
+EPP055L1	B	热传递
+EPP055L2	B	30 J
+EPP055L3	A	两次相同
+EPP055L4	A	不合适
+EPP055L5	B	回到初值
+EPP056L1	B	电池的化学能等经过转化
+EPP056L2	B	27 J
+EPP056L3	B	21 J
+EPP056L4	A	否，装置运行需要能量输入
+EPP056L5	B	系统内部的能量转化
+EPP057L1	A	压缩冲程
+EPP057L2	B	12 个
+EPP057L3	B	15 次
+EPP057L4	B	不能，做功冲程也可能如此
+EPP057L5	B	气体对活塞做功
+EPP058L1	B	J/kg
+EPP058L2	A	2.5 MJ
+EPP058L3	B	7 MJ
+EPP058L4	A	偏高
+EPP058L5	B	80%
+EPP059L1	A	能提升已知重物
+EPP059L2	A	0.20 J
+EPP059L3	A	4 W
+EPP059L4	A	不能
+EPP059L5	A	乙
+EPP093L1	A	一段
+EPP093L2	A	0.300 s
+EPP093L3	B	340 m/s
+EPP093L4	A	3.4 m
+EPP093L5	A	17 m
+EPP095L1	B	货物重力乘竖直升高量
+EPP095L2	B	600 J
+EPP095L3	A	80%
+EPP095L4	B	复核单位和计时区间
+EPP095L5	B	15 kJ
+EPP001	B	5.41 cm
+EPP002	B	向南
+EPP003	B	10
+EPP004	B	偏小
+EPP005	B	不能
+EPP006	A	音色
+EPP007	A	传递能量
+EPP008	B	接收端
+EPP009	B	不能
+EPP010	A	不一定
+EPP011	A	放热
+EPP012	B	汽化吸热
+EPP013	B	凝华
+EPP014	A	还需计入盖上水等
+EPP015	A	影子
+EPP016	A	0°
+EPP017	B	1.6 m
+EPP018	A	小
+EPP019	A	黄色
+EPP020	B	发散
+EPP021	A	虚像
+EPP022	B	缩小
+EPP023	A	凹透镜
+EPP024	B	物镜
+EPP053	A	减半
+EPP054	A	不是
+EPP055	A	有
+EPP056	A	不会
+EPP057	B	内能转为机械能
+EPP058	B	提高
+EPP059	A	不能
+EPP093	B	偏大
+EPP095	A	A，480 J
+C6L0	B	35 cm³
+C6L1	A	31.6 g
+C6L2	B	0.2 g/cm³
+C6L3	B	0.8 g/cm³
+C6L4	B	密度偏大
+C6L5	B	2.7 g/cm³
+C7L0	B	0.12 kg
+C7L1	B	运动状态
+C7L2	A	0.2 N
+C7L3	A	24.5 N
+C7L4	A	未扣原长
+C7L5	A	重力
+C8L0	A	有
+C8L1	B	向东匀速直行
+C8L2	A	4 N
+C8L3	A	不能
+C8L4	A	重复计算作用效果
+C8L5	A	向右减速
+C9L0	A	20 N
+C9L1	B	1 N/m²
+C9L2	A	2 m
+C9L3	B	20 N
+C9L4	B	应先排查密封
+C9L5	B	窄处流速较大
+C10L0	A	等大反向
+C10L1	B	2 N
+C10L2	B	4 N
+C10L3	A	上浮
+C10L4	B	偏大
+C10L5	B	1.2 g/cm³
+C11L0	A	120
+C11L1	A	0 J
+C11L2	A	30 W
+C11L3	A	速度
+C11L4	A	否，还要计入其他形式
+C11L5	A	8 J
+C12L0	A	15 J
+C12L1	B	到力作用线的垂直距离
+C12L2	B	8 cm
+C12L3	A	2.4 m
+C12L4	B	分子分母颠倒
+C12L5	B	乙
+EPP025L1	A	标尺零刻线
+EPP025L2	A	2.6 g
+EPP025L3	A	2.5 g
+EPP025L4	B	改变了空载校准状态
+EPP025L5	B	一次称多张再除以张数
+EPP026L1	A	每立方厘米质量为 1.3 g
+EPP026L2	B	甲
+EPP026L3	B	5∶2
+EPP026L4	A	把 cm³ 换成 m³
+EPP026L5	B	用 30 g 除以 15 cm³
+EPP027L1	B	不吸水且不溶于水、能沉底的小石粒
+EPP027L2	A	平视凹面最低处
+EPP027L3	A	24 cm³
+EPP027L4	B	偏大
+EPP027L5	B	量程 100 mL、每格 2 mL
+EPP028L1	A	V = m/ρ
+EPP028L2	A	乙
+EPP028L3	A	25 cm³
+EPP028L4	B	不可靠，还需检查结构和其他性质
+EPP028L5	B	甲
+EPP029L1	B	可以不接触
+EPP029L2	A	向左
+EPP029L3	A	向左
+EPP029L4	A	前一个力作用在桌面上
+EPP029L5	A	同样大小、同方向推门的不同位置
+EPP030L1	B	弹性形变
+EPP030L2	B	1.8 N
+EPP030L3	B	7 cm
+EPP030L4	B	2.5 N
+EPP030L5	A	量程 5 N、每格 0.1 N
+EPP031L1	B	地球
+EPP031L2	B	9.8 N/kg
+EPP031L3	B	5 kg
+EPP031L4	B	改为从重心竖直向下
+EPP031L5	A	悬挂物稳定后，比较两者是否平行
+EPP032L1	B	有
+EPP032L2	A	不能
+EPP032L3	B	向后
+EPP032L4	A	背包有惯性，倾向保持原运动状态
+EPP032L5	A	沿同一斜面从同一位置静止释放
+EPP033L1	B	桌面对杯子的支持力
+EPP033L2	A	否
+EPP033L3	A	7 N
+EPP033L4	B	没有，仍只受重力
+EPP033L5	B	转动卡片使两线错开，再松手
+EPP034L1	B	接触面的相对滑动
+EPP034L2	A	向右
+EPP034L3	A	2.4 N
+EPP034L4	A	增大 1 N
+EPP034L5	B	斜向上拉会改变木块对布面的压力
+EPP035L1	A	作用在同一物体且在同一直线上
+EPP035L2	B	合力为零，无方向
+EPP035L3	B	向左 7 N
+EPP035L4	A	不可能，大小只能是 5 N 或 11 N
+EPP035L5	A	4 N
+EPP036L1	B	减小接触面积以增大压强
+EPP036L2	B	不变
+EPP036L3	B	20 N
+EPP036L4	A	四分之一
+EPP036L5	A	0.05 m²
+EPP037L1	B	相等
+EPP037L2	B	甲
+EPP037L3	B	4 kPa
+EPP037L4	A	液面气压，总压强为 126 kPa
+EPP037L5	A	管内同种水连续相通，等液面静止再标记
+EPP038L1	B	外界气压大于盘内气压
+EPP038L2	B	下降 15 kPa
+EPP038L3	B	72 cm
+EPP038L4	A	偏小
+EPP038L5	A	用同一面积的膜，保持膜内气压相同
+EPP039L1	A	单向阀
+EPP039L2	A	顶开活塞阀向上通过
+EPP039L3	A	不足，还差 10 kPa
+EPP039L4	B	底阀能否阻止逆流
+EPP039L5	B	把泵口降低 2 m
+EPP040L1	B	该处静压与外界气压的差
+EPP040L2	A	相等
+EPP040L3	A	50 cm/s
+EPP040L4	A	两点高度也不同
+EPP040L5	A	用同一稳定水流，在两段等高侧壁各接一根开口测压管
+EPP041L1	A	竖直向上
+EPP041L2	A	甲液中
+EPP041L3	A	4 N
+EPP041L4	B	线向下拉，浮力应为 3 N
+EPP041L5	A	同一物块分几次浸入不同体积，静止后读数
+EPP042L1	A	体积等于物体浸入部分的同种液体所受重力
+EPP042L2	A	1.5 N
+EPP042L3	B	200 cm³
+EPP042L4	B	偏小
+EPP042L5	B	密度变为原来的 1.25 倍
+EPP043L1	B	悬浮
+EPP043L2	A	乙
+EPP043L3	A	40%
+EPP043L4	A	排水体积减小
+EPP043L5	A	1.7 kg
+EPP044L1	A	降低重心，便于竖直漂浮
+EPP044L2	A	乙液
+EPP044L3	A	10 cm
+EPP044L4	B	浸入长度与密度成反比
+EPP044L5	A	细管截面积较小的
+EPP045L1	B	不做功
+EPP045L2	A	12 J
+EPP045L3	A	120 J
+EPP045L4	A	重力竖直，应用高度 2 m
+EPP045L5	A	沿坡拉力和沿坡移动的距离
+EPP046L1	B	不能，还要知道工作时间
+EPP046L2	B	甲
+EPP046L3	A	30 s
+EPP046L4	A	停机也占时间，平均功率为 40 W
+EPP046L5	A	400 W
+EPP047L1	B	弹性势能
+EPP047L2	B	动能减小，重力势能增大
+EPP047L3	B	第二次
+EPP047L4	B	没有，改变的是参考面
+EPP047L5	B	弹性限度内改变压缩量，推动同一小车沿同一路面滑行
+EPP048L1	B	弹性势能转化为动能
+EPP048L2	A	相等
+EPP048L3	B	30 J
+EPP048L4	A	床面形变储存的弹性势能
+EPP048L5	A	同一释放高度、相同次数摆动后的最高点高度
+EPP049L1	A	动力较小
+EPP049L2	B	左端
+EPP049L3	B	18 cm
+EPP049L4	A	高估力臂
+EPP049L5	A	在转动平面内垂直手柄施力
+EPP050L1	B	当前使用的提纽处
+EPP050L2	B	8 cm
+EPP050L3	B	240 g
+EPP050L4	A	偏大
+EPP050L5	A	换较轻秤砣后重新标定
+EPP051L1	A	动滑轮
+EPP051L2	A	2 段
+EPP051L3	A	0.3 m/s
+EPP051L4	B	动滑轮重，拉力应为 45 N
+EPP051L5	A	3 段
+EPP052L1	B	额外功
+EPP052L2	A	25 J
+EPP052L3	B	60 J
+EPP052L4	A	不能，尚未比较总功
+EPP052L5	A	合并一趟提升
+EPP094L1	B	静止自由漂浮，不受其他竖直外力
+EPP094L2	B	25 mL
+EPP094L3	A	0.90 g/cm³
+EPP094L4	A	浮子受到额外向上的支持力
+EPP094L5	A	用同一量筒的两次非零示数之差求增加量
+EPP025	B	不变
+EPP026	A	不变
+EPP027	A	偏大
+EPP028	B	不能
+EPP029	A	变了
+EPP030	B	竖直
+EPP031	A	不变
+EPP032	B	减小
+EPP033	B	是
+EPP034	A	向左 3 N
+EPP035	A	8 N
+EPP036	B	降至三分之一
+EPP037	B	不变
+EPP038	A	变小
+EPP039	A	打开
+EPP040	B	相同
+EPP041	A	不能，还受支持力
+EPP042	A	相等
+EPP043	A	相等
+EPP044	A	相同
+EPP045	B	0 J
+EPP046	B	两倍
+EPP047	B	更大
+EPP048	B	增大
+EPP049	A	零
+EPP050	B	要重新校准
+EPP051	B	60 N
+EPP052	B	下降
+EPP094	B	偏小
+C15L0	B	电子
+C15L1	A	带同种电荷
+C15L2	A	为零
+C15L3	B	并联且各支路有开关
+C15L4	A	各支路电流之和
+C15L5	B	0.48 A
+C16L0	B	串联
+C16L1	B	1800
+C16L2	B	4 V
+C16L3	A	减半
+C16L4	A	始终接入整段电阻丝
+C16L5	A	第二档
+C17L0	B	0.060 A
+C17L1	A	被测电阻
+C17L2	B	0.4 A
+C17L3	B	30 Ω
+C17L4	A	要复核被测端电压
+C17L5	B	1 A
+C18L0	A	每秒做功 1 J
+C18L1	B	电能
+C18L2	B	2 W
+C18L3	B	0.6 kW·h
+C18L4	B	还会输出机械能
+C18L5	A	两倍
+C19L0	A	5 A
+C19L1	A	保持距离并报告
+C19L2	A	并联支路
+C19L3	A	不能
+C19L4	A	不合理
+C19L5	A	先排除超限方案
+C20L0	A	定向移动
+C20L1	A	向右
+C20L2	A	对调
+C20L3	B	线圈电流
+C20L4	B	不一定，两次反向抵消
+C20L5	B	感应电流方向反转
+C21L0	B	1 kHz
+C21L1	A	电磁波
+C21L2	A	1 m
+C21L3	B	电磁波
+C21L4	B	低估时间
+C21L5	A	0.24 s
+C22L0	A	相同服务量或时长
+C22L1	B	风能
+C22L2	B	光伏板
+C22L3	A	8.5 kW·h
+C22L4	A	常规铀燃料核电
+C22L5	B	A
+EPP060L1	A	负
+EPP060L2	B	剩 1 个单位正电荷
+EPP060L3	A	负电
+EPP060L4	B	不能，它可能原先中性
+EPP060L5	A	受到已知正电球排斥
+EPP061L1	A	电池
+EPP061L2	B	向东
+EPP061L3	A	不亮
+EPP061L4	A	不对，只有甲被短接
+EPP061L5	A	放在回路预留缺口，电流仍经过灯
+EPP062L1	B	并联
+EPP062L2	A	零条
+EPP062L3	B	串联
+EPP062L4	A	不足，并联也可由总开关控制
+EPP062L5	A	两触点并联后与灯串联
+EPP063L1	B	正端
+EPP063L2	B	1.4 A
+EPP063L3	A	乙表
+EPP063L4	B	1.10 A
+EPP063L5	B	0–0.6 A
+EPP064L1	A	比较同一段时间
+EPP064L2	A	0.40 A
+EPP064L3	A	0.2 A
+EPP064L4	B	不能，换不同规格再检验
+EPP064L5	B	取两次之差 0.37 A
+EPP065L1	B	参考节点
+EPP065L2	A	6.5 V
+EPP065L3	A	4.5 V
+EPP065L4	B	不足，表使回路近似断开
+EPP065L5	B	同档量程分别跨各节两端
+EPP066L1	A	每个电阻的电压
+EPP066L2	A	并联
+EPP066L3	B	6 V
+EPP066L4	B	抹掉实际分压差异
+EPP066L5	A	同一状态下测两段及整体
+EPP067L1	A	材料种类
+EPP067L2	B	相等
+EPP067L3	A	6 Ω
+EPP067L4	A	不能，材料也变了
+EPP067L5	A	同一根线在两种稳定温度下测量
+EPP068L1	A	接入电路的电阻丝长度
+EPP068L2	A	70%
+EPP068L3	B	20 Ω
+EPP068L4	B	不一定，滑片在中点时不变
+EPP068L5	B	左固定端和滑片
+EPP069L1	B	与灯处于同一串联路径
+EPP069L2	A	20 mA
+EPP069L3	B	10 Ω
+EPP069L4	A	同一支路的电流表读数
+EPP069L5	B	扫描整个可调区间并限制超限位置
+EPP070L1	B	被测电阻两端电压
+EPP070L2	A	电流与电压的比值
+EPP070L3	A	0.2 A
+EPP070L4	B	温度变化有没有改变电阻
+EPP070L5	A	纵轴电流，横轴为电阻的倒数
+EPP071L1	B	电流所经目标电阻两端的电压
+EPP071L2	A	2 V
+EPP071L3	A	0.30 A
+EPP071L4	A	仍是 15
+EPP071L5	B	25 Ω
+EPP072L1	B	它两端的电压与通过它的电流
+EPP072L2	A	第二次
+EPP072L3	A	10.0 Ω
+EPP072L4	A	两者都为零，无法用商确定电阻
+EPP072L5	A	多组不同工作点的成对原始读数
+EPP073L1	B	更小
+EPP073L2	B	1∶4
+EPP073L3	B	3 Ω
+EPP073L4	A	8 Ω 大于较小的 4 Ω
+EPP073L5	B	两只并联后再串第三只
+EPP074L1	A	机械能和内能
+EPP074L2	B	0.07 kW·h
+EPP074L3	B	0.05 kW·h
+EPP074L4	B	分钟换成秒
+EPP074L5	A	其余负荷相同，比较有无该设备的两个 1 小时增量
+EPP075L1	A	在规定额定条件下工作
+EPP075L2	A	30 W
+EPP075L3	A	0.5 A
+EPP075L4	B	不可靠，还需知道实际电流
+EPP075L5	B	乙
+EPP076L1	A	各状态功率和对应时长
+EPP076L2	A	乙
+EPP076L3	B	6 kW·h
+EPP076L4	A	不能，需要比较同等照明服务
+EPP076L5	A	乙
+EPP077L1	A	焦耳
+EPP077L2	A	乙
+EPP077L3	A	120 J
+EPP077L4	B	没有考虑电流随阻值增大而减小
+EPP077L5	A	同种、等质量、初温相同
+EPP078L1	B	过载
+EPP078L2	A	50 mA
+EPP078L3	B	监测过大电流
+EPP078L4	B	不能，装置有特定的监测范围
+EPP078L5	B	一组总电流超限但进出相等，另一组总电流未超限但进出不等
+EPP079L1	A	支路开关
+EPP079L2	A	零台
+EPP079L3	B	50 W
+EPP079L4	B	不准确，它承担故障保护功能
+EPP079L5	A	总开关状态及两支路各自状态
+EPP080L1	B	哪些设备可能同时工作
+EPP080L2	A	600 W
+EPP080L3	A	2 A
+EPP080L4	B	短时同时工作会形成较高峰值
+EPP080L5	B	两项错时运行
+EPP081L1	A	仍各有南北两极
+EPP081L2	B	N 极
+EPP081L3	B	向右
+EPP081L4	B	不充分，铁棒也可被磁化
+EPP081L5	B	同一地点比较磁体在场和远离时的方向
+EPP082L1	B	电流周围存在磁场
+EPP082L2	A	指向这一端
+EPP082L3	A	顺时针
+EPP082L4	A	不能，两次反转可能抵消
+EPP082L5	B	同一测点依次记录断电、正向和反向通电
+EPP083L1	A	电磁铁的磁场
+EPP083L2	A	常闭
+EPP083L3	B	不能
+EPP083L4	A	不能，还要核对负载回路
+EPP083L5	B	常闭触点
+EPP084L1	A	通电导体在磁场中受力
+EPP084L2	A	为零
+EPP084L3	A	向下
+EPP084L4	B	两力的作用线可能不重合
+EPP084L5	A	经过平衡位置时改变线圈电流方向
+EPP085L1	A	让电流在预定区间通过线圈
+EPP085L2	A	0.06 s
+EPP085L3	A	不能，此刻断电
+EPP085L4	A	不能，断电与反向是两种状态
+EPP085L5	A	每个转角与该处电流通断
+EPP086L1	A	机械能
+EPP086L2	A	为零
+EPP086L3	B	不能
+EPP086L4	A	不一定，两个反转可以抵消
+EPP086L5	B	保持磁场和导体运动相同，只切换开关
+EPP087L1	B	都属于电磁波
+EPP087L2	A	2.0 m
+EPP087L3	B	600 MHz
+EPP087L4	B	不能，同时发出则同时到
+EPP087L5	B	3 km
+EPP088L1	B	电信号
+EPP088L2	A	甲台
+EPP088L3	A	40 ms
+EPP088L4	B	信息可以由不同形式的信号承载
+EPP088L5	A	解码之后的音频输出段
+EPP089L1	B	光信号
+EPP089L2	A	240 ms
+EPP089L3	B	600 km
+EPP089L4	B	25 ms
+EPP089L5	B	乙路线
+EPP090L1	B	电网供应的电能
+EPP090L2	A	65%
+EPP090L3	A	30%
+EPP090L4	A	忽略了能量转化的方向性
+EPP090L5	B	同一时期居民用电量除以各自居民人数
+EPP091L1	B	机械能
+EPP091L2	B	7 kW·h
+EPP091L3	A	15 kW·h
+EPP091L4	B	发电和用电的时刻可能不一致
+EPP091L5	B	还要比较出力变化、资源、安全和废物管理等
+EPP092L1	A	开放时段内的必要照度
+EPP092L2	B	16%
+EPP092L3	B	40 kW·h
+EPP092L4	B	不能，天气也会影响制冷需求
+EPP092L5	A	选一厅先改造，同期保留另一厅作对照，再比较各自前后变化
+EPP060	B	相同
+EPP061	A	从正极经用电器到负极
+EPP062	B	熄灭
+EPP063	B	串入乙支路
+EPP064	A	相等
+EPP065	B	并联在灯两端
+EPP066	A	各 3 V
+EPP067	B	不会
+EPP068	A	减小
+EPP069	B	有效阻值最大处
+EPP070	A	被测电阻
+EPP071	B	不变
+EPP072	A	按状态分别记录
+EPP073	B	9 Ω
+EPP074	B	6 J
+EPP075	B	8 J 的灯
+EPP076	A	相同
+EPP077	B	四倍
+EPP078	B	远离并报告
+EPP079	B	累计用电量
+EPP080	B	不能
+EPP081	B	北极
+EPP082	A	N 极
+EPP083	B	不能
+EPP084	B	电能
+EPP085	A	惯性
+EPP086	A	不能
+EPP087	A	减半
+EPP088	B	扬声器
+EPP089	B	72000 km
+EPP090	A	不可再生能源
+EPP091	A	不属于
+EPP092	A	还需对齐服务量

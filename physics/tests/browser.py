@@ -7,6 +7,7 @@ from subprocess import run as invoke
 from tempfile import TemporaryDirectory
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from workshop import run_workshop
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -160,8 +161,8 @@ def run(page,base):
     assert '没有待订正' in page.locator('.completion').inner_text()
     page.locator('.completion a').click()
     page.locator('[href="#EPP001/notes"]').first.click()
-    page.locator('.worked summary').click()
-    verify('.worked p')
+    page.locator('.notes > .worked summary').click()
+    verify('.notes > .worked p')
     page.locator('.solid').click()
     verify('.assessment [data-task=EPP001L5]')
     page.locator('.scope [href="#EPP001/unit"]').click()
@@ -178,7 +179,7 @@ def run(page,base):
          const href='#'+c.lessons[0].code;
          for(const l of c.lessons){
            await go('#'+l.code+'/notes');
-           const worked=document.querySelector('.worked');
+           const worked=document.querySelector('.notes > .worked');
            worked.open=true;
            if(!worked.querySelector('p')||document.body.scrollWidth>innerWidth) throw Error(l.code+' notes');
            await go('#'+l.code+'/practice');
@@ -237,10 +238,11 @@ def run(page,base):
 
 
 def offline_test(browser):
-    # Serve only the bundled file in an empty directory. No source files are accessible.
+    # Only the two standalone HTML files are served. No source files are accessible.
     with TemporaryDirectory() as directory:
         path=Path(directory)/'physics.html'
         invoke(['node',str(ROOT/'offline.mjs'),str(path)],check=True)
+        invoke(['node',str(ROOT/'review/pack.mjs'),str(path.with_name('review.html'))],check=True)
         with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=directory)) as server:
             Thread(target=server.serve_forever,daemon=True).start()
             try:
@@ -256,11 +258,37 @@ def offline_test(browser):
                 page.locator('#find').fill('EPP095')
                 page.locator('#find').press('Enter')
                 page.wait_for_selector('.thermal-lab',timeout=4000)
+                page.locator("#transfer").click()
+                page.wait_for_selector("#work-desk")
+                page.locator("[data-log]").click()
+                page.locator("[name=mode]").select_option('1')
+                page.locator("[data-check]").click()
+                assert page.locator(".work-design .work-reply").get_attribute("data-state")=="good"
                 assert not errors and resources==[url],(errors,resources)
+                page.context.set_offline(False)
+                review=url.replace('physics.html','review.html')
+                page.goto(review)
+                page.context.set_offline(True)
+                for width in (320,1360):
+                    page.set_viewport_size({'width':width,'height':810})
+                    for kind,count in [('',746),('已修订',69),('沿用',639),('迁移',15),('章测',23)]:
+                        page.get_by_label('复核类别').select_option(kind)
+                        assert page.locator('details:visible').count()==count
+                        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                    page.get_by_label('复核类别').select_option('')
+                    page.locator('input').fill('C10L1')
+                    assert page.locator('details:visible').count()==1
+                    page.locator('details:visible').evaluate('el=>el.open=true')
+                    page.wait_for_selector('details:visible dd')
+                    assert '上方细绳' in page.locator('details:visible').inner_text()
+                    assert '原题独立选择' in page.locator('details:visible').inner_text()
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                    page.locator('input').fill('')
+                assert not errors and resources==[url,review],(errors,resources)
                 page.close()
             finally:
                 server.shutdown()
-    print('Standalone HTML loads without dependent requests and switches lessons offline.')
+    print('Standalone student and teacher HTML work independently with no dependent requests.')
 
 
 if __name__=='__main__':
@@ -270,6 +298,7 @@ if __name__=='__main__':
             with sync_playwright() as playwright:
                 browser=playwright.chromium.launch(executable_path=which('chromium'),headless=True)
                 run(browser.new_page(),f'http://127.0.0.1:{server.server_port}/index.html')
+                run_workshop(browser.new_page(),f'http://127.0.0.1:{server.server_port}/index.html')
                 offline_test(browser)
                 browser.close()
         finally:

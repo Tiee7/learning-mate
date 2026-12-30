@@ -16,17 +16,20 @@ function check(value, target, hint) {
   return equal(value, target) ? '' : hint;
 }
 
+// 需要两枚 20 g 砝码，才能配出 40 g 和 45 g 两个档位。
+const weightSet = [50, 20, 20, 10, 5];
+const weightLimit = weightSet.reduce((sum, weight) => sum + weight, 0);
 function weighing(load, title) {
   return {
     title, goal: '保持调零结果。先选择右盘砝码，再移动游码，平衡后记下质量。',
-    controls: [control('weights', '右盘砝码总质量', 'g', 0, 85, 5, 0),
+    controls: [control('weights', '右盘砝码总质量', 'g', 0, weightLimit, 5, 0),
       control('rider', '游码示值', 'g', 0, 5, 0.2, 0)],
     measure({weights, rider}) {
       const sum = number(weights + rider, 1);
       const imbalance = number(load - sum, 1);
       const side = imbalance > 0 ? '左端下沉' : imbalance < 0 ? '右端下沉' : '平衡';
       let rest = weights;
-      const parts = [50, 20, 10, 5].filter(g => {
+      const parts = weightSet.filter(g => {
         if (rest < g) return false;
         rest -= g;
         return true;
@@ -35,7 +38,8 @@ function weighing(load, title) {
         chart: {type: 'balance', imbalance, rider},
         rows: [['砝码组合', parts.length ? `${parts.join(' + ')} g` : '未放砝码'],
           ['横梁', side], ['右盘与游码', `${sum.toFixed(1)} g`]],
-        note: '左端下沉，说明右侧配重还不够。游码每一小格为 0.2 g。天平平衡时才能记录示数。',
+        note: (imbalance > 0 ? '左端下沉，需增加右侧配重。' : imbalance < 0 ? '右端下沉，需减少右侧配重。' : '横梁已平衡，可记录质量。') +
+          '游码每小格为 0.2 g，读数与右盘砝码质量相加。',
         error: imbalance > 0 ? '左端较重。增大砝码质量，接近平衡后用游码微调。'
           : imbalance < 0 ? '右端较重。先让游码回零，必要时减少砝码。' : '',
         record: `${title}　${weights} g + ${rider.toFixed(1)} g = ${sum.toFixed(1)} g`,
@@ -52,7 +56,7 @@ const materials = [
 const tasks = {
   25: {
     name: '天平上的两次称量',
-    limits: '水平放置的已解锁天平，左物右码。指针只显示偏转方向，偏转达到边缘时不再继续移动。砝码组为 50、20、10、5 g 各一枚。',
+    limits: '水平放置的已解锁天平，左物右码。指针只显示偏转方向，偏转达到边缘时不再继续移动。砝码组包含 50 g、10 g、5 g 各一枚和 20 g 两枚。',
     stages: [{
       title: '空载校零',
       goal: '左右盘均空。先让游码回到零刻线，再调节平衡螺母，使指针居中。',
@@ -186,7 +190,7 @@ Object.assign(tasks, {
 
   94: {
     name: '两种测法都对吗',
-    limits: '同种均匀液体，温度不变。用同一量筒分别量取样液、测漂浮排液体积。天平均已校准，忽略空气浮力、表面张力和液体损耗。',
+    limits: '同种均匀液体，温度不变。用同一量筒分别量取样液、测浮子排液体积。称量用的天平已校准，忽略空气浮力、表面张力和液体损耗。',
     stages: [{
       title: '排除两项操作干扰',
       goal: '先查容器质量和漂浮条件，调到两种方法结果一致。记录后还要独立复核量筒。',
@@ -202,7 +206,7 @@ Object.assign(tasks, {
           rows: [['空杯与装液后', '18.0 → 73.0 g'], ['样液读数', '55.0 mL'],
             ['漂浮体质量', '22.0 g'], ['排液读数', `${volume.toFixed(1)} mL`]],
           note: '称量法用样液净质量除以所测体积。自由漂浮且不接触容器时，排开液体的质量才等于漂浮体质量。',
-          error: !tare ? '称量法把杯子也算进去了。' : !float ? '托架分担重力，排液体积变小，直接用漂浮体质量去除会高估密度。' : '',
+          error: !tare ? '称量法把杯子也算进去了。' : !float ? '托架分担重力，排液体积变小，用浮子质量除以这个偏小的体积会高估密度。' : '',
           record: '称量法 55.0 ÷ 55.0，漂浮法 22.0 ÷ 22.0。两者均为 1.0 g/cm³，尚未校准量筒。'
         };
       }
@@ -331,7 +335,8 @@ function levels({levels, names}, width) {
       svg += line(x, y(m), x + (m % 10 ? 6 : 13), y(m));
       if (m % 20 === 0) svg += text(x - 4, y(m) + 4, m, 'end');
     }
-    const top = y(Math.min(100, v));
+    // 超量程时不能把最高刻线当成真实液面。
+    const top = y(v);
     svg += `<rect x="${x + 15}" y="${top}" width="24" height="${y(0) - top}" fill="#b5e5e2"/>`
       + line(x, top, x + 40, top, v > 100 ? orange : teal, 2.5)
       + text(mid, 235, v > 100 ? '超量程' : `${v} mL`, 'middle', v > 100 ? orange : teal);
