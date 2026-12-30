@@ -5,7 +5,7 @@ import subprocess as sp,sys,csv,json,hashlib,io,re
 from functools import lru_cache
 root=Path(__file__).resolve().parents[1]
 repo=Path(sys.argv[1])
-pins=dict(chinese='9a2aa7e4bbe16823f0a7df7ffb4a9d44da3a25b6',english='3b3b42b58275fd5ec9a9dbe5f30690dcaf48ca51',
+pins=dict(chinese='b9008dc8f346ebaab4e5337fb4824a85e6c8b23a',english='48377995f6c1eb5e183f05de9da91d8990e8b802',
           biology='2be0547b2eb1deac6a22596adfd75b0403b2c5dc',mathematics='1b25aa6799a158001c46dd12b6b0b66da1b7dc2d',
           physics='3557c9d7ca75953681ffa3c55d007019e2ea8d01',chemistry='ade815737fbd1394fa7c945ec0c525e78e2fe59f',
           history='9b7c5739b1693d8b569a8b8ca3a91e20b2cbc127',civics='ab6a2a5ca222144d7b782cd99367d0618740bc46')
@@ -45,7 +45,7 @@ def add(sub,lesson,ver,proof,source,size,digest,ms,path='',frames=None,alias='',
     items.append(row)
 def ledgers():
     assert __debug__
-    for sub,ed,n in [('chinese','grade7a-v4',5),('chinese','grade7a-b02-v1',1),('english','B01-v1.1',5),('english','B02-v1.0',1),('biology','grade7a-v5',15),('biology','grade7b-b02',1)]:
+    for sub,ed,n in [('chinese','grade7a-v4',5),('chinese','grade7a-b02-v2',4),('english','B01-v1.1',5),('english','B02-v1.1',5),('biology','grade7a-v5',15),('biology','grade7b-b02',1)]:
         base=f'{sub}/episodes/{ed}/'
         source=base+'manifest.json'
         doc=json.loads(read(source))
@@ -61,13 +61,18 @@ def ledgers():
             else:
                 r=next(r for r in rows if r['课号'] in [name,name[-3:]])
                 assert r['MP4_SHA256']==x['video_sha256'] and int(r['时长ms'])==x['duration_ms']
-                if ed=='grade7a-b02-v1':
-                    assert name=='EPC009' and x['private_drive_verified'] and r['云端字节比对']=='一致'
+                if ed=='grade7a-b02-v2':
+                    assert x['private_drive_verified'] and r['云端字节比对']=='一致'
                 if ed=='grade7b-b02':assert name=='EPB020' and '无配乐' in read(proof) and '云端已核对' in read(proof)
                 if ed=='grade7a-v5' and x['origin']!='v5':proof='biology/episodes/grade7a-v4/README.md'
+            if (sub,name) in [('chinese','EPC009'),('english','EN008')]:
+                previous='grade7a-b02-v1' if sub=='chinese' else 'B02-v1.0'
+                old=json.loads(read(f'{sub}/episodes/{previous}/manifest.json'))['delivered'][0]
+                assert all(old[a]==x[a] for a in ('id','bytes','video_sha256','duration_ms','origin'))
+                proof=f'{sub}/episodes/{previous}/README.md'
             assert '听' in read(proof),proof
             add(sub,name,ed+' · '+x['origin'],proof,source,x['bytes'],x['video_sha256'],x['duration_ms'])
-    assert len(items)==28 and len({row['digest'] for row in items})==28
+    assert len(items)==35 and len({row['digest'] for row in items})==35
 
 def physics():
     base='physics/episodes/grade8a-v2/'
@@ -92,7 +97,7 @@ def run():
     ledgers()
     if '--ledgers' in sys.argv:
         assert items==[x for x in json.loads((root/'data/films.json').read_text()) if 'file' not in x]
-        print('Verified all 28 private ledger rows. This mode does not re-decode MP4s.')
+        print('Verified all 35 private ledger rows. This mode does not re-decode MP4s.')
         return
     for version,pack in [('v2','B01'),('v1','B02'),('v1','B03')]:
         base=f'mathematics/episodes/{pack}-{version}/'
@@ -148,9 +153,9 @@ def run():
         info=next(t for t in read(base+'README.md').splitlines() if file in t).split('|')
         m,s=info[2].strip().split(':')
         add('history',k,'H01 v3',base+'README.md',source,info[-2].strip(),digest,round((int(m)*60+float(s))*1000),base+file)
-    assert len(set(x['digest'] for x in items))==len(items)==70
+    assert len(set(x['digest'] for x in items))==len(items)==77
     assert sum('file' in x for x in items)==42
-    print('42 decoded MP4s, 28 ledger-only, 3 chemistry by section only, one standalone introduction')
+    print('42 decoded MP4s, 35 ledger-only, 3 chemistry by section only, one standalone introduction')
     output=json.dumps(items,ensure_ascii=False,separators=(',',':'))+'\n'
     dst=root/'data/films.json'
     if '--write' in sys.argv:dst.write_text(output)

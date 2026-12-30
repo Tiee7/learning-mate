@@ -39,8 +39,7 @@ export function indexFilms(items,sources){
 }
 const repairs=new Set([
   'biology/EPB016','biology/EPB017','biology/EPB018','biology/EPB019',
-  'chinese/EPC006','chinese/EPC007','chinese/EPC008','chinese/EPC010',
-  'english/EN006','english/EN007','english/EN009','english/EN010',
+  'chinese/EPC010',
   'history/7B01','history/7B05'
 ])
 export function mediaSearch(v){

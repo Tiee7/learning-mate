@@ -1,6 +1,6 @@
 # 英语复听与成片验收
 
-[B01 首轮退修](audit/B01-LISTENING.md)后，已做[第二次独立听审](audit/B01-LISTENING-v2.md)。EN001–004 按前次通过版本保留，[EN005 第三版](audit/EN005-v3-listening.md)已通过。[B02 首次独立复听](audit/B02-LISTENING.md)完成。EN008 按单课授权交付。EN006、EN007、EN009、EN010 已定位返修区间。[B03](briefs/B03-HANDOFF.md)暂缓提交。下述标准针对示范音。学生说话以能表达清楚、能被理解为先，口音差异本身不判错。
+[B01 首轮退修](audit/B01-LISTENING.md)后，已做[第二次独立听审](audit/B01-LISTENING-v2.md)。EN001–004 按前次通过版本保留，[EN005 第三版](audit/EN005-v3-listening.md)已通过。[B02 首版 EN008](audit/B02-LISTENING.md)保留，另四课已[定点修复并通过独立复听](audit/B02-LISTENING-v2.md)。[B03](briefs/B03-HANDOFF.md)交总调度安排。下述标准针对示范音。学生说话以能表达清楚、能被理解为先，口音差异本身不判错。
 
 ## 每五课一次交接
 

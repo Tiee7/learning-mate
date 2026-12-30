@@ -77,7 +77,7 @@ function compare(s,left,right){
 }
 const index=json('study/data/index.json')
 // Changing even one subject invalidates manual decisions, links and risk references.
-const pins='9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3 4d4a424611445d0e8fbfca869f34711fe7eb56ff bcade58081dc2076a9cd07fd27d9955424281df5 7fd3154730d3ce3c443149808bfb298122fc8a95 1e4d79da319c1131f15276a76c99ae85b1828d57 ad1ebe23c300ea823107494e282d5ac142d6fb80 a332aede3faeb641bc8eeb7856c87bfd9d73b45f 7fd74db22a37e9dc246cd0ef81a7061983d83233 cb64b75d49efdb553ea86c23324a8529c5e0eb3a'.split(' ')
+const pins='9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3 4d4a424611445d0e8fbfca869f34711fe7eb56ff 11305e7b35aade9b5b5a9722365b1a6e8d5d46bc 7fd3154730d3ce3c443149808bfb298122fc8a95 1e4d79da319c1131f15276a76c99ae85b1828d57 ad1ebe23c300ea823107494e282d5ac142d6fb80 a332aede3faeb641bc8eeb7856c87bfd9d73b45f 7fd74db22a37e9dc246cd0ef81a7061983d83233 cb64b75d49efdb553ea86c23324a8529c5e0eb3a'.split(' ')
 assert.deepEqual(index.map(s=>s.sha),pins,'需重核版本、抽查证据与人工分类')
 const audit={v:1,pins:{},pairs:[],sets:[],gaps:[],sections:{}}
 const dups=json('study/data/duplicates.json')

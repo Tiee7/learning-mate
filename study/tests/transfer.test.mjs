@@ -39,7 +39,7 @@ test('conflicts cannot overwrite, same-file duplicates fail, stale commits and s
   assert.throws(()=>rollback(undo,{}))
 })
 test('separate actual files, ledger-only, section references and unavailable media',()=>{
-  const partitions={direct:38,ledger:28,section:4,repair:14,legacy:106,missing:999}
+  const partitions={direct:38,ledger:35,section:4,repair:7,legacy:106,missing:999}
   const ids=[]
   for(const [stage,count] of Object.entries(partitions)){
     const hits=filter(rows,{kind:'matrix',stage})

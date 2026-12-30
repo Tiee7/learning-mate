@@ -91,7 +91,14 @@ def run(p,base,width):
     for sub,key in [('chinese','EPC009'),('english','EN008'),('biology','EPB020')]:
         p.goto(base+f'/study/?s={sub}&q={key}&state=video-ledger')
         expect(p.locator('.film')).to_contain_text('仅核清单')
-    p.locator('#state').select_option('video-repair')
+    for subject,count in [('chinese',4),('english',5)]:
+        p.goto(base+f'/study/?s={subject}&state=video-ledger&q=B02')
+        expect(p.locator('.film')).to_have_count(count)
+        expect(p.locator('.film').first).to_contain_text('仅核清单')
+    p.goto(base+'/study/?s=chinese&state=video-repair')
+    expect(p.locator('article')).to_have_attribute('data-id','EPC010')
+    print(width,'Chinese revised four including EPC009, English revised five including EN008, no duplicate credit, EPC010 pending',flush=True)
+    p.goto(base+'/study/?s=biology&state=video-repair')
     p.locator('#q').fill('')
     expect(p.locator('#results')).to_contain_text('4 项')
     expect(p.locator('.film')).to_have_count(0)
