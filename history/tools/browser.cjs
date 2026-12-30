@@ -25,6 +25,9 @@ async function test(){
     await page.goto(url);
     const title=()=>page.locator('h1').innerText();
     assert.equal(await title(),'隋朝统一与灭亡');
+    await page.click('#after details:first-child summary');
+    assert.ok((await page.locator('#after details:first-child [data-jump="7A19"]').count())===1);
+    assert.ok((await page.locator('#after details:first-child [data-jump="7B02"]').count())===1);
     await page.click('#drawer');
     assert.equal(await page.locator('#panel .split').count(),1);
     await page.fill('#search','十月革命');

@@ -1482,4 +1482,3 @@
 - 素材　定位巴黎近郊勒布尔歇，标明“2015年12月12日”。《巴黎协定》第四条用转述卡，引用原件须核权属和年代。
 - 状态　数字课、例题、诊断、五级练习、单元测验已实现。合讲旧稿 9B·08，待按新课核改。[备课包 H23](batches/H23.md) · Gemini、复听和视频未验收。
 - 出处　[课标 世界现代史 1.5](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582345700037.pdf#page=44) · [材料核查1](https://www.un.org/zh/node/181391) · [材料核查2](https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf#page=6) · [目录或版本1](https://www.zxls.com/Category_6144/Index_2.aspx) · [目录或版本2](https://www.pep.com.cn/xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006777.html) · [目录或版本3](https://www.pep.com.cn/xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006786.html) · [目录或版本4](https://zy.21cnjy.com/26736621)
-

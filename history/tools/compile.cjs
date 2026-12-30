@@ -111,6 +111,6 @@ for(const b of course.books){
     }
   }
 }
-output('INDEX.md',index.join('\n')+'\n');
+output('INDEX.md',index.join('\n').trimEnd()+'\n');
 console.log(course.lessons.length+' 课，'+Object.keys(references).length+' 课有编号材料链接，'+groups.size+' 份五课备课包。');
 module.exports={course,references,groups};

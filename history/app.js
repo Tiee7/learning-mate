@@ -58,9 +58,14 @@ function route(l,write=true){
   const pre=Course.get(l.pre), next=Course.next(l);
   $('path').innerHTML=(pre?jump(pre,'← 前置 · '+pre.name+' '+pre.title):'起点 · 认识证据')+'<span>本课 · '+esc(l.event)+'</span>'+
     (l.video?link(l.video,'七上旧片 '+l.video.slice(-2)):'')+(l.name==='七上'?link(Course.archive+'13','材料题方法课'):'');
-  const urls=[...(typeof references==='undefined'?[]:references[l.id]||[]),...l.book.urls];
-  $('after').innerHTML='<details class="reference"><summary>版本与材料出处 · '+l.standard.label+'</summary>'+esc(l.book.version)+'<br>课标按主题对应，章节归类为教学建议。'+link(l.standard.url,'义教历史课标 2022')+'<br>材料线索 · '+esc(l.source)+'（教学转述）<br>'+
-    [...new Set(urls)].map((url,i)=>link(url,(i+1)+' · '+new URL(url).hostname)).join('　')+'</details>'+
+  const sourceLinks=urls=>[...new Set(urls)].map((url,i)=>link(url,(i+1)+' · '+new URL(url).hostname)).join('　');
+  const related=Course.lessons.filter(x=>x.pre===l.id);
+  $('after').innerHTML='<details class="reference"><summary>知识关联 · '+(pre?'前置回顾':'起点')+'与后续应用</summary>'+
+    (pre?jump(pre,'前置 · '+pre.name+' '+pre.title+'　'+pre.question,'preview'):'<p>先分清遗物、文献和后世想象。</p>')+
+    '<div class="quote">本课 · '+esc(l.title)+'<br>'+esc(l.claim)+'</div>'+
+    (related.length?related.map(x=>jump(x,'应用 · '+x.name+' '+x.title+'　'+x.question,'preview')).join(''):'<p>暂无直接关联的后续课，可继续下一课或跨册研习。</p>')+'</details>'+
+    '<details class="reference"><summary>版本与材料出处 · '+l.standard.label+'</summary>'+esc(l.book.version)+'<br>课标按主题对应，章节归类为教学建议。'+link(l.standard.url,'义教历史课标 2022')+'<br>材料线索 · '+esc(l.source)+'（教学转述）<br>'+
+    sourceLinks(references[l.id])+'<br>教材目录与范围核对<br>'+sourceLinks(l.book.urls)+'</details>'+
     (next?jump(next,'下一课 → '+Course.preview(l),'preview'):'<div class="preview">'+Course.preview(l)+' '+button('cross','开始研习')+'</div>');
   toc();save();render();
   const active=$('toc').querySelector('[aria-current=true]');
