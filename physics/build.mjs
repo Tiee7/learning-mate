@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 const check = process.argv.includes('--check');
 const base = fileURLToPath(new URL('.', import.meta.url));
 function emit(path, lines) {
-  const data = lines.join('\n')+'\n';
+  const data = lines.join('\n').trimEnd()+'\n';
   if (check) {
     if (data !== readFileSync(base+path,'utf8')) throw new Error('Run npm run build to update '+path);
   } else writeFileSync(base+path,data);
