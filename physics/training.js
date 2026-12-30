@@ -2,11 +2,23 @@ import {feedback} from './feedback.js';
 import {lessons,chapters,code} from './course.js';
 import {exercises} from './assessments.js';
 
+import {introVariants} from './levels-intro.js';
+import {mechanicsVariants} from './levels-mechanics.js';
+import {thermalVariants} from './levels-thermal.js';
+import {electricVariants} from './levels-electric.js';
+
+const variantData={...introVariants,...mechanicsVariants,...thermalVariants,...electricVariants};
+export const drills = lessons.map(l=>variantData[l.id].map(([question,right,wrong,reason],i)=>({
+  source:l.id,key:l.code+'L'+(i+1),level:i+1,question,right,wrong,reason
+})));
+export function lessonProgress(state,id) {
+  return drills[id-1].filter(q=>state.answers[q.key]?.correct).length;
+}
 export const exams = chapters.map(c => c.lessons.map(l=>({
   source:l.id,key:l.code,question:l.check,right:l.right,wrong:l.wrong,
   reason:feedback[l.id-1]
 })));
-const tasks = [...exercises.flat(), ...exams.flat()];
+const tasks = [...exercises.flat(), ...drills.flat(), ...exams.flat()];
 export const questions = new Map(tasks.map(q=>[q.key,q]));
 export const storageKey = 'learning-mate.physics.20261231.v1';
 
@@ -39,7 +51,7 @@ export function mistakes(state) {
   return tasks.filter(q=>state.answers[q.key]?.correct===false);
 }
 export function parseRoute(hash,last) {
-  const match=/^#EPP(\d{3})(?:\/(practice|exam|mistakes|notes))?$/.exec(hash);
+  const match=/^#EPP(\d{3})(?:\/(practice|unit|exam|mistakes|notes))?$/.exec(hash);
   const current=lessons[Number(match?.[1])-1] || lessons[last-1] || lessons[0];
   return {current,mode:match?.[2]||'lab'};
 }

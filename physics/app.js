@@ -1,7 +1,7 @@
 import {books, chapters, code, lessons} from './course.js';
 import {levelNames,exercises} from './assessments.js';
 import {editions, editionIds, authority} from './sources.js';
-import {exams,questions,storageKey,readState,record,chapterProgress,mistakes,parseRoute,link} from './training.js';
+import {drills,lessonProgress,exams,questions,storageKey,readState,record,chapterProgress,mistakes,parseRoute,link} from './training.js';
 import {mountLab} from './labs.js';
 import {mountInvestigation} from './investigations.js';
 import {mountOptics} from './optics.js';
@@ -13,6 +13,7 @@ import {mountThermal} from './thermal.js';
 const $ = s=>document.querySelector(s);
 const main=$('#main'), library=$('#library'), find=$('#find');
 const modes={lab:'动手探索',notes:'讲解例题',practice:'五级变式',exam:'单元通关'};
+const plain = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const align = n=>String(n).padStart(2,'0');
 const narrow=matchMedia('(max-width: 880px)');
 let stored=null, persistent=true, dispose, drawer=false;
@@ -57,10 +58,14 @@ function progress(){
   $('#progress').value=passed;
   $('#errors').href=link(current.id,'mistakes');
   $('#errors').textContent='错题本 '+mistakes(state).length;
+  document.querySelectorAll('[data-lesson]').forEach(el=>{
+    const done=lessonProgress(state,Number(el.dataset.lesson));
+    el.textContent=done===5?'✓':done?done+'/5':'';
+  });
   const ct=$('#unit-count');
   if(ct){
     const p=chapterProgress(state,ci);
-    ct.textContent=p.passed?'已通关':'已过 '+p.levels+'/5 级 · 通关题 '+p.exam+'/'+chapter.lessons.length;
+    ct.textContent=p.passed?'已通关':'综合 '+p.levels+'/5 · 通关 '+p.exam+'/'+chapter.lessons.length;
     ct.classList.toggle('passed',p.passed);
   }
   document.querySelectorAll('[data-chapter]').forEach(el=>{
@@ -80,7 +85,7 @@ function catalog(scroll=false){
       <span class="num">${c.book===3?'＋':align(c.number)}</span>
       <span>${c.title}</span><span class="cc" data-chapter="${i}"></span></summary>
       ${subset.map(l=>`<a class="lesson-link" href="${link(l.id)}" ${l.id===current.id?'aria-current="page"':''}>
-        <span>${q?books[l.book]+' ':''}${c.book===3?'S':c.number}.${l.section}</span>${l.title}</a>`).join('')}</details>`;
+        <span>${q?books[l.book]+' ':''}${c.book===3?'S':c.number}.${l.section}</span>${l.title}<small data-lesson="${l.id}"></small></a>`).join('')}</details>`;
   }).join('') || '<p class="none">没有匹配的课。可以试试“浮力”或“EPP042”。</p>';
   progress();
   if(scroll){
@@ -110,7 +115,7 @@ function topic(){
       <span id="unit-count"></span></div>
     <h1>${current.question}</h1>
     <nav class="modes" aria-label="学习环节">${Object.entries(modes).map(([k,v])=>
-      `<a href="${link(current.id,k)}" ${mode===k?'aria-current="page"':''}>${v}</a>`).join('')}</nav>
+      `<a href="${link(current.id,k)}" ${(mode==='unit'?'practice':mode)===k?'aria-current="page"':''}>${v}</a>`).join('')}</nav>
   </div>`;
 }
 function nextLesson(){
@@ -130,16 +135,30 @@ function questionCard(q,kind){
   const saved=state.answers[q.key];
   return `<section class="quiz" data-task="${q.key}">
     <div class="q-tag">${kind}<span class="result-tag">${saved?.correct?'已答对':saved?'待订正':''}</span></div>
-    <h3>${q.question}</h3>
-    <div class="options">${answers.map((answer,i)=>`<button data-ans><span>${i===0?'A':'B'}</span><b>${answer}</b></button>`).join('')}</div>
+    <h3>${plain(q.question)}</h3>
+    <div class="options">${answers.map((answer,i)=>`<button data-ans><span>${i===0?'A':'B'}</span><b>${plain(answer)}</b></button>`).join('')}</div>
     <div class="explain" role="status"></div></section>`;
+}
+function connections(){
+  const forward=lessons.filter(l=>l.prereqs.includes(current.id));
+  const related=id=>toLesson(id,'<span>'+code(id)+'</span>'+lessons[id-1].title);
+  return `<section class="paper mini path">
+    <h2>知识关联</h2>
+    <p>先修课</p>
+    ${current.prereqs.length?current.prereqs.map(related).join(''):'小数运算、单位换算'}
+    ${forward.length?`<details><summary>用到本课的后续任务 · ${forward.length}</summary>
+      ${forward.map(l=>related(l.id)).join('')}</details>`:''}
+  </section>`;
 }
 function diagnosis(){
   return `<aside class="side">
-    <div class="paper mini">${questionCard(exercises[ci][0],'本单元 · 课前一问')}</div>
+    <details class="paper mini preflight" ${matchMedia('(min-width:1151px)').matches?'open':''}>
+      <summary>课前一问 · ${chapter.title}</summary>
+      ${questionCard(exercises[ci][0],'前置诊断')}
+    </details>
     <div class="mini learn"><h2>本课要点</h2><p>${current.lesson}</p>
     <a href="${link(current.id,'notes')}">查看例题与易错点 →</a></div>
-    ${current.prereqs.length?`<div class="paper mini path"><h2>先修课</h2>${current.prereqs.map(id=>toLesson(id,'<span>'+code(id)+'</span>'+lessons[id-1].title)).join('')}</div>`:''}
+    ${connections()}
     </aside>`;
 }
 function notes(){
@@ -152,10 +171,14 @@ function notes(){
     <div class="actions">${toLesson(current.id,'返回实验')}<a class="solid" href="${link(current.id,'practice')}">开始五级变式 →</a></div></section>`;
 }
 function checklist(){
-  const practice=mode==='practice',items=practice?exercises[ci].slice(1):exams[ci];
+  const practice=mode!=='exam',local=mode==='practice';
+  const items=local?drills[current.id-1]:practice?exercises[ci].slice(1):exams[ci];
   return `<div class="paper assessment">
-    <h2>${chapter.title} · ${modes[mode]}</h2>
-    <p>${practice?'从基础辨认到新情境。每题可多次尝试，错题会进入错题本。':'每节一道独立判断题。答对五级变式和本单元所有通关题后即可通关。'}</p>
+    ${practice?`<nav class="scope" aria-label="变式范围">
+      <a href="${link(current.id,'practice')}" ${local?'aria-current="page"':''}>本课五级</a>
+      <a href="${link(current.id,'unit')}" ${!local?'aria-current="page"':''}>单元综合</a></nav>`:''}
+    <h2>${local?current.title:chapter.title} · ${practice?'五级变式':'单元通关'}</h2>
+    <p>${practice?'从基础辨认到新情境。每题可多次尝试，错题会进入错题本。':'每节一道独立判断题。答对单元综合五题和所有通关题后即可通关。本课五级可独立练习。'}</p>
     ${items.map((q,i)=>questionCard(q,practice?'第 '+(i+1)+' 级 · '+levelNames[q.level]:'第 '+(i+1)+' 题 · '+lessons[q.source-1].title)).join('')}
     <div class="completion" role="status"></div>
   </div>`;
@@ -168,15 +191,21 @@ function finish(){
     else node.textContent='待订正 '+mistakes(state).length+' 题';
     return;
   }
+  if(mode==='practice'){
+    const done=lessonProgress(state,current.id);
+    node.innerHTML='<b>'+(done===5?'本课五级已通过':'本课 '+done+'/5')+'</b>'+
+      '<a href="'+link(current.id,'unit')+'">单元综合 →</a>';
+    return;
+  }
   const p=chapterProgress(state,ci),next=chapters[ci+1];
   node.innerHTML=p.passed?'<b>本单元已通关</b>'+(next?toLesson(next.lessons[0].id,'进入'+next.title+' →'):'<a href="'+link(current.id,'mistakes')+'">回顾错题 →</a>'):
-    '<span>变式 '+p.levels+'/5 · 通关题 '+p.exam+'/'+chapter.lessons.length+'</span>'+
-    (mode==='exam'?'<a href="'+link(current.id,'practice')+'">回到变式 →</a>':'<a href="'+link(current.id,'exam')+'">去通关 →</a>');
+    '<span>综合 '+p.levels+'/5 · 通关题 '+p.exam+'/'+chapter.lessons.length+'</span>'+
+    (mode==='exam'?'<a href="'+link(current.id,'unit')+'">回到综合 →</a>':'<a href="'+link(current.id,'exam')+'">去通关 →</a>');
 }
 function mistakePage(){
   const items=mistakes(state);
   return `<h1>错题本</h1><div class="paper assessment">
-    <p>答对后从待订正清单移除。重新答错的题会再次出现。</p>
+    <p>本次保留你的作答与解析。已订正的题目下次打开不再显示。</p>
     ${items.map(q=>questionCard(q,code(q.source)+' · '+lessons[q.source-1].title+' · 错过 '+state.answers[q.key].errors+' 次')).join('')}
     <div class="completion" role="status"></div></div>`;
 }
@@ -193,7 +222,7 @@ main.addEventListener('click',e=>{
   task.querySelector('.result-tag').textContent=success?'已答对':'待订正';
   const response=task.querySelector('.explain');
   response.className='explain '+(success?'good':'retry');
-  response.innerHTML='<b>'+(success?'回答正确。':'检查一下。')+'</b>'+q.reason+
+  response.innerHTML='<b>'+(success?'回答正确。':'检查一下。')+'</b>'+plain(q.reason)+
     (success?'':'<div>'+toLesson(q.source,'回看 '+code(q.source)+' 实验 →')+'</div>');
   save();progress();finish();
 });
@@ -206,6 +235,8 @@ function mount(host,id){
   if(id<=59||id===95) return mountThermal(host,id);
   return mountElectricity(host,id);
 }
+const wide=matchMedia('(min-width:1151px)');
+wide.addEventListener('change',()=>{ if($('.preflight')) $('.preflight').open=wide.matches; });
 function render(){
   dispose?.();dispose=null;
   ({current,mode}=parseRoute(location.hash,state.last));

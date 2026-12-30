@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {lessons,chapters,code,batchCode} from '../course.js';
 import {exercises} from '../assessments.js';
-import {readState,parseRoute,link,chapterProgress,record,mistakes,questions,exams} from '../training.js';
+import {readState,parseRoute,link,chapterProgress,record,mistakes,questions,exams,drills,lessonProgress} from '../training.js';
 import {investigations,melting} from '../investigations.js';
 import {labKit} from '../electricity.js';
 
@@ -47,7 +47,10 @@ test('each five-lesson brief has the intended handoff and a real next lesson, in
 
 test('all five levels and section checks have distinct choices, feedback and valid links',()=>{
   assert.equal(exercises.length,23);
-  assert.equal(questions.size,233);
+  assert.equal(questions.size,708);
+  const normalized=[...questions.values()].map(q=>q.question).concat(lessons.map(l=>l.example))
+    .map(s=>s.replace(/[\p{P}\s]+/gu,''));
+  assert.equal(new Set(normalized).size,803);
   assert.equal(new Set([...questions.values()].map(q=>q.question)).size,questions.size);
   for(const [i,rows] of exercises.entries()){
     assert.deepEqual(rows.map(q=>q.level),[0,1,2,3,4,5]);
@@ -82,7 +85,7 @@ test('local grading rejects invalid answers, requires all five levels and exam, 
 });
 
 test('deep links are local, stable and bounded',()=>{
-  for (const l of lessons) for (const mode of ['lab','notes','practice','exam','mistakes']) {
+  for (const l of lessons) for (const mode of ['lab','notes','practice','unit','exam','mistakes']) {
     assert.deepEqual(parseRoute(link(l.id,mode),42),{current:l,mode});
   }
   assert.equal(parseRoute('#EPP999',1).current.id,1);
@@ -128,4 +131,39 @@ test('phase boundaries and controls reject misleading comparison data',()=>{
   assert.equal(compare({...sample,lining:2},sample).pass,true);
   assert.equal(investigations[11].read({q:3000},{q:0}).pass,false);
   assert.equal(investigations[93].read({d:0,route:1,guess:68}).pass,false);
+});
+
+test('95 sets of five progressive lesson questions link back to the correct section',()=>{
+  const state=readState(null);
+  assert.equal(drills.length,95);
+  for (const [i,group] of drills.entries()){
+    assert.deepEqual(group.map(q=>q.level),[1,2,3,4,5]);
+    for(const q of group){
+      assert.equal(q.source,i+1);
+      assert.ok(q.question&&q.right&&q.wrong&&q.right!==q.wrong&&q.reason,q.key);
+      assert.ok(q.reason.length>6);
+      assert.ok(![lessons[i].check,lessons[i].example].includes(q.question));
+      record(state,q.key,q.right);
+      assert.equal(lessonProgress(state,i+1),q.level);
+    }
+    const retry=group[1];
+    record(state,retry.key,retry.wrong);
+    assert.equal(lessonProgress(state,i+1),4);
+    assert.equal(mistakes(state)[0].key,retry.key);
+    record(state,retry.key,retry.right);
+    assert.equal(lessonProgress(state,i+1),5);
+  }
+});
+
+test('integration references and handoff files stay inside the subject workspace',()=>{
+  for(const file of ['README.md','EVIDENCE.md','TREE.md','STANDARDS.md']){
+    const source=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    for (const [,url] of source.matchAll(/\]\(([^)]+)\)/g)) {
+      const dest=url.split('#')[0];
+      if(!dest || /^https?:\/\//.test(dest) || dest.endsWith('/')) continue;
+      assert.doesNotMatch(dest,/\.\./);
+      const text=readFileSync(new URL('../'+dest,import.meta.url),'utf8');
+      assert.ok(text.length>100,file+' → '+dest);
+    }
+  }
 });

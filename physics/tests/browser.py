@@ -82,6 +82,8 @@ def run(page,base):
     page.locator("#find").press("Enter")
     verify(".plab-answer input")
     assert page.locator("#browse").get_attribute("aria-expanded")=="false"
+    page.locator('.path summary').click()
+    verify('.path [href="#EPP004"]')
     page.locator(".plab-answer input").nth(0).fill("6.83")
     page.locator(".plab-answer input").nth(1).fill("2.5")
     page.locator('[data-check="number"]').click()
@@ -149,6 +151,7 @@ def run(page,base):
     print('Hands-on challenges passed across all lab components.',flush=True)
 
     jump(1)
+    page.locator('.preflight summary').click()
     page.locator('.side [data-ans]').filter(has_text='7.2').click()
     page.locator('#errors').click()
     verify('[data-task=C1L0]')
@@ -160,6 +163,8 @@ def run(page,base):
     page.locator('.worked summary').click()
     verify('.worked p')
     page.locator('.solid').click()
+    verify('.assessment [data-task=EPP001L5]')
+    page.locator('.scope [href="#EPP001/unit"]').click()
     verify('.assessment [data-task=C1L5]')
     result=page.evaluate("""async ()=>{
        const {chapters}=await import('./course.js');
@@ -171,13 +176,33 @@ def run(page,base):
        let checks=0;
        for(const c of chapters){
          const href='#'+c.lessons[0].code;
-         await go(href+'/notes');
-         if(!document.querySelector('.worked p')||document.body.scrollWidth>innerWidth) throw Error(href+' notes');
-         for(const mode of ['practice','exam']){
+         for(const l of c.lessons){
+           await go('#'+l.code+'/notes');
+           const worked=document.querySelector('.worked');
+           worked.open=true;
+           if(!worked.querySelector('p')||document.body.scrollWidth>innerWidth) throw Error(l.code+' notes');
+           await go('#'+l.code+'/practice');
+           const cards=document.querySelectorAll('.assessment .quiz');
+           if(cards.length!==5)throw Error(l.code+' count');
+           for(const el of cards){
+             const q=questions.get(el.dataset.task);
+             if(q.source!==l.id) throw Error(l.code+' link');
+             for(const ans of [q.wrong,q.right]){
+               const btn=[...el.querySelectorAll('[data-ans]')].find(x=>x.querySelector('b').textContent===ans);
+               btn.click();
+               if(!btn.classList.contains(ans===q.right?'yes':'no'))throw Error(q.key+' drill feedback');
+               if(document.body.scrollWidth>innerWidth)throw Error(q.key+' overflow');
+               checks++;
+             }
+           }
+           if(!document.querySelector('.completion').textContent.includes('五级已通过')) throw Error(l.code+' proficiency');
+         }
+         for(const mode of ['unit','exam']){
            await go(href+'/'+mode);
            const cards=document.querySelectorAll('.assessment .quiz');
-           if(cards.length!==(mode==='practice'?5:c.lessons.length))throw Error(href+' count');
-           const all=mode==='practice'?[...cards,document.querySelector('.side .quiz')]:cards;
+           if(cards.length!==(mode==='unit'?5:c.lessons.length))throw Error(href+' count');
+           document.querySelector('.preflight').open=true;
+           const all=mode==='unit'?[...cards,document.querySelector('.side .quiz')]:cards;
            for(const el of all){
              const q=questions.get(el.dataset.task);
              for(const ans of [q.wrong,q.right]){
@@ -193,7 +218,7 @@ def run(page,base):
        }
        return checks;
     }""")
-    assert result==466,result
+    assert result==1416,result
     page.reload()
     verify('#unit-count.passed')
     assert page.locator("#progress").get_attribute('value')=='23'
@@ -207,7 +232,7 @@ def run(page,base):
     page.reload()
     verify('#main .completion')
     assert page.locator("#progress").get_attribute('value')=='0'
-    print('All 233 assessment items: wrong and right feedback, persistence and correction passed.',flush=True)
+    print('All 708 assessment items: wrong and right feedback, persistence and correction passed.',flush=True)
     assert not errors,errors
 
 
