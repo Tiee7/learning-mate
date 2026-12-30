@@ -4,7 +4,7 @@
   const units = ['','走进化学世界','空气和氧气','物质构成的奥秘','自然界的水','化学反应的定量关系','碳和碳的氧化物','能源的合理利用与开发','金属和金属材料','溶液','常见的酸、碱、盐','化学与社会']
   const lessons = chemRows.map(([id,chapter,,needs,title,hook,points,risk,,q,a,d,f],i)=>({
     id,chapter,unit:Number(chapter.split('.')[0]),needs:needs==='-'?[]:needs.split(','),
-    title,hook,points,risk,qs:[[q,a,d,f],...chemPractice[i].items],model:chemModels[i]
+    title,hook,points,risk,targets:chemTargets[i],qs:[[q,a,d,f],...chemPractice[i].items],model:chemModels[i]
   }))
   const pad = n => String(n).padStart(2,'0')
   const byId = id => lessons.find(l=>l.id===id)
@@ -16,14 +16,14 @@
   } catch { volatileMode() }
   if(!state.review||typeof state.review!=='object'||Array.isArray(state.review))state.review={}
   const hashId = () => location.hash.match(/^#CH(\d{2})$/)?.[1]
-  let transfer=false
+  let transfer=false, resume=null
   const currentModel = ()=>transfer?chemTransfers[lesson.id]:lesson.model
   let lesson, record, tab, level, feedback, settings, reviewMode
   const isDone = id => state[id]?.passed===true
   const recordFor = id => {
     const r=state[id]||{}
     return {
-      passed:r.passed===true,diagnosed:r.diagnosed===true,explored:r.explored===true,
+      investigated:r.investigated===true,passed:r.passed===true,diagnosed:r.diagnosed===true,explored:r.explored===true,
       solved:Array.from({length:6},(_,i)=>r.solved?.[i]===true),
       pending:Array.from({length:6},(_,i)=>r.pending?.[i]??(r.errors?.[i]>0&&!r.solved?.[i])),
       errors:Array.from({length:6},(_,i)=>Number.isInteger(r.errors?.[i])?r.errors[i]:0)
@@ -56,9 +56,15 @@
   function drawer(open){
     $('#catalog').classList.toggle('open',open)
     $('.top .toc-toggle').setAttribute('aria-expanded',String(open))
+    $('header').inert=open
+    $('main').inert=open
+    if(open)$('#search').focus()
+    else if($('#catalog').contains(document.activeElement)&&matchMedia('(max-width:850px)').matches)$('.top .toc-toggle').focus()
   }
   function openLesson(id,redo){
+    resume=null
     transfer=false
+    investigation=null
     lesson=byId(id)||lessons[0]
     record=recordFor(lesson.id)
     level=redo??Math.max(1,record.solved.findIndex((ok,i)=>i>0&&!ok))
@@ -77,6 +83,7 @@
       <h1><span>${lesson.id}</span>${title}</h1>
       <div class="hook">${hook}</div>
       <div class="needs">${needs.length?'前置课 '+needs.map(id=>`<button data-go="${id}" title="${byId(id).title}">CH${id}</button>`).join(''):'起点课 · 无需前置'}</div>
+      ${chemInvestigations[lesson.id]?`<button class="launch" data-launch="${lesson.id}">虚拟实验　${chemInvestigations[lesson.id].title} →</button>`:''}
       <div id="tabs"></div>`
     const next=lessons[Number(lesson.id)]
     $('#following').innerHTML=next?`<button data-go="${next.id}"><small>下一课　${next.id}　${next.title} →</small>${next.hook}</button>`:'<button data-action="mistakes">全册收束　回顾错题 →</button>'
@@ -116,26 +123,110 @@
     save()
     document.querySelectorAll('#stage .choices button, #numeric input, #numeric button').forEach(el=>el.disabled=true)
     const [,answer,wrong,why]=lesson.qs[idx]
-    const hint=chemHints[lesson.id+'-'+idx+'-'+inputValue]
+    const key=lesson.id+'-'+idx
+    const chosen=chemChoiceHints[key]
+    const hint=right?null:chosen&&chosen[0]===wrong?[chosen[1],lesson.id]:chemHints[key+'-'+inputValue]
     const result=$('#feedback')
     result.className=right?'yes':'no'
     const next=record.solved.findIndex((ok,i)=>i>0&&!ok)
     const after=idx===0?'<button class="primary" data-tab="1">进入探究 →</button>':next===-1?'<button class="primary" data-tab="3">检查通关 →</button>':`<button class="primary" data-level="${next}">继续第 ${next} 级 →</button>`
+    const targetId=hint?.[1]||lesson.id
+    const labId=chemLabLinks[key]
+    const remedy=labId
+      ?`<button data-launch="${labId}">用实验验证 · CH${labId}</button>`
+      :`<button data-study="${targetId}">复习原理 · CH${targetId}</button>`
     result.innerHTML=`<strong>${right?'回答正确':'再想一步 · 已记入错题本'}</strong>
-      ${hint?`<p>可能的错因　${hint[0]} <button data-go="${hint[1]}">复习 CH${hint[1]}</button></p>`:''}
+      ${hint?`<p>可能的错因　${hint[0]}</p>`:''}
       <p>${wrong==='#'?'参考数值':'参考答案'}为 ${answer}。${why}</p>
-      ${right?'':`<p class="tip">${lesson.risk}</p><button data-retry>重新作答</button>`}
-      ${right||idx===0?after:'<button data-tab="1">回到探究</button>'}
+      ${right?'':`<p class="tip">${idx?"本题复查　"+lesson.targets[idx]:lesson.risk}</p><button data-retry>重新作答</button>${remedy}`}
+      ${right||idx===0?after:''}
       ${reviewMode?'<button data-action="mistakes">返回错题本</button>':''}`
     if(result.getBoundingClientRect().bottom>innerHeight)result.scrollIntoView({block:'nearest'})
     refreshTabs()
   }
+  let investigation=null
+  function newInvestigation(){
+    const panel=chemInvestigations[lesson.id]
+    investigation={panel,history:[panel.start],prediction:null}
+  }
+  function labMarkup(){
+    const {panel:p}=investigation
+    return `<section class="investigation" aria-labelledby="inv-heading">
+      <small>虚拟实验　·　仅使用模拟数据</small>
+      <h2 id="inv-heading">${p.title}</h2><p>${p.goal}</p>
+      <fieldset class="predict"><legend>先预测　${p.predict[0]}</legend>
+        ${p.predict.slice(1,3).map((a,i)=>`<button data-guess="${i}" aria-pressed="false">${a}</button>`).join('')}
+      </fieldset>
+      <div class="inv-body">
+        <div class="experiment-actions">
+          <h3>操作</h3>
+          ${p.actions.map((op,i)=>`<button data-op="${i}">${op.label}</button>`).join('')}
+          <div class="row"><button data-undo>撤销一步</button><button data-startover>重新开始</button></div>
+        </div>
+        <div id="observations"></div>
+      </div>
+      <div id="lab-note" role="status" aria-live="polite" aria-atomic="true"></div>
+      <details class="evidence"><summary>对照记录 · 最近六个状态</summary><ol id="lab-log"></ol></details>
+      <p class="tip">${p.scope}</p>
+      <button class="primary" data-explore>核对结果后开始练习 →</button>
+    </section>`
+  }
+  function updateInvestigation(){
+    const {panel:p,history:h,prediction}=investigation
+    const s=h.at(-1),reading=p.read(s),locked=prediction===null
+    const completed=reading.done&&!locked
+    const disable=(button,off)=>button.setAttribute('aria-disabled',String(off))
+    for(const btn of document.querySelectorAll('[data-guess]')){
+      btn.setAttribute('aria-pressed',String(+btn.dataset.guess===prediction))
+      disable(btn,!locked)
+    }
+    for(const btn of document.querySelectorAll('[data-op]'))disable(btn,locked||!p.actions[+btn.dataset.op].allowed(s))
+    disable($('[data-undo]'),h.length<2)
+    disable($('[data-explore]'),!completed)
+    $('#observations').innerHTML=`<strong>${reading.headline}</strong>
+      <dl>${reading.metrics.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p>${reading.trace}</p>`
+    $('#lab-log').innerHTML=h.slice(-6).map((v,i)=>{
+      const r=p.read(v)
+      const n=Math.max(0,h.length-6)+i
+      return `<li><b>${n===0?'初始':'第 '+n+' 步'}　${r.headline}</b><br>${r.metrics.map(pair=>pair.join(' ')).join('，')}</li>`
+    }).join('')
+    const status=$('#lab-note')
+    status.className=completed?'confirmed':''
+    status.textContent=locked?'请选择你的预测，之后可以操作模型。':
+      (completed?'实验目标达成。'+(prediction===p.predict[3]?'预测吻合。':'修正预测。')+p.predict[4]+' ':'第 '+(h.length-1)+' 步。'+reading.headline+'。')+reading.hint
+    if(completed&&!record.investigated){
+      $('[data-model="trial"]').textContent='虚拟实验 ✓'
+      record.investigated=true
+      record.explored=true
+      save()
+      refreshTabs()
+    }
+  }
+  function operate(button){
+    if(button.getAttribute('aria-disabled')==='true')return
+    const d=button.dataset
+    const {panel:p,history:h}=investigation
+    if('guess' in d)investigation.prediction=+d.guess
+    if('op' in d){
+      const action=p.actions[+d.op]
+      const current=h.at(-1)
+      if(!action.allowed(current))return
+      h.push(action.change(current))
+    }
+    if('undo' in d&&h.length>1)h.pop()
+    if('startover' in d)newInvestigation()
+    updateInvestigation()
+    if('startover' in d)$('[data-guess]').focus()
+  }
   function lab(){
     const {points,risk}=lesson
     const model=currentModel()
-    const switcher=chemTransfers[lesson.id]?`<fieldset class="switch"><legend>选择探究任务</legend>
-      <button data-model="base" aria-pressed="${!transfer}">原理分析</button>
-      <button data-model="more" aria-pressed="${transfer}">迁移配平</button></fieldset>`:''
+    const extra=chemInvestigations[lesson.id]
+    const switcher=extra||chemTransfers[lesson.id]?`<fieldset class="switch"><legend>选择探究任务</legend>
+      <button data-model="base" aria-pressed="${!transfer&&!investigation}">原理分析</button>
+      ${extra?`<button data-model="trial" aria-pressed="${!!investigation}">虚拟实验${record.investigated?' ✓':''}</button>`:''}
+      ${chemTransfers[lesson.id]?`<button data-model="more" aria-pressed="${transfer}">迁移配平</button>`:''}</fieldset>`:''
+    if(investigation)return switcher+labMarkup()
     return `${switcher}<div class="row"><h2>${model.name}</h2><button data-reset>还原</button></div>
       <p>${points}</p><div class="lab">
       <div class="controls">${model.controls.map((c,i)=>`
@@ -170,12 +261,15 @@
   function render(){
     let content
     if(tab===0)content='<h2>先判断，再验证</h2>'+question(0)
-    if(tab===1)content=lab()
-    if(tab===2)content=`<div class="row levels"><h2>第 ${level} 级</h2><div>${[1,2,3,4,5].map(i=>`<button data-level="${i}" aria-label="第${i}级${record.solved[i]?'已通过':''}" aria-pressed="${i===level}">${record.solved[i]?'✓':i}</button>`).join('')}</div></div>`+question(level)
+    if(tab===1){
+      const back=resume?`<button data-resume>← 重答 CH${resume.id} · ${resume.idx?'第 '+resume.idx+' 级':'诊断'}</button>`:''
+      content=back+lab()
+    }
+    if(tab===2)content=`<div class="row levels"><h2>第 ${level} 级</h2><div>${[1,2,3,4,5].map(i=>`<button data-level="${i}" aria-label="第${i}级${record.solved[i]?'已通过':''}" aria-pressed="${i===level}">${record.solved[i]?'✓':i}</button>`).join('')}</div></div><p class="level-target">本级目标　${lesson.targets[level]}</p>`+question(level)
     if(tab===3)content=gate()
     refreshTabs()
     $('#stage').innerHTML=content
-    if(tab===1)result()
+    if(tab===1)investigation?updateInvestigation():result()
   }
   // 原练习与章节复习共用一份持久化状态，错题数和历史次数分别计算。
   const groupName = g => g<=11?'单元 '+pad(g)+'　'+units[g]:g===12?'迁移 A　组成、反应与守恒':'迁移 B　实验、资源与社会'
@@ -191,7 +285,7 @@
       const r=recordFor(l.id)
       r.errors.forEach((n,i)=>{
         if(n>0)all.push({key:l.id+'-'+i,pending:r.pending[i],count:n,
-          caption:'CH'+l.id+' · '+(i?'第 '+i+' 级':'诊断'),text:l.qs[i][0],attrs:'data-review="'+l.id+'" data-idx="'+i+'"'})
+          caption:'CH'+l.id+' · '+(i?'第 '+i+' 级 · '+l.targets[i]:'诊断'),text:l.qs[i][0],attrs:'data-review="'+l.id+'" data-idx="'+i+'"'})
       })
     }
     for(const q of chemReview){
@@ -231,6 +325,7 @@
     const summary=units.slice(1).filter((_,i)=>groupSummary(i+1).passed).length
     displayModal('复习与通关',`<p class="tip">已通过 ${summary} / 11 个单元。单元内每课通关、单元测全对，即可通过本单元。两组迁移测试独立计分。</p>
       <div class="subnav"><button data-wrong="open">待订正 ${wrongItems().filter(x=>x.pending).length}</button><button data-group="${lesson.unit}">当前单元</button></div>
+      <button data-listlabs>虚拟实验　${Object.keys(chemInvestigations).filter(id=>recordFor(id).investigated).length} / 12 →</button>
       ${cards(12)}${cards(13)}<h3>按教材单元复习</h3>${units.slice(1).map((_,i)=>cards(i+1)).join('')}`)
   }
   function group(g){
@@ -314,19 +409,47 @@
     if(!button)return
     const d=button.dataset
     if('hub' in d)return hub()
+    if('listlabs' in d)return displayModal('虚拟实验', '<button data-hub>← 复习总览</button>'+Object.keys(chemInvestigations).sort().map(id=>`<button data-launch="${id}"><small>CH${id} · ${recordFor(id).investigated?'已验证':'待探究'}</small>${chemInvestigations[id].title}</button>`).join(''))
     if('group' in d)return group(+d.group)
     if('wrong' in d)return mistakes(d.wrong)
     if('quiz' in d)return quiz(d.quiz)
     if('retest' in d)return quiz(d.retest,true)
     if('response' in d)return gradeQuiz(button.textContent)
     if('return' in d){$('#review').close();openLesson(d.return);return go(1)}
+    if('resume' in d&&resume){
+      openLesson(resume.id,resume.idx)
+      $('#stage').focus()
+      return
+    }
     if('go' in d)return openLesson(d.go)
     if('tab' in d)return go(+d.tab)
-    if('level' in d){tab=2;level=+d.level;reviewMode=false;feedback=null;return render()}
+    if('level' in d){tab=2;level=+d.level;reviewMode=false;feedback=null;render();return $('#stage').focus({preventScroll:true})}
     if('choice' in d)return respond(d.choice==='1')
-    if('retry' in d){feedback=null;return render()}
-    if('model' in d)transfer=d.model==='more'
-    if('reset' in d||'model' in d){settings=currentModel().controls.map(c=>c.start);return render()}
+    if('retry' in d){feedback=null;render();return $('#stage').focus({preventScroll:true})}
+    if(button.getAttribute('aria-disabled')==='true')return
+    if('guess' in d||'op' in d||'undo' in d||'startover' in d)return operate(button)
+    if('model' in d){
+      if(button.getAttribute('aria-pressed')==='true')return
+      transfer=d.model==='more'
+      if(d.model==='trial')newInvestigation()
+      else investigation=null
+    }
+    if('reset' in d||'model' in d){
+      settings=currentModel().controls.map(c=>c.start)
+      render()
+      $(d.model?'[data-model="'+d.model+'"]':'[data-reset]').focus({preventScroll:true})
+      return
+    }
+    if('launch' in d||'study' in d){
+      const origin=button.closest('#feedback')?{id:lesson.id,idx:feedback.idx}:null
+      if(button.closest('dialog'))$('#review').close()
+      openLesson(d.launch||d.study)
+      resume=origin
+      if(d.launch)newInvestigation()
+      go(1)
+      if(d.launch)$('[data-guess]').focus()
+      return
+    }
     if('control' in d){
       settings[+d.control]=+d.option
       button.parentElement.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)))
@@ -341,6 +464,7 @@
   })
   $('#search').addEventListener('input',catalog)
   document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)})
+  matchMedia('(max-width:850px)').addEventListener('change',()=>drawer(false))
   window.addEventListener('hashchange',()=>openLesson(hashId()||'01'))
   openLesson(hashId()||state.last||'01')
 })()
