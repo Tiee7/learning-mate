@@ -39,7 +39,7 @@ test('conflicts cannot overwrite, same-file duplicates fail, stale commits and s
   assert.throws(()=>rollback(undo,{}))
 })
 test('separate actual files, ledger-only, section references and unavailable media',()=>{
-  const partitions={direct:38,ledger:35,section:4,repair:7,legacy:106,missing:999}
+  const partitions={direct:45,ledger:37,section:5,repair:3,reference:7,legacy:99,missing:993}
   const ids=[]
   for(const [stage,count] of Object.entries(partitions)){
     const hits=filter(rows,{kind:'matrix',stage})
@@ -47,7 +47,7 @@ test('separate actual files, ledger-only, section references and unavailable med
     ids.push(...hits.map(x=>x.key))
   }
   assert.equal(new Set(ids).size,1189)
-  assert.equal(filter(rows,{kind:'films',stage:'section'}).length,3)
+  assert.equal(filter(rows,{kind:'films',stage:'section'}).length,4)
   for(const f of films){
     const [hit]=filter(rows,{kind:'films',query:f.digest})
     assert.equal(hit.video.f.id,f.id)
@@ -63,11 +63,16 @@ test('all edition rows have dated public evidence and original restrictions',()=
   assert.equal(filter(ed,{subject:'history',query:'23 课点'}).length,22)
 })
 test('geography R01 links five original recordings to four principal and three transfer topics only',()=>{
-  const hits=filter(rows,{kind:'matrix',subject:'geography',stage:'legacy',query:'R01'})
+  const hits=filter(rows,{kind:'matrix',subject:'geography',stage:'reference',query:'R01'})
   assert.deepEqual(hits.map(r=>r.code).sort(),['G08','G10','G12','G15','G19','G20','G25'])
   assert.equal(hits.filter(r=>r.video.text.includes('仅跨册主题参考')).length,3)
   assert(!hits.some(r=>r.video.f||r.video.text.includes('B03')))
   assert(hits.every(r=>r.path.includes('REUSE.md')))
+  const geo=filter(rows,{kind:'films',stage:'reference'})
+  assert.equal(geo.length,5)
+  assert(geo.every(x=>!x.l.id&&x.video.f.file&&x.action.includes('不计逐课覆盖')))
+  assert.equal(filter(rows,{kind:'films',subject:'geography',query:'=G15'}).length,2)
+  assert.equal(filter(rows,{kind:'films',subject:'geography',stage:'direct'}).length,0)
 })
 test('same EPC codes must never transfer a decision or film between subjects',()=>{
   const [ch,law]=['chinese','civics'].map(s=>filter(rows,{kind:'matrix',query:'='+s+'/EPC009'})[0])
@@ -85,12 +90,12 @@ test('CSV limit also applies to the final unterminated line',()=>{
 test('chemistry introduction is archive-only, and each section maps to its own topic',()=>{
   const chems=filter(rows,{kind:'films',subject:'chemistry'})
   assert.deepEqual(Object.fromEntries(chems.map(r=>[r.code,r.linked.map(l=>l.id)])),
-    {A01:[],A02:['CH01','CH02'],A03:['CH03'],A04:['CH04']})
+    {A01:[],A02:['CH01','CH02'],A03:['CH03'],A04:['CH04'],A05:['CH05']})
   const [intro]=filter(chems,{stage:'intro'})
   const [head,data]=parse(csv([intro]))
   assert.equal(data[head.indexOf('课程或组')],'')
   assert.equal(data[head.indexOf('课程标识')],'')
-  assert.equal(preview(csv(chems),rows).blank,4)
+  assert.equal(preview(csv(chems),rows).blank,5)
   assert.deepEqual(filter(rows,{kind:'films',subject:'civics'}).map(x=>x.code).sort(),
     Array.from({length:10},(_,i)=>'EPC'+String(i+1).padStart(3,'0')))
 })

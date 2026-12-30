@@ -8,9 +8,14 @@ export function archiveLink(f,path){
 const chem={
   '1.1':['A02','CH01','CH02'],
   '1.2':['A03','CH03'],
-  '1.2-ops':['A04','CH04']
+  '1.2-ops':['A04','CH04'],
+  '2.1':['A05','CH05']
 }
 export function related(f,s){
+  if(f.scope==='crosswalk'){
+    const entry=s.legacyAudio?.find(x=>x.batch==='R01'&&f.id==='R01-'+x.slot.slice(-2))
+    return entry?entry.ids.map(id=>s.lessons.find(l=>l.id===id)):[]
+  }
   if(f.scope==='intro')return []
   if(f.scope==='lesson')return s.lessons.filter(l=>l.id===f.id)
   return s.lessons.filter(l=>chem[f.id]?.slice(1).includes(l.id))
@@ -24,7 +29,11 @@ export function indexFilms(items,sources){
     digests.add(f.digest)
     for(const path of [f.proof,f.source,...(f.file?[f.file]:[])])archiveLink(f,path)
     if(f.file&&!f.file.endsWith('.mp4'))throw Error('成片类型错误')
-    if(f.scope==='intro'){
+    if(f.scope==='crosswalk'){
+      const matches=related(f,s)
+      if(s.id!=='geography'||!f.file||!f.title||!matches.length||matches.some(x=>!x)||
+        matches.map(x=>x.id).join('、')!==f.reference?.split(' ')[0])throw Error('人教与湘教参照不一致')
+    }else if(f.scope==='intro'){
       if(s.id!=='chemistry'||f.id!=='A01'||f.alias!=='A01')throw Error('绪论归档异常')
     }else if(f.scope==='section'){
       const links=chem[f.id],matches=related(f,s)
@@ -38,13 +47,11 @@ export function indexFilms(items,sources){
   return byId
 }
 const repairs=new Set([
-  'biology/EPB016','biology/EPB017','biology/EPB018','biology/EPB019',
-  'chinese/EPC010',
-  'history/7B01','history/7B05'
+  'biology/EPB016','biology/EPB017','biology/EPB018',
 ])
 export function mediaSearch(v){
   const f=v?.f
-  return [v?.text,f?.id,f?.alias,f?.version,f?.file,f?.digest,f?.sha].filter(Boolean).join(' ')
+  return [v?.text,...(v?.refs||[]).flatMap(t=>[t.title,t.id,t.reference,t.version,t.digest]),f?.id,f?.alias,f?.version,f?.file,f?.digest,f?.sha].filter(Boolean).join(' ')
 }
 export function movie(byId,s,l){
   const f=byId.get(s.id+'/'+l.id)||(s.id==='chemistry'&&byId.get(s.id+'/'+(l.id==='CH04'?'1.2-ops':l.context)))
@@ -55,6 +62,8 @@ export function movie(byId,s,l){
     if(hits.length){
       const transfer=['G08','G10','G12'].includes(l.id)
       const slots=hits.map(t=>t.batch+' '+t.slot).join('、')
+      const refs=hits.map(t=>byId.get('geography/'+t.batch+'-'+t.slot.slice(-2))).filter(f=>f?.scope==='crosswalk')
+      if(refs.length)return {state:'reference',refs,text:'人教成片 '+slots+' · 湘教 '+l.id+(transfer?' 仅跨册主题参考':' 仅主题关联')+' · 不计逐课覆盖'}
       return {state:'legacy',text:'人教原音 '+slots+' · 湘教 '+l.id+(transfer?' 仅跨册主题参考':' 仅主题关联')+' · 不计成片，勿重配'}
     }
     return {state:'legacy',text:l.id.startsWith('EPG')?'旧片待核 · 勿重配':'未核到对应原音主讲段 · 补查旧素材，勿重配'}

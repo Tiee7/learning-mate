@@ -1,3 +1,4 @@
+import {planKey,validDay} from './learning.mjs'
 // Per-device study marks are independent of grading, media approval and other students.
 const object=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{}
 export function storage(access,report=()=>{}){
@@ -24,15 +25,25 @@ export function remember(store,s,id,action){
   d[id]=entry
   store.set(key,d)
 }
-export function status(store,s){
-  const d=store.get(prefix+s.id),n=s.storage?store.get(s.storage):{}
-  if(s.id==='history'&&!Object.keys(n).length){
-    const prior=store.get('mrcloud.history.study.v1')
-    if(prior.done&&prior.wrong&&prior.pass){
-      Object.assign(n,{...prior,wrong:{...prior.wrong}})
-      for(const k of ['9B19-1','9B19-1-B'])delete n.wrong[k]
-    }
+// Keep prior publications in place. The integrated history reader archives the same replaced items.
+export function historyGrades(saved,prior){
+  const original=!Object.keys(saved).length
+  const old=original?prior:saved
+  if(!old||!Object.keys(old).length||original&&(!old.done||!old.wrong||!old.pass))return {}
+  const entry={...old,wrong:{...old.wrong},done:{...old.done},pass:{...old.pass}}
+  if(original)for(const k of ['9B19-1','9B19-1-B']){delete entry.wrong[k];delete entry.done[k]}
+  if(!old.priorR5)for(const k of ['8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B'])delete entry.done[k]
+  if(!old.revision){
+    entry.pass={}
+    for(const k of Object.keys(entry.wrong))if(k.endsWith('-6'))delete entry.wrong[k]
   }
+  return entry
+}
+export function status(store,s){
+  const d=store.get(prefix+s.id),saved=s.storage?store.get(s.storage):{}
+  const n=s.id==='history'?historyGrades(saved,Object.keys(saved).length?null:store.get('mrcloud.history.study.v1')):saved
+  const calendar=store.get(planKey(s)).calendar
+  const measured=new Set(),self=new Set()
   const byOwner=new Map(),groupState=new Map(),pending=new Set()
   const results=new Map(),groups=new Map(s.groups.map(g=>[g.id,g]))
   for(const item of [...s.lessons,...s.groups])byOwner.set(item.id,[])
@@ -70,6 +81,26 @@ export function status(store,s){
         case 'civics': if(n.miss?.[k])fail(k); break
       }
     }
+    for(const q of tasks){
+      const k=q.key
+      if(pending.has(k)||q.kind!=='level')continue
+      let ok=false
+      switch(s.id){
+        case 'chinese':ok=group.passed?.[k.split(':')[1]]===true;break
+        case 'mathematics':ok=n.ok?.[k]===true;break
+        case 'english':ok=!q.track&&group.solved?.[q.level-1]===true;break
+        case 'physics':case 'biology':ok=n.answers?.[k]?.correct===true;break
+        case 'chemistry':ok=n[k.split('-')[0]]?.solved?.[q.level]===true;break
+        case 'geography':ok=n.passed?.[k]===true;break
+        case 'history':ok=n.done?.[k]===true;break
+        case 'civics':
+          if(q.track!=='seminar'&&n.passed?.[k]===true){
+            if(q.level>3)self.add(k)
+            else ok=true
+          }
+      }
+      if(ok)measured.add(k)
+    }
     if(s.id==='civics'&&n.miss?.[x.id+'-exam'])fail(x.id+'-exam')
     if(tasks.some(q=>q.kind==='exam')){
       switch(s.id){
@@ -89,9 +120,19 @@ export function status(store,s){
       }
     }
     const p=object(d[x.id])
-    results.set(x.id,{marked:p.mark===true,review:p.review===true,opened:p.opened===true,passed,wrong})
+    results.set(x.id,{marked:p.mark===true,review:p.review===true||validDay(calendar?.[x.id]),opened:p.opened===true,passed,wrong})
   }
   const values=[...results.values()]
-  return {results,pending,count:values.filter(x=>x.marked).length,passed:values.filter(x=>x.passed).length,
+  return {results,pending,measured,self,count:values.filter(x=>x.marked).length,passed:values.filter(x=>x.passed).length,
     last:s.lessons.find(l=>l.id===d.last),at:Number.isFinite(d.at)?d.at:0}
+}
+
+// Teacher trials use their own tab-local storage. Never fall back to a learner's store.
+export function trialSpace(tab){
+  const prefix='learning-mate.review.trial.v8.'
+  return Object.freeze({
+    getItem:k=>tab.getItem(prefix+k),
+    setItem:(k,v)=>tab.setItem(prefix+k,v),
+    removeItem:k=>tab.removeItem(prefix+k)
+  })
 }

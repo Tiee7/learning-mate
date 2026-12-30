@@ -1,5 +1,6 @@
 import {indexFilms,movie,mediaSearch} from './film-index.mjs'
 import {normalize,validate,inspect,entries,find,release} from './contract.mjs'
+import {resume,readerURL,board,schedule} from './learning.mjs'
 import {storage,status,remember} from './state.mjs'
 const $=id=>document.getElementById(id)
 const store=storage(()=>localStorage,msg=>{$('storage').hidden=false;$('storage').textContent=msg})
@@ -50,8 +51,18 @@ function renderShelf(){
     '</small><progress aria-label="已标记学习" value="'+done+'" max="'+(number||1)+'"></progress></button>'
   }).join('')
   const recent=all.filter(s=>!sub||s.id===sub).map(s=>({s,p:progress.get(s.id)})).sort((a,b)=>b.p.at-a.p.at)[0]
-  const x=recent?.p.last
-  $('resume').innerHTML=x?'上次打开　'+recent.s.name+' · '+x.book+'<a href="'+escape(path(recent.s,x))+'">'+escape(x.title)+' →</a>':''
+  const active=recent.s,plan=board(store,active,recent.p),last=plan.last
+  const x=last&&[...active.lessons,...active.groups].find(x=>x.id===last.id)
+  const filters=location.search.slice(1)
+  $('resume').innerHTML=x?'上次打开　'+active.name+' · '+x.book+'<a id="continue" href="'+escape(readerURL(active,last,'',filters))+'">继续 '+escape(x.title)+(last.q?' · '+escape(last.q):'')+' →</a>':''
+  const focus=$('book').value&&active.lessons.find(l=>l.book===$('book').value)
+  const hint=plan.suggest(focus||plan.base)
+  const url='student.html?s='+active.id+(focus?'&id='+focus.id:'')
+  const count=plan.due.filter(l=>l.due<=plan.today).length
+  $('daily').innerHTML='<div><strong>'+(x||sub?escape(active.name)+' · 今天的建议':'第一次学习')+'</strong><p>'+
+    (x||sub?escape(hint.l.title)+'　'+escape(hint.reason):'先选下方学科，或打开学习计划挑一节课。')+
+    '</p></div><div>'+(x||sub?'<a id="nextStep" href="'+escape(readerURL(active,hint.target,'',filters))+'">开始 →</a>':'')+
+    '<a id="planner" href="'+escape(url)+'">学习计划'+(count?' · '+count+' 待复习':'')+'</a><a href="student.html?tab=backup">备份</a></div>'
 }
 function render(reset=false){
   if(reset)page=1
@@ -79,7 +90,7 @@ function render(reset=false){
     const error=q?p.pending.has(q.key):state.wrong.length>0
     const first=meta+'　'+(q?tag(label):draft?'':tag(local?'本课五级':shared?'共享五级':'单课练习'))+tag(warning,true)+tag(error?'待订正':'',true)+tag((state.passed||p.results.get(x.unit)?.passed)?'章测已过':'')
     const video=q?null:movie(movies,s,x),film=video?.f
-    const archive=film?'<a class="film" href="review.html?kind=films&amp;subject='+s.id+'&amp;query='+encodeURIComponent('='+ (film.alias||film.id))+'">'+escape(video.text+' · '+film.version)+' ↗</a>':tag(video?.text)
+    const archive=video?.refs?tag(video.text)+'<a class="cross-reference" href="review.html?kind=films&amp;subject=geography&amp;query='+encodeURIComponent('='+x.id)+'">查人教片 '+video.refs.length+' 部 ↗</a>':film?'<a class="film" href="review.html?kind=films&amp;subject='+s.id+'&amp;query='+encodeURIComponent('='+ (film.alias||film.id))+'">'+escape(video.text+' · '+film.version)+' ↗</a>':tag(video?.text)
     const link='href="'+escape(path(s,x,q))+'"'+(draft?' target="_blank" rel="noopener"':'')
     const track={oral:'本课口语',seminar:'案例研讨',decision:'读句辨意',writing:'双稿自评',map:'地图取证',typed:'单元键入',workshop:'单元读说',reading:'证据定位',B:'B 套',order:'排序挑战',applied:'拓展计算'}[q?.track]
     const desc=q?x.title+' · '+(track?track+' · ':'')+q.key+(q.context?' · '+q.context:''):x.hook||x.context
@@ -132,13 +143,15 @@ async function start(){
     const action=e.target.dataset.action
     if(!action)return
     const {sub:key,id}=e.target.closest('article').dataset
-    remember(store,all.find(s=>s.id===key),id,action)
+    const subject=all.find(s=>s.id===key)
+    if(action==='review')schedule(store,subject,id,progress.get(key).results.get(id).review?null:0)
+    else remember(store,subject,id,action)
     refresh()
     $('list').querySelector('[data-sub="'+key+'"][data-id="'+id+'"] [data-action="'+action+'"]')?.focus({preventScroll:true})
   }
   for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=delta;render();$('catalog').scrollIntoView()}
   $('clear').onclick=()=>{sub='';for(const k of ['q','book','kind','state'])$(k).value='';render(true)}
-  window.addEventListener('storage',refresh)
+  window.addEventListener('storage',e=>{if(!e.key?.startsWith('learning-mate.review.'))refresh()})
   window.addEventListener('pageshow',refresh)
   $('catalog').hidden=false
   refresh()

@@ -1,6 +1,6 @@
 # 学伴 · 初中课程馆
 
-[课程馆](index.html) · [独立核查](review.html) · [第七轮审校与教师指南](R7.md) · [第六轮验收](R6.md) · [第五轮证据](REVIEW.md) · [版本与差错报告](AUDIT.md) · [学科提交](lock.json) · [总览数据](data/index.json) · [五课资料与验收](../platform/README.md) · [许可边界](../platform/SOURCES.md)
+[课程馆](index.html) · [学习计划](student.html) · [第八轮学生指南与媒体证据](R8.md) · [独立核查](review.html) · [第七轮审校与教师指南](R7.md) · [第六轮验收](R6.md) · [第五轮证据](REVIEW.md) · [版本与差错报告](AUDIT.md) · [学科提交](lock.json) · [总览数据](data/index.json) · [五课资料与验收](../platform/README.md) · [许可边界](../platform/SOURCES.md)
 
 在 learning-mate 的集成分支根目录运行 Python 3.11+ 静态服务。打开 `http://127.0.0.1:3177/study/`，按年级、学科、题型或关键词筛选。回到课程馆会保留筛选条件和页码。原地理站仍在仓库根目录，教研室在 `/platform/`。不要从包含私有听审材料的目录提供服务。
 
@@ -17,7 +17,7 @@ python3 -m http.server 3177 --bind 127.0.0.1
 
 ## 独立核查
 
-课程馆右上角进入核查台。跟踪原 14 对题与 22 套五级，目前仍有 7 对、12 套共用图签。另列当前 70 个额外题位、179 条印本限制、22 个重点抽查、77 条成片记录和 1,189 行矩阵。搜索 `=课号` 精确匹配。同号可用 `=chinese/EPC009` 或 `=civics/EPC009` 区分。原题与课组按学科流程解锁，历史两题使用独立审校页，返回后保留筛选。草记、教师复核和学生作答分开保存。教师清单支持本地 CSV 导出、预览、整批导入、撤销与重验，矩阵只读。归档表内 35 条仅核清单，42 条核文件，其中化学三条只能对应课题，另有绪论一条。具体范围及未放行原因见[第七轮审校](R7.md)。
+课程馆右上角进入核查台。跟踪原 14 对题与 22 套五级，目前仍有 7 对、12 套共用图签。另列当前 70 个额外题位、179 条印本限制、22 个重点抽查、92 条成片记录和 1,189 行矩阵。搜索 `=课号` 精确匹配。同号可用 `=chinese/EPC009` 或 `=civics/EPC009` 区分。原题与课组按学科流程解锁，历史两题使用独立审校页，返回后保留筛选。草记、教师复核和学生作答分开保存。教师清单支持本地 CSV 导出、预览、整批导入、撤销与重验，矩阵只读。归档表内 37 条仅核清单，55 条核文件，地理五条只作跨版参照，其中化学四条只能对应课题，另有绪论一条。具体范围及未放行原因见[第八轮指南](R8.md)。
 
 ## 离线运行包
 
@@ -40,7 +40,7 @@ python3 -B study/tests/offline.py /tmp/learning-mate.zip
 | groups | id 以 @ 开头。title、book、route 为分组名、册次和原页锚点。kind 取 unit、project 或 topic。专题不计教材章 |
 | lessons | id、title、book、unit、hook、context、requires、route 为本地课号、名称、册次、分组、首问、检索提示、先修列表、原页锚点。kind 取 lesson、project 或 draft。hold 为版本或录制限制，note 记录其他证据边界 |
 | tasks | key 为科内唯一题号，owner 指向本课或共享分组。kind 取 diagnostic、level、exam 或 practice。五级组的 level 恰为 1 到 5，其余为 0。prompt 是搜索题干，context 可给材料背景。track 区分同一归属下的多套练习或扩展活动。章测归属分组，避免重复计入各课 |
-| 状态 | [state.mjs](state.mjs) 读取各科真实错题与通关记录。只写 learning-mate.study.v1. 加学科名的键，存课号、打开时间、复习和学习标记。不上传学生答案或作文 |
+| 状态 | [state.mjs](state.mjs) 读取各科真实错题与通关记录。学习标记键为 learning-mate.study.v1. 加学科名，计划为 learning-mate.study.plan.v2. 加学科名，存课号、打开时间、复习和学习标记。不上传学生答案或作文 |
 | 生产证据 | [教研室清单 v1](../platform/README.md) 保留稿音与教材分离的门禁。可附 snapshotSha 与本次学科提交绑定，标明时拒绝未知课号、提交不符。新版本需复核后重新生成限制表。旧稿不能当作新课通过 |
 
 [统计索引](data/index.json) 的 raw 为题位，stems 为按科内题干去重的数量，items 为按题干与所需材料去重的数量。[重复记录](data/duplicates.json)保留原题号及 SHA。local 为有逐课五级的课数，localSets 是逐课套数。exclusive 为至少一套题在学科内都不重复的课数。shared 与 sharedOwners 分别为共享套数和共享分组数。units 不含专题，exams 与 examItems 分别统计有出口题的分组和去重章测题。成绩沿用学科原页规则，历史排序需按单元流程解锁，物理单元拓展计算不作为通关条件，地理按最佳满分计。
@@ -57,6 +57,8 @@ node biology/tests/check.mjs "$PWD/study/contract.mjs"
 node --test study/tests/*.test.mjs platform/tests/*.test.mjs
 (cd platform && python3 -B -m unittest discover -s tests && python3 -B tests/browser.py && python3 -B tests/standalone.py)
 python3 -B study/tests/browser.py
+python3 -B study/tests/student.py
+python3 -B study/tests/isolation.py
 python3 -B study/tests/review.py
 python3 -B study/tests/roundtrip.py
 python3 -B study/tests/repeated.py

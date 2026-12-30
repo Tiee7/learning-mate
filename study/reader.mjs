@@ -1,12 +1,24 @@
-import {storage,remember} from './state.mjs'
+import {point,dueAfterCorrection} from './learning.mjs'
+import {selected} from './position.mjs'
+import {storage,remember,trialSpace,status} from './state.mjs'
 import {validate} from './contract.mjs'
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search),frame=$('lesson')
 let hint=''
-const store=storage(()=>localStorage,msg=>{hint=msg})
+const trial=params.get('from')==='review'
+const store=storage(()=>trial?trialSpace(sessionStorage):localStorage,msg=>{hint=msg})
 const filters=new URLSearchParams(params.get('filters')||'')
 $('back').href=(params.get('from')==='review'?'review.html':'./')+(filters.size?'?'+filters:'')
-if(params.get('from')==='review')$('back').textContent='← 独立核查'
+if(params.get('from')==='student'){
+  $('back').href='student.html?'+filters
+  $('back').textContent='← 学习计划'
+}
+if(trial){
+  $('back').textContent='← 独立核查'
+  $('raw').hidden=true
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin')
+  $('title').before(Object.assign(document.createElement('small'),{textContent:'教师试做 · 仅本标签页'}))
+}
 async function start(){
   const subject=params.get('s')
   if(!/^[a-z]+$/.test(subject))throw Error('学科不存在')
@@ -30,14 +42,32 @@ async function start(){
   }
   const seminar=subject==='civics'&&q?.track==='seminar'
   const url=subject==='history'?'history.html#'+route:'../'+s.id+'/'+(seminar?'seminar.html':'')+'#'+route
-  $('raw').href=url
+  if(!trial){$('raw').href=url;$('raw').hidden=false}
   if(subject==='history')$('raw').textContent='审校页 ↗'
   $('title').textContent=document.title=s.name+' · '+x.title
   if(anchor)remember(store,s,anchor.id,'visit')
+  function locate(id,key,view){
+    if(trial)return
+    point(store,s,id,key,view)
+    const here=new URL(location.href)
+    here.searchParams.set('id',id)
+    for(const [k,v] of [['q',key],['view',view]])v?here.searchParams.set(k,v):here.searchParams.delete(k)
+    if(here.href!==location.href)history.replaceState(null,'',here)
+  }
+  if(!trial){
+    locate(id,q?.key,subject==='biology'?params.get('view'):null)
+    let prior=status(store,s)
+    window.addEventListener('storage',event=>{
+      if(!event.key?.startsWith(s.storage))return
+      const now=status(store,s)
+      dueAfterCorrection(store,s,prior,now)
+      prior=now
+    })
+  }
   const info=q?'定位至所在课或题组，依原页顺序解锁。':''
   const warn=()=>{$('warning').textContent=[x.hold||anchor?.hold||anchor?.note,info,hint].filter(Boolean).join('　')}
   warn()
-  frame.onload=()=>{
+  const bind=()=>{
     const d=frame.contentDocument
     if(!d?.body){hint='无法读取教材，请返回目录。';warn();return}
     const click=sel=>d.querySelector(sel)?.click()
@@ -88,6 +118,7 @@ async function start(){
         if(!d.querySelector('#question h2'))return
         ready.disconnect()
         click('[data-tab="'+(exam?'exit':unit?'train':'lesson')+'"]')
+        if(level)click('#levels button:nth-child('+level+'):enabled')
       }
       ready.observe(d.querySelector('#question'),{subtree:true,childList:true})
       choose()
@@ -114,7 +145,7 @@ async function start(){
         last=hash
         const [part,stage]=hash.split('/')
         const item=s.lessons.find(l=>l.route===part)||s.groups.find(g=>g.route===part)
-        $('raw').href='../biology/#'+hash
+        if(!trial)$('raw').href='../biology/#'+hash
         if(!item){
           $('title').textContent=document.title=s.name+' · 学科教材'
           $('warning').textContent=[anchor?.hold,hint].filter(Boolean).join('　')
@@ -133,6 +164,7 @@ async function start(){
         }
         if(next.href!==location.href)history.replaceState(null,'',next)
         if(item===lesson)remember(store,s,lesson.id,'visit')
+        locate(item.id,task?.key,next.searchParams.get('view'))
         $('title').textContent=document.title=s.name+' · '+item.title
         $('warning').textContent=[lesson?.hold||lesson?.note,task?info:'',hint].filter(Boolean).join('　')
         return
@@ -140,20 +172,32 @@ async function start(){
       const active=subject==='chinese'?d.querySelector('[data-do="lesson"][aria-pressed=true]')?.dataset.val:''
       const cross=subject==='history'&&d.querySelector('#cross[open] [data-case][aria-current=true]')
       const key=active?'EPC'+active.padStart(3,'0'):cross?'R'+(Number(cross.dataset.case)+1):hash.replace(/^(?:lesson|practice)\//,'').split('/')[0]
-      if(last===key)return
-      last=key
       const current=s.lessons.find(l=>l.id===key)
-      if(!current||unit&&current.route===x.route||id.startsWith('R')&&!cross&&key===x.route)return
+      if(!current||id.startsWith('R')&&!cross&&key===x.route)return
+      const task=selected(s,d,current)
+      const token=key+'/'+(task?.key||hash)
+      if(last===token)return
+      const initial=!last
+      last=token
+      if(unit&&current.route===x.route&&!task)return
+      if(initial&&current.id===id&&q&&!task)return
+      remember(store,s,current.id,'visit')
+      locate(task?.owner||key,task?.key)
       $('title').textContent=s.name+' · '+current.title
       $('warning').textContent=[current.hold||current.note,info,hint].filter(Boolean).join('　')
-      $('raw').href=subject==='history'?'history.html#'+hash:'../'+s.id+'/#'+hash
-      remember(store,s,current.id,'visit')
+      if(!trial)$('raw').href=subject==='history'?'history.html#'+hash:'../'+s.id+'/#'+hash
     }
     const observer=new MutationObserver(update)
     observer.observe(d.body,{childList:true,subtree:true})
     frame.contentWindow.addEventListener('hashchange',update)
+    if(subject==='biology')update()
     frame.contentWindow.addEventListener('pagehide',()=>observer.disconnect(),{once:true})
   }
-  frame.src=url
+  frame.onload=()=>{
+    const d=frame.contentDocument
+    if(trial&&d?.documentElement.dataset.trial!=='ready')d.addEventListener('trialready',bind,{once:true})
+    else bind()
+  }
+  frame.src=trial?'trial.html?s='+(seminar?'seminar':subject)+'#'+route:url
 }
 start().catch(e=>{$('title').textContent='课程暂不可用';$('warning').textContent=e.message})

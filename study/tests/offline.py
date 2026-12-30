@@ -1,5 +1,6 @@
 """Verify the exported artifact in an isolated Chromium profile with the server actually stopped."""
 from roundtrip import run as teacher_journey
+from student import journey as student_journey
 from pathlib import Path
 from journey import journey
 from urllib.parse import urlencode,urlsplit
@@ -155,6 +156,7 @@ def test(temp,bundle):
             if width==1366:p.evaluate("for(const k of ['learning-mate.biology.v1','learning-mate.study.v1.biology','learning-mate.review.teacher.study-review-r7.1'])localStorage.removeItem(k)")
             journey(p,base,width)
             teacher_journey(p,base,width)
+            student_journey(p,base,width,False)
             p.goto(base+'/platform/#batches')
             p.locator('#demo').click()
             expect(p.locator('#feedback')).to_contain_text('示例')

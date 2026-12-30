@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data:; form-action 'none'">
+<link rel="icon" href="data:,"><title>学习计划 · 学伴</title>
+<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="student.css">
+<script type="module" src="student.mjs"></script></head>
+<body>
+<header><nav class="wrap"><a class="word" id="home" href="./"><b>学</b> 学伴</a><a id="shelfLink" href="./">返回课程馆 →</a></nav></header>
+<main class="wrap">
+<p id="storage" role="alert" hidden></p>
+<div class="heading"><div><p class="eyebrow" id="date">本机学习记录</p><h1>我的学习计划</h1></div><select aria-label="学科" id="subject"></select></div>
+<div class="tabs" id="tabs" aria-label="学生工具"></div>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="area" hidden>
+<div class="choose"><label for="focus">当前课</label><select id="focus"></select></div>
+<p id="edition" hidden></p>
+<div id="content"></div>
+</div>
+<section id="backup" hidden>
+<h2>带走学习进度</h2>
+<p>九科一起保存到本机 JSON 文件，包含已学与复习标记、续学位置、日期、已保存的分级练习结果、错题与章测状态。作文、姓名、录音、自由填写的回答、未交卷草稿、教师记录不导出。错因文字会简化，试做、未保存的口语和临时互动需重新完成。</p>
+<button id="download" class="go">下载学生备份</button>
+<h2>从学生备份恢复</h2>
+<p>只接受同一版九科快照的 UTF-8 JSON，最大 4 MiB。先关闭其他答题页并备份本机记录。确认会替换文件内有记录学科的对应进度，生物未交卷草稿会清空。空学科不写入。建议保留原文件，勿将文件发给陌生人。</p>
+<label class="upload">选择学生备份<input type="file" id="upload" accept=".json,application/json"></label>
+<details id="older"><summary>迁移旧版课程馆的本机标记</summary>
+<p>第七轮课程馆没有学生备份文件。请在原浏览器、原地址和端口使用此入口。沿用各科成绩，只把已有的上次访问和“计划复习”带到新日历，保留新位置与已有日期。每科只迁移一次。旧历史题的成绩不替换修订题。</p>
+<button id="migrate">检查旧标记</button></details>
+<div class="confirm"><p role="status" id="result">文件只在浏览器内读取。请勿选择教师文件。</p>
+<div><button id="commit" class="go" disabled>确认恢复</button><button id="undo" disabled>撤销上次变更</button></div></div>
+<p>撤销仅在本页本次打开期间有效。浏览器禁用存储、空间不足或清理站点可能导致记录丢失。</p>
+</section>
+<footer>本页按课程前置关系、作答与手动计划排序。没有联网分析、自动评分模型或学习排名。</footer>
+</main></body></html>
