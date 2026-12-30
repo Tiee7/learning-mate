@@ -7,7 +7,7 @@
 | 语文 | [chinese/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3/chinese/briefs/B01.md) | EPC001–EPC005 | 9ba7af48 | 未触发 |
 | 数学 | [mathematics/batches/B01.md](https://github.com/Tiee7/learning-mate/blob/5a97e5310f4a940cb6fd4295653c16cfffe605e0/mathematics/batches/B01.md) | EPM001–EPM005 | 5a97e531 | 未触发 |
 | 英语 | [english/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/bcade58081dc2076a9cd07fd27d9955424281df5/english/briefs/B01.md) | EN001–EN005 | bcade580 | 未触发 |
-| 物理 | [physics/batches/B01.md](https://github.com/Tiee7/learning-mate/blob/b99ffb3ace2870b98d6b552cc1c853121c8d87ba/physics/batches/B01.md) | EPP001–EPP005 | b99ffb3a | 未触发 |
+| 物理 | [physics/batches/B01.md](https://github.com/Tiee7/learning-mate/blob/7fd3154730d3ce3c443149808bfb298122fc8a95/physics/batches/B01.md) | EPP001–EPP005 | 7fd31547 | 未触发 |
 | 化学 | [chemistry/batches/B01.md](https://github.com/Tiee7/learning-mate/blob/2cea43f2618bf582034ca1af95fb80cbf45feed9/chemistry/batches/B01.md) | CH01–CH05 | 2cea43f2 | 未触发 |
 | 生物 | [biology/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/ad1ebe23c300ea823107494e282d5ac142d6fb80/biology/briefs/B01.md) | EPB001–EPB005 | ad1ebe23 | 候选待核，禁配音 |
 | 地理 | [geography/briefs/B01.md](https://github.com/Tiee7/learning-mate/blob/ddcffdda56999a20eee79409abc0760df5822ee8/geography/briefs/B01.md) | G01–G05 | ddcffdda | 未触发 |
@@ -23,7 +23,7 @@
 | 语文 | 36 | 180 | B31、B32、B33、B34、B35、B36 | [核对](https://github.com/Tiee7/learning-mate/tree/9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3/chinese/briefs) |
 | 数学 | 40 | 200 | B36、B37、B38、B39、B40 | [核对](https://github.com/Tiee7/learning-mate/tree/5a97e5310f4a940cb6fd4295653c16cfffe605e0/mathematics/batches) |
 | 英语 | 49 | 245 | B43、B44、B45、B46、B47、B48、B49 | [核对](https://github.com/Tiee7/learning-mate/tree/bcade58081dc2076a9cd07fd27d9955424281df5/english/briefs) |
-| 物理 | 19 | 95 | — | [核对](https://github.com/Tiee7/learning-mate/tree/b99ffb3ace2870b98d6b552cc1c853121c8d87ba/physics/batches) |
+| 物理 | 19 | 95 | — | [核对](https://github.com/Tiee7/learning-mate/tree/7fd3154730d3ce3c443149808bfb298122fc8a95/physics/batches) |
 | 化学 | 9 | 45 | — | [核对](https://github.com/Tiee7/learning-mate/tree/2cea43f2618bf582034ca1af95fb80cbf45feed9/chemistry/batches) |
 | 生物 | 10 | 50 | B01、B02、B03、B04、B05、B06、B07、B08、B09、B10 | [核对](https://github.com/Tiee7/learning-mate/tree/ad1ebe23c300ea823107494e282d5ac142d6fb80/biology/briefs) |
 | 地理 | 14 | 70 | B03、B04、B05、B06、B07、B08、B09、B10、B11、B12、B13、B14 | [核对](https://github.com/Tiee7/learning-mate/tree/ddcffdda56999a20eee79409abc0760df5822ee8/geography/briefs) |

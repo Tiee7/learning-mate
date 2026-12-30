@@ -47,7 +47,7 @@ npm run review -- ../physics-review.html
 ## 制作索引
 
 1. 阅读[核验记录](EVIDENCE.md)、[完整任务树](TREE.md)、[课标反查](STANDARDS.md)。以章、节定位，区分 2022 年版已核正文和 2025 修订待核项。
-2. [首五课资料包](batches/B01.md) 配套八上 28 课 ZIP 已匹配。[v2 独立实听与验收](production/B01-v2.md)通过四课并制片，[EP04 v3](production/EP04-v3.md) 已定点修复，首批五条成片齐全，禁止整册重配。[EP06–28 原音独立复听](production/remaining/README.md)已完成，23 课暂缓。后续 [B02–B19](batches/) 已备好学科素材，仅在上一批全部独立听审通过后才可继续。第 19 批含两节教材课和三节原创跨册复习。
+2. [首五课资料包](batches/B01.md) 配套八上 28 课 ZIP 已匹配。[v2 独立实听与验收](production/B01-v2.md)通过四课并制片，[EP04 v3](production/EP04-v3.md) 已定点修复，首批五条成片齐全，禁止整册重配。[EP06–28 原音独立复听](production/remaining/README.md)已完成。[B02 EP06–10 v2](production/B02-v2.md) 已验收五课并制作无配乐成片。八上共十课通过，余下 18 课暂缓。[B03 交接](production/B03-ready.md) 待总调度。后续 [B03–B19](batches/) 已备好学科素材，仅在上一批全部独立听审通过后才可继续。第 19 批含两节教材课和三节原创跨册复习。
 3. 口播和 Gemini TTS 交调度按指定流程办理。[初审记录](REVIEW.csv) 中 repair 代表退修，matched-only 代表仅技术匹配，pending 代表尚无逐课验收结论。此目录没有口播成稿、音频、视频或静态插画。情境图另由实际生图模型生成。[23 课演示模型](production/remaining/simulation.js)与[画面代码](production/remaining/draw.js)仅作原理校核。校时草案、生图素材和原音核对页均留在私有工程。
 4. [无配乐成片归档索引](production/EP04-v3.md) 另列独立分支与每集校验，旧文件、生产站点和公共导航保持原样。
 

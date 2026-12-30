@@ -77,7 +77,7 @@ function compare(s,left,right){
 }
 const index=json('study/data/index.json')
 // Changing even one subject invalidates manual decisions, links and risk references.
-const pins='9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3 5a97e5310f4a940cb6fd4295653c16cfffe605e0 bcade58081dc2076a9cd07fd27d9955424281df5 b99ffb3ace2870b98d6b552cc1c853121c8d87ba 2cea43f2618bf582034ca1af95fb80cbf45feed9 ad1ebe23c300ea823107494e282d5ac142d6fb80 ddcffdda56999a20eee79409abc0760df5822ee8 7fd74db22a37e9dc246cd0ef81a7061983d83233 551eced91890cf4039912804ba306e2c59fa14ec'.split(' ')
+const pins='9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3 5a97e5310f4a940cb6fd4295653c16cfffe605e0 bcade58081dc2076a9cd07fd27d9955424281df5 7fd3154730d3ce3c443149808bfb298122fc8a95 2cea43f2618bf582034ca1af95fb80cbf45feed9 ad1ebe23c300ea823107494e282d5ac142d6fb80 ddcffdda56999a20eee79409abc0760df5822ee8 7fd74db22a37e9dc246cd0ef81a7061983d83233 551eced91890cf4039912804ba306e2c59fa14ec'.split(' ')
 assert.deepEqual(index.map(s=>s.sha),pins,'需重核版本、抽查证据与人工分类')
 const audit={v:1,pins:{},pairs:[],sets:[],gaps:[],sections:{}}
 const dups=json('study/data/duplicates.json')
