@@ -1,5 +1,7 @@
 # 九科集成第四轮独立审查
 
+[第五轮逐题与版本核查](REVIEW.md)另列抽查依据。原表地理链接曾指向中间提交，本页已更正为实际锁定的 dd051145。
+
 北京时间 2026 年 12 月 31 日。九科数字教材可以本地试用。纸书核对、教学质量与人工验收仍在进行。**完整覆盖检查未通过，本次未批准任何下一批或上线。**
 
 [固定提交](lock.json) · [统计](data/index.json) · [同题编号](data/duplicates.json) · [运行与复测](README.md) · [分科备课单](../platform/PACKETS.md) · [首轮旧片与稿件抽审](../platform/AUDIT.md)
@@ -16,7 +18,7 @@
 | [物理 bb909515](https://github.com/Tiee7/learning-mate/blob/bb909515c40ad57b360d3130effd0872dba3366a/physics/EVIDENCE.md) | 95 | 95 / 95 | 95 | 26 | 23 / 23 | 118 | 746 | 746 | 746 | 含 3 个跨册实践。23 章和 3 个综合情境各有一套共享五级。章测含 95 道基础题和 23 道拓展计算，后者非原页必过项。八下、九全印次待核。 |
 | [化学 3f0367d0](https://github.com/Tiee7/learning-mate/blob/3f0367d024421dc0f71e41c4a1c726364f03a471/chemistry/curriculum/sources.md) | 45 | 45 / 45 | 45 | 0 | 11 / 11 | 45 | 327 | 327 | 327 | 按教材 11 个单元统计，含 29 个课题。两组跨单元迁移共 12 道另计专项。模型不能代替实际实验。 |
 | [生物 ad1ebe23](https://github.com/Tiee7/learning-mate/blob/ad1ebe23c300ea823107494e282d5ac142d6fb80/biology/SOURCES.md) | 53 | 53 / 53 | 53 | 0 | 10 / 10 | 60 | 378 | 378 | 378 | 10 个教学章，53 诊断、265 变式、60 章测。53 道分步例题仅为讲解，未计入。53 课册界、节次、印次待核。 |
-| [地理 ad7b67f8](https://github.com/Tiee7/learning-mate/blob/ad7b67f817557f577ed1ab305847eb80aa1a2346/geography/EVIDENCE.md) | 85 | 85 / 85 | 85 | 9 | 18 / 18 | 98 | 662 | 662 | 662 | 85 诊断、425 变式、98 章测。9 专题各有诊断和五级。按湘教版教学任务归类。 |
+| [地理 dd051145](https://github.com/Tiee7/learning-mate/blob/dd05114557823b65dedbb3e06221a0537865b7f2/geography/EVIDENCE.md) | 85 | 85 / 85 | 85 | 9 | 18 / 18 | 98 | 662 | 662 | 662 | 85 诊断、425 变式、98 章测。9 专题各有诊断和五级。按湘教版教学任务归类。 |
 | [历史 88c2a69a](https://github.com/Tiee7/learning-mate/blob/88c2a69ad016dc9061409d236c29a939704661a9/history/INDEX.md) | 136 | 136 / 134 | 272 | 0 | 34 / 34 | 167 | 1690 | 800 | 1644 | 133 教材课和 3 个跨册研习均有 A、B 两套。27 个地图专题按每个一题计。章测为 133 材料题和 34 排序。九下 22 课暂编。 |
 | [道德与法治 b8c8096d](https://github.com/Tiee7/learning-mate/blob/b8c8096d94cd735b6bbf2c5c4542252ff4d4b6cd/civics/SOURCES.md) | 150 | 150 / 150 | 160 | 0 | 68 / 68 | 68 | 1018 | 682 | 989 | 含 3 实践。第四、五级共 300 写作自评，150 追问未另计。10 课另有案例研讨各五级。九下 EPC134–147 共 14 课旧版过渡。 |
 | 合计 | 1,189 | 1,189 / 1,185 | 1,335 | 216 | 283 / 283 | 773 | 9,512 | 7,964 | 9,435 | 共享练习归属 118 个章节、单元或专题。 |
@@ -37,7 +39,7 @@
 - [物理 · 原记录](https://github.com/Tiee7/learning-mate/blob/bb909515c40ad57b360d3130effd0872dba3366a/physics/production/STATUS.md)　已有 28 条原音。B01 已听审并退修，006–028 仅核文件，勿重配。
 - [化学 · 原记录](https://github.com/Tiee7/learning-mate/blob/3f0367d024421dc0f71e41c4a1c726364f03a471/chemistry/curriculum/sources.md)　旧稿音与新教材对应关系待核，尚无整批听审通过依据。
 - [生物 · 原记录](https://github.com/Tiee7/learning-mate/blob/ad1ebe23c300ea823107494e282d5ac142d6fb80/biology/SOURCES.md)　已有制作资产，禁止重复配音。七上 v4 清单 13 条，含沿用 v3 的 8 条。
-- [地理 · 原记录](https://github.com/Tiee7/learning-mate/blob/ad7b67f817557f577ed1ab305847eb80aa1a2346/geography/REUSE.md)　保留 15 部旧片。已对照 42 条旧稿音与 56 项任务，均未整批放行。G01–14 须查重，B03 禁整包送制，G15 起禁止重配。
+- [地理 · 原记录](https://github.com/Tiee7/learning-mate/blob/dd05114557823b65dedbb3e06221a0537865b7f2/geography/REUSE.md)　保留 15 部旧片。已对照 42 条旧稿音与 56 项任务，均未整批放行。G01–14 须查重，B03 禁整包送制，G15 起禁止重配。
 - [历史 · 原记录](https://github.com/Tiee7/learning-mate/blob/88c2a69ad016dc9061409d236c29a939704661a9/history/review/H01.md)　七下 H01 五课均需修订或复验。先处理 7B05 抢答和专名。
 - [道德与法治 · 原记录](https://github.com/Tiee7/learning-mate/blob/b8c8096d94cd735b6bbf2c5c4542252ff4d4b6cd/civics/B01-MEDIA.md)　B01 已归档 001、003，002、004、005 需返修。尚无教师签审。
 

@@ -32,11 +32,12 @@ intro="""# 学伴 · 初中课程馆
 python3 -m http.server 3177 --bind 127.0.0.1
 ```
 
-打开 http://127.0.0.1:3177/study/ 即可。从课程馆右上角可进入教研室。
+打开 http://127.0.0.1:3177/study/ 即可。从课程馆右上角可进入独立核查或教研室。
+核查入口为 http://127.0.0.1:3177/study/review.html ，支持筛选并导出 CSV。草记不能解除门禁。
 
 可选择“保存离线课程”，等待完成后，可在同一浏览器用原地址重新打开。离线缓存可能因清除浏览器数据或空间不足失效。
 学习页与检索可离线使用，原站地图、资料原件、旧资源和来源链接需要网络及相应访问权限。
-本包保留原数字教材文件与集成页面，未包含旧版教材影印页或私人交付数据。详见 study/AUDIT.md。
+本包保留原数字教材文件与集成页面，未包含旧版教材影印页或私人交付数据。详见 study/REVIEW.md 及 study/AUDIT.md。
 源码和测试位于 https://github.com/Tiee7/learning-mate/tree/edu/20261231-integration 。
 """
 with zipfile.ZipFile(TARGET,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:

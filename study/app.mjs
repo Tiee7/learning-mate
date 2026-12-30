@@ -61,12 +61,13 @@ function render(reset=false){
   for(const [k,v] of Object.entries({s:sub,q:query,kind,book,state,page:page>1?page:''}))if(v)u.set(k,v)
   history.replaceState(null,'',location.pathname+(u.size?'?'+u:''))
   renderShelf()
+  $('review').href='review.html'+(sub?'?kind=matrix&subject='+sub:'')
   const s=all.find(s=>s.id===sub)
   $('results').textContent=!sub&&!kind&&!query&&!state&&!book?totals(all,'lessons')+' 课时 · '+totals(all,'exams')+' 组章测':(s?.name||'全部学科')+' · '+matches.length+' 项'
   $('scope').hidden=!s
   if(s){
     const a=stats.get(sub)
-    $('scope').textContent=a.lessons?'去重题 '+a.items+' / '+a.raw+'　逐课五级 '+a.local+' / '+a.lessons+'（其中全组无重复 '+a.exclusive+' 课）　共享五级 '+a.shared+' 组　章测通关 '+progress.get(sub).passed+' / '+a.exams+' 组　'+(a.holds?a.holds+' 课版本待核。':'')+(s.id==='geography'?'七下、八年级旧稿音禁止重配。':'')+(s.id==='biology'?'教材节次暂配，既有稿音禁止重配。':s.id==='civics'?'第 4、5 级含自评，另有 10 组案例研讨。':s.id==='english'?'口语五步逐课练，末步自评。单元另有选择、键入和读说各一组。':s.id==='geography'?'章测按历史满分计。':s.id==='history'?'历史 A、B 两套合计 '+a.localSets+' 组。':''):'仅供查阅旧稿，暂缺可验证的数字教材。'
+    $('scope').textContent=a.lessons?'去重题 '+a.items+' / '+a.raw+'　逐课五级 '+a.local+' / '+a.lessons+'（其中至少一套无重合 '+a.exclusive+' 课）　共享五级 '+a.shared+' 组　章测通关 '+progress.get(sub).passed+' / '+a.exams+' 组　'+(a.holds?a.holds+' 课版本待核。':'')+(s.id==='geography'?'七下、八年级旧稿音禁止重配。':'')+(s.id==='biology'?'教材节次暂配，既有稿音禁止重配。':s.id==='civics'?'第 4、5 级含自评，另有 10 组案例研讨。':s.id==='english'?'口语五步逐课练，末步自评。单元另有选择、键入和读说各一组。':s.id==='geography'?'章测按历史满分计。':s.id==='history'?'历史 A、B 两套合计 '+a.localSets+' 组。':''):'仅供查阅旧稿，暂缺可验证的数字教材。'
   }
   $('list').innerHTML=matches.slice((page-1)*size,page*size).map(({s,x,q,label,parent,local,shared})=>{
     const p=progress.get(s.id),state=p.results.get(x.id),draft=x.kind==='draft',warning=x.hold||x.note

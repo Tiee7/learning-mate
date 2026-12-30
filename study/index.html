@@ -10,7 +10,7 @@
 <script type="module" src="app.mjs"></script>
 </head>
 <body>
-<header><nav class="wrap"><a class="word" href="./"><b>学</b> 学伴 <span>初中课程馆</span></a><a href="../platform/">教研室 ↗</a></nav></header>
+<header><nav class="wrap"><a class="word" href="./"><b>学</b> 学伴 <span>初中课程馆</span></a><div class="headlinks"><a id="review" href="review.html">独立核查</a><a href="../platform/">教研室 ↗</a></div></nav></header>
 <main class="wrap">
 <noscript>请启用 JavaScript 查看课程。</noscript>
 <p id="storage" role="alert" hidden></p>
@@ -22,7 +22,7 @@
 <section class="shelf" aria-label="学科与进度" id="shelf"></section>
 <section id="versions">
   <details id="report"><summary id="notice">版本与覆盖情况</summary>
-  <p>逐课五级按本课是否配齐 1 到 5 级计算。无重复课要求至少一整套题在科内没有重复。共享组包括章节、单元和专题。章测计独立题组，单题出口也单列题数。逐课五级按课计，历史 A、B 两套不重复计课。英语每课口语五步含自评，另有单元选择、键入和读说三组。跨册活动包含在课时内。去重题数含写作及口语自评任务，不代表自动判分题数。按科比较规范化题干及作答所需材料，忽略编号、选项顺序和课号。同题可用原题号定位，错题保留各次记录。</p>
+  <p>逐课五级按本课是否配齐 1 到 5 级计算。无重复课要求至少一套的五题均未在科内重合。四课每套均有重合题位，未发现整套五题复刻。<a href="review.html?kind=pair">查重合原因及逐题证据</a>。共享组包括章节、单元和专题。章测计独立题组，单题出口也单列题数。逐课五级按课计，历史 A、B 两套不重复计课。英语每课口语五步含自评，另有单元选择、键入和读说三组。跨册活动包含在课时内。去重题数含写作及口语自评任务，不代表自动判分题数。按科比较规范化题干及作答所需材料，忽略编号、选项顺序和课号。同题可用原题号定位，错题保留各次记录。</p>
   <div class="table"><table><thead><tr><th>学科与版本</th><th>课时</th><th>去重题 / 原题位</th><th>逐课五级 / 其中无重复课</th><th>共享五级</th><th>章测组 / 章</th><th>章测题</th><th>差错与缺项</th></tr></thead><tbody id="audit"></tbody></table></div>
   <h2>稿音与成片核查</h2><ul id="media"></ul>
   <p>原页判定通过的章测、个人标记和错题分别统计。记录仅存当前浏览器。资料发往 Gemini 前还须查重、核版并按五课批次验收。<a href="../platform/#batches">查看制作门禁 ↗</a></p>

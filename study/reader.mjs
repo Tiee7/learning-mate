@@ -5,7 +5,8 @@ const params=new URLSearchParams(location.search),frame=$('lesson')
 let hint=''
 const store=storage(()=>localStorage,msg=>{hint=msg})
 const filters=new URLSearchParams(params.get('filters')||'')
-$('back').href='./'+(filters.size?'?'+filters:'')
+$('back').href=(params.get('from')==='review'?'review.html':'./')+(filters.size?'?'+filters:'')
+if(params.get('from')==='review')$('back').textContent='← 独立核查'
 async function start(){
   const subject=params.get('s')
   if(!/^[a-z]+$/.test(subject))throw Error('学科不存在')

@@ -107,7 +107,7 @@ export function release(s){
   if(a.drafts)reasons.push('仅旧审稿，缺数字教材')
   if(a.holds)reasons.push(a.holds+' 课有版本限制')
   if(a.lessons>a.local)reasons.push((a.lessons-a.local)+' 课未配置独立五级')
-  if(a.local>a.exclusive)reasons.push((a.local-a.exclusive)+' 课的每套五级都有科内重复题')
+  if(a.local>a.exclusive)reasons.push((a.local-a.exclusive)+' 课的每套五级至少一题与科内其他题位重合')
   if(a.raw>a.items)reasons.push((a.raw-a.items)+' 个重复题位待复核')
   if(a.exams<a.units)reasons.push((a.units-a.exams)+' 组未设独立章测')
   if(!a.lessons||!a.items||!a.units)reasons.push('无可验收题组')

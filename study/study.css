@@ -122,3 +122,7 @@ h2{font-size:1.04rem}
 
 #media{font-size:.9rem;padding-inline-start:1.3rem;line-height:1.7}#media li{margin-bottom:.35rem}#report h2{margin-top:1rem}
 #notice{text-wrap:balance}
+
+.headlinks{display:flex;gap:clamp(12px,2vw,28px);font-weight:600}
+.headlinks a{display:grid;align-items:center;min-height:44px}
+@media(max-width:410px){nav:has(.headlinks) .word span{display:none}}

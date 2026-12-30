@@ -1,6 +1,6 @@
 # 学伴 · 初中课程馆
 
-[课程馆](index.html) · [版本与差错报告](AUDIT.md) · [学科提交](lock.json) · [总览数据](data/index.json) · [五课资料与验收](../platform/README.md) · [许可边界](../platform/SOURCES.md)
+[课程馆](index.html) · [独立核查](review.html) · [第五轮证据](REVIEW.md) · [版本与差错报告](AUDIT.md) · [学科提交](lock.json) · [总览数据](data/index.json) · [五课资料与验收](../platform/README.md) · [许可边界](../platform/SOURCES.md)
 
 在 learning-mate 的集成分支根目录运行 Python 3.11+ 静态服务。打开 `http://127.0.0.1:3177/study/`，按年级、学科、题型或关键词筛选。回到课程馆会保留筛选条件和页码。原地理站仍在仓库根目录，教研室在 `/platform/`。不要从包含私有听审材料的目录提供服务。
 
@@ -14,6 +14,10 @@ python3 -m http.server 3177 --bind 127.0.0.1
 
 - 九下 126 课受版本限制。生物 53 课的册界、节次和印次仍需结合纸书复核。题位含开放任务与自评，各科的本地通关规则见审查报告。教师签审与媒体放行均需另行验收。
 - “版本与覆盖”内可查逐课与共享五级、题位去重、科内重复题和各科返修记录。已存在的影片只链接归档说明，ZIP 不含音视频。外部链接需要网络和相应权限。
+
+## 独立核查
+
+课程馆右上角进入核查台。可筛选优先四课、77 个额外题位、179 条印本限制、21 个重点抽查样本和 1,189 行逐课矩阵。搜索 `=课号` 精确匹配，普通搜索含课名、先修与跨科提示。草记使用独立的版本键，仅存当前浏览器，不写入学科成绩。CSV 包含当前筛选的所有页，不导出学生作答。点击原题后可按原页进度做题，左上角返回原筛选。完整范围与未通过原因见 [REVIEW.md](REVIEW.md)。
 
 ## 离线运行包
 
@@ -53,6 +57,8 @@ node biology/tests/check.mjs "$PWD/study/contract.mjs"
 node --test study/tests/*.test.mjs platform/tests/*.test.mjs
 (cd platform && python3 -B -m unittest discover -s tests && python3 -B tests/browser.py && python3 -B tests/standalone.py)
 python3 -B study/tests/browser.py
+python3 -B study/tests/review.py
+python3 -B study/tests/repeated.py
 python3 -B study/tests/offline.py
 bash study/tests/subjects.sh
 node study/check.mjs --full
@@ -70,3 +76,6 @@ python3 -B mathematics/remotion/B01/player_test.py /path/to/math-archive
 ```
 
 升级某科时只在新集成工作区检出该科已审核目录，保留各科原分支，写入 lock.json 的精确 SHA。逐科核对来源，再更新 media.mjs 中的证据路径、状态与完整提交号，旧记录不可直接沿用。重新核查数据模型、路由与本地状态适配器，再运行 `python3 -B study/sync.py --write` 和 `node study/build.mjs --write`，审阅实测差异后更新独立期望值及审查报告。历史大幅审查截图不随工作树交付，源分支仍保留。运行包可用 `python3 -B study/package.py /tmp/learning-mate.zip` 生成。
+
+
+第五轮核查逻辑见 [audit.mjs](audit.mjs) 和 [criteria.mjs](criteria.mjs)。新提交要重新审定学科版本、重复分组、风险证据和跨科建议，更新版本键，随后执行 `node study/audit.mjs --write` 刷新数据。用 `node study/tests/export.mjs /tmp/study-r5-lists` 将五份空白复核 CSV 写入仓库外尚不存在的新目录。浏览器草记不会被命令行读取。

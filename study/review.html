@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data:; form-action 'self'">
+<link rel="icon" href="data:,"><title>独立核查 · 学伴</title>
+<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="review.css">
+<script type="module" src="review.mjs"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="word" href="./"><b>学</b> 学伴 <span>独立核查</span></a>
+<div class="headlinks"><a href="./">课程馆</a><a href="../platform/#batches">制作门禁 ↗</a></div></nav></header>
+<main class="wrap">
+<noscript>请启用 JavaScript 查看核查清单。</noscript>
+<p id="storage" role="alert" hidden></p>
+<section class="intro"><div><p class="eyebrow">初中九科　/　独立核查</p>
+<h1>课程与题目核查</h1><p id="gate" role="status">正在比对九科固定版本…</p></div>
+<div id="hold">未放行 · 教师尚未验收</div></section>
+<div id="desk" hidden>
+<div id="tabs" role="group" aria-label="核查范围"></div>
+<section id="bar" aria-label="筛选">
+<p id="hint"></p>
+<div class="filters">
+<label class="search"><span aria-hidden="true">⌕</span><input type="search" id="query" aria-label="搜索任务" placeholder="搜知识点、题号，或输 =课号 精确查"></label>
+<select id="subject" aria-label="学科"><option value="">全部学科</option></select>
+<select id="book" aria-label="册次"><option value="">全部册次</option></select>
+<select id="category" aria-label="重合原因" hidden><option value="">全部原因</option></select>
+<select id="stage" aria-label="筛选状态"></select>
+<button id="clear">重置筛选</button>
+</div></section>
+<div class="line"><h2 id="found" aria-live="polite" tabindex="-1"></h2>
+<button id="export">导出筛选结果</button></div>
+<p id="help">草记仅存本机，不放行。外部出处需联网。</p>
+<div id="cards"></div>
+<div class="pager"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</div>
+<footer><a href="./">返回课程馆</a><a href="../platform/#quality">查看首轮抽审 ↗</a></footer>
+</main></body></html>
