@@ -40,3 +40,14 @@ python3 -B build.py --check
 python3 -B tests/rehearsal.py
 python3 -B audit/phonetics.py "$CMUDICT_FILE"
 ```
+
+### 课程馆 r5 重复位置复核
+
+只读对照 [r5 的复核清单](https://github.com/Tiee7/learning-mate/blob/70fe5379497e598343ad003c97aab9a75ea1002a/study/REVIEW.md)。修订前以学科源码重建的 2,156 个题位，其题干及上下文与课程馆逐个相等。保留单元题，只换两道 R3 的题干、选项和解释。其余题位、标识、答案位置、学习记录结构不变。
+
+|位置|原有问题|本次判据|
+|---|---|---|
+|B08-L1 / EN036-R3|棋社填空、两选项和正解都相同|单元题仍选 join，排除表示玩棋的 play。口语题邀请同伴加入，join 后需作宾语的 us，排除主格 we。|
+|B38-L2 / EN187-R3|两题的名词不同，判断都是内层主语在 is 前|单元题仍选 the box is，排除独立问句语序。口语题换成是否拿走笔记本，or not 紧接连接词时选 whether。[放到从句末尾时 if 也成立](https://dictionary.cambridge.org/grammar/british-grammar/if-or-whether)。|
+
+在英语目录运行 `python3 -B tests/positions.py`。按 r5 规范化题干和作答材料，独立项从 2,154 增至 2,156，含开放自评，未据此推断独立考点数。口语与主站浏览器回归通过，320 与 1280 像素宽各覆盖 1,225 个口语活动和全部单元选择、键入题，包括误选、解释、重答和进度恢复。出题者核答案，尚待隐去答案后的独立教师复核。课程馆锁定的旧快照未改动。
