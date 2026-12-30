@@ -1,0 +1,10 @@
+# Private materials belong in the isolated handoff and rendering workspaces.
+node_modules/
+out/
+public/
+approved.json
+manifest.json
+*.mp3
+*.wav
+*.mp4
+*.zip

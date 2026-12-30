@@ -1,0 +1,10 @@
+{
+  "name": "geography-reviewed-voice",
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "remotion": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
