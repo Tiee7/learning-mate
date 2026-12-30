@@ -29,7 +29,7 @@ let lesson=Course.get(location.hash.slice(1))||Course.get(progress.last)||Course
 const passedThisRun=new Set(), firstMistakes=new Map();
 let variation=0;
 const slot=(l,idx,variant=variation)=>l.id+'-'+idx+(variant&&idx>0&&idx<6?'-B':'');
-const placeLabel=l=>inquiries[l.id].role+' · '+l.place;
+const placeLabel=l=>(l.role||inquiries[l.id].role)+' · '+l.place;
 let tab=0, step=0, attempt=0, testIndex=0, focus=lesson, globalMap=false;
 function status(){
   const b=lesson.book;
@@ -59,6 +59,7 @@ function toc(){
   }).join('')||'<p class="small">没有找到匹配内容，试试其他关键词。</p>';
 }
 function route(l,write=true){
+  resetAtlas();$('network').open=false;
   lesson=focus=l;
   passedThisRun.clear();firstMistakes.clear();
   tab=step=testIndex=variation=0;
@@ -99,48 +100,62 @@ function render(){
 }
 function study(){
   const l=lesson, evidence=Evidence[l.id];
-  $('panel').innerHTML='<section class="card"><div class="line"><div><div class="kicker">'+esc(l.date)+'　·　'+esc(placeLabel(l))+'</div><h2>'+esc(l.event)+'</h2></div>'+button('map','在地图上看 →')+'</div><p>'+esc(l.notes)+'</p></section>'+
+  $('panel').innerHTML='<section class="card"><div class="line"><div><div class="kicker">'+esc(l.date)+'　·　'+esc(placeLabel(l))+'</div><h2>'+esc(l.event)+'</h2></div>'+'<div class="actions">'+button('map','在地图上看 →')+(l.batch==='H01'?button('scene','隋唐分段读图'):'')+'</div>'+'</div><p>'+esc(l.notes)+'</p></section>'+
   '<div class="split"><section class="card"><div class="kicker">材料转述　/　'+esc(evidence.label)+'</div><h2>'+esc(l.source)+'</h2><p class="quote">'+esc(l.material)+'</p><details id="method"><summary>还需查什么证据？</summary><p>'+esc(evidence.more)+'</p><p class="small">'+esc(evidence.method)+'</p></details></section>'+
   '<section class="card"><div class="kicker">例题　/　判断证据边界</div><h3>同学写下这句话，材料足以支持吗？</h3><p class="exhibit">'+esc(l.trap)+'</p>'+
   '<details id="example"><summary>展开分析与改写</summary><p class="note">这项推断缺乏材料支持。</p><p>'+esc(l.material)+'据此可写为“'+esc(l.claim)+'”。</p></details></section></div>'+
-  '<div class="actions">'+button('practice','先做诊断，再练五级','primary')+button('exam','挑战单元测验')+'</div>';
+  '<div class="actions">'+button('practice','先做诊断，再练五级','primary')+button('exam','挑战单元测验')+button('graph','查跨章关联')+button('cross','跨册研习')+'</div>';
 }
 // Natural Earth land coordinates, equirectangular projection. No historical boundaries or invented routes.
 const coast=land.map(r=>'M'+r.map(([x,y])=>x+','+(-y)).join(' ')+'Z').join('');
 function atlas(){
-  const l=focus, timeline=l.book.timeline, idx=timeline.indexOf(l);
-  const group=Course.unit(l);
+  const l=focus, timeline=timelineOf(l), idx=timeline.indexOf(l);
+  const group=atlasGroup(l);
   const minX=Math.min(...group.map(x=>x.lon)), maxX=Math.max(...group.map(x=>x.lon));
   const minY=Math.min(...group.map(x=>x.lat)), maxY=Math.max(...group.map(x=>x.lat));
-  const w=globalMap?360:Math.min(360,Math.max(l.name.startsWith('九')?56:35,(maxX-minX)*1.38,(maxY-minY)*2.5));
+  const w=globalMap?360:Math.min(360,Math.max(l.name?.startsWith('九')?56:35,(maxX-minX)*1.38,(maxY-minY)*2.5));
   const h=globalMap?180:Math.min(180,Math.max(w*.5,(maxY-minY)*1.48));
   const west=globalMap?-180:Math.max(-180,Math.min(180-w,(minX+maxX-w)*.5));
   const top=globalMap?90:Math.min(90,Math.max(-90+h,(minY+maxY+h)*.5));
   const pin=p=>'<button class="pin '+(l===p?'active':'')+'" style="left:'+100*(p.lon-west)/w+'%;top:'+100*(top-p.lat)/h+'%" title="'+esc(p.date+' · '+placeLabel(p))+'" aria-pressed="'+(p===l)+'" aria-label="'+esc(p.date+' · '+placeLabel(p)+' · '+p.event)+'" data-focus="'+p.id+'"></button>';
   const spots=[];
   const width=Math.max(220,$('panel').clientWidth-50);
-  for(const x of group){
+  for(const x of solo?[]:group){
     // Do not offset overlapping coordinates. The lesson buttons always remain available.
     if([l,...spots].every(y=>Math.hypot((x.lon-y.lon)/w,(x.lat-y.lat)/w)*width>36))spots.push(x);
   }
   const coord=(x,a,b)=>Math.abs(x).toFixed(1)+'°'+(x<0?b:a);
-  $('panel').innerHTML='<section class="card"><div class="line"><h2>沿时间看地点</h2>'+button('scale',globalMap?'聚焦单元':'查看全球')+'</div>'+
+  $('panel').innerHTML='<section class="card">'+atlasHeader(l)+''+
     '<div class="map-label"><strong>'+esc(l.date+' · '+l.event)+'</strong><span class="precision">'+Chronology.precision(l.date)+'</span></div>'+
     '<div class="small">'+esc(placeLabel(l))+'　'+coord(l.lat,'N','S')+' '+coord(l.lon,'E','W')+'</div>'+
     '<div class="map" style="aspect-ratio:'+w+'/'+h+'"><svg aria-hidden="true" viewBox="'+[west,-top,w,h].join(' ')+'" preserveAspectRatio="none"><path fill="#b3cfb6" stroke="#628d7d" stroke-width="'+w/1000+'" fill-rule="evenodd" d="'+coast+'"/></svg>'+spots.map(pin).join('')+pin(l)+'<span aria-hidden="true" class="place '+((top-l.lat)/h>.56?'upper ':'')+((l.lon-west)/w>.68?'align-right':(l.lon-west)/w<.32?'align-left':'')+'" style="left:'+100*(l.lon-west)/w+'%;top:'+100*(top-l.lat)/h+'%">'+esc(l.place.split('（')[0])+'</span></div>'+
-    '<p class="small">赭色为所选点，绿色点供跨年代比较，不表示同时发生。各点为约位，近点用课签切换。现代海岸线仅供定位，不表示当时疆域。'+link('https://www.naturalearthdata.com/','Natural Earth')+'</p>'+
-    '<div class="legend">'+group.map(x=>'<button class="'+(l===x?'selected':'')+'" aria-pressed="'+(l===x)+'" data-focus="'+x.id+'">'+esc(x.date+' · '+x.place)+'</button>').join('')+'</div>'+
-    '<div class="line"><h3>'+l.name+'时间线</h3><span class="small">按大致时段排列 · 间距不代表时长</span></div>'+
+    '<p class="small">赭色为当前史事的相关地点。'+(solo?'仅显示此点。':'绿色点供跨年代比较，不表示同时发生。')+'各点为约位，近点用课签切换。现代海岸线仅供定位，不表示当时疆域或交通路线。'+link('https://www.naturalearthdata.com/about/terms-of-use/','Natural Earth')+'</p>'+
+    '<div class="legend">'+group.map(x=>'<button class="'+(l===x?'selected':'')+'" aria-pressed="'+(l===x)+'" data-focus="'+x.id+'">'+esc((topic?x.name+' '+x.n+' · ':'')+x.date+' · '+x.place)+'</button>').join('')+'</div>'+
+    (topic?'<div class="actions">'+button('showChallenge','去核对材料','primary')+'</div>':'')+
+    '<div class="line"><h3>'+(staged?'隋唐':topic?'跨册':l.name)+'时间线</h3><span class="small">按大致时段排列 · 间距不代表时长</span></div>'+
     '<div class="time-tools"><button '+(idx?'data-focus="'+timeline[idx-1].id+'"':'disabled')+' aria-label="前一个时间点">←</button><output id="moment" aria-live="polite">'+esc(l.date+' · '+l.event)+'</output><button '+(idx+1<timeline.length?'data-focus="'+timeline[idx+1].id+'"':'disabled')+' aria-label="后一个时间点">→</button></div>'+
     '<input aria-label="按年代浏览" type="range" min="0" max="'+(timeline.length-1)+'" value="'+idx+'" aria-valuetext="'+esc(l.date+' '+l.event)+'">'+
     '<div class="timeline">'+timeline.map(x=>'<button data-focus="'+x.id+'" aria-current="'+(x===l)+'"><strong>'+esc(x.date)+'</strong>'+esc(x.event)+'</button>').join('')+'</div>'+
-    '<p>'+esc(l.notes)+'</p><div class="actions">'+(l===lesson?button('practice','进入练习','primary'):jump(l,'进入第 '+l.n+' 课','primary')+button('resetFocus','回到本课'))+'</div></section>';
+    (staged?sceneDetail(l):topic?'<p class="small">'+esc(nodeLabel(l))+' · '+esc(l.source)+'</p>':'<p>'+esc(l.notes)+'</p>')+
+    '<div class="actions">'+(staged?jump(Course.get(l.lessonId),'研读 · '+Course.get(l.lessonId).title,'primary'):l===lesson?button('practice','进入练习','primary'):jump(l,'进入'+l.name+'第 '+l.n+' 课','primary')+(topic?'':button('resetFocus','回到本课')))+'</div></section>'+
+    (topic?atlasChallenge(topic,l):'');
+  if(staged){
+    // Keep the slider next to the map, even when twelve labels wrap on a phone.
+    const cards=$('panel').querySelector('.legend');
+    cards.classList.add('scene-cards');
+    for(const [i,b] of [...cards.children].entries()){
+      const point=Scenes[i];
+      b.setAttribute('aria-label',point.date+' · '+point.place+' · '+point.event);
+      b.textContent=point.date+' · '+point.place.split('（')[0];
+    }
+    $('scene').after(cards);
+  }
   // Keep a long location name inside the crop. Never displace the geographic point.
   const place=$('panel').querySelector('.map .place');
   const area=place.parentNode.getBoundingClientRect(),box=place.getBoundingClientRect();
   const shift=(start,end,min,max)=>Math.max(0,min+3-start)-Math.max(0,end+3-max);
   place.style.translate=shift(box.left,box.right,area.left,area.right)+'px '+shift(box.top,box.bottom,area.top,area.bottom)+'px';
-  ordering(l,false);
+  if(!topic&&!staged)ordering(l,false);
   const selected=$('panel').querySelector('.timeline [aria-current=true]');
   selected.parentNode.scrollLeft=selected.offsetLeft-selected.parentNode.offsetLeft-selected.parentNode.clientWidth/2+80;
 }
@@ -276,6 +291,8 @@ function practice(){
 }
 function review(){
   $('mistakes').innerHTML=Object.values(progress.wrong).map(x=>{
+    if(x.type==='theme')return '<button data-review="'+x.id+'">'+esc(topicById(x.id).title+' · '+x.error)+'</button>';
+    if(x.type==='workshop')return '<button data-review="'+x.id+'">'+esc(workshops.find(w=>x.id.startsWith(w.id)).title+' · '+x.id.slice(3)+' · '+x.error)+'</button>';
     const l=Course.get(x.id);
     return l?'<button data-review="'+slot(l,x.index,x.variation||0)+'">'+esc(l.name+' '+l.n+' · '+l.title+' / '+(x.index===7?'排序':x.index===6?'通关':x.index===0?'诊断':x.index+'级'+(x.variation?'B':'A'))+' · '+x.error)+'</button>':'';
   }).join('')||'<p>目前没有待订正的题目。答错后可在这里重新练习。</p>';
@@ -287,6 +304,8 @@ function rowsNextIndex(){
   return index===-1?rows.length:index;
 }
 function setTab(i){
+  if(/^#([TM]\d{2}|R[123])$/.test(location.hash))history.replaceState(null,'','#'+lesson.id);
+  resetAtlas();
   tab=i;focus=lesson;testIndex=0;passedThisRun.clear();firstMistakes.clear();step=variation=0;
   if(tab===3&&progress.pending[unitKey()]){
     const rows=Course.unit(lesson);
@@ -310,11 +329,26 @@ document.addEventListener('click',e=>{
   if(d.book!==undefined)return route(Course.books[+d.book].items[0]);
   if(d.tab!==undefined)return tab===+d.tab?undefined:setTab(+d.tab);
   if(d.jump)return route(Course.get(d.jump));
-  if(d.focus){focus=Course.get(d.focus);return atlas()}
+  if(d.workshop)return openWorkshop(d.workshop);
+  if(d.topic)return startTopic(topicById(d.topic));
+  if(d.judgement!==undefined)return judgeMap(d);
+  if(d.focus){
+    const region=b.parentElement.classList;
+    const area=['legend','timeline','map','time-tools'].find(c=>region.contains(c));
+    const arrow=b.getAttribute('aria-label');
+    showMapPoint(staged?Scenes.find(x=>x.id===d.focus):Course.get(d.focus));
+    if(area&&e.detail===0){
+      const query=area==='time-tools'?'[aria-label="'+arrow+'"]:enabled':'[data-focus="'+d.focus+'"]';
+      ($('panel').querySelector('.'+area+' '+query)||$('panel').querySelector('input[type=range]')).focus({preventScroll:true});
+    }
+    return;
+  }
   if(d.level!==undefined){if(step===+d.level)return;step=+d.level;return practice()}
   if(d.variation!==undefined){if(variation!==+d.variation){variation=+d.variation;practice()}return}
   if(d.review){
     $('review').close();
+    if(d.review.startsWith('T'))return startTopic(topicById(d.review));
+    if(d.review.startsWith('R'))return openWorkshop(d.review.slice(0,2),d.review);
     const [id,n,variant]=d.review.split('-');
     route(Course.get(id));
     if(+n===7){setTab(3);$('tabs').scrollIntoView();return}
@@ -336,9 +370,18 @@ document.addEventListener('click',e=>{
       b.textContent=open?'收起目录':'展开目录与搜索';b.setAttribute('aria-expanded',String(open));$('sidebar').scrollTop=0;if(open)$('sidebar').scrollIntoView({block:'start'});return;
     }
     case 'errors':return review();
-    case 'cross':$('cross').open=true;$('cross').scrollIntoView();return;
+    case 'cross':return openWorkshop('R1');
     case 'close':return $('review').close();
+    case 'graph':$('network').open=true;$('network').scrollIntoView({block:'start'});return;
     case 'map':return setTab(1);
+    case 'scene':return startScene();
+    case 'returnBook':return setTab(1);
+    case 'solo':solo=!solo;return atlas();
+    case 'findMarker':$('panel').querySelector('.map-label').scrollIntoView({block:'start'});return;
+    case 'showChallenge':$('atlasTask').scrollIntoView({block:'start'});return;
+    case 'confirmSpot':return judgeMap(d);
+    case 'retryMap':trialTries++;return changeChallenge('judge');
+    case 'nextTopic':return startTopic(knowledge.topics[(knowledge.topics.indexOf(topic)+1)%knowledge.topics.length]);
     case 'scale':globalMap=!globalMap;return atlas();
     case 'resetFocus':focus=lesson;return atlas();
     case 'practice':return setTab(2);
@@ -357,42 +400,123 @@ document.addEventListener('click',e=>{
 });
 $('panel').addEventListener('input',e=>{
   if(e.target.type==='range'){
-    const current=lesson.book.timeline[+e.target.value];
+    const current=timelineOf(focus)[+e.target.value];
     $('moment').textContent=current.date+' · '+current.event+' · '+placeLabel(current);
     e.target.setAttribute('aria-valuetext',$('moment').textContent);
   }
 });
 $('panel').addEventListener('change',e=>{
-  if(e.target.type==='range'){focus=lesson.book.timeline[+e.target.value];atlas();$('panel').querySelector('input[type=range]').focus({preventScroll:true})}
+  if(e.target.id==='timeScope')return e.target.value==='scenes'?startScene():e.target.value?startTopic(topicById(e.target.value)):setTab(1);
+  if(e.target.type==='range'){showMapPoint(timelineOf(focus)[+e.target.value]);$('panel').querySelector('input[type=range]').focus({preventScroll:true})}
 });
-window.addEventListener('popstate',()=>route(Course.get(location.hash.slice(1))||Course.get('7B01'),false));
-history.replaceState(null,'','#'+lesson.id);
-route(lesson,false);
-
-function workshop(index){
-  const w=workshops[index];
-  requestAnimationFrame(()=>$('cross').scrollIntoView({block:'start'}));
-  $('cases').innerHTML='<div class="levels">'+bar(workshops,index,(x)=>x.title+(progress.done[x.id]?' ✓':''),'case')+'</div>'+
-    '<h2>'+esc(w.question)+'</h2><div class="split">'+w.pair.map(id=>{
-      const l=Course.get(id);
-      return '<div class="quote">'+jump(l,l.name+' · '+l.title,'text')+'<b>'+esc(l.source)+'</b>'+esc(l.material)+'</div>';
-    }).join('')+'</div><h3>'+esc(w.task)+'</h3><div class="actions">'+w.choices.map((x,j)=>'<button data-project="'+index+'-'+j+'">'+esc(x)+'</button>').join('')+'</div><div class="feedback" role="status"></div>';
+$('network').addEventListener('toggle',()=>{if($('network').open)drawNetwork()});
+$('connections').addEventListener('change',e=>{
+  if(e.target.id==='graphTopic')drawNetwork(e.target.value);
+  if(e.target.id==='graphTarget')drawPath(e.target.value);
+});
+const courseId=hash=>Course.get(hash.slice(1));
+let activeCase=0,caseLevel=0,caseVariant=0,caseAttempt=0;
+function openWorkshop(id,specific='',write=true){
+  const index=workshops.findIndex(x=>x.id===id);
+  if(index<0)return;
+  if(tab>=2)setTab(0);
+  activeCase=index;caseAttempt=0;
+  const last=specific||progress.casePosition?.[id]||id+'-0';
+  const [,level,variant]=last.split('-');
+  caseLevel=Number(level)||0;caseVariant=variant==='B'?1:0;
+  if(write&&location.hash!=='#'+id)history.pushState({base:lesson.id},'','#'+id);
+  $('cross').open=true;
+  workshop();
+  $('cross').scrollIntoView({block:'start'});
+}
+function workshop(){
+  const w=workshops[activeCase], count=x=>WorkshopTasks.count(x,progress.done);
+  const done=k=>!!progress.done[k];
+  const task=caseLevel?WorkshopTasks.get(w.id,caseLevel,caseVariant,caseAttempt):{
+    id:w.id+'-0',prompt:w.task,answers:[w.choices[w.answer]],options:w.choices,why:w.why,error:'证据范围'
+  };
+  progress.casePosition??={};progress.casePosition[w.id]=task.id;save();
+  const pairs=w.pair.map(Course.get);
+  const label=(n,v)=>w.id+'-'+n+'-'+(v?'B':'A');
+  $('cases').innerHTML='<div class="levels">'+bar(workshops,activeCase,x=>x.title+' '+count(x)+'/5','case')+'</div>'+
+    '<h2>'+esc(w.question)+'</h2><div class="split">'+pairs.map(l=>
+      '<div class="quote">'+jump(l,nodeLabel(l),'text')+'<b>'+esc(l.source)+'</b>'+esc(l.material)+
+      '<div class="small">'+esc(l.date+' · '+placeLabel(l))+'</div>'+references[l.id].map((u,n)=>link(u,'出处 '+(n+1))).join('　')+'</div>'
+    ).join('')+'</div><div class="actions">'+routeWorkshop(w)+'</div>'+
+    '<div class="levels">'+bar(['诊断',...WorkshopTasks.levels],caseLevel,(x,n)=>(
+      (n?done(label(n,0))||done(label(n,1)):done(w.id)||done(w.id+'-0'))?'✓ ':'')+(n?n+' · ':'')+x,'caselevel')+'</div>'+
+    (caseLevel?'<div class="levels forms">'+bar(['A · 基础','B · 变式'],caseVariant,(x,v)=>x+(done(label(caseLevel,v))?' ✓':''),'casevariant')+'</div>':'')+
+    '<form id="caseQuiz"><h3 id="casePrompt">'+esc(task.prompt)+'</h3>'+
+    (caseLevel?'<div class="small">本题选 '+task.answers.length+' 项</div><div class="options" aria-labelledby="casePrompt" role="group">'+
+      task.options.map((x,j)=>'<label><input type="'+(task.answers.length>1?'checkbox':'radio')+'" name="pick" value="'+j+'"><span>'+esc(x)+'</span></label>').join('')+
+      '</div><button class="primary" type="submit">核对答案</button>':
+    '<div class="actions">'+task.options.map((x,j)=>'<button type="submit" data-project="'+activeCase+'-'+j+'" value="'+j+'">'+esc(x)+'</button>').join('')+'</div>')+
+    '<div class="feedback" role="status"></div></form>'+
+    '<p class="small">每级 A、B 任一组通过可计一级。诊断单列，切换专题会保存当前位置。</p>';
+  const form=$('caseQuiz');
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(form.dataset.checked)return;
+    const f=form.querySelector('.feedback');
+    const values=caseLevel?new FormData(form).getAll('pick'):[e.submitter?.value];
+    if(values.length!==task.answers.length||values.includes(undefined)){
+      f.textContent='请选 '+task.answers.length+' 项。';return;
+    }
+    form.dataset.checked='true';
+    const ok=correct(task,values.map(j=>task.options[j]));
+    for(const x of form.querySelectorAll('button,input'))x.disabled=true;
+    if(ok){
+      progress.done[task.id]=true;delete progress.wrong[task.id];
+      if(!caseLevel)progress.done[w.id]=true;
+    }else{
+      delete progress.done[task.id];if(!caseLevel)delete progress.done[w.id];
+      progress.wrong[task.id]={id:task.id,type:'workshop',error:task.error};
+    }
+    save();
+    const current=$('cases').querySelector('[data-case][aria-current=true]');
+    current.textContent=w.title+' '+count(w)+'/5';
+    const grade=$('cases').querySelector('[data-caselevel][aria-current=true]');
+    const passed=caseLevel?done(label(caseLevel,0))||done(label(caseLevel,1)):ok;
+    grade.textContent=(passed?'✓ ':'')+grade.textContent.replace('✓ ','');
+    const selected=$('cases').querySelector('[data-casevariant][aria-current=true]');
+    if(selected)selected.textContent=selected.textContent.replace(' ✓','')+(ok?' ✓':'');
+    const next=workshops[activeCase+1];
+    const missing=[1,2,3,4,5].find(n=>!done(label(n,0))&&!done(label(n,1)));
+    const go=missing?'<button class="primary" data-caselevel="'+missing+'">继续第 '+missing+' 级</button>':
+      (next?'<button data-case="'+(activeCase+1)+'">下一课 · '+esc(next.title)+'</button>':button('errors','回看错题'));
+    f.classList.toggle('bad',!ok);
+    f.innerHTML=(ok?'回答正确。':'需要订正 · '+esc(task.error)+'。')+esc(task.why)+
+      '<p>参考答案　'+esc(task.answers.join('、'))+'</p>'+
+      (ok&&!missing?'<strong>已通过五级研习</strong>':'')+
+      '<div class="actions">'+(ok?go:'<button data-caseretry="1">重做本题</button>')+'</div>';
+    f.scrollIntoView({block:'nearest'});
+  };
 }
 $('cases').addEventListener('click',e=>{
   const d=e.target.closest('button')?.dataset;
   if(!d)return;
-  if(d.case!==undefined)return workshop(+d.case);
-  if(!d.project)return;
-  const [i,j]=d.project.split('-').map(Number), w=workshops[i], ok=w.answer===j;
-  const f=$('cases').querySelector('.feedback');
-  f.classList.toggle('bad',!ok);
-  f.textContent=(ok?'回答正确。'+w.why:'再试试。'+w.notes);
-  if(ok){
-    progress.done[w.id]=true;save();
-    $('cases').querySelector('[aria-current=true]').textContent=w.title+' ✓';
-    if(workshops[i+1])f.innerHTML+='<br><button data-case="'+(i+1)+'">下一课 · '+workshops[i+1].title+'</button>';
-    else f.innerHTML+='<br>'+button('errors','回看错题');
-  }
-  f.scrollIntoView({block:'nearest'});
+  if(d.case!==undefined)return openWorkshop(workshops[+d.case].id);
+  if(d.caselevel!==undefined)caseLevel=+d.caselevel;
+  else if(d.casevariant!==undefined)caseVariant=+d.casevariant;
+  else if(d.caseretry)caseAttempt++;
+  else return;
+  workshop();
+  $('caseQuiz').scrollIntoView({block:'nearest'});
 });
-$('cross').addEventListener('toggle',()=>{if($('cross').open)workshop(0)});
+$('cross').addEventListener('toggle',()=>{
+  if($('cross').open&&!$('cases').children.length)openWorkshop('R1','',false);
+});
+function restore(){
+  const tag=location.hash.slice(1);
+  const event=Scenes.find(x=>x.id===tag);
+  const t=topicById(tag),w=workshops.find(x=>x.id===tag);
+  const base=Course.get(history.state?.base)||Course.get(event?.lessonId||t?.items[0]||w?.pair[0]);
+  const start=courseId(location.hash)||base||Course.get(progress.last)||Course.get('7B01');
+  route(start,false);
+  if(event)startScene(event,false);
+  else if(t)startTopic(t,false);
+  else if(w)openWorkshop(w.id,'',false);
+  else history.replaceState(null,'','#'+start.id);
+}
+window.addEventListener('popstate',restore);
+restore();

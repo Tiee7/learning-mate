@@ -60,7 +60,7 @@ const Chronology=(()=>{
   const correct=ids=>ids.length===3&&ids.every((id,i)=>id===i);
   function precision(date){
     if(/约|多年/.test(date))return '约数';
-    if(/世纪|时期|年间|末期|前期|后期|晚期|年夏/.test(date))return '时期';
+    if(/世纪|时期|年间|末期|前期|后期|晚期|年[春夏秋冬]/.test(date))return '时期';
     if(/—|至/.test(date))return '时段';
     return date.endsWith('日')?'具体日期':date.endsWith('月')?'具体月份':'年份';
   }

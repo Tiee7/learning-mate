@@ -92,6 +92,22 @@ for(const [id,items] of groups){
   assert(brief.includes('@oral-script-anti-hedge')&&brief.includes('Gemini TTS'));
 }
 assert.equal(groups.size,23);
+const scenes=require('../scenes');
+assert.equal(new Set(scenes.map(x=>x.id)).size,12);
+assert.deepEqual(scenes.map(x=>parseInt(x.date)),[605,608,610,627,628,641,713,755,757,821,822,823]);
+assert.deepEqual(scenes.slice(-3).map(x=>x.place),['长安（今西安）','逻些（今拉萨）','逻些（今拉萨）']);
+for(const stop of scenes){
+  assert.equal(C(stop.lessonId).batch,'H01');
+  assert.equal(references[stop.lessonId].filter(u=>u.includes(stop.match)).length,1);
+  assert(stop.role&&stop.event&&stop.source&&stop.notes);
+  assert(stop.lat>28&&stop.lat<41&&stop.lon>90&&stop.lon<121);
+}
+assert.equal(chronology.precision('757年春'),'时期');
+for(const title of ['九品中正制后期','征发男女'])assert((C('7B01').notes+C('7B01').material).includes(title));
+assert(C('7B04').notes.includes('部分藩镇'));
+assert(C('7B05').notes.includes('710年'));
+assert(C('7B05').notes.includes('曾多次会盟'));
+
 for(const [a,b] of [['7A19','7A20'],['7B11','7B13'],['7B12','7B10'],['7B20','7B21'],['8A12','8A22'],['9A07','9A11']]){
   assert(!activities(C(a),course)[1].options.includes(C(b).date),a);
   assert(!activities(C(b),course)[1].options.includes(C(a).date),b);

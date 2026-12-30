@@ -41,6 +41,7 @@ small { display: block; }
 .row > * { min-width: 0; }
 .container { width: min(1200px, 94%); margin-inline: auto; }
 .skip { position: fixed; z-index: 2; top: -6rem; background: white; color: var(--sea); padding: 1rem; }
+.skip:not(:focus) { clip-path: inset(50%); }
 .skip:focus { top: 0; }
 .mast { padding: 15px 0; background: var(--sheet); border-bottom: 1px solid var(--line); }
 .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: .04em; }
@@ -206,3 +207,18 @@ english-workshop label { display: block; }
 textarea.response { min-height: 6rem; }
 .lab-footer { justify-content: space-between; }
 #draft-result:not(:empty) { padding: .8rem; background: var(--sand); color: var(--amber); border-radius: 8px; }
+
+/* Standalone lesson rehearsal, scoped separately from unit tasks. */
+english-rehearsal, local-recorder, english-rehearsal label { display: block; }
+english-rehearsal { scroll-margin-top: 1rem; }
+.oral-prompt { font-size: 1.05rem; font-weight: 600; }
+.oral-prompt:focus, .oral-result:focus { outline: none; }
+.oral-options button { min-width: 44px; font-size: 1.1rem; }
+.oral-options button[aria-pressed=true] { border-color: var(--pine); background: var(--pine); color: white; }
+.oral-result { line-height: 1.75; }
+.oral-result:empty { margin-top: 0; }
+english-rehearsal textarea { margin-top: .5rem; }
+@media (max-width: 480px) {
+  english-rehearsal .chips button { padding: 5px 2px; }
+  english-rehearsal .recorder { padding: .75rem; }
+}

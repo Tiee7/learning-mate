@@ -1,19 +1,19 @@
 {
   "chinese": {
     "branch": "edu/20261231-chinese",
-    "sha": "150a9cf5e8e13a8646ed2a3d1f38f97f6dc4b41e"
+    "sha": "9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3"
   },
   "mathematics": {
     "branch": "edu/20261231-math",
-    "sha": "dce005b56138a4a3cd8d2a1fe60733a785e4b0a7"
+    "sha": "a399cbb40170d8279a07d00a61c8aa9e5db23fdc"
   },
   "english": {
     "branch": "edu/20261231-english",
-    "sha": "09f574eb03739d5ab22738b837de2ffac899303c"
+    "sha": "ab254ebbe8d4008c9a0716c452af5f689364a1fc"
   },
   "physics": {
     "branch": "edu/20261231-physics",
-    "sha": "53bf1daad506c874ea704b84866d0e58fca7d04b"
+    "sha": "bb909515c40ad57b360d3130effd0872dba3366a"
   },
   "chemistry": {
     "branch": "edu/20261231-chemistry",
@@ -25,10 +25,14 @@
   },
   "history": {
     "branch": "edu/20261231-history",
-    "sha": "093ac9da8bed24a15dac3d997b1851e5f590c4e3"
+    "sha": "88c2a69ad016dc9061409d236c29a939704661a9"
   },
   "civics": {
     "branch": "edu/20261231-morality-law",
-    "sha": "0ca9c48e278789ec534ff89f1c48665d58abdbd9"
+    "sha": "b8c8096d94cd735b6bbf2c5c4542252ff4d4b6cd"
+  },
+  "biology": {
+    "branch": "edu/20261231-biology",
+    "sha": "ad1ebe23c300ea823107494e282d5ac142d6fb80"
   }
 }

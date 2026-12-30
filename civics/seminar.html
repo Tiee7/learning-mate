@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>案例研讨 · 道德与法治</title>
+  <link rel="stylesheet" href="interactive/style.css">
+  <link rel="stylesheet" href="seminar/style.css">
+</head>
+<body>
+<header>
+  <div class="mast">
+    <div class="brand">案例研讨 <span>道德与法治</span></div>
+    <a class="return online" href="index.html" id="reader">回到课时</a>
+    <button type="button" id="mode">教师核查</button>
+  </div>
+</header>
+<main class="desk">
+  <noscript>本页需要启用 JavaScript。</noscript>
+  <div class="bar">
+    <label>选择案例<select id="selector"></select></label>
+    <a class="online" href="offline/civics-seminar.html" download>下载离线单页</a>
+    <span class="offline">离线单页 · 无需联网</span>
+  </div>
+  <div class="hero">
+    <div id="mapping" class="sub"></div>
+    <h1 id="ask"></h1>
+    <div class="sub">虚构案例 · 中国内地 · <span style="white-space:nowrap">法源核查日 2026-12-31</span></div>
+  </div>
+  <section id="materials" aria-label="原始材料"></section>
+  <section id="learner">
+    <nav id="levels" aria-label="五级任务"></nav>
+    <form id="solve" autocomplete="off">
+      <div id="problem"></div>
+      <div id="check" role="status" tabindex="-1"></div>
+      <div id="controls" class="row"></div>
+    </form>
+    <div id="receipt" hidden></div>
+  </section>
+  <section id="teacher" hidden></section>
+  <details id="basis">
+    <summary>教材位置与法律依据</summary>
+    <div id="sources"></div>
+  </details>
+  <footer>开放回答仅保留在本页，切换案例或刷新会清空。请勿输入真实身份或经历。<br>
+    独立研讨不改写课程进度。教师核查记录与学生作答分开。</footer>
+</main>
+<script src="interactive/course.js"></script>
+<script src="interactive/exercises.js"></script>
+<script src="seminar/logic.js"></script>
+<script src="seminar/app.js"></script>
+</body>
+</html>

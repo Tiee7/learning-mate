@@ -1,4 +1,4 @@
-"""Headless Chromium regression. Serve only the five static app files on loopback."""
+"""Headless Chromium regression. Serve only the six static app files on loopback."""
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -14,6 +14,7 @@ FILES = {
     '/style.css': ('style.css', 'text/css'),
     '/app.js': ('app.js', 'text/javascript'),
     '/workshop.js': ('workshop.js', 'text/javascript'),
+    '/oral.js': ('oral.js', 'text/javascript'),
     '/course.js': ('course.js', 'text/javascript'),
 }
 

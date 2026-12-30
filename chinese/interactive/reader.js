@@ -250,11 +250,39 @@
         ${clickable("重练","jump",item.key,"plain")}</div>`).join("")}
       ${action("回到学习","step",status().complete ? 4 : status().done.indexOf(false))}`;
   }
+  function decisionPanel(topic, variant=0, picked=-1) {
+    const lesson=decisions[topic];
+    const q=lesson.cases[variant];
+    const correct=picked===q.key;
+    const next=topic*3+variant+1;
+    const open=(i,j,label,active=false)=>`<button data-do="scenario" data-val="${i}-${j}"
+      aria-pressed="${active}">${label}</button>`;
+    const actions=q.options.map((label,i)=>`<button data-do="interpret" data-val="${topic}-${variant}-${i}"
+      class="choice ${i===picked?(correct?"correct":"wrong"):""}" ${correct?"disabled":""}>
+      <b>${"ABC"[i]}</b><span>${label}</span></button>`).join("");
+    const onward=next===15?open(0,0,"从头再试"):open(Math.floor(next/3),next%3,"下一题 →");
+    const note=correct?`<div class="response"><b>读对了</b><p>${q.reason}</p>${onward}</div>`
+      :picked>=0?`<div class="response caution"><b>再对照一下</b><p>${q.hint}</p></div>`:"";
+    $("desk").innerHTML=`<div class="kicker">读句辨意 · 选练 ${next} / 15 · 不计入通关</div>
+      <div class="topics">${decisions.map((d,i)=>open(i,0,d.name,i===topic)).join("")}</div>
+      <div class="levels">${lesson.cases.map((_,i)=>open(topic,i,"语境 "+(i+1),i===variant)).join("")}</div>
+      <h2>${q.question}</h2><div class="case-text">${q.before}${correct?"<mark>"+q.evidence+"</mark>":q.evidence}${q.after}</div>
+      <div class="choicebox">${actions}</div>${note}
+      ${clickable("返回精练","step",2,"plain")}`;
+    $("desk").focus({preventScroll:true});
+    if(picked>=0) $("desk").querySelector(".response").scrollIntoView({block:"nearest"});
+    else $("steps").scrollIntoView({block:"start"});
+  }
   function render(focus = true, keep = false) {
     if (!keep) { feedback = null; selected = null; }
     if (step === 1) { state.seen |= activeDemo; save(); }
     frame();
     $("desk").innerHTML = [quiz, compare, quiz, writePanel, summary, review][step]();
+    if (unit.batch === "B01" && (step===0 || step===2 || step===1)) {
+      const target = step===2 ? items[pos].task.id-1 : 0;
+      $("desk").insertAdjacentHTML("beforeend",'<div class="case-entry">'+
+        clickable("读句辨意 · 换个语境试试 →","scenario",target+"-0","plain")+'</div>');
+    }
     if (step === 1) grammar(0);
     if (step === 3) writingEvents();
     if (focus) {
@@ -306,6 +334,8 @@
     const { do: command, val } = btn.dataset;
     const n = Number(val);
     switch (command) {
+      case "scenario":
+      case "interpret": return decisionPanel(...val.split("-").map(Number));
       case "reading": return closeRead(n);
       case "evidence": {
         const [taskIndex,sentenceIndex] = val.split("-").map(Number);

@@ -134,3 +134,47 @@ dialog::backdrop{background:#092a28a6}
   .time-tools output{font-size:14px}
 }
 .drilling #path span,.drilling .hero p,.drilling #after,.drilling #cross{display:none}
+.testing #network,.drilling #network{display:none}
+#network #connections>*+*,#caseQuiz>*+*,.atlas-controls>*+*,#atlasTask .feedback>*+*{margin-top:13px}
+#network #connections,#cases{font-size:16px}
+#cases .quote b{display:block}
+#cases .quote .small{margin-top:12px}
+#cases .quote a{font-size:14px}
+.chooser{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--jade)}
+.chooser select{min-width:0;max-width:100%;min-height:44px;text-overflow:ellipsis;flex:1 1 215px;border-radius:9px;border:1px solid #b8ccc2;background:var(--paper);color:var(--pine);font:inherit;padding:7px 9px}
+.chooser select:focus-visible{outline:3px solid #c27919;outline-offset:2px}
+.network-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}
+.network-grid small{color:var(--muted);display:block;margin:6px 0 3px;font-size:13px}
+.network-grid .node{display:block;text-align:left;width:100%;font-size:15px}
+.tree,.branches{min-width:0;padding-left:14px;border-left:2px solid #c3d8cd;position:relative}
+.tree>div,.branches>div{position:relative}
+.tree>div:before,.branches>div:before{content:"";position:absolute;top:50%;left:-16px;width:16px;border-top:2px solid #c3d8cd}
+.current-node{background:var(--pine);color:white;border-radius:9px;padding:12px;margin:12px 0}
+.path-list{margin:0;list-style:none;padding:6px 15px;border-radius:10px;background:#f4f6ef}
+.path-list li{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;padding:6px 0}
+.path-list li+li{border-top:1px solid #dadfd5}
+.path-list span{color:var(--copper);font-weight:600;font-size:14px}
+.trail-choices{display:grid;gap:10px}
+.trail-choices button{text-align:left}
+#mapFeedback .actions{margin-top:12px}
+#caseQuiz .feedback p{margin-top:10px}
+#caseQuiz .feedback strong{display:block}
+#caseQuiz .feedback button{text-align:center}
+#cases .levels button{min-height:44px}
+#atlasTask,#network,#caseQuiz,.map-label{scroll-margin-top:12px}
+#connections .actions,#cases .actions{flex-wrap:wrap}
+@media(max-width:760px){
+ .network-grid{grid-template-columns:1fr;gap:10px}
+ .chooser{gap:4px}
+ .network-grid .node{font-size:14px}
+ #cases .quote{font-size:15px}
+ #network #connections,#cases{font-size:15px}
+}
+.trail-choices button:disabled,#caseQuiz [data-project]:disabled{opacity:1;color:var(--muted)}
+.trail-choices button.right:disabled{color:var(--pine);background:var(--mint);border-color:var(--jade)}
+.trail-choices button.missed:disabled{color:var(--copper);background:#fff0e6;border-color:var(--copper)}
+#scene p{margin-top:10px;font-size:14px}
+@media(max-width:760px){
+  .scene-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scene-cards button{font-size:14px;line-height:1.45;padding:6px 3px}
+}

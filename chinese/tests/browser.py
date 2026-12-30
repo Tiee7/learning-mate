@@ -58,6 +58,7 @@ def start_browser():
             else:
                 page.click('[data-do=step][data-val="2"]')
                 capture(page, "chinese-mobile")
+            decision_checks(page)
             exercise(page, url)
             page.close()
             page = fresh(width)
@@ -73,6 +74,38 @@ def start_browser():
         sweep(page)
         assert not errors, errors
         browser.close()
+
+
+def decision_checks(page):
+    previous = page.inner_text(".score")
+    page.locator(".case-entry button").click()
+    # Independently pinned positions and evidence from the subject review.
+    keys = ((0, 2, 1), (1, 2, 1), (0, 2, 0), (1, 2, 0), (1, 2, 0))
+    highlights = (
+        ("风", "窗", "竹帘"), ("滑到", "爬上", "鞠了一躬"),
+        ("雨点", "雨声", "好像"), ("《天净沙·秋思》与《次北固山下》", "暮雨", "又数了一遍空座"),
+        ("断了", "云层裂开，阳光照满窗台", "墙背后的小猫在梳毛"),
+    )
+    for topic, row in enumerate(keys):
+        for i, key in enumerate(row):
+            assert not page.locator(".case-text mark").count()
+            page.locator("[data-do=interpret]").nth((key+1) % 3).click()
+            assert "再对照一下" in page.inner_text(".response")
+            assert not page.locator(".case-text mark").count()
+            page.locator("[data-do=interpret]").nth(key).click()
+            assert page.inner_text(".case-text mark") == highlights[topic][i]
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            if topic == 1 and i == 2:
+                capture(page, "chinese-focal-" + str(page.viewport_size["width"]))
+            page.locator(".response [data-do=scenario]").click()
+    assert page.inner_text(".score") == previous
+    page.get_by_role("button", name="返回精练").click()
+    page.locator('[data-do=lesson][data-val="4"]').click()
+    page.locator(".case-entry button").click()
+    assert "两篇放在一起" in page.inner_text("#desk")
+    page.locator('[data-do=step][data-val="0"]').click()
+    page.reload()
+    print("15 contextual contrasts, feedback and independent practice checks OK")
 
 
 def test_upgrade(page, url):

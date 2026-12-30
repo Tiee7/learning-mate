@@ -5,6 +5,8 @@ const {activities}=require('../exercises');
 const inquiries=require('../inquiries');
 const evidence=require('../evidence');
 const workshops=require('../workshops');
+const connections=require('../connections');
+const tasks=require('../workshop-tasks');
 global.register=course.register;
 const dir=path.join(__dirname,'..');
 const files=['g7.js','g8.js','g9.js'];
@@ -56,12 +58,19 @@ function packet(l){
   if(l.pair){
     const sources=l.pair.map(course.get);
     const next=workshops[workshops.indexOf(l)+1];
+    const exercises=tasks.levels.flatMap((skill,n)=>[0,1].map(v=>{
+      const q=tasks.get(l.id,n+1,v);
+      return '**'+q.id+'　'+skill+'**　'+q.prompt+'（选 '+q.answers.length+' 项）'+
+        '\n\n'+q.options.map((x,i)=>'ABCD'[i]+'　'+x).join('　/　')+
+        '\n\n参考答案　'+q.answers.join('、')+'。'+q.why+'易错点为'+q.error+'。';
+    }));
     return [
       '## '+label(l)+'（跨册原创专题，无教材课号）','**'+l.question+'**',
       '前置与取材　'+sources.map(x=>label(x)+' · '+x.book.version+' · '+x.material+' '+citing(x)).join('\n\n'),
       '教学要点与边界　'+l.notes,
       '原创新题　'+l.task+' '+l.choices.join(' / '),
       '答案　'+l.choices[l.answer]+'。'+l.why,'素材　将两课材料按时间、出处与证据能力分栏。原件及情境复原须明确区分。',
+      '### 五级练习与变式（备选，不逐条朗读）',...exercises,
       next?'下课　'+next.title+' · '+next.question:'课程收束　复核错题本，写出一条由史料支持的解释。不虚构下一课。'
     ].join('\n\n');
   }
@@ -82,13 +91,14 @@ function packet(l){
 const index=['# 历史 · 课程与交付索引',
  '七上 13 集为旧片。其余按新版教学课号重新整理，由总调度分批交接。旧合讲稿只作核对，不能算作已由指定模型完成。课程页面入口为 [index.html](index.html)。',
  '未授权公开的旧稿不进入本仓库。目录与页次核验范围、审查意见、测试命令见 [README](README.md)。',
+ '按主题查 [跨册地图和研习](TRAILS.md)，按课号查 [材料链接与使用范围](review/SOURCES.md)。首批 [H01 独立听审与返修时间码](review/H01.md)。',
  '## 五课交接顺序',
  '|批次|分课顺序|材料状态|音频复听 / 影片|','|---|---|---|---|'];
 for(const [id,group] of groups){
   if(group.length!==5)throw Error(id+' 不是五课');
   const hold=group.some(l=>l.name==='九下');
-  const state=id==='H01'?'可交 Gemini':hold?'九下版本待核，暂缓投产':'待前批通过';
-  index.push('|['+id+'](batches/'+id+'.md)|'+group.map(label).join(' → ')+'|'+state+'|待交付 / 未制作|');
+  const state=id==='H01'?'已收五稿五音，待返修':hold?'九下版本待核，暂缓投产':'待前批通过';
+  index.push('|['+id+'](batches/'+id+'.md)|'+group.map(label).join(' → ')+'|'+state+'|'+(id==='H01'?'[初听退修](review/H01.md) / 未制作':'待交付 / 未制作')+'|');
   if(id==='H01')continue;
   const pre='H'+String(Number(id.slice(1))-1).padStart(2,'0');
   output('batches/'+id+'.md',[
@@ -107,15 +117,34 @@ for(const b of course.books){
       index.push('#### ['+label(l)+'](index.html#'+l.id+')','',
         '- 核心疑问　'+l.question,'- 知识点　'+l.notes,
         '- 前置　'+prereq(l)+'。后续　'+course.preview(l),
+        '- 关联　'+connections.groups[l.id].map(t=>'['+t.id+' '+t.title+'](index.html#'+t.id+')').join(' · '),
         '- 证据　'+l.material+'可支持“'+l.claim+'”。易错推断为“'+l.trap+'”。',
         '- 史料类型与追问　'+evidence[l.id].label+' · '+evidence[l.id].more,
         '- 单元辨析　'+inquiries[l.id].error+' · '+inquiries[l.id].prompt,
         '- 素材　'+media(l),
-        '- 状态　数字课、例题、诊断、五级练习、单元测验已实现。'+l.related+'。'+(l.batch?'[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。':'[原课程]('+l.video+') · 保持原片。'),
+        '- 状态　数字课、例题、诊断、五级练习、单元测验已实现。'+l.related+'。'+(l.batch==='H01'?'[已收稿音，初听退修，待复验，未制片](review/H01.md)。':l.batch?'[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。':'[原课程]('+l.video+') · 保持原片。'),
         '- 出处　'+citing(l),'');
     }
   }
 }
+const trail=['# 历史 · 跨册专题与研习',
+  '在[静态服务](README.md)中打开链接。专题按取证问题组织，点击地图或时间线完成材料定位，再判断证据能支持的结论。下列课签按阅读关系排列，页面内时间线另按年代排序。含九下的专题保留暂编状态。'];
+trail.push('## 隋唐分段读图',
+  '七下第一单元五课的十二个节点。点位是现代约位，依说明区分枢纽、端点、都城与作诗地点。时间线位置不表示相隔时长。',
+  ...require('../scenes').map(s=>'['+s.id+' · '+s.date+' '+s.event+'](index.html#'+s.id+')　'+s.place+' · '+s.role+'　[核查材料]('+references[s.lessonId].find(u=>u.includes(s.match))+')'));
+for(const t of connections.topics){
+  trail.push('## ['+t.id+'　'+t.title+'](index.html#'+t.id+')',
+    t.question,t.items.map(id=>'['+label(course.get(id))+(id.startsWith('9B')?'（暂编）':'')+'](index.html#'+id+')').join(' · '));
+}
+trail.push('## 三项跨册研习','每项含诊断和五级双组练习。备课答案见 [H23](batches/H23.md)，九下版本仍须核准。');
+for(const w of workshops)trail.push('### ['+label(w)+'](index.html#'+w.id+')',w.question+'　'+w.pair.map(id=>label(course.get(id))).join(' / '));
+output('TRAILS.md',trail.join('\n\n')+'\n');
+const list=Object.values(references).flat();
+const rights=['# 逐课查证与素材使用范围','',
+  '共 '+course.lessons.length+' 个课目，'+new Set(list).size+' 个不同材料链接。这里只登记查证线索，不含图像再用许可。各站的版面、现代整理、译注、摄影、拓本图和音视频均未取得本项目的转载授权。逐件核准前只作站外查阅。见 [素材核查说明](RIGHTS.md)。',
+  '','|课目|材料性质与研究对象|查证入口|','|---|---|---|'];
+for(const l of course.lessons)rights.push('|'+label(l)+'|'+evidence[l.id].label+' · '+l.source+'|'+references[l.id].map((u,i)=>'['+(i+1)+' · '+new URL(u).hostname+']('+u+')').join(' / ')+'|');
+output('review/SOURCES.md',rights.join('\n')+'\n');
 output('INDEX.md',index.join('\n').trimEnd()+'\n');
 console.log(course.lessons.length+' 课，'+Object.keys(references).length+' 课有编号材料链接，'+groups.size+' 份五课备课包。');
 module.exports={course,references,groups};

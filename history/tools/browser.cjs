@@ -21,8 +21,16 @@ async function test(){
     const page=await browser.newPage({viewport:{width:390,height:844}});
     page.setDefaultTimeout(5000);
     const url='http://127.0.0.1:'+server.address().port+'/index.html';
-    page.on('pageerror',e=>errors.push(e.message));
+    page.on('pageerror',e=>{errors.push(e.message);console.error(e.stack)});
+    page.on('request',request=>{
+      if(new URL(request.url()).origin!==new URL(url).origin)errors.push('External resource '+request.url());
+    });
     await page.goto(url);
+    const explore=await require('./explore-browser.cjs')(page,url,widths);
+    console.log(explore);
+    await page.evaluate(()=>{progress=emptyProgress();localStorage.clear()});
+    await page.goto(url+'#7B01');await page.reload();
+    await page.setViewportSize({width:390,height:844});
     const title=()=>page.locator('h1').innerText();
     assert.equal(await title(),'隋朝统一与灭亡');
     await page.click('#method summary');
@@ -120,7 +128,7 @@ async function test(){
     for(const entry of ['0-1','1-0','2-2']){
       await page.click('[data-project="'+entry+'"]');
       assert((await page.locator('#cases .feedback').innerText()).includes('正确'));
-      if(!entry.startsWith('2'))await page.click('#cases .feedback button');
+      if(!entry.startsWith('2'))await page.click('#cases [data-case="'+(+entry[0]+1)+'"]');
     }
     await page.goto(url);
     await page.click('[data-book="0"]');

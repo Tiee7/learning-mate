@@ -330,16 +330,26 @@
   }
   function showLetter(letter) {
     const list = [
-      ['A H J K', '/eɪ/'], ['B C D E G P T V Z', '/iː/'], ['F L M N S X', '/ɛ/'],
-      ['I Y', '/aɪ/'], ['O', '/oʊ/'], ['Q U W', '/uː/'], ['R', '/ɑr/']
+      ['A H J K', '/eɪ/'], ['B C D E G P T V Z', '/iː/'], ['F L M N S X', '/e/'],
+      ['I Y', '/aɪ/'], ['O', '/oʊ/'], ['Q U W', '/uː/'], ['R', '/ɑːr/']
     ];
+    const names = 'eɪ biː siː diː iː ef dʒiː eɪtʃ aɪ dʒeɪ keɪ el em en oʊ piː kjuː ɑːr es tiː juː viː ˈdʌbəljuː eks waɪ ziː'.split(' ');
+    const notes = {
+      B:'只比较开头。B 通常送气较弱，后面的 /iː/ 和 P 一样带声。',
+      P:'这里 /p/ 开头送气通常较强。P 和 B 的后半段都有 /iː/。',
+      G:'G 和 J 开头一样，G 的后半段是 /iː/。',
+      J:'J 与相邻的 K 共享双元音 /eɪ/，与 G 不同。',
+      K:'K 排在 J 后面，开头辅音不同，元音相同。',
+      W:'W 有多个音节。这里按末尾 /uː/ 把它与 Q、U 放在一起。',
+      Z:'美式 Z 读 zee，英式常读 zed。'
+    };
     const [letters, sound] = list.find(([group]) => group.includes(letter));
     document.querySelectorAll('.letters button').forEach(el => {
       el.setAttribute('aria-pressed', el.dataset.value === letter);
       el.classList.toggle('related', letters.includes(el.dataset.value));
     });
-    $('#sounds').textContent = letters + ' · ' + sound + '。' +
-      (letter === 'Z' ? '美式 Z 读 zee，英式常读 zed。' : '比较字母名的声音和字母在单词中的读音。');
+    $('#sounds').textContent = letter + ' /' + names[letter.charCodeAt(0)-65] + '/ · ' + letters + ' · ' + sound + '。' +
+      (notes[letter] || '比较字母名的声音和字母在单词中的读音。');
   }
   function orderTurns(button) {
     const buttons = [...document.querySelectorAll('#turns button')];
@@ -398,6 +408,7 @@
           earlier(item) + '</div></details>' : ''}
         <details><summary>单元发音提示</summary>${line(unit.sound)}</details></div>
     </section>
+    <english-rehearsal class="panel stack" data-lesson="${item.id}"></english-rehearsal>
     ${unit.id === 'B01' ? starter() : ''}
     ${i === 1 || (unit.id === 'B01' && i === 0) ? '<section class="panel stack" id="demo">' + demo() + '</section>' : ''}
     ${i === 1 && attempts.length ? '<section class="panel stack" id="drill">' + fillExercise() + '</section>' : ''}
@@ -554,7 +565,7 @@
     close() { sheet.close(); },
     settings, errors,
     'inspect-draft'() {
-      $('#draft-result').textContent = EnglishWorkshop.checkDraft(draft);
+      $('#draft-result').textContent = [EnglishWorkshop.checkDraft(draft), ...EnglishRehearsal.grammar(draft)].join(' ');
     },
     'drill-to'(value) {
       if (!valid(Number(value), attempts)) return;
