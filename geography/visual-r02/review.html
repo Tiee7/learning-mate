@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>地理 R02 · 原音分段核听</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:16px;background:#f5f4ed;color:#173e3f;font:16px/1.6 system-ui,sans-serif}
+h1{font-size:26px;margin:0}h2{font-size:18px}p,h2{margin:8px 0}small{display:block;color:#415962;font-size:14px}
+header,article{padding:14px;border-radius:12px;background:white;margin:10px 0;overflow-wrap:anywhere}
+nav,div{display:flex;flex-wrap:wrap;gap:8px}button,input{max-width:100%;font:inherit;min-height:44px;cursor:pointer}
+input{padding:8px 2px}button{padding:7px 11px;border-radius:8px;border:1px solid #6a8981;background:white;color:#104744}button[aria-pressed=true],#stop{background:#10534f;color:white}
+button:disabled{opacity:.5}button:focus-visible{outline:3px solid #df720e}
+article[data-type="必修"]{border-left:5px solid #c04b19}article[data-type="待核"]{border-left:5px solid #dea02a}article[data-type="保留"]{border-left:5px solid #258675}
+#statusbar{align-items:center;background:#f5f4ed;position:sticky;top:0;padding:8px 0;z-index:1}#status{font-size:14px;flex:1;overflow-wrap:anywhere}
+</style>
+<body>
+<h1>地理 R02　原音分段核听</h1>
+<p>待音频。此页只播放本地已有文件，不能生成配音或签发验收。任选一份原始 MP3，按 SHA-256 自动匹配课号。切课需重新选文件，建议在支持 Web Audio 的浏览器解压后打开。</p>
+<nav></nav>
+<header>
+ <b id="title"></b>
+ <small id="source"></small>
+ <input aria-label="选择一份原始 MP3" type="file" accept=".mp3,audio/mpeg">
+ <small>时间以分、秒和毫秒表示。浏览器解码可能有微小偏移，拼接以原始文件和完整复听为准。先盲听，再点开核对依据。</small>
+</header>
+<div id="controls"></div>
+<div id="statusbar"><button id="stop">停止</button><span role="status" id="status">未载入，可浏览任务。</span></div>
+<main></main>
+<script>
+const lessons=__PRIVATE_EDITS__
+const $=s=>document.querySelector(s)
+const put=(tag,text,parent)=>{const node=document.createElement(tag);node.textContent=text;parent.appendChild(node);return node}
+let current=0,filter='必修',ctx,buffer,voice,rev=0
+const say=s=>$('#status').textContent=s
+function stop(){
+ if(voice){voice.onended=null;voice.stop();voice.disconnect();voice=null}
+}
+function reset(){
+ stop();buffer=null;rev++;$('input').value='';say('未载入，可浏览任务。')
+}
+$('#stop').onclick=()=>{stop();say(buffer?'已停止。':'未载入。')}
+async function play(z,pad){
+ try{
+  stop()
+  const ticket=++rev
+  await ctx.resume()
+  if(ticket!==rev||!buffer)return
+  const start=Math.max(0,z.a/1000-pad),end=Math.min(z.b/1000+pad,buffer.duration)
+  voice=ctx.createBufferSource();voice.buffer=buffer;voice.connect(ctx.destination)
+  voice.onended=()=>{voice.disconnect();voice=null;say(z.key+' 播放结束')}
+  voice.start(0,start,end-start)
+  say('原速播放 '+z.key+(pad?' · 含上下文':''))
+ }catch{say('播放失败。请核实浏览器的音频权限并重新载入。')}
+}
+function redraw(){
+ const q=lessons[current]
+ for(const tag of ['nav','#controls','main'])$(tag).replaceChildren()
+ lessons.forEach((l,i)=>{
+  const b=put('button',l.id.slice(-2)+' '+l.title,$('nav'))
+  b.setAttribute('aria-pressed',i===current)
+  b.onclick=()=>{if(current!==i){reset();current=i;redraw()}}
+ })
+ $('#title').textContent=q.id+'　'+q.title+' → '+q.g
+ $('#source').textContent=q.filename+'　SHA-256　'+q.sha
+ for(const f of ['必修','待核','保留','全部']){
+  const n=q.rows.filter(z=>z.kind===f||f==='全部').length
+  const b=put('button',f+' '+n,$('#controls'))
+  b.setAttribute('aria-pressed',f===filter)
+  b.onclick=()=>{stop();filter=f;say(buffer?'已载入并验证原音':'未载入，可浏览任务。');redraw()}
+ }
+ for(const z of q.rows){
+  if(z.kind!==filter&&filter!=='全部')continue
+  const a=put('article','',$('main'));a.dataset.type=z.kind
+  put('h2',z.kind+'　'+z.key,a)
+  put('p',z.start+' – '+z.end+'　·　'+((z.b-z.a)/1000).toFixed(3)+' 秒',a)
+  const buttons=put('div','',a)
+  for(const n of [0,2]){
+   const b=put('button',n?'前后各加 2 秒':'原速听本段',buttons)
+   b.disabled=!buffer;b.onclick=()=>play(z,n)
+  }
+  const detail=put('details','',a)
+  put('summary','核对定位词与处理意见',detail)
+  put('p',z.sig,detail)
+  if(z.why)put('p',z.why,detail)
+  if(z.suggest)put('p','候选修订　'+z.suggest,detail)
+ }
+}
+$('input').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ reset();redraw()
+ const ticket=rev
+ try{
+  if(f.size>30*1024*1024)throw Error('文件过大，请选原始单课 MP3。')
+  if(!globalThis.crypto?.subtle)throw Error('浏览器不支持本地安全校验。')
+  say('正在校验…')
+  ctx??=new AudioContext({sampleRate:24000})
+  const bytes=await f.arrayBuffer()
+  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('')
+  if(ticket!==rev)return
+  const match=lessons.findIndex(q=>q.sha===sha)
+  if(match<0)throw Error('校验失败。请选七下原包第 06 至 10 课 MP3。')
+  const decoded=await ctx.decodeAudioData(bytes)
+  if(ticket!==rev)return
+  if(Math.abs(decoded.duration-lessons[match].duration/1000)>.15)throw Error('解码时长偏差较大，请改用源文件复查。')
+  current=match;buffer=decoded;redraw();say('SHA-256 通过 · '+lessons[current].id+' · 解码 '+decoded.duration.toFixed(3)+' 秒')
+ }catch(e){if(ticket===rev)say(e.message)}
+}
+redraw()
+</script></body></html>
