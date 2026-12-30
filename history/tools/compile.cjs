@@ -7,6 +7,7 @@ const evidence=require('../evidence');
 const workshops=require('../workshops');
 const connections=require('../connections');
 const tasks=require('../workshop-tasks');
+const h02=require('./h02.cjs');
 global.register=course.register;
 const dir=path.join(__dirname,'..');
 const files=['g7.js','g8.js','g9.js'];
@@ -75,6 +76,7 @@ function packet(l){
     ].join('\n\n');
   }
   const quiz=activities(l,course)[4];
+  const handoff=h02[l.id];
   return [
     '## '+label(l),'**'+l.question+'**',
     '教材　'+l.book.version+'。第'+l.u+'单元第'+l.n+'课。'+citing(l),
@@ -83,29 +85,35 @@ function packet(l){
     '史料　'+evidence[l.id].label+' · '+l.source+'。'+l.material,
     '继续核查　'+evidence[l.id].more,
     '常考辨析　能够支持“'+l.claim+'”。注意不能推出“'+l.trap+'”。',
-    ...questionAndAnswer(l,quiz),
-    '素材　'+media(l),
+    ...(handoff?[
+      '核音　'+handoff.reading,
+      '补充核查　'+handoff.boundary+' '+handoff.link,
+      '原创新题　'+handoff.prompt,
+      '作答留白　题干和选项读完后，首次揭晓前净留 '+handoff.seconds+' 秒。屏幕同步保留题面。',
+      '参考答案　'+handoff.answer
+    ]:questionAndAnswer(l,quiz)),
+    '素材　'+(l.id==='7B07'?'卷末题记卡标明印制年代 868 年，地点卡标明发现地敦煌藏经洞。不要把 868 年标成发现时间。使用原件图像须先核许可。':media(l)),
     '预告　'+course.preview(l)
   ].join('\n\n');
 }
 const index=['# 历史 · 课程与交付索引',
  '七上 13 集为旧片。其余按新版教学课号重新整理，由总调度分批交接。旧合讲稿只作核对，不能算作已由指定模型完成。课程页面入口为 [index.html](index.html)。',
  '未授权公开的旧稿不进入本仓库。目录与页次核验范围、审查意见、测试命令见 [README](README.md)。',
- '按主题查 [跨册地图和研习](TRAILS.md)，按课号查 [材料链接与使用范围](review/SOURCES.md)。首批 [H01 独立听审与返修时间码](review/H01-v3.md)。',
+ '按主题查 [跨册地图和研习](TRAILS.md)，按课号查 [材料链接与使用范围](review/SOURCES.md)。首批 [H01 全五课成片与听审记录](review/H01-v4.md)。',
  '## 五课交接顺序',
  '|批次|分课顺序|材料状态|音频复听 / 影片|','|---|---|---|---|'];
 for(const [id,group] of groups){
   if(group.length!==5)throw Error(id+' 不是五课');
   const hold=group.some(l=>l.name==='九下');
-  const state=id==='H01'?'v3 五课已复听，第 1、5 课待局部修音':hold?'九下版本待核，暂缓投产':'待前批通过';
-  index.push('|['+id+'](batches/'+id+'.md)|'+group.map(label).join(' → ')+'|'+state+'|'+(id==='H01'?'[v3 通过 3/5](review/H01-v3.md) / 第 2—4 课已归档':'待交付 / 未制作')+'|');
+  const state=id==='H01'?'五课均已通过':id==='H02'?'已备妥，待总调度提交':hold?'九下版本待核，暂缓投产':'待前批通过';
+  index.push('|['+id+'](batches/'+id+'.md)|'+group.map(label).join(' → ')+'|'+state+'|'+(id==='H01'?'[v3 + v4 通过 5/5](review/H01-v4.md) / 五课均已归档':'待交付 / 未制作')+'|');
   if(id==='H01')continue;
   const pre='H'+String(Number(id.slice(1))-1).padStart(2,'0');
   output('batches/'+id+'.md',[
     '# 历史 '+id+' · 五课备课包',
-    '**'+pre+' 全部独立复听通过后才由总调度提交本批。'+(hold?'须先核准九下纸本版次、课序和课名。':'')+'**',
+    id==='H02'?'**H01 五课独立复听已通过。H02 备课包已备妥，仅由总调度提交。**':'**'+pre+' 全部独立复听通过后才由总调度提交本批。'+(hold?'须先核准九下纸本版次、课序和课名。':'')+'**',
     '请 Gemini 使用 @oral-script-anti-hedge 按五个独立课号核对已有合讲素材并撰写口播，每课从核心疑问开始，结尾给出实际下课内容。原件保留，勿搬运外部题库。练习为原创。'+scope,
-    '仅用 Gemini TTS。按课号输出无背景音乐文件、稿本和版本。上传指定 Google Drive 后，逐课由独立人员复听多音字、人地名、年份与约数、口误和停顿，记录时间码及复验。任何一课未通过，不进入下一批或视频。',
+    id==='H02'?'仅用 Gemini TTS。稿音按课号和版本交指定 Google Drive，附校音记录。每课以本课核心疑问开头，题目在留白后首次揭晓，结尾接下一课真实预告。注音、网址和制作说明不读。先逐课独立复听后制片，五课全通过后方可交 H03。':'仅用 Gemini TTS。按课号输出无背景音乐文件、稿本和版本。上传指定 Google Drive 后，逐课由独立人员复听多音字、人地名、年份与约数、口误和停顿，记录时间码及复验。任何一课未通过，不进入下一批或视频。',
     ...group.map(packet)
   ].join('\n\n')+'\n');
 }
@@ -122,7 +130,7 @@ for(const b of course.books){
         '- 史料类型与追问　'+evidence[l.id].label+' · '+evidence[l.id].more,
         '- 单元辨析　'+inquiries[l.id].error+' · '+inquiries[l.id].prompt,
         '- 素材　'+media(l),
-        '- 状态　数字课、例题、诊断、五级练习、单元测验已实现。'+(l.batch==='H01'?l.related.replace('待按新课核改','已按新课分讲'):l.related)+'。'+(l.batch==='H01'?(['7B02','7B03','7B04'].includes(l.id)?'[v3 已复听通过，已归档无背景音乐成片](review/H01-v3.md)。':'[v3 待局部修音和复听，未制片](review/H01-v3.md)。'):l.batch?'[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。':'[原课程]('+l.video+') · 保持原片。'),
+        '- 状态　数字课、例题、诊断、五级练习、单元测验已实现。'+(l.batch==='H01'?l.related.replace('待按新课核改','已按新课分讲'):l.related)+'。'+(l.batch==='H01'?'['+(['7B02','7B03','7B04'].includes(l.id)?'v3':'v4')+' 已复听通过，已归档无背景音乐成片](review/H01-v4.md)。':l.batch?'[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。':'[原课程]('+l.video+') · 保持原片。'),
         '- 出处　'+citing(l),'');
     }
   }

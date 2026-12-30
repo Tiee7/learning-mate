@@ -8,6 +8,8 @@ const {resolve}=require('node:path');
 const initial=require('../review/H01-fingerprints.json');
 const revised=require('../review/H01-v2-fingerprints.json');
 const v3=require('../review/H01-v3-fingerprints.json');
+const v4=require('../review/H01-v4-fingerprints.json');
+const frozen=['7B02','7B03','7B04'];
 const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 function assess({think,endCue,firstAnswer},pauses){
   // Allow for decoded MP3 frame edges and annotation rounding. The silence must
@@ -27,10 +29,11 @@ function measure(file){
   return {stream:info.streams[0],duration:+info.format.duration,bytes:+info.format.size,
     pauses:starts.map((x,i)=>[+x[1],+ends[i][1]])};
 }
-function check(dir,files){
+function check(dir,files,frozenDir){
   let hold=false;
   for(const [id,notes] of Object.entries(files)){
-    const audio=resolve(dir,id+'.mp3'),script=resolve(dir,id+'.md');
+    const base=frozenDir&&frozen.includes(id)?frozenDir:dir;
+    const audio=resolve(base,id+'.mp3'),script=resolve(base,id+'.md');
     const match=sha(audio)===notes.audio&&sha(script)===notes.script;
     const {stream,duration,bytes,pauses}=measure(audio);
     const timing=match?assess(notes,pauses):null;
@@ -62,10 +65,23 @@ function test(){
       assert(!assess(row,[[row.endCue+1,row.firstAnswer+1]]));
     }
   }
-  console.log('7 original timing checks and 10 revised version pairs passed.');
+  assert.deepEqual(Object.keys(v4),['7B01','7B05']);
+  assert.deepEqual(Object.keys(v3).filter(id=>!v4[id]),frozen);
+  for(const [id,row] of Object.entries(v4)){
+    assert.equal(row.think,v3[id].think);
+    assert.notEqual(row.audio,v3[id].audio);
+    assert.notEqual(row.script,v3[id].script);
+    assert(assess(row,[[row.endCue,row.firstAnswer]]));
+    assert(!assess(row,[[row.endCue-1,row.firstAnswer-1]]));
+  }
+  console.log('7 original timing checks, 12 revision pairs and 3 frozen IDs passed.');
 }
 if(process.argv[2]==='--test')test();
+else if(process.argv[2]&&process.argv[3]==='--v4'){
+  // The v4 delivery contains two lessons only. The three approved v3 lessons stay in place.
+  check(process.argv[2],process.argv[4]?{...v3,...v4}:v4,process.argv[4]);
+}
 else if(process.argv[2]&&[undefined,'--v2','--v3'].includes(process.argv[3])){
   check(process.argv[2],process.argv[3]==='--v3'?v3:process.argv[3]?revised:initial);
 }
-else throw Error('Usage: node tools/check-audio.cjs --test | DIRECTORY_WITH_7B01_TO_7B05 [--v2|--v3]');
+else throw Error('Usage: node tools/check-audio.cjs --test | DIRECTORY [--v2|--v3|--v4 [FROZEN_V3_DIRECTORY]]');
