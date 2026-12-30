@@ -16,3 +16,6 @@ main{display:grid;grid-template-columns:234px minmax(0,1fr);gap:34px;padding:30p
 #paper select{display:block;width:100%;padding:8px 10px;min-height:44px;margin:8px 0;color:var(--teal);background:#f6f9fa;border:1px solid var(--rule);border-radius:10px;font:inherit;font-size:16px}
 
 #scene.drag{user-select:none;-webkit-user-select:none}
+
+/* Changing feedback must not cause the browser to scroll the graph under the pointer. */
+#lab{overflow-anchor:none}#numbers{min-height:84px}

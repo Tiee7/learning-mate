@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {reference,diagnostic} from './solutions.mjs'
-import {readDrills,isRight,explainMiss,blindSet} from '../progression.mjs'
+import {readFeedback,readDrills,isRight,explainMiss,blindSet} from '../progression.mjs'
 import {parseCourse,correctNumber} from '../course.mjs'
 const load=name=>readFileSync(new URL('../'+name+'.txt',import.meta.url),'utf8')
 const {lessons,chapters}=parseCourse(load('lessons'),load('practice'))
@@ -90,4 +90,11 @@ test('all 1000 exercises can appear in a blind paper, with per-lesson and per-vo
     }
   }
   assert.equal(Object.keys(seen).length,1000)
+})
+test('400 distractors each have tailored feedback, never keyed to option order',()=>{
+  const rows=load('feedback')
+  readFeedback(rows,lessons)
+  assert.equal(new Set(lessons.flatMap(l=>l.byChoice)).size,400)
+  assert.throws(()=>readFeedback(rows.replace('1|6|','1|7|'),lessons),/EPM001/)
+  assert.throws(()=>readFeedback(rows.split('\n').slice(1).join('\n'),lessons),/不完整/)
 })

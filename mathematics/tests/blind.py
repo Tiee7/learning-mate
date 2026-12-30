@@ -123,6 +123,7 @@ def run(browser,url):
     def numeric(a):
         return a if isinstance(a,str) else str(Fraction(a).limit_denominator(1000000))
     key['reference']=[[numeric(a) for a in group] for group in key['reference']]
+    key['mistakes']=[row.split('|') for row in (ROOT/'feedback.txt').read_text().strip().splitlines()]
     errors=[]
     page=browser.new_page(viewport={'width':375,'height':830},has_touch=True)
     page.on('pageerror',lambda e:errors.append(str(e)))
@@ -187,13 +188,20 @@ def run(browser,url):
     for width in [375,1280]:
         page.set_viewport_size({'width':width,'height':850})
         gestures(page,width,url)
-        result=page.evaluate("""({reference,diagnostic})=>{
+        result=page.evaluate("""({reference,diagnostic,mistakes})=>{
           const get=s=>document.querySelector(s)
           let count=0
           for(let n=0;n<reference.length;n++){
             const id='EPM'+String(n+1).padStart(3,'0')
             history.replaceState(null,'','#'+id)
             dispatchEvent(new HashChangeEvent('hashchange'))
+            for(const j of [1,3]){
+              const wrong=[...document.querySelectorAll('.choice')].find(e=>e.lastChild.textContent===mistakes[n][j])
+              if(!wrong)return [id,'missing wrong answer',j]
+              wrong.click()
+              if(!get('.feedback.bad')?.innerText.includes(mistakes[n][j+1]))return [id,'wrong feedback',j]
+              get('#question .cta').click()
+            }
             const opt=[...document.querySelectorAll('.choice')].find(e=>e.lastChild.textContent===diagnostic[n])
             if(!opt)return [id,'missing diagnosis']
             opt.click()
@@ -223,7 +231,7 @@ def run(browser,url):
         assert result==1000,result
         assert page.inner_text('#errors b')=='0'
         assert page.inner_text('#count')=='0 / 34 章通关'
-        print(f'PASS {width}px 200 independent diagnostic inputs + 1000 lesson submissions')
+        print(f'PASS {width}px 400 feedback routes + 200 independent diagnostic inputs + 1000 lesson submissions')
     assert not errors,errors[:5]
 
 if __name__=='__main__':
