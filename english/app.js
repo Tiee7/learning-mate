@@ -144,11 +144,12 @@
   function choices(q, chosen) {
     const done = chosen !== undefined;
     return `<fieldset data-q="${html(q.id)}"><legend class="copy">${html(q.prompt)}</legend>
-      <div class="options">${q.options.map((opt, i) => {
+      <div class="options">${q.displayOrder.map((i, position) => {
+        const opt = q.options[i];
         const cls = done ? (i === q.answer ? 'right' : i === chosen ? 'wrong' : '') : '';
         return `<label class="choice ${cls}"><input type="radio" name="${html(q.id)}" value="${i}"
           ${done ? 'disabled' : ''} ${i === chosen ? 'checked' : ''}>
-          <span class="letter" aria-hidden="true">${String.fromCharCode(65 + i)}</span><span class="copy">${html(opt)}</span></label>`;
+          <span class="letter" aria-hidden="true">${String.fromCharCode(65 + position)}</span><span class="copy">${html(opt)}</span></label>`;
       }).join('')}</div></fieldset>`;
   }
   function explain(q, chosen) {
@@ -204,6 +205,23 @@
       .replace(/^[\p{P}\s]+|[\p{P}\s]+$/gu, '')
       .replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ');
   }
+  function hintFor(text, q) {
+    const actual = normalizeFill(text);
+    const answers = q.accept.map(normalizeFill);
+    if (answers.some(a => a.replaceAll("'", '') === actual.replaceAll("'", '')))
+      return '再看缩写中间的撇号。';
+    if (answers.some(a => a.replaceAll(' ', '') === actual.replaceAll(' ', '')))
+      return '字母相符，再核对分词空格。';
+    const words = actual.split(' ');
+    if (answers.some(a => a.split(' ').sort().join(' ') === words.slice().sort().join(' ')))
+      return '单词齐了，再检查词序。';
+    if (answers.some(a => /[^a-z' ]/.test(a))) return '';
+    const sizes = new Set(answers.map(a => a.split(' ').length));
+    if (sizes.size === 1 && !sizes.has(words.length))
+      return '你填了 ' + words.length + ' 词，参考答案有 ' + answers[0].split(' ').length + ' 词。';
+    const idx = words.findIndex((v,i) => answers.every(a => a.split(' ')[i] !== v));
+    return idx < 0 ? '' : '第 ' + (idx + 1) + ' 词与参考写法不同，请检查选词和词形。';
+  }
   function fillExercise() {
     const q = unit.drill[drillIndex];
     const {text, status} = attempts[drillIndex];
@@ -212,10 +230,14 @@
     const chinese = q.accept.some(value => /\p{Script=Han}/u.test(value));
     const variants = q.accept.filter((value, i, all) =>
       all.findIndex(v => normalizeFill(v) === normalizeFill(value)) === i);
+    const matchCase = value => value.normalize('NFKC').replace(/^[\p{P}\s]+/u, '').slice(0, 1);
+    const capitalization = !chinese && status === 'ok' &&
+      !variants.some(v => matchCase(v) === matchCase(text)) ?
+        line('判题忽略大小写。请对照参考答案检查首字母。') : '';
     const message = status === 'wrong'
-      ? '<strong>还没匹配到答案</strong>' + line(q.hint)
+      ? '<strong>还没匹配到答案</strong>' + line(hintFor(text, q)) + line(q.hint)
       : status ? '<strong>' + (status === 'ok' ? '填对了' : '参考答案') + '</strong>' +
-        line(variants.join(' / ')) + line(q.why) : '';
+        line(variants.join(' / ')) + capitalization + line(q.why) : '';
     return `<div class="row"><h3>五级键入训练</h3><small id="drill-progress">已答对 ${done} / ${attempts.length}</small></div>
       ${line('选做，不影响单元通关。输入不上传，切换单元或刷新后清空。', 'hint')}
       <nav class="chips" aria-label="选择填空题">${attempts.map((a, i) =>
@@ -353,6 +375,8 @@
       <div class="divider stack"><h3>写作任务</h3>${line(unit.task)}
         <label class="hint" for="draft">请用虚构信息写草稿。切换单元、刷新或关闭都会清空草稿，请先复制。</label>
         <textarea lang="en" id="draft" maxlength="3000" autocomplete="off" placeholder="Write here…">${html(draft)}</textarea>
+        <div>${btn('inspect-draft', '检查英文书写')}</div>
+        <div id="draft-result" role="status"></div>
         <label class="check"><input type="checkbox" data-check="written" ${record.written ? 'checked' : ''}>我已完成写作，复查了内容、拼写和标点</label>
       </div>
       <div class="divider stack"><h3>听辨目标</h3><small>待配音与复听，尚未开放听力练习。</small>${line(unit.listen)}</div>
@@ -379,6 +403,7 @@
     ${i === 1 && attempts.length ? '<section class="panel stack" id="drill">' + fillExercise() + '</section>' : ''}
     ${i === 2 ? '<section class="panel stack"><h3>口头试说</h3>' + line(unit.speak) +
       '<div class="note"><h3>听辨目标 · 待配音</h3>' + line(unit.listen) + '</div></section>' : ''}
+    ${i === 2 || i === 3 ? '<english-workshop class="panel stack" data-batch="' + unit.id + '" data-start="' + (i === 2 ? 3 : 0) + '"></english-workshop>' : ''}
     ${last ? tasks() : ''}
     <section class="panel">${item.next ? '<p class="eyebrow">下节课的问题</p>' + line(item.next) : '<h3>完成最后一课，再用练习检验所学。</h3>'}
       <div class="actions">${i ? btn('lesson', '上一课', i - 1) : ''}
@@ -468,6 +493,7 @@
   }
 
   function openSheet(show, title, content) {
+    document.dispatchEvent(new Event("english-dialog"));
     $('#dialog-title').textContent = title;
     sheet.dataset.show = show;
     body.innerHTML = content;
@@ -527,6 +553,9 @@
     catalog() { selectedBook = unit.book; openSheet('catalog', '选择单元', catalog()); },
     close() { sheet.close(); },
     settings, errors,
+    'inspect-draft'() {
+      $('#draft-result').textContent = EnglishWorkshop.checkDraft(draft);
+    },
     'drill-to'(value) {
       if (!valid(Number(value), attempts)) return;
       drillIndex = Number(value);
@@ -677,7 +706,10 @@
   });
   document.addEventListener('input', event => {
     if (event.target.id === 'fill') editFill(event.target.value);
-    if (event.target.id === 'draft') draft = event.target.value;
+    if (event.target.id === 'draft') {
+      draft = event.target.value;
+      $('#draft-result').textContent = '';
+    }
   });
   document.addEventListener('keydown', event => {
     if (event.target.id === 'fill' && event.key === 'Enter' && !event.isComposing && !event.repeat) {

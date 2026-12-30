@@ -183,3 +183,26 @@ body:has(dialog[open]) { overflow: hidden; }
 #fill-result:focus { outline: none; }
 #drill .row button:disabled { background: var(--bg); color: var(--quiet); opacity: .7; }
 #drill .link { margin-right: auto; }
+
+english-workshop { display: block; scroll-margin-top: 1rem; }
+english-workshop label { display: block; }
+.lab-prompt { font-size: 1.08rem; font-weight: 650; line-height: 1.65; }
+.strips { display: grid; gap: .48rem; margin-top: .7rem; }
+.strip { display: grid; grid-template-columns: 1.48rem minmax(0,1fr); gap: .6rem; padding: .75rem;
+  width: 100%; font: 1.13rem/1.55 var(--serif); border: 1px solid var(--line); text-align: left; border-radius: 10px; }
+.strip + .strip { margin-top: 0; }
+.strip span { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--bg);
+  color: var(--pine); text-align: center; font: bold .8rem/1.5rem system-ui; }
+.strip[aria-pressed=true], .strip.needed { background: var(--foam); border-color: var(--sea); }
+.strip[aria-pressed=true] span, .strip.needed span { background: var(--sea); color: white; }
+.strip.extra, .strip.extra:hover { background: var(--rose); border-color: var(--error); }
+.strip.extra span { background: var(--error); color: white; }
+.lab-feedback:empty { display: none; }
+.lab-feedback p[lang=en] { font: 1.2rem/1.55 var(--serif); color: var(--pine); }
+.recorder { background: var(--bg); padding: 1rem; border-radius: 12px; }
+.recorder audio { width: 100%; max-width: 100%; }
+.response { display: block; margin-top: .5rem; width: 100%; padding: .72rem; min-height: 44px;
+  font-size: 1rem; border: 1px solid #9eb2ac; border-radius: 9px; }
+textarea.response { min-height: 6rem; }
+.lab-footer { justify-content: space-between; }
+#draft-result:not(:empty) { padding: .8rem; background: var(--sand); color: var(--amber); border-radius: 8px; }

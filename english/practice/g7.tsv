@@ -1,19 +1,19 @@
 B01	门口时钟指向上午八点。补全含时段的问候 Good ___, Ms Wu!	morning	先想上午和晚上分别用什么词。	早上见面可以用 Good morning。
-B01	名牌读作 Eve。把字母序列补完整 E-V-___。	E	核对最后一个字母，可能与开头重复。	Eve 以字母 E 开头，也以 E 结尾。
+B01	名牌的首尾字母相同。把字母序列补完整 E-V-___。	E	核对最后一个字母，可能与开头重复。	Eve 以字母 E 开头，也以 E 结尾。
 B01	同伴刚报了姓名。How do you ___ it? 要问拼写，只填一个动词。	spell	需要的是逐个说字母的动作。	spell 表示拼写，do 后面用原形。
 B01	晚间见面想说 Good night!，保留 Good，改成含时段的开场语 Good ___!	evening	夜间告别语不适合开场。	Good evening 用于晚间相见。
-B01	迎新台听到 L-E-E。把名牌上的三个字母连起来写成姓名 ___。	Lee	重复的字母要写足两次。	完整姓名为 Lee，正常书写时首字母大写。
+B01	迎新桌上写着 L-E-E。把名牌上的三个字母连起来写成姓名 ___。	Lee	重复的字母要写足两次。	完整姓名为 Lee，正常书写时首字母大写。
 B02	近处一枚硬币。___ is a coin. 从 this 和 that 选。	This	判断距离，再判断数量。	this 指近处单个事物。
 B02	仍在近处，改成多枚硬币。___ are coins. 用对应的复数指示词。	These	不能只改名词和 be 动词。	these 与 this 对应，指近处多个。
 B02	把 These are clips. 改为一般疑问句。___ these clips?	Are	将原句中的 be 移到开头。	are 与 these 配合，即便提到句首也不变。
-B02	改错 Those is my keys. 只替换 is。Those ___ my keys.	are	主语指向多个钥匙。	those 代指多个物品，用 are。
+B02	改错 Those is my keys. 只替换 is。Those ___ my keys.	are	主语指向多把钥匙。	those 代指多个物品，用 are。
 B02	远处桌上有一支笔。用指示词提问 What is ___ over there?	that	over there 表示远处，is 表示单个。	远处的单个物品用 that。
 B03	问鸭子的数量。How ___ ducks can you see?	many	按只计数的名词是可数名词。	How many 配可数名词复数。
 B03	How many ___ are here? 用 horse 的适当形式填空。	horses	数量问句里的可数名词要用复数。	horse 的复数在词尾加 s。
 B03	问羊的数量。How many ___ are on the hill? 用 sheep。	sheep	这种动物名的单复数同形。	sheep 是不规则复数。
 B03	纠正 How much hens ...，只替换 much。How ___ hens are there?	many	hens 是可数名词复数。	数鸡的只数用 how many。
 B03	导游问 How many geese? 你只看见一只。只用 one 和 goose 的合适形式回答 ___。	one goose	答案按实际数量决定名词形式。	即使问句用了 geese，回答一只也用 goose。
-B04	I ___ the host today. 填完整的 be 动词。	am	先看第一人称单数。	I 在现在时搭配 am。
+B04	I ___ the host today. 填 be 的一般现在时完整形式。	am	先看第一人称单数。	I 在现在时搭配 am。
 B04	The name on the cards ___ Sam. 填 be 的现在时形式。	is	找中心词，别让 cards 干扰。	主语中心词 name 是单数。
 B04	把 Our friends are here. 改成问句。___ our friends here?	Are	把 be 调到主语前。	friends 是复数，疑问句保留 are。
 B04	修正 He aren't in our class. 填一个否定缩写 He ___ in our class.	isn't	先判断 he 的 be 动词，再与 not 合写。	he 用 is，is not 缩写成 isn't。
@@ -31,15 +31,15 @@ B06	访客问 Are there any labs? 实际有两间。用两个词补全简答 Yes
 B07	音乐和美术都喜欢。I like music ___ art. 填一个表示并列的词。	and	两个项目都保留。	and 表并列。
 B07	任务难却有趣。It's hard ___ fun. 从 and、but、because 选表示转折的词。	but	前后的评价构成反差。	but 强调反差。
 B07	把理由补上。We love science ___ we do experiments. 从 and、but、because 选。	because	后半句回答为什么。	because 引导原因。
-B07	改正 Because I like art, so I draw every day. 保留 so，首词改成主语，填完整主语 ___ like art, so I draw every day.	I	去掉前面重复的原因连接词。	保留 so 时前一个分句可直接从 I 开始。
+B07	改正 Because I like art, so I draw every day. 删去 Because，保留 so 和原主语，补一个词。 ___ like art, so I draw every day.	I	去掉前面重复的原因连接词。	保留 so 时前一个分句可直接从 I 开始。
 B07	“课很早，但我喜欢，因为能唱歌。”根据转折填空 The class starts early, ___ I like it because we can sing. 选 and、but 或 because。	but	句末已经解释原因，此处还要突出反差。	but 突出时间早却仍然喜欢，because 补充理由。
 B08	I ___ skate. 从 can 和 must 里选一个表示能力的词。	can	是会滑冰，不是必须滑冰。	can 和动词原形构成能力表达。
 B08	He can ___ fast. 用 swim 的适当形式。	swim	can 后不再变化人称。	情态动词后接原形。
 B08	把 You can sing. 改成一般疑问句。___ you sing?	Can	将情态动词移到主语前。	can 自己就能提问。
 B08	改错 She doesn't can dance. 用一个含撇号的否定缩写 She ___ dance.	can't	一般不再给 can 加 do。	can 与 not 缩写成 can't。
 B08	两位同伴都会下棋。Can they play chess? 补全肯定简答 Yes, ___.	they can	保留原问题中的复数代词与情态动词。	能力简答保留 can。
-B09	The train leaves ___ 7:05. 按中学常规写法填时间介词。	at	这是具体钟点。	at 引出具体时刻。
-B09	I have art ___ Friday morning. 填时间介词。	on	这是具体某天的早上。	指定星期几的早晨用 on。
+B09	The train leaves ___ 7:05. 列车七点零五准点发车。从 in、at、on 中选。	at	这是具体钟点。	at 引出具体时刻。
+B09	I have art ___ Friday morning. 周五上午上美术课。从 in、at、on 中选。	on	这是具体某天的早上。	指定星期几的早晨用 on。
 B09	想问准确钟点，用两个词补全 ___ does the match start? 要含 time。	What time	询问的是几点钟。	What time 明确询问具体时刻。
 B09	只改错误介词。We read on the evening. → We read ___ the evening.	in	此处没有限定具体哪一天。	泛指晚上用 in the evening。
 B09	会面在 8:45。用 a quarter 开头填空 Let's meet at ___ nine.	a quarter to	离下个整点还差十五分钟。	八点四十五是差一刻九点。
@@ -52,7 +52,7 @@ B11	I like ___ . 用 panda 表示泛指这一类动物，填一个词。	pandas	
 B11	Why ___ Jun like tigers? 用 do 的适当形式。	does	Jun 是单个人名。	第三人称单数的实义动词疑问句借助 does。
 B11	要知道他喜欢鸟的理由，___ does he like birds? 填一个疑问词。	Why	关注原因，不问日期和地点。	why 提问原因。
 B11	改正 Why does she likes mice? 只替换 likes。Why does she ___ mice?	like	第三人称形式已经体现在 does。	does 后面用 like 的原形。
-B11	向导问 Why do they like seals? 用一个连接词开头，回答理由 ___ they are playful.	Because	回应 why 时需要原因连接词。	because 可以引出简短的原因答复。
+B11	向导问 Why do they like seals? 用一个以 b 开头的连词回答理由。 ___ they are playful.	Because	回应 why 时需要原因连接词。	because 可以引出简短的原因答复。
 B12	Please ___ here. 用 wait 的适当形式写指令。	wait	指令直接用动词原形。	please 后可以用原形开头的祈使句。
 B12	用 run 补全禁止标牌 No ___.	running	No 后用动名词，注意双写。	run 变为 running。
 B12	把 Open the gate. 改成禁止打开门，首词使用缩写 ___ open the gate.	Don't	把否定助动词放在动词原形前。	Don't 加动词原形可以表示禁止。
@@ -69,11 +69,11 @@ B14	把一碗米饭改成三碗，填 bowl 的适当形式 three ___ of rice。	
 B14	改错 Two slices of breads. 表示两片面包，只改最后的词。Two slices of ___.	bread	计算份量时已由 slices 表示复数。	bread 表示食物总量，用原形。
 B14	厨师问要打几个鸡蛋，用两个词加 eggs 完成提问。___ eggs do we need?	How many	询问可数食品的数量。	eggs 可数，提问用 How many。
 B15	Look! I ___ waving. 填 be 的现在时形式。	am	主语是 I。	第一人称单数配 am。
-B15	They are ___ now. 填 write 的进行形式。	writing	先处理不发音的 e。	write 去 e 再加 ing。
+B15	They are ___ now. 填 write 的现在分词。	writing	先处理不发音的 e。	write 去 e 再加 ing。
 B15	将 He is running. 改为一般疑问句 ___ he running?	Is	把 be 移到主语之前。	he 对应 is。
 B15	纠正 The kids are swiming. 只改最后的单词 The kids are ___.	swimming	swim 要先双写末尾辅音字母。	swim 的现在分词为 swimming。
 B15	现场解说中，两个队员此刻正在传球。用 pass 写出完整进行形式，不缩写。Two players ___ the ball right now.	are passing	先按复数选 be，再加分词。	are passing 表现在正在传球。
-B16	It usually ___ here in May. 用 rain。	rains	usually 提示常态，主语是 it。	一般现在时第三人称单数用 rains。
+B16	It usually ___ here in May. 用 rain 的一般现在时。	rains	usually 提示常态，主语是 it。	一般现在时第三人称单数用 rains。
 B16	Look outside! It ___ now. 用 rain 的进行形式，不缩写。	is raining	强调动作正在发生。	it 配 is，加上 raining。
 B16	用 what 开头补全问句中缺少的一个词。What's the weather ___ today?	like	what 提问时还需要放在名词后的搭配词。	What's the weather like? 询问天气。
 B16	改错 It is wind today. 把 wind 换成相应形容词 It is ___ today.	windy	形容词描述天气特征。	wind 加 y 变为 windy。
@@ -85,6 +85,6 @@ B17	改错 Did he saw the horse? 只替换 saw。Did he ___ the horse?	see	助�
 B17	昨天没赶上校车。用 catch 写出否定形式，助动词与 not 缩写。I ___ the school bus yesterday.	didn't catch	先用过去时助动词表示否定，再接原形。	didn't catch 表示没有赶上。
 B18	Once a boy ___ a map. 用 find 讲过去的故事。	found	要用不规则动词的过去式。	find 对应 found。
 B18	The girl ___ the map home that day. 用 bring。	brought	注意不要与 buy 的过去式混淆。	bring 变为 brought，保留字母 r。
-B18	用 happen 的过去式追问接下来的情节。What ___ next?	happened	what 在句中作主语，直接补动词。	happen 是规则动词，直接加 ed。
+B18	用 happen 的过去式追问门打开时发生了什么。What ___ when the door opened?	happened	what 在句中作主语，直接补动词。	happen 是规则动词，直接加 ed。
 B18	改正故事里的时态 Yesterday he loses his key. 只改 loses。Yesterday he ___ his key.	lost	yesterday 表明是过去事件。	lose 的过去式是 lost。
 B18	先讲昨天的故事，再说现在的看法。He shared his food yesterday. I ___ he's kind. 按题意用 think 的现在时。	think	注意切换到讲述者当前的评价。	think 表示现在的看法，主语 I 后用原形。
