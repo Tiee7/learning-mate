@@ -139,3 +139,12 @@ footer { border-top:1px solid var(--line);padding:1.1rem 0 2rem }
 #results button { text-align:left;padding:.8rem;background:white }
 #results button:hover { background:var(--light) }
 #results small { display:block;color:var(--red);margin-bottom:.25rem }
+.revision-note { background:#ebf3e9;border-radius:7px;border-left:3px solid var(--forest);padding:.8rem 1rem;margin:1rem 0 }
+.revision-note del { color:#943923 }
+.revision-note ins { color:#235c39;text-decoration-thickness:2px }
+#warnings:not(:empty) { color:#8d351e;background:#fff1e4;padding:.75rem;margin-top:.8rem;border-radius:8px }
+fieldset input[type=checkbox] { flex:none }
+fieldset label + label { margin-top:.5rem }
+
+.revision-note p { white-space:pre-wrap;margin:.45rem 0 }
+.sentence:disabled:not(.correct) { opacity:1;color:#425b56 }

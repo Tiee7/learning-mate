@@ -38,23 +38,62 @@ def capture(page, filename):
 def start_browser():
     with site() as url, sync_playwright() as p:
         browser = p.chromium.launch(executable_path=shutil.which("chromium"), headless=True)
-        page = browser.new_page(viewport={"width": 1280, "height": 930})
-        page.set_default_timeout(4000)
         errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.on("requestfailed", lambda r: errors.append(r.url))
-        page.goto(url)
-        assert page.title().startswith("雨后的窗前"), errors
-        capture(page, "chinese-desktop")
-        page.set_viewport_size({"width": 360, "height": 800})
-        page.click('[data-do=step][data-val="2"]')
-        capture(page, "chinese-mobile")
-        exercise(page, url)
+
+        def fresh(width):
+            page = browser.new_page(viewport={"width": width, "height": 860},
+                                    is_mobile=width < 500, has_touch=width < 500)
+            page.set_default_timeout(5000)
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on("requestfailed", lambda r: errors.append(r.url))
+            page.goto(url)
+            assert page.title().startswith("雨后的窗前"), errors
+            assert page.evaluate("innerWidth") == width
+            return page
+
+        for width in (1280, 390):
+            page = fresh(width)
+            if width == 1280:
+                capture(page, "chinese-desktop")
+            else:
+                page.click('[data-do=step][data-val="2"]')
+                capture(page, "chinese-mobile")
+            exercise(page, url)
+            page.close()
+            page = fresh(width)
+            complete_course(page)
+            print(f"{width}px fresh context completed")
+            page.close()
+
+        page = fresh(320)
+        test_upgrade(page, url)
+        page.close()
+        page = fresh(320)
         reading_and_search(page)
         sweep(page)
-        complete_course(page)
         assert not errors, errors
         browser.close()
+
+
+def test_upgrade(page, url):
+    page.evaluate("""() => {
+      const record = {passed: {diagnostic:true,exit:true},seen:3,checks:[true,true,true],
+        draft:"车站门前的路变得很宽。",revision:"旧车站旁，两排新栽的树还支着木架。"};
+      for(let id=11;id<=15;id++){
+        for(let n=1;n<=(id===15?5:1);n++)record.passed["EPC0"+id+"-"+n]=true;
+      }
+      localStorage.setItem("learning-mate.chinese.v1.B03",JSON.stringify(record));
+    }""")
+    page.goto(url+"#B03")
+    page.reload()
+    assert "9 / 25" in page.inner_text("#heading")
+    assert "保留了旧习作" in page.inner_text("#storage")
+    page.click('[data-do=step][data-val="3"]')
+    assert "旧车站旁" in page.input_value("#revision")
+    assert not page.locator("[data-check]:checked").count()
+    page.click('[data-do=step][data-val="4"]')
+    assert "精练通过 9 / 25" in page.inner_text("#desk")
+    print("Previous edition B03 retained drafts and nine practice answers, no stale pass")
 
 
 def exercise(page, url):
@@ -63,6 +102,12 @@ def exercise(page, url):
         if val is not None:
             query += f'[data-val="{val}"]'
         page.locator(query).first.click()
+
+    def select_unit(batch):
+        if page.locator("#unitList").is_visible():
+            page.select_option("#unitList", batch)
+        else:
+            click("unit", batch)
 
     def choose(text):
         page.locator(".choice").filter(has_text=text).click()
@@ -112,13 +157,21 @@ def exercise(page, url):
     page.fill("#draft", "雨后的街道特别安静，特别美。")
     click("copy")
     assert page.locator("[data-check]").first.is_disabled()
+    page.fill("#revision", "“雨停了，街面上非常非常安静<em>。")
+    assert "成对" in page.inner_text("#warnings") and "试着精简" in page.inner_text("#warnings")
+    assert not page.locator("#after em").count()
+    assert "找材料" in page.inner_text("#advice")
     page.fill("#revision", "雨刚停，水滴从车铃滑下来，在石板上碎开。")
-    for checkbox in page.locator("[data-check]").all():
+    assert "石板" in page.inner_text("#after")
+    assert "雨刚停" in page.inner_text("#comparison")
+    for i, checkbox in enumerate(page.locator("[data-check]").all()):
         checkbox.check()
+        assert ["连理由", "再推敲", "已完成三项"][i] in page.inner_text("#advice")
+    capture(page, "chinese-writing-" + str(page.viewport_size["width"]))
     with page.expect_download() as transfer:
         click("download")
     saved = transfer.value.path().read_text()
-    assert "特别安静" in saved and "石板" in saved
+    assert "特别安静" in saved and "石板" in saved and "自评单" in saved and saved.count("✓") == 3
     click("step", 4)
     choose("强调“棚顶”")
     click("step", 4)
@@ -127,12 +180,18 @@ def exercise(page, url):
     assert "单元通关" in page.inner_text("#desk")
     page.reload()
     assert "已通关" in page.inner_text("#desk")
+    page.locator("#review").click()
+    page.get_by_role("button", name="回到学习").click()
+    assert "已通关" in page.inner_text("#desk")
+    page.locator("#evidence").click()
+    page.get_by_role("button", name="返回本单元").click()
+    assert "已通关" in page.inner_text("#desk")
     click("step", 3)
     assert "车铃" in page.locator("#revision").input_value()
     page.fill("#revision", "屋檐还在滴水，窗前的小草直起了身。")
     click("step", 4)
     assert "完成两稿" in page.inner_text("#desk")
-    page.select_option("#unitList", "B02")
+    select_unit("B02")
     assert "家人没说出口的话" in page.title()
     click("step", 2)
     page.locator("#desk summary").click()
@@ -142,7 +201,7 @@ def exercise(page, url):
     assert "B02" in page.url
     click("book", 5)
     assert "待核版本" in page.inner_text("#heading")
-    page.select_option("#unitList", "B36")
+    select_unit("B36")
     click("step", 2)
     click("lesson", 180)
     page.locator("#desk summary").click()
@@ -164,29 +223,47 @@ def reading_and_search(page):
     assert page.locator("#results button").count() == 1
     page.locator("#results button").first.click()
     assert "谁在说话" in page.inner_text("#desk")
+    page.reload()
+    assert "谁在说话" in page.inner_text("#desk")
     page.locator("#lookup").click()
     page.fill("#query", "《三峡》")
     assert page.locator("#results button").count() == 1
     page.keyboard.press("Escape")
     assert not page.locator("#catalog").is_visible()
-    for book, solutions in enumerate(((3,2,6),(2,3,5),(1,4,5),(4,5,6),(3,4,6),(1,3,5))):
-        page.locator(f'[data-do=book][data-val="{book}"]').click()
+    solutions_by_unit = """
+        246 326 462 246 236 236
+        463 146 452 235 236 624
+        145 246 145 524 245 235
+        462 456 135 235 235 423
+        362 346 256 613 453 235
+        256 345 236 524 451 135
+    """.split()
+    assert len(solutions_by_unit) == 36
+    for index_unit, solutions in enumerate(solutions_by_unit):
+        batch = f"B{index_unit+1:02}"
+        if index_unit % 6 == 0:
+            page.locator(f'[data-do=book][data-val="{index_unit//6}"]').click()
+        page.select_option("#unitList", batch)
         page.locator("#evidence").click()
         progress = page.inner_text(".score")
-        for index, solution in enumerate(solutions):
+        assert batch in page.inner_text("#desk")
+        for index, solution in enumerate(map(int, solutions)):
             page.locator(".sentence").nth(solution % 6).click()
             assert page.locator(".sentence.wrong").count() == 1
+            assert "再找一处证据" in page.inner_text(".response")
+            assert not page.locator(".sentence mark").count()
             page.locator(".sentence").nth(solution - 1).click()
             assert page.locator(".sentence.correct").count() == 1
+            assert page.locator(".sentence.correct mark").inner_text()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if index < 2:
                 page.locator('[data-do=reading]').click()
             else:
                 assert "延伸练笔" in page.inner_text("#desk")
         assert page.inner_text(".score") == progress
-        if book == 1:
+        if batch == "B10":
             capture(page, "chinese-close-reading")
-    print("Search, keyboard dismissal, 6 passages, 18 manually keyed evidence questions OK")
+    print("Search, keyboard dismissal, 36 passages, 108 pinned evidence questions OK")
 
 
 def sweep(page):
@@ -234,7 +311,9 @@ def complete_course(page):
       const correct = item => {
         const answer = [...document.querySelectorAll(".choice span")].find(s=>s.textContent===item.answer);
         if (!answer) throw Error("Missing answer for "+item.question);
+        if(document.documentElement.scrollWidth>innerWidth+1) throw Error("Choice overflow "+item.question);
         answer.click();
+        if(document.documentElement.scrollWidth>innerWidth+1) throw Error("Feedback overflow "+item.question);
         if(!document.querySelector(".response:not(.caution)")) throw Error(item.question);
         totals.questions++;
       };
@@ -268,7 +347,7 @@ def complete_course(page):
       }
       return totals;
     }""")
-    assert results == {"questions": 428, "complete": 36}, results
+    assert results == {"questions": 972, "complete": 36}, results
     print("DOM event paths and successful chapter checks", results)
 
 
