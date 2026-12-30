@@ -59,7 +59,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## 课程制作
 
-**B01 五课已独立听审并制片。** [EN001–004 原通过版本](audit/B01-LISTENING-v2.md)与 [EN005 第三版](audit/EN005-v3-listening.md)合并核对。[B02 独立复听](audit/B02-LISTENING.md)已完成，首版 EN008 通过并交付[成片与字幕](https://github.com/Tiee7/mrcloud/tree/edu/20261231-english/english/episodes/EN008)，其余四课待定点返修。[B03 完整备料](briefs/B03-HANDOFF.md)已备妥，暂缓送配。B04 至 B42 的材料已写完，逐批排队。上批 Google Drive 五份音频全部独立实听通过后，才可继续制作下批。B43–49 待正式教材再核。B01 已在 Drive 回读五稿、五条音频及制作记录，本分支只存独立听审报告，不含媒体、视频或成片归档。[五课成片](https://github.com/Tiee7/mrcloud/tree/edu/20261231-english/english/episodes/B01-v1.1)已在私有云盘回读，链接仅指向分支元数据。[24 课旧稿复核和双向映射](audit/legacy24/)已完成，未重写或配音。课堂的“听辨目标”是制作任务，未计入可播放内容。网页以文字、词块和排版呈现，未把程序绘图用作插画。如需后续配图，请用真实生图模型生成并独立审图，文字由排版层负责。
+**B01 五课已独立听审并制片。** [EN001–004 原通过版本](audit/B01-LISTENING-v2.md)与 [EN005 第三版](audit/EN005-v3-listening.md)合并核对。[B02 返修复听](audit/B02-LISTENING-v2.md)完成。[五课视频和字幕](https://github.com/Tiee7/mrcloud/tree/edu/20261231-english/english/episodes/B02-v1.1)均已交付，EN008 沿用[首版](audit/B02-LISTENING.md)。[B03 完整备料](briefs/B03-HANDOFF.md)已交总调度安排。B04 至 B42 的材料已写完，逐批排队。上批 Google Drive 五份音频全部独立实听通过后，才可继续制作下批。B43–49 待正式教材再核。B01 已在 Drive 回读五稿、五条音频及制作记录，本分支只存独立听审报告，不含媒体、视频或成片归档。[五课成片](https://github.com/Tiee7/mrcloud/tree/edu/20261231-english/english/episodes/B01-v1.1)已在私有云盘回读，链接仅指向分支元数据。[24 课旧稿复核和双向映射](audit/legacy24/)已完成，未重写或配音。课堂的“听辨目标”是制作任务，未计入可播放内容。网页以文字、词块和排版呈现，未把程序绘图用作插画。如需后续配图，请用真实生图模型生成并独立审图，文字由排版层负责。
 
 `curriculum/g7.txt` 至 `g9.txt` 每章 17 行，依次为定位与前置、四项任务信息、词块与说明、五张知识卡、九道选择题。竖线分字段，空行分章。键入题源文件 `practice/g*.tsv` 按批次分组，每行含批次、题干、接受答案、提示、依据。多种答案用竖线分开。首批 `briefs/B01.md` 与补充交接包 `briefs/B03-HANDOFF.md` 单独核对。B02 至 B49 的标准五课包、任务树和网页数据来自 `build.py`。变更源表后在本目录运行 `python3 -B build.py`，再按[验证说明](QA.md)回归。
 

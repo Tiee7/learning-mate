@@ -10,13 +10,22 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from build import compile_course
 
-def check_report(source=None):
-    report=(ROOT/'audit/B02-LISTENING.md').read_text()
+def check_report(source=None,revision=False):
+    report=(ROOT/'audit'/('B02-LISTENING-v2.md' if revision else 'B02-LISTENING.md')).read_text()
     table=re.findall(r'^\|(EN\d+)\|([0-9,]+)\|([\d.]+)\|([\d.]+)–([\d.]+)\|([\d.]+)\|(PASS|FAIL)\|$',report,re.M)
     files=re.findall(r'^([a-f0-9]{64})  ((?:EN\d+|notes)\.(?:md|mp3))$',report,re.M)
-    assert [r[0] for r in table]==[f'EN{x:03}' for x in range(6,11)]
-    assert [r[0] for r in table if r[-1]=='PASS']==['EN008']
-    assert len(files)==len({x[0] for x in files})==11
+    expected=[f'EN{x:03}' for x in range(6,11) if not (revision and x==8)]
+    assert [r[0] for r in table]==expected
+    assert [r[0] for r in table if r[-1]=='PASS']==(expected if revision else ['EN008'])
+    assert len(files)==len({x[0] for x in files})==len(expected)*2+1
+    if revision:
+        qa=re.findall(r'^\|(EN\d{3})\|(\d+)\|(\d+)\|(\d+)\|(\d+)\|(\d+)\|$',report,re.M)
+        assert sorted(expected+['EN008'])==[line[0] for line in qa]
+        assert [sum(int(line[k]) for line in qa) for k in (1,2,3)]==[12408,234,969]
+        assert all(int(line[4])<1000/24 for line in qa)
+        for id,_,_,_,end,*_ in table:
+            answer=next(line[-1] for line in qa if line[0]==id)
+            assert 0<=int(answer)-float(end)*24<1
     assert {f for _,f in files}=={'notes.md'}|{id+'.'+ext for id,*_ in table for ext in ['mp3','md']}
     for id,size,sec,a,b,gap,result in table:
         assert 0<float(a)<float(b)<float(sec) and abs(float(b)-float(a)-float(gap))<.002
@@ -33,7 +42,7 @@ def check_report(source=None):
         for sha,f in files:
             assert hashlib.sha256((source/f).read_bytes()).hexdigest()==sha
             if f.endswith('.mp3'):assert sha in notes
-    print('PASS B02 decisions, timing and fingerprints'+(' with full MP3 decode and silence measurement' if source else ' (ledger only)'))
+    print('v2' if revision else 'v1','PASS B02 decisions, timing and fingerprints'+(' with full MP3 decode and silence measurement' if source else ' (ledger only)'))
 
 def check_packet():
     text=(ROOT/'briefs/B03-HANDOFF.md').read_text()
@@ -56,5 +65,8 @@ def check_packet():
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--source',type=Path,help='private B02 v1 mirror with short file names')
-    check_report(parser.parse_args().source)
+    parser.add_argument('--revision',type=Path,help='private B02 v2 mirror with short file names')
+    args=parser.parse_args()
+    check_report(args.source)
+    check_report(args.revision,True)
     check_packet()
