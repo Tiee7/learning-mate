@@ -95,8 +95,10 @@ function sourceList(refs){
 function knowledge(x){
  const prev=x.pre?lesson(x.pre):null,nxt=lesson(x.n+1);
  const misses=Object.entries(record.miss).filter(([k])=>k.startsWith(x.id+'-'));
+ const panel=window.CIVICS.seminars.find(s=>s.n===x.n);
+ const taskPanel=panel?`<a class="seminarLink" href="seminar.html#${x.id}">案例研讨 · ${panel.title} →</a>`:'';
  const topic=`<details><summary>知识联系与依据</summary>
- <p>${x.map}</p><p>${x.version}</p>
+ ${x.alias?`<div class='warn'>${x.alias}</div>`:''}<p>${x.map}</p><p>${x.version}</p>
  <p>建议先学　${prev?go(prev,prev.id+' '+prev.focus):'小学集体活动经验'}</p>
  <p>本章　${chapterItems(x).map(y=>go(y,y.focus)).join(' · ')}</p>
  <p>第四学段 · ${x.theme}。2022 年版印刷页 ${x.pages}，2025 修订差异待复核。${x.article?'宪法定位 '+x.article+'。':''}</p>
@@ -105,7 +107,7 @@ function knowledge(x){
  ${sourceList(x.refs)}</details>`;
  const next=nxt?`<div class="next"><div><small>下一课 ${nxt.n===134?'· 九下旧版过渡':nxt.n===148?'· 自编实践':''}</small>${go(nxt,nxt.id+' '+nxt.title)}<div class="sub">${nxt.hook}</div></div></div>`:
  '<div class="next">研习到此收束。回到选课目录，检查待订正的判断。</div>';
- $('study').innerHTML=(misses.length?`<details open><summary>本课待订正 · ${misses.length}</summary>${misses.map(([k,name])=>button('fix-'+k.split('-')[1],safe(name))).join(' ')}</details>`:'')+topic+next;
+ $('study').innerHTML=(misses.length?`<details open><summary>本课待订正 · ${misses.length}</summary>${misses.map(([k,name])=>button('fix-'+k.split('-')[1],safe(name))).join(' ')}</details>`:'')+taskPanel+topic+next;
 }
 // Each answer carries its own meaning. The order can change without changing correctness.
 function question(x){
@@ -152,7 +154,12 @@ function freeHTML(x){
  ${field('reason',q.judgment,draft)}
  ${field('detail',q.support,detail)}
  ${shown?`<div class="feedback"><h3>参考思路 · 可有其他合理答案</h3>${q.model}</div>
- <p class="sub">这是自评。请按两栏的具体要求核对理由和证据，系统不会判读内容，存疑请与老师讨论。</p>
+ <p class="sub">系统不会判读内容。做法和表达可以不同，事实、权限与适用条件仍要核实。</p>
+ <details class="contrast"><summary>我的思路不同，怎样核对？</summary>
+ <p>换一种做法时，说明它怎样回应题中条件。若你的判断与示例相反，请指出改变了哪个前提，或提供反例。</p>
+ <p>${level===3?'重点检查是否把“'+x.card.assumption+'”当成事实。':'再用这条原则复查你的理由。'+x.rule+'。'}</p>
+ <p>${x.article?'可查宪法'+x.article+'。':''}若材料不足，可以写出尚缺的证据和下一步核实办法。仍有分歧时，可带两种思路请老师核对。</p>
+ </details>
  ${q.criteria.map((s,i)=>`<label class="toggle"><input type="checkbox" data-check="${i}" ${checked[i]?'checked':''}>${s}</label>`).join('')}
  <div class="row">${button('assess','确认自评','primary')+button('edit','再修改')}</div>`:button('reveal','对照参考思路','primary')}
  <div id="notice" class="red" role="status"></div>`;

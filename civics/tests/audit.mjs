@@ -85,7 +85,7 @@ console.log('150 nodes, 68 checks, 30 packs, '+Object.keys(sources).length+' sou
 const rows=read('curriculum/MEDIA-TEMPLATE.csv').trim().split('\n');
 assert.equal(rows.length,151);
 for(const x of all)assert(rows[x.n].startsWith('"'+x.id+'","'+x.batch+'"'));
-for(const file of ['README.md','SOURCES.md','QA.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
+for(const file of ['README.md','SOURCES.md','QA.md','SEMINAR.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
   for(const [,href] of read(file).matchAll(/\]\(([^)]+)\)/g)){
     if(href.startsWith('https://')||href.startsWith('http://127.0.0.1:'))continue;
     const url=new URL(href,new URL('../'+file,import.meta.url));

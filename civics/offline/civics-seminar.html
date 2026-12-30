@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>案例研讨 · 道德与法治</title>
+  <style>*{box-sizing:border-box}
+:root{--ink:#162f3d;--dim:#435d66;--line:#d4dfdf;--green:#06695f;--light:#e5f3ee;--paper:#fff;--red:#9d381d;--amber:#f9dd94}
+body{margin:0;background:#f5f6f2;color:var(--ink);font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button,a,input,textarea,summary{touch-action:manipulation}
+a{color:var(--green);text-underline-offset:4px}
+button{border:1px solid var(--line);border-radius:10px;background:white;cursor:pointer;padding:9px 14px;min-height:44px}
+button:hover,a:hover,summary:hover{color:var(--green);background:#edf7f4}
+button:disabled{opacity:.7;cursor:default}
+:focus-visible{outline:3px solid #b1590a;outline-offset:3px}
+#main:focus{outline:none}
+button.primary,button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+button.primary:hover{background:#075349}
+header{background:var(--ink);color:white}
+.mast,.layout{max-width:1280px;margin:auto;display:flex;align-items:center;padding:0 4%;gap:16px}
+.mast{height:76px;justify-content:space-between}
+.brand{font-size:21px;font-weight:750;letter-spacing:.08em}
+.brand span{font-size:14px;color:#b9dcd5;margin-left:12px;font-weight:500}
+#overall{font-size:14px;color:#dff2ec;font-variant-numeric:tabular-nums}
+#browse{display:none}
+.layout{align-items:flex-start;gap:4%}
+aside{flex:0 0 268px;position:sticky;top:0;max-height:100dvh;overflow-y:auto;padding:0 12px 40px 3px;scrollbar-width:thin}
+.tools{background:#f5f6f2;position:sticky;top:0;padding:20px 0 10px;border-bottom:1px solid var(--line)}
+label,.sub,small,footer{font-size:14px;color:var(--dim)}
+input[type=search],textarea{width:100%;padding:10px 12px;border:1px solid #9aafaf;border-radius:9px;background:white;resize:vertical;margin:5px 0}
+input[type=checkbox]{accent-color:var(--green);width:18px;height:18px;flex:none}
+.toggle{display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 0}
+.books button{padding:5px;font-size:15px}
+#contents h3{font-size:15px;margin:22px 0 3px}
+#contents a{display:flex;gap:10px;align-items:baseline;text-decoration:none;font-size:15px;padding:10px 7px;color:var(--dim);border-radius:8px}
+#contents a[aria-current=page]{background:#dbeee8;color:#07594d;font-weight:700}
+#contents small{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+main{flex:1;min-width:0;padding:30px 0 35px}
+.hero{background:var(--ink);color:white;border-radius:19px;padding:28px clamp(20px,4vw,44px);border-top:5px solid #82cdbb}
+.hero .sub{color:#c2e5dc;line-height:1.65}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(25px,3.1vw,40px);line-height:1.4;max-width:20em;margin:16px 0 12px;font-family:"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.02em}
+h2{font-size:21px;line-height:1.55}
+h3{font-size:17px}
+.hero strong{color:var(--amber)}
+.eyebrow{color:var(--green);font-size:14px;font-weight:bold;letter-spacing:.04em;margin-bottom:10px}
+#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0}
+#stages button{padding:8px 3px;font-size:15px}
+#workspace,details,.next{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,30px);margin:14px 0}
+#workspace{box-shadow:0 6px 24px #162f3d06}
+#workspace a{display:inline-block}
+#workspace p:last-child{margin-bottom:0}
+.options{display:grid;gap:10px;margin:16px 0}
+.options button{text-align:left;display:flex;gap:12px;align-items:baseline;padding:14px;font-weight:500;line-height:1.6}
+.options b{color:var(--green);font-size:14px;flex-shrink:0}
+.options .picked{border:2px solid var(--green);background:var(--light)}
+.options .wrong{border:2px solid var(--red);background:#fff6ef}
+.options :disabled{opacity:1}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.row>*{min-width:0}
+.steps{display:flex;gap:6px;margin:0 0 16px}
+.steps button{flex:1;font-size:14px;padding:5px}
+.feedback,.warn,.case{margin:14px 0;border-radius:10px;background:var(--light);padding:16px}
+.warn{background:#fff3db;color:#71390a}
+.case{background:#eff3f4;border-left:4px solid #628593}
+.red{color:var(--red)}
+em{font-style:normal;color:var(--green);font-weight:bold}
+details{padding:14px 20px;font-size:15px}
+summary{cursor:pointer;font-weight:bold;line-height:2}
+details[open] summary{margin-bottom:10px}
+details ul{padding-left:22px}
+details li,details a{margin:8px 0}
+.next{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.next a{font-weight:bold;display:block}
+footer{margin-top:22px;text-align:center}
+#announce{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+@media(max-width:830px){
+  .mast{height:64px;gap:9px}
+  .brand{font-size:18px;letter-spacing:.02em}
+  .brand span{display:none}
+  #browse{display:block;color:var(--ink);padding:5px 11px}
+  #overall{font-size:12px}
+  .layout{display:block}
+  aside{position:relative;display:none;max-height:none;overflow:visible;padding:0}
+  aside.open{display:block}
+  aside.open+main{display:none}
+  main{padding-top:16px}
+  .hero{padding:18px}
+  #stages{gap:4px}
+  #stages button{font-size:14px}
+  #workspace,details,.next{border-radius:12px}
+  .row>button{flex-grow:1}
+}
+@media(max-width:390px){
+  .layout,.mast{padding-left:10px;padding-right:10px}
+  #stages button{font-size:13px}
+  #overall{font-size:11px}
+  .steps button{padding:4px 2px}
+  .options button{padding:10px}
+}
+.lab{margin:20px 0;padding:18px;border:1px solid #cad6d2;border-radius:14px;background:#f6faf8}
+.lab fieldset{padding:0;border:0;min-width:0}
+.lab legend{font-weight:650;font-size:15px}
+.inputs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.inputs label{flex:1 1 140px;min-width:0}
+select{margin-top:4px;display:block;min-height:44px;width:100%;font:inherit;color:var(--ink);background:white;border:1px solid #809695;border-radius:8px;padding:6px}
+output{display:block;border-left:4px solid var(--green);padding:10px 14px;background:#e2f0e8}
+.quick{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.quick a{font-size:14px;font-weight:600;padding:10px 0}
+.return{color:#b9dcd5;font-size:15px}
+.return:hover{background:none;color:white}
+.blind{max-width:780px;margin:auto;padding:24px 4%}
+.blind h1{max-width:none;font-size:clamp(22px,3vw,32px)}
+.blind h1:focus{outline:none}
+.blind .options button[aria-pressed=true] b{color:var(--amber)}
+.blind .inputs{margin:0 0 16px;gap:16px}
+.blind .options{margin:0 0 22px}
+.blind .options button{align-items:flex-start}
+.blind details{padding:14px 16px}
+.blind .row a{padding:10px 4px}
+.blind #scopeNote{margin-bottom:18px}
+@media(max-width:420px){
+  .blind .inputs label{flex-basis:100%}
+  .blind details{padding:12px}
+  .blind .case,.blind .feedback,.blind .warn{padding:10px}
+}
+@media(max-height:530px){.tools{position:static}}
+.seminarLink{display:block;font-size:15px;font-weight:650;text-decoration:none;margin-top:12px;padding:11px 14px;color:#07594d;background:#e3f0e9;border-radius:10px}</style>
+  <style>[hidden],.offline,.standalone .online,.printURL{display:none!important}
+.standalone .offline{display:inline!important;color:var(--dim);font-size:14px}
+.mast,.desk{max-width:1040px;margin:auto;padding:0 clamp(12px,4vw,42px)}
+.desk{padding-block:18px 48px}
+.mast .brand{margin-right:auto}
+#mode{color:var(--ink);font-size:15px}
+.bar,.reviewLine{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.bar{margin-bottom:18px}
+.bar label{flex:1;min-width:0;max-width:510px}
+.bar a{padding:10px 0;font-size:15px}
+#selector{font-size:16px}
+.hero h1{font-size:clamp(23px,3vw,34px);max-width:none}
+#materials,#levels{display:grid;gap:12px;margin:14px 0}
+#materials{grid-template-columns:repeat(3,minmax(0,1fr))}
+#materials div,#problem,#teacher,#receipt{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,28px)}
+#materials div{padding:16px;border-top:4px solid #70ae9f}
+#materials strong{color:var(--green)}
+#materials p{margin:4px 0}
+#levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#levels button{padding:8px 0}
+#levels b{display:block;font-size:13px;line-height:1.5}
+fieldset{margin:15px 0 0;padding:6px 12px;border:1px solid var(--line);border-radius:10px;min-width:0}
+legend{font-weight:650;max-width:100%}
+input[type=radio]{accent-color:var(--green);width:18px;height:18px;flex:none}
+.radio,.pick,.written,.reviewLine{font-size:16px;color:var(--ink)}
+.radio,.pick{min-height:46px;cursor:pointer;align-items:center;gap:6px;border-radius:8px}
+.radio{display:inline-flex;margin-right:16px}
+.pick{display:flex;margin:10px 0;border:1px solid var(--line);padding:10px}
+.radio:has(:checked),.pick:has(:checked){color:var(--green);background:var(--light)}
+.written{display:block;margin-top:18px}
+#receipt{margin:16px 0 0;background:var(--light)}
+.sequence,.pool{display:grid;gap:8px;margin:14px 0}
+.sequence{background:var(--light);border-radius:12px;color:var(--green);padding:12px}
+.sequence button,.pool button{text-align:left}
+.sequence b{margin-right:8px}
+.sequence small{float:right}
+#teacher .row{margin:0 0 12px}
+#teacher h3,#basis h3{margin-top:18px;color:var(--green)}
+#teacher ul,#teacher ol,#sources ul{padding-left:1.4em}
+.load{display:block;padding:10px;background:#f5f6f2;border-radius:10px}
+.load input{display:block;width:100%;margin-top:10px;min-height:36px}
+.reviewLine{margin:8px 0}
+.reviewLine select{width:120px}
+.citation{border-top:1px solid var(--line);padding-top:12px}
+.citation p{margin-top:4px}
+#logStatus{color:var(--green)}
+@media(max-width:680px){
+  #materials{grid-template-columns:1fr;gap:7px}
+  #materials div{border-top:1px solid var(--line);border-left:4px solid #70ae9f;padding:10px 12px}
+  #materials p{display:inline;margin-left:.5em}
+  .bar label{flex-basis:100%;max-width:none}
+  .bar{margin-bottom:8px}
+  .hero{padding:16px}
+  .brand span{display:none}
+  #levels button{font-size:14px}
+  .radio{margin-right:8px}
+  #mode{padding:8px}
+}
+@media(max-width:385px){
+  .brand{font-size:16px}
+  #levels{gap:3px}
+  #levels b{font-size:11px}
+  .reviewLine select{width:100%}
+}
+@media print {
+  @page{size:A4;margin:14mm}
+  header,.bar,#learner,footer,#teacher .row,.load,#logStatus{display:none!important}
+  .printURL{display:block!important;font-size:9pt}
+  .desk,body,.hero,#materials div,#teacher,#basis{padding:0;background:white;border:none}
+  body,.desk *{font-size:11pt;color:black!important;line-height:1.4}
+  #materials{display:block}
+  #materials strong,#materials p{display:inline}
+  #materials div,#teacher p,.citation,li,.reviewLine{break-inside:avoid;margin:5pt 0}
+  h2,h3,.hero h1{font-size:13pt;break-after:avoid;margin:6pt 0}
+  .hero h1{font-size:16pt}
+  #teacher h3,#basis h3{margin-top:10pt}
+  .reviewLine select{appearance:none;padding:2pt;min-height:0;width:auto;margin:0;border:none}
+  #basis summary{font-weight:bold;list-style:none}
+}
+
+.paperNote{display:none}
+@media print{.paperNote{display:block;line-height:2.2;margin-top:12pt;break-inside:avoid}}</style>
+</head>
+<body class="standalone">
+<header>
+  <div class="mast">
+    <div class="brand">案例研讨 <span>道德与法治</span></div>
+    <a class="return online" href="index.html" id="reader">回到课时</a>
+    <button type="button" id="mode">教师核查</button>
+  </div>
+</header>
+<main class="desk">
+  <noscript>本页需要启用 JavaScript。</noscript>
+  <div class="bar">
+    <label>选择案例<select id="selector"></select></label>
+    <a class="online" href="offline/civics-seminar.html" download>下载离线单页</a>
+    <span class="offline">离线单页 · 无需联网</span>
+  </div>
+  <div class="hero">
+    <div id="mapping" class="sub"></div>
+    <h1 id="ask"></h1>
+    <div class="sub">虚构案例 · 中国内地 · <span style="white-space:nowrap">法源核查日 2026-12-31</span></div>
+  </div>
+  <section id="materials" aria-label="原始材料"></section>
+  <section id="learner">
+    <nav id="levels" aria-label="五级任务"></nav>
+    <form id="solve" autocomplete="off">
+      <div id="problem"></div>
+      <div id="check" role="status" tabindex="-1"></div>
+      <div id="controls" class="row"></div>
+    </form>
+    <div id="receipt" hidden></div>
+  </section>
+  <section id="teacher" hidden></section>
+  <details id="basis">
+    <summary>教材位置与法律依据</summary>
+    <div id="sources"></div>
+  </details>
+  <footer>开放回答仅保留在本页，切换案例或刷新会清空。请勿输入真实身份或经历。<br>
+    独立研讨不改写课程进度。教师核查记录与学生作答分开。</footer>
+</main>
+<script>window.CIVICS = {"lessons":[{"n":14,"id":"EPC014","batch":"B03","book":"七上","ch":6,"pre":13,"map":"七上 · 第2单元 成长的时空 / 第7课 在集体中成长 / 共建美好集体","theme":"健全人格与社会关系","pages":"14–15、34","refs":["S","43","P","七上","七上1","七上2","B","87"],"version":"统编六三制 · 人教社 · 依 2022 年课标修订","material":"并列展示两种选择及其理由，使用虚构角色，不引入真人隐私","focus":"共建美好集体","title":"重写值日表","hook":"多数赞成就能把难活留给一人吗？","rule":"共同制定分工规则时应听取意见、合理分担，遇到困难可重新商议","trap":"多数票足以证明分工公平","scene":"全班投票把清理器材长期交给一位同学","action":"听取负担情况并讨论轮值办法","error":"沿用表决结果，不再讨论","transfer":"有同学暂时不能搬重物怎么办？","key":"协商承担力所能及的清点工作，恢复后再调整","updates":[],"card":{"fact":"清理任务长期落在同一人身上","assumption":"被分配的同学主动申请","inference":"多数表决仍需审视负担","unsound":"票数能够证明实质公平","challenge":"志愿者自愿连续值岗但已明显疲劳，该先核对什么？","correct":"实际负担与继续意愿","mistake":"最初投票的领先票数","why":"最初同意不排除后来负担变化，需要允许调整","probe":"体力任务减少后，怎样避免另一种不公平？","explanation":"了解本人能承担的工作和实际耗时，按能力与负担协商，定期复核"}},{"n":48,"id":"EPC048","batch":"B10","book":"七下","ch":22,"pre":47,"map":"七下 · 第4单元 生活在法治社会 / 第10课 走近民法典 / 保护人身权","theme":"法治教育与未成年人保护","pages":"35、37","refs":["S","43","P","七下","七下1","七下2","1","38","C","90"],"version":"统编六三制 · 人教社 · 依 2022 年课标修订","material":"匿名事实卡、法源与施行日，区分待核事实和判断，不替案件定性","focus":"保护人身权","title":"照片能发到哪里","hook":"同意拍照等于同意公开吗？","rule":"肖像、隐私等受保护，须核实授权范围和法定例外","trap":"获准拍照就取得任意传播权","scene":"同学只同意拍私下纪念照，社团拟将可识别的个人特写用作招生广告，不涉及法定例外","action":"另行核实有效授权，未获允许暂不使用","error":"沿用拍照时的口头同意直接发布","transfer":"照片还含私人住址怎么办？","key":"另行处理隐私和个人信息风险，删除不必要信息并核实合法依据","updates":[],"card":{"fact":"同意拍纪念照","assumption":"同意发布招生广告","inference":"制作与公开须分别核实范围","unsound":"同意拍摄包含一切后续用途","challenge":"可识别的人物肖像仅获准在本班展览，无适用的法定例外。改投网站首页前应怎样做？","correct":"核实新用途并另行取得有效授权","mistake":"沿用本班展览许可，因照片内容没变","why":"使用范围改变，肖像内容相同不能推出已获公开授权","probe":"住址打码后，若人脸仍可辨认，广告是否就能发布？","explanation":"住址处理只减少一类风险，仍须核实该肖像用途的合法依据和有效授权"}},{"n":60,"id":"EPC060","batch":"B12","book":"八上","ch":27,"pre":59,"map":"八上 · 第2单元 维护社会秩序 / 第4课 遵守社会规则 / 遵守规则","theme":"交往规范与公德","pages":"35","refs":["S","43","P","八上","八上1","八上2","八上3","八上4","87","C","91"],"version":"统编六三制 · 人教社 · 依 2022 年课标修订","material":"并列展示两种选择及其理由，使用虚构角色，不引入真人隐私","focus":"遵守规则","title":"不同意还能遵守吗","hook":"觉得规则不合理可以直接破例吗？","rule":"自律与他律共同维持秩序，改进规则应循正当程序","trap":"提了修改意见就自动获得豁免","scene":"借书期偏短，同学已向图书馆提建议","action":"符合条件就申请续借，未获准则按期归还","error":"把提交改进意见视同取得本次超期借阅的许可","transfer":"若有人要求执行危险指令呢？","key":"先保障安全并报告，不能以守规则为由服从伤害性要求","updates":[],"card":{"fact":"同学已经提出修改建议","assumption":"图书馆已经同意延期","inference":"申请变更和获得准许须区分","unsound":"提出修改就等于修改完成","challenge":"图书馆已书面同意我这次借阅延期两天，如何判断？","correct":"按批准期限归还，其他人仍看各自规则","mistake":"据此认为全校借阅期永久延长","why":"个别有效许可的范围不同于普遍规则变更","probe":"拒绝危险指令后，还要不要遵守其他安全规则？","explanation":"拒绝具体伤害性要求不意味着可以忽视其他正当规则，应说明风险并及时求助"}},{"n":65,"id":"EPC065","batch":"B13","book":"八上","ch":29,"pre":64,"map":"八上 · 第2单元 维护社会秩序 / 第6课 提升法治素养 / 学会依法办事","theme":"依法办事、公平与正义","pages":"35–37","refs":["S","43","P","八上","八上1","八上2","八上3","八上4","22","C","91"],"version":"统编六三制 · 人教社 · 依 2022 年课标修订","material":"匿名事实卡、法源与施行日，区分待核事实和判断，不替案件定性","focus":"学会依法办事","title":"一张模糊的小票","hook":"维权第一步能做什么？","rule":"根据事实、证据和争议性质选择协商、调解、诉讼等合法途径","trap":"发生争议只能在网上曝光","scene":"商品型号与订单不符，纸票字迹模糊","action":"保存订单和收货记录，请监护人协助与商家协商","error":"未查明原因就公开指称商家以欺诈为业","transfer":"协商未果还可以怎样做？","key":"按事项咨询消费者组织或依法寻求其他救济，避免伪造证据","updates":[],"card":{"fact":"型号与订单记录不符","assumption":"商家已被证实故意欺诈","inference":"需用证据界定争议和解决渠道","unsound":"商品不符即可断定刑事诈骗","challenge":"网购商品型号不符，店家愿核查，学生有完整聊天记录，先做什么？","correct":"保留原始记录，请监护人协助沟通","mistake":"只提交截去上下文的片段证明欺诈","why":"保全完整证据有助核实争议，型号不符不能直接证明主观故意","probe":"请求消费者协会调解就是法院已经判决吗？","explanation":"调解与诉讼主体和程序不同，先确认消费关系、争议焦点和证据"}},{"n":67,"id":"EPC067","batch":"B14","book":"八上","ch":30,"pre":66,"map":"八上 · 第3单元 勇担社会责任 / 第7课 追求自由平等 / 践行平等","theme":"依法办事、公平与正义","pages":"35–37","refs":["S","43","P","八上","八上1","八上2","八上3","八上4","12","86","88","C","91"],"version":"统编六三制 · 人教社 · 依 2022 年课标修订","material":"并列展示两种选择及其理由，使用虚构角色，不引入真人隐私","focus":"践行平等","title":"不同形式的试卷","hook":"提供大字版就是偏袒吗？","rule":"平等要求反对歧视，合理差异安排可减少实际参与障碍","trap":"平等必须让工具和形式完全一样","scene":"阅读活动为有需要者提供内容、难度和作答要求相同的大字版","action":"看内容标准和可及性是否一致","error":"为统一外观而撤下已提供的大字材料","transfer":"因家庭背景拒绝报名呢？","key":"背景与任务能力无关，应按公开且相关的标准处理","updates":[],"card":{"fact":"两种版本内容相同","assumption":"大字版题目数量减半","inference":"形式调整可以保障实质参与","unsound":"材料外观不同就等于偏袒","challenge":"考试提供放大文字但不改变题目，怎样评估其公平性？","correct":"看是否消除障碍并保持评价目标","mistake":"只看每张卷子字体是否完全相同","why":"字号与被测能力可区分，调整形式不必改变内容标准","probe":"任务确实要求具备某项技能，设条件还一定不公平吗？","explanation":"需看条件与任务是否相关、标准是否公示并一致执行，必要时提供合理便利"}},{"n":82,"id":"EPC082","batch":"B17","book":"八下","ch":38,"pre":81,"map":"八下 · 第2单元 理解权利义务 / 第3课 公民的基本权利和义务 / 公民基本权利","theme":"宪法与基本权利义务","pages":"35–36","refs":["S","43","P","八下","八下1","八下2","八下3","C","12","1","92"],"article":"第 33–56 条","version":"统编六三制 · 人教社 · 依 2022 年课标修订","material":"用文字分栏列主体、职权和程序，标明规范名称与条次，不仿制公文印章","focus":"公民基本权利","title":"批评权有边界吗","hook":"指出公共服务问题要有哪些依据？","rule":"公民有批评建议等权利，申诉控告检举不得捏造或歪曲事实诬告陷害","trap":"享有监督权就能编造线索","scene":"居民记录办事窗口反复要求重复材料","action":"列出时间、材料和改进建议","error":"添加虚构受贿情节以增加关注","transfer":"举报未证实的线索怎么办？","key":"区分亲见事实和怀疑，向有关机关如实说明，不作有罪断言","updates":[],"card":{"fact":"窗口曾要求重复提交材料","assumption":"工作人员已经被证实受贿","inference":"可以就有依据的问题提出建议","unsound":"只要提出监督就能断定违法","challenge":"居民只掌握排队时间和受理凭证，哪项表述符合现有证据？","correct":"列明等待时间并建议改进流程","mistake":"直接断言经办人故意刁难群众","why":"已知等候不能证明主观动机，监督时应把事实和怀疑分开","probe":"若线索只有一张排队照片，如何严谨表述？","explanation":"说明拍摄时间与可见情况，避免推断经办人动机，注意隐去无关人员身份"}},{"n":84,"id":"EPC084","batch":"B17","book":"八下","ch":39,"pre":82,"map":"八下 · 第2单元 理解权利义务 / 第4课 依法行使权利和履行义务 / 权利与义务相统一","theme":"宪法与基本权利义务","pages":"35–36","refs":["S","43","P","八下","八下1","八下2","八下3","C","12","83","89","88","92"],"article":"第 33–56 条","version":"统编六三制 · 人教社 · 依 2022 年课标修订","material":"用文字分栏列主体、职权和程序，标明规范名称与条次，不仿制公文印章","focus":"权利与义务相统一","title":"权利能抵扣吗","hook":"做了公益就能不遵守秩序吗？","rule":"权利与义务相互联系，公民既享权利也履行义务，有些权利同时是义务","trap":"做过好事就可免除法定义务","scene":"有人仅凭志愿服务记录要求插队，现场并无相关优先规则","action":"肯定服务贡献，仍按规则排队","error":"把贡献换成普遍免责资格","transfer":"没有参加志愿活动会丧失人格尊严吗？","key":"人格尊严受保护，不能按公益时数分配基本权利","updates":[],"card":{"fact":"有人拿志愿服务记录要求插队","assumption":"管理方已准许他优先通行","inference":"志愿贡献不会自动产生插队特权","unsound":"先作贡献即可取得通用豁免","challenge":"有同学认为不参加社团公益就没有受教育权，错在哪里？","correct":"把自愿参与当成享有基本权利的条件","mistake":"认为不同活动应有不同的时间安排","why":"受教育是宪法规定的权利与义务，不取决于社团活动时数","probe":"为什么不能把多做公益当作插队的凭证？","explanation":"两种行为涉及不同关系，若无适用的优先安排，不能自行免除遵守秩序的责任"}},{"n":99,"id":"EPC099","batch":"B20","book":"八下","ch":44,"pre":98,"map":"八下 · 第4单元 走近国家机构 / 第9课 国家行政机关 / 依法行政，建设法治政府","theme":"国家机关及权力约束","pages":"36","refs":["S","43","P","八下","八下1","八下2","八下3","C","12","77","44","92"],"article":"第 85、89、105、107、110 条","version":"统编六三制 · 人教社 · 依 2022 年课标修订","material":"用文字分栏列主体、职权和程序，标明规范名称与条次，不仿制公文印章","focus":"依法行政，建设法治政府","title":"便民能省去依据吗","hook":"行政机关为提速能自行增设收费吗？","rule":"行政权应有法定依据，按权限和程序履职并接受监督","trap":"目标便民就能替代法定授权","scene":"窗口拟加收没有依据的加急费","action":"先核收费依据，缺乏授权不得擅设","error":"只要贴出收费表就能收取","transfer":"对行政机关当场作出的行政处罚决定不服，能否忽略复议前置直接起诉？","key":"行政复议法第23条规定该情形应先申请行政复议，对复议决定不服可再依法提起行政诉讼。不能推广为所有行政争议都须先复议","updates":[],"card":{"fact":"拟收取的费用缺少依据","assumption":"收费事项已获正式授权","inference":"公示不能填补法定权限缺口","unsound":"公开收费表等于已经获得授权","challenge":"行政机关拟取消法定核查步骤以提速，应先判断什么？","correct":"有无合法调整程序的依据","mistake":"群众对提速的赞成比例","why":"便民是目标，不能替代权限和法定程序","probe":"若只知道受到行政处罚，还需补问哪个条件？","explanation":"先问是否为当场作出的处罚决定，再对照行政复议法第 23 条及其他适用规定，不能忽略其他复议前置情形"}},{"n":108,"id":"EPC108","batch":"B22","book":"八下","ch":49,"pre":107,"map":"八下 · 第5单元 建设法治中国 / 第14课 以法治推进国家治理现代化 / 法治与改革相互促进","theme":"法治思想与法治建设","pages":"35–36","refs":["S","43","P","R","23","八下","八下1","八下2","八下3","C","12","31","25","81","41","92"],"version":"统编六三制 · 人教社 · 依 2022 年课标修订","material":"用文字分栏列主体、职权和程序，标明规范名称与条次，不仿制公文印章","focus":"法治与改革相互促进","title":"试点从哪里开始","hook":"试点能否自动暂停法律规定？","rule":"重大改革要于法有据，法治保障改革，成熟经验可依法上升为制度","trap":"冠以试点名称就取得例外权限","scene":"地方拟简化法定审批步骤","action":"核对法律依据与授权范围，依法推进","error":"先取消程序再考虑是否需要授权","transfer":"试点成效好能直接全国施行吗？","key":"需评估并经有权机关按程序作出制度安排","updates":[{"page":"3–4","title":"法治保障中国式现代化","note":"把便民目标与权限、程序、权利保障分开核对，用改革试点说明为什么要有制度依据。","refs":["23"]}],"card":{"fact":"地方打算精简法定程序","assumption":"地方已经获得特别授权","inference":"授权范围需要事先依法核实","unsound":"试点名称本身就是授权","challenge":"全国人大常委会授权仅在甲地就特定事项暂时停止适用法律的部分规定，为期一年。乙地能自行照搬吗？","correct":"不能，先核对授权地域与期限","mistake":"能，试点做法可由邻近地区直接沿用","why":"授权有地域和时限要求，效果好不等于授权自动扩张","probe":"试点获得授权时还要查哪些限制？","explanation":"核对授权主体、事项、地域、期限和条件，不能把局部试点外推为普遍许可"}},{"n":148,"id":"EPC148","batch":"B30","book":"九下","ch":67,"pre":86,"map":"自编实践 · 调查、隐私与公平","theme":"跨册综合实践（自编）","pages":"34–37、41","refs":["S","43","P","R","16","38","39","44","13"],"version":"跨册实践，非教材章节","material":"匿名问卷、座位安排及异议记录，避免呈现可识别学生的信息","focus":"调查、隐私与公平","title":"十个座位如何分","hook":"分配座位前需要收集哪些资料？","rule":"规则设计兼顾机会和实际障碍，调查限定目的与必要范围，优先匿名","trap":"为追求公平就能收集所有个人信息","scene":"阅读角十席在线秒满，问卷拟向每位学生索要住址，实际只想了解时段和渠道困难","action":"匿名调查时段和上网困难，协商多渠道登记及轮换","error":"公开家庭住址，按家庭离学校的远近直接分配全部座位","transfer":"匿名表只有一人选择某班级怎么办？","key":"合并过小分组或不展示，防止结合其他信息识别个人。只在安全范围内比较不同群体的参与机会","updates":[{"page":"6–7","title":"学业质量与真实情境任务","note":"解释判断依据、限定结论范围、提出行动并说明检验办法。开放回答按证据和理由自评。","refs":["16"]}],"card":{"fact":"问卷准备索要住址","assumption":"十个座位都已按住址分配","inference":"申请机会可调查而无需家庭住址","unsound":"署名越详细越能确保公平","challenge":"班级字段与少数答案组合能识别个人，怎样发布统计？","correct":"合并过小分组，删除无关字段","mistake":"去掉姓名后保留全部细分交叉表","why":"姓名移除后仍可能重新识别，不能将简单去名当成完成匿名化","probe":"去掉姓名后还要核实哪些识别风险？","explanation":"少数班级与罕见选项交叉仍可能识别个人，合并或不发布过小分组"}}],"sources":{"1":["《民法典》2、114、240、314、316、1018–1020、1032–1034、1188 条｜2021-01-01 施行","https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"],"3":["《治安管理处罚法》2025 修订｜第 144 条，2026-01-01 起施行","https://www.spp.gov.cn/spp/fl/202506/t20250627_699863.shtml"],"5":["《国家安全法》2、3、77 条｜总体国家安全观与公民义务","https://xjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_7b824c728b5c4af09775d547ee8283a0.html"],"6":["《监察法》2024 修正｜2025-06-01 起施行，职责及第 52 条移送","https://www.spp.gov.cn/spp/fl/202502/t20250205_700641.shtml"],"7":["《预防未成年人犯罪法》2020 修订｜2021-06-01 施行，预防与干预","https://wb.flk.npc.gov.cn/flfg/PDF/9dd139bb19f64da1834dec8180fa653c.pdf#page=1"],"8":["《生态环境法典》1242 条｜2026-08-15 施行，原环境保护法等同时废止","https://legalinfo.moj.gov.cn/pub/sfbzhfx/zt/2026zt0106/xxxcsthjfd20260817/sthjfd20260817/202608/t20260818_538611.html"],"10":["《国防法》2020 修订｜武装力量任务及第 22 条构成","https://www.mod.gov.cn/gfbw/fgwx/16063414.html"],"11":["国家体育总局防溺水自救互救提示｜不盲目下水","https://www.sport.gov.cn/n20001280/n20067626/n20067766/c29768978/content.html"],"12":["《宪法》2018 修正文本｜序言、总纲、第二章、第三章","https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_175349a7be7e4765a8bbe77b6d161232.html"],"13":["《刑法》13、32–34 条｜犯罪与刑罚分类，不讲个案定罪量刑","https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250311_1958931.html"],"14":["《未成年人保护法》2024 修正文本｜11、39–40 条，防欺凌与防侵害","https://www.fcgs.gov.cn/mzj/lm/fzxczl/P020250609325706061066.pdf#page=4"],"16":["党的二十大报告｜新时代发展、两步走、中国式现代化和统筹发展","https://app.www.gov.cn/govdata/gov/202210/25/493662/article.html"],"17":["司法部智慧普法平台 2026-12-25｜法律体系变化，注意数据时点","https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202612/t20261225_543458.html"],"21":["全国政协简介｜政协性质与职能","https://www.cppcc.gov.cn/zxww/2021/04/27/ARTI1619511683099546.shtml"],"22":["《消费者权益保护法》39 条｜消费者争议解决途径","https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_0a323e046fba43f0b6e9e977f1e8d5fc.html"],"23":["进一步全面深化改革、推进中国式现代化的决定｜改革与法治","https://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202407/t20240722_1142205.html"],"25":["《习近平法治文选》第一卷主要篇目介绍｜法治德治关系","https://www.mod.gov.cn/gfbw/qwfb/yw_214049/16422224.html"],"26":["十九届四中全会决定｜基本经济制度","https://www.ndrc.gov.cn/fggz/fgdj/zydj/202004/t20200421_1226234_ext.html"],"27":["《刑事诉讼法》12、176 条｜未经法院依法判决不得确定有罪","https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html"],"28":["1982 年宪法修改草案的报告｜历史背景","https://www.gov.cn/gongbao/shuju/1982/gwyb198220.pdf#page=27"],"29":["中央纪委国家监委网站｜伟大建党精神","https://www.ccdi.gov.cn/lswh/lilun/202107/t20210708_245716.html"],"30":["市场监管总局学习资料｜习近平新时代中国特色社会主义思想","https://www.samr.gov.cn/jjz/xxyd/shzysx/art/2023/art_a01cee98b85c4291b777665c1024f485.html"],"31":["教育部转载《习近平法治思想学习纲要（2025年版）》出版信息","https://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202511/t20251120_1421009.html"],"32":["《联合国宪章》第一章｜宗旨与原则","https://www.un.org/zh/about-us/un-charter/chapter-1"],"33":["党的十九大报告｜主要矛盾变化与基本国情","https://www.cac.gov.cn/2017-10/26/c_1121867641.htm"],"38":["《个人信息保护法》4、6、13、25、31、73 条｜处理依据、目的、最小必要与匿名化","https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"],"39":["《未成年人网络保护条例》｜2024-01-01 施行","https://www.cac.gov.cn/2023-10/24/c_1699806932316206.htm"],"41":["《立法法》2023 修正｜立法权限与程序，含第 16 条改革授权","https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_4e6af5cd28844e98b847ac2d7c0487a4.html"],"43":["高教社课程标准修订组解读｜确认 2022 年版 2025 年修订，全文差异待核","https://www.hep.com.cn/book/show/46f12f4c-6443-4b95-b9f8-c61ebcc14d06"],"44":["《行政处罚法》2021 修订｜处罚种类、设定、实施主体及第 51–52 条简易程序","https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html"],"72":["文化传承发展座谈会讲话｜中华文明的突出特性和文化使命","https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysxztjy/ywfb/art/2023/art_9959d223fe26429bb591e493a93f001d.html"],"73":["二十届四中全会公报｜统筹国内国际两个大局","https://www.miit.gov.cn/ztzl/rdzt/xxgcddesjszqhjs/qhjs/art/2025/art_9b27567fff9a4fa89a6e18c7c7132daf.html"],"74":["财政部网站文章｜四个全面战略布局","https://jdjc.mof.gov.cn/djgz/202206/t20220621_3819455.htm"],"76":["主席令第七十一号｜民族团结进步促进法 2026-07-01 施行，仅核时点","https://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202603/t20260313_1430762.html"],"77":["《行政复议法》2023 修订｜第 22–23 条，2024-01-01 起施行","https://nmca.miit.gov.cn/zwgk/zcwj/flfg/art/2023/art_e4342b49054a41edad6ce7e045b14405.html"],"78":["《预算法》2018 修正｜第 53 条，预算执行及相应职责","https://sjj.beijing.gov.cn/zwxx/zcwj/xflfg/202611/t20261103_4930559.html"],"79":["全国政协网站｜政协在全过程人民民主中的作用","https://www.cppcc.gov.cn/zxww/2024/02/07/ARTI1707287543530355.shtml"],"80":["人教社修订说明｜九下主题线索，未提供完整目录","https://www.pep.com.cn/xw/zt/hd/sktbjc/zcjd/202606/t20260612_2006850.html"],"81":["人教社｜八上、八下单元主题及九下外交与人类命运共同体主题","https://www.pep.com.cn/xw/zt/hd/sktbjc/zcjd/202606/t20260612_2006826.html"],"82":["主席令第七十号｜生态环境法典公布与施行日","https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2026nianzhuanti/2026qglh0206/lhsj20260206/202603/t20260312_532715.html"],"83":["《志愿服务条例》第 2–3 条｜志愿服务遵循自愿原则","https://xzfg.moj.gov.cn/front/law/detail?LawID=430"],"84":["教育部｜加强中小学生心理健康工作十条措施，睡眠与支持","https://www.moe.gov.cn/srcsite/A06/s3325/202510/t20251020_1417420.html"],"85":["重庆市应急管理局｜校园用电安全与报告","https://yjj.cq.gov.cn/yjkp/scshaq/202009/t20200902_7838405.html"],"86":["《无障碍环境建设法》1–4、43 条｜平等参与、考试便利服务","https://hljca.miit.gov.cn/gzcy/zjdc/art/2023/art_41a6f2089a524beebf4895c01ac240d7.html"],"87":["教育部令第49号《中小学教育惩戒规则（试行）》｜2021-03-01 施行","https://hudong.moe.gov.cn/srcsite/A02/s5911/moe_621/202012/t20201228_507882.html"],"88":["教育部令第50号《未成年人学校保护规定》｜10–12 条","https://www.moe.gov.cn/srcsite/A02/s5911/moe_621/202106/t20210601_534640.html"],"89":["《义务教育法》2018 年修正｜第 4、5 条","https://www.sdcourt.gov.cn/jningweisfy/385991/385992/8804874/index.html"],"90":["聊城市智慧教育平台｜七下教研目录，名称有截短","https://lcsjyy.lcedu.cn/kcsq/index.php?id=7945&r=teach%2Fcourse%2Finfo&sid=6795"],"91":["聊城市智慧教育平台｜八上教研目录，名称有截短","https://lcsjyy.lcedu.cn/kcsq/index.php?id=10281&r=teach%2Fcourse%2Finfo&sid=6659"],"92":["聊城市智慧教育平台｜八下教研目录，名称有截短","https://lcsjyy.lcedu.cn/kcsq/index.php?id=9903&r=teach%2Fcourse%2Finfo&sid=6795"],"S":["教育部原件｜2022 年版第 14–15、34–41 印刷页，第四学段","https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582343475848.pdf"],"P":["人教社｜修订教材的整体设计","https://www.pep.com.cn/xw/zt/hd/sktbjc/zcjd/202606/t20260612_2006827.html"],"A":["人教社｜如何开启初中生活","https://www.pep.com.cn/xw/zt/hd/sktbjc/zcjd/202606/t20260612_2006849.html"],"B":["人教社｜七上四个主题与起用时间","https://www.pep.com.cn/xw/zt/hd/sktbjc/bxgs/202606/t20260610_2006805.html"],"C":["人教社｜法治教育与八下新增内容","https://www.pep.com.cn/xw/zt/hd/sktbjc/zcjd/202606/t20260612_2006877.html"],"D":["微言教育经新华网转载｜2026-11-27 网传九下盗版预警，不能据此断言今天仍未出版","https://www.xinhuanet.com/politics/20261127/ce221c1fd7fa4262af534229765edb18/c.html"],"七上":["七上 国家平台定位（卡片线索，非本轮直读正文）","https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=11446212-4b7b-4094-afe3-bd5b4f2b3f0c&catalogType=tchMaterial&subCatalog=tchMaterial"],"七上1":["七上 目录交叉参考 1（第三方）","https://www.dzkbw.org/book/4311.html"],"七上2":["七上 目录交叉参考 2（第三方）","https://keben.app/book/0085"],"七下":["七下 国家平台定位（卡片线索，非本轮直读正文）","https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4e1a2a9e-1e62-451f-a52e-ef99cb4e8bf2&catalogType=tchMaterial&subCatalog=tchMaterial"],"七下1":["七下 目录交叉参考 1（第三方）","https://www.dzkbw.org/book/5664.html"],"七下2":["七下 目录交叉参考 2（第三方）","https://www.jiaocaixiazai.com/read/4e1a2a9e-1e62-451f-a52e-ef99cb4e8bf2/93.html"],"八上":["八上 国家平台定位（卡片线索，非本轮直读正文）","https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5a29b928-d6da-4131-a69e-4c54941f7651&catalogType=tchMaterial&subCatalog=tchMaterial"],"八上1":["八上 目录交叉参考 1（第三方）","https://www.dzkbw.org/book/4313.html"],"八上2":["八上 目录交叉参考 2（第三方）","https://www.jiaocaixiazai.com/read/5a29b928-d6da-4131-a69e-4c54941f7651/23.html"],"八上3":["八上 目录交叉参考 3（第三方）","https://zy.21cnjy.com/23500057"],"八上4":["八上 目录交叉参考 4（第三方）","https://zy.21cnjy.com/24754969"],"八下":["八下 国家平台定位（卡片线索，非本轮直读正文）","https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f1db2a19-2513-4626-8e6c-275cf549bdf2&catalogType=tchMaterial&subCatalog=tchMaterial"],"八下1":["八下 目录交叉参考 1（第三方）","https://www.yuntaigo.com/weixin/bookInfo4Weixin.action?bookID=7004078"],"八下2":["八下 目录交叉参考 2（第三方）","https://jiaocaixiazai.com/book/f1db2a19-2513-4626-8e6c-275cf549bdf2.html"],"八下3":["八下 目录交叉参考 3（第三方）","https://www.dzkbw.org/book/7765.html"],"九上":["九上 国家平台定位（卡片线索，非本轮直读正文）","https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=03d41525-a373-4286-92c3-3f2d7cbe3b79&catalogType=tchMaterial&subCatalog=tchMaterial"],"九上1":["九上 目录交叉参考 1（第三方）","https://www.yeyulingfeng.com/a/1578438.html"],"九上2":["九上 目录交叉参考 2（第三方）","https://www.51jiaoxue.cn/post/8038.html"],"九上3":["九上 目录交叉参考 3（第三方）","https://zy.21cnjy.com/26257479"],"九上4":["九上 目录交叉参考 4（第三方）","https://zy.21cnjy.com/26368435"],"九下":["九下 国家平台定位（卡片线索，非本轮直读正文）","https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=845ceea7-36c6-4db8-b032-998193173585&catalogType=tchMaterial&subCatalog=tchMaterial"],"九下1":["九下 旧版版权页与目录（晋中学院存档）","https://zsxy.jzxy.edu.cn/uploads/zsylsx/file/20230731/64c78f3d05c56.pdf#page=3"],"九上5":["聊城市智慧教育平台｜2026 秋教研目录，第八课含三框","https://lcsjyy.lcedu.cn/kcsq/index.php?id=10359&r=teach/course/info&sid=6795"],"九上6":["二一教育｜第八课题名交叉核对","https://zy.21cnjy.com/26368439"],"R":["宁夏教育云所载课标对比材料｜二手教研资料，修订原件待核","https://ft.nxeduyun.com/cms-ft/download?fid=1832494833839112192#page=4"]},"seminars":[{"n":14,"title":"一张值日公约","ask":"全班都投了赞成票，明天就能按新班规执行吗？","materials":["班主任组织学生和家长共同讨论器材轮值公约，班级投票全票赞成。","学校明确回复尚未收到班规备案材料。","两位器材员反映有几件器材太重，班级暂未收集其他意见。"],"claims":[["班级投票没有反对票","是","甲只证明这次表决结果。"],["校方已经收到了备案材料","否","乙明确说尚未收到。"],["所有家庭都认为工作量合理","缺","甲没有给出各家庭的负担评价。"]],"proof":["证明公约已共同讨论，但仍缺备案环节","甲乙","甲说明参与者和程序，乙说明备案材料状态。丙能帮助改进分工，不能证明已经备案。"],"routes":[["先暂缓，按分工难度修订并再次共同讨论，再报学校备案","可","听取具体困难有助公平分担，最终文本应履行备案程序。"],["暂缓新公约，先按原有安全安排工作，请老师核对并办理备案","可","保持安全且不给新公约提前效力。器材风险仍要及时解决。"],["先按新公约执行，待下月收集反馈后再一起备案","拒","讨论通过与报学校备案是两个不同环节。"]],"mission":"另拟公约。先确定讨论对象，收齐两方意见后再共同定稿。","steps":["先按本次任务指令确认拟制定的是班级公约","收集学生的任务体验","收集家长对安全的意见","共同讨论定稿，报学校备案后施行"],"edges":["12","13","24","34"],"orderNote":"本轮要求先确定讨论对象，再并行收集两方意见。校规与班规程序有别，班级投票不能替代备案。","change":"如果制定的是面向全校的校规，能沿用班级备案流程吗？","probes":["材料中的制定对象从班级换成了什么范围？谁要参与讨论？","两种规则分别向谁备案？哪些环节必须在全校施行前完成？","如果还没有公布，你会请学校补做哪一步？怎样保留不同意见？"],"models":["从主体看，班级讨论不能代替全校广泛征求教职工、学生和家长意见，还要提交家长委员会、教代会讨论。","从生效环节看，校规须经校长办公会议审议通过，未经公布不得施行，并报主管教育部门备案。"],"limit":"把两条思路合起来才能列全流程。学校备案与主管教育部门备案不能互换。上述讨论顺序中收集意见的先后是课堂安排。","refs":[["87","第5、6条","班级公约可由教师组织学生、家长民主讨论共同制定，报学校备案后施行。校规另有征求意见、讨论、审议、公布和备案要求。"]]},{"n":48,"title":"照片换了用途","ask":"一张允许放进班内相册的照片，能直接登上招生首页吗？","materials":["成年志愿者小岚同意在本班内部纪念册使用其可识别的单人照片，明确未授权其他用途。","照片由校摄影社拍摄，昨天刚调亮了画面。","网站编辑拟将这张照片放到公开招生首页，题设不涉及法定例外。"],"claims":[["小岚授权了公开招生宣传","否","甲明确限制在班内纪念册。"],["编辑已经在网站发布照片","缺","丙只有计划，没有发布记录。"],["照片调过亮度","是","乙直接记录了这一处理。"]],"proof":["证明拟用场景超出现有肖像许可范围","甲丙","甲限定授权对象和用途，丙交代新用途。拍摄者和调色记录不能扩张肖像许可。"],"routes":[["暂停使用这张照片，改用不含个人照片的自拟文字说明","可","没有继续使用该肖像，招生信息仍需真实。"],["先说明首页用途和公开范围，就该公开用途取得有效的单独同意并核查其他权利后再用","可","把授权范围与发布目的对齐，还要核实作品许可和个人信息处理依据。"],["删去人名并保留可识别正脸，按相册许可直接上传","拒","去名未消除人物可识别性，内部使用许可也没有覆盖公开宣传。"]],"mission":"完成一次发布前的授权比对，最后给编辑一份替代方案。","steps":["核对现有许可条款","核对拟发布的受众与用途","比对两者并识别授权缺口","未补足授权时停止使用该照片，改用文字"],"edges":["13","23","34"],"orderNote":"课堂采用先核两端再比较的办法。发布前应主动核查，不能先发后补。发现风险可立即暂停。","change":"如果小岚已有效同意公开宣传，但照片边角能看清另一位同学的家庭地址，怎样处理？","probes":["新材料里谁同意了什么？边角的信息属于谁？","公开前还要核实哪项权利？肖像许可可以覆盖另一人的地址吗？","若无法可靠遮住地址，还有哪种能达成宣传目的的办法？"],"models":["保留宣传方案，先裁掉地址，复查其他识别信息、许可及必要性，满足条件再使用。","放弃该照片，改用不包含个人资料的方案，避免为一处宣传另行收集无关地址。"],"limit":"小岚不能代替他人同意披露家庭地址。法定例外要有具体事实依据，不能把校园宣传一概当作例外。","refs":[["1","第1018–1020、1032–1034条","辨认可识别性、使用和公开范围，另行保护隐私及个人信息。"],["38","第6、13、25条","核实处理依据和最小必要范围，公开个人信息有专门要求。"]]},{"n":60,"title":"处分前后的两条时间线","ask":"拟处分时提交了申辩，决定作出后就不能再申诉了吗？","materials":["学校拟对一名初中生给予纪律处分，学生提出申辩，家长同时申请听证。","后来学校已作出纪律处分决定。今天距作出决定仅过了3个工作日，学生不服。","通知页上只有校徽和打印日期，未记录是否举行听证。"],"claims":[["家长曾申请听证","是","甲交代了申请。"],["学校已经组织听证","缺","申请并不证明已经举行。"],["今天已超过15个工作日","否","乙写明仅过了3个工作日。"]],"proof":["说明既有决定前的申辩行为，又有决定后的申诉需求","甲乙","甲记录申辩，乙给出决定、时间及异议，丙不能说明听证有无举行。"],"routes":[["在规定期间向学校提出申诉，如对事实认定有异议则附上具体理由","可","第17条所列范围内可申请复查，申辩与申诉分属不同阶段。"],["在规定期间向学校提出申诉，请复查听证申请与办理记录","可","可提出程序疑问。记录不在通知页上，不能直接断言没有听证。"],["已经申辩就失去申诉机会，应直接跳过校内申诉要求主管部门复核","拒","申辩不消除申诉机会。第18条的复核针对申诉处理决定。"]],"mission":"处分已经作出。模拟从及时申诉到校内复查决定的过程。","steps":["对已作出的纪律处分及时向学校申诉","申诉委员会复查处分所依据的事实和理由","申诉委员会复查申请听证与办理记录","申诉委员会全面审查后作出处理决定"],"edges":["12","13","24","34"],"orderNote":"模拟校内申诉。事实与程序可以交叉复查。申请听证属于拟处分时的环节，这里查的是已有记录。","change":"若实际只有任课教师一次普通点名批评，能否直接套用第17条的15个工作日申诉程序？","probes":["新材料只有哪项措施？有没有第10条措施或纪律处分决定？","哪条规定给出15个工作日？家长对一般教育惩戒有异议时可走什么途径？","如果家长关注的是教师行为，向谁反映较合适，还应说明哪些经过？"],"models":["先辨明措施性质。单凭普通点名批评，不能将其当作第10条教育惩戒或纪律处分。家长有异议可向学校反映。","可以核对经过，家长也可按第16条向主管教育行政部门投诉、举报。先查清行为和适用范围，不擅自扩大第17条。"],"limit":"拟实施第10条所列教育惩戒或纪律处分时，学校应听取陈述申辩，学生或家长申请听证时应组织。申诉时限从作出相关决定后计算，使用工作日。","refs":[["87","第8、10、14、16–18条","区分申辩、听证、投诉、校内申诉和主管部门复核。校内申诉范围和时限需同时满足。"]]},{"n":65,"title":"寄错的台灯","ask":"网购的型号不对，解决争议必须从协商开始吗？","materials":["双方尚未协商，也没有达成仲裁协议。","同号包裹开箱记录与产品标识显示实际收到乙型。","家长为家用订购甲型台灯，电子订单列明型号和订单号。"],"claims":[["店家故意发错货","缺","尚无主观故意的资料。"],["双方已约定仲裁","否","甲直接说明没有仲裁协议。"],["订单指定甲型","是","丙载明购买内容。"]],"proof":["证明约定的型号与收到的型号不同","乙丙","核对同一订单的约定和实物。是否协商只说明处理进度。"],"routes":[["请家长带上原订单和开箱记录，联系经营者协商调换","可","可先说明差异和具体诉求。协商是一种选择。"],["由家长整理证据，直接请求消费者协会调解","可","第39条列有调解途径，协商未果并非该条所列调解的一般前置条件。"],["以订单号替代仲裁协议，要求仲裁机构据此直接裁决","拒","订单号能定位交易，不能代替双方达成的仲裁协议。"]],"mission":"整理这次订单争议的两组凭据，将对比结果交给一个处理渠道。","steps":["核对订单号和订购型号","核对收货记录与实物型号","汇总同一订单的差异，写明诉求","将整理好的材料提交给所选处理渠道"],"edges":["13","23","34"],"orderNote":"按本次材料整理任务排序。协商、调解、投诉等是不同途径，不排成逐级必经的程序。","change":"若家长和店家另行达成覆盖本争议的有效仲裁协议，还能说没有仲裁依据吗？","probes":["原来缺少的哪份材料已经补上？协议是否覆盖台灯争议？","仲裁所依据的是哪一份约定？能只拿订单号证明吗？","若双方仍愿协商，怎样记录结果？若改选仲裁，还需核对什么？"],"models":["应更新判断。新协议是此前缺少的材料，可按约定向仲裁机构申请仲裁，核对具体受理范围。","双方也可继续自愿协商，保存新约定和沟通记录，不必声称达成仲裁协议就禁止协商。"],"limit":"争议处理途径可以有多种。仲裁协议可能影响诉讼途径，本题不判断法院具体是否受理，也不据型号不符推定欺诈。","refs":[["22","第39条","区分协商、调解、投诉、依协议提请仲裁和诉讼。具体途径有各自的适用条件。"]]},{"n":67,"title":"同题不同字号","ask":"校内统考提供大字卷，会让考试失去公平吗？","materials":["学校只在校内平台发布了考试日期，没有公开个人信息。","一名有视力残疾的学生提出普通字号难以阅读，请求校内统一考试提供便利。","审校记录确认大字卷和普通卷题目、难度、作答要求和评分标准一致。"],"claims":[["试卷难度已经降低","否","丙确认难度相同。"],["学生提出了阅读困难","是","乙有直接说明。"],["大字卷已完全满足学生需要","缺","未提供本人试读或实际反馈。"]],"proof":["支持调整字号是在回应阅读障碍，且未降低考查标准","乙丙","既要说明需要解决什么障碍，也要比较考查要求。考试日期与这两个问题无直接关系。"],"routes":[["先私下确认阅读需求，按考务安排提供已核对的大字卷","可","回应具体障碍，保留考查要求，不公开学生个人情况。"],["用非试题样张确认合适字号，复查正式大字卷排版后提供便利","可","试读样张可检验版式，不能提前接触正式试题。"],["让全班先投票决定是否允许提供便利，再公开学生诊断证明争取支持","拒","法定便利不能交给多数票决定，也不应公开个人诊断。"]],"mission":"按本次任务，先明确具体需求，用样张试出字号后再排正式试卷。","steps":["确定本次考试的阅读障碍","用非试题样张验证可读性","按确定的字号排版正式试卷并复核内容","按考务要求提供核对后的版本"],"edges":["12","23","34"],"orderNote":"本轮明确先试样，再按试样排版，最后提供核对过的版本。具体考务另依相应规定。","change":"若试读后发现放大导致图表右半部分被裁掉，提供了大字版是否就足够？","probes":["新材料中版面发生了什么变化？图表还有哪些内容能读到？","考试便利是否让学生获得了完整试题？考查要求能否降低？","如果加大字号挤掉了内容，怎样在不提前接触正式题目的情况下验证？"],"models":["不够。应按需要调整分页或纸张，复核图文完整性和可读性，不能留下缺题。","可向考务负责人反映，核实其他符合规则的便利措施并验证能否平等获得完整题目。"],"limit":"便利要能实际消除障碍。法条要求提供相应便利，本案的大字卷是课堂假设的具体办法，不能要求所有人都采用相同字号。","refs":[["86","第43条","各类学校组织的统一考试应为有残疾的考生提供便利服务。"],["88","第10、11条","尊重个人隐私，保障平等参加教育活动并为有需要的学生提供合理便利。"]]},{"n":82,"title":"窗口外的三十分钟","ask":"排队时间长，能直接写成工作人员故意刁难吗？","materials":["当事人在某行政机关办事大厅取号，票上时间为9时10分。","叫号系统显示，这一号码在同日9时40分首次被叫到。","一位旁观者猜测有人插队。录像和工作人员说明尚未取得。"],"claims":[["取号到首次叫号相隔30分钟","是","同一号码的两个时点可以相减。"],["有工作人员故意拖延","缺","现有材料没有证明原因和动机。"],["录像已经取得","否","丙明确说尚未取得。"]],"proof":["只核实取号与第一次叫号的时间差","甲乙","票据和同号记录能计算间隔，旁观者的猜测不能确定事件原因。"],"routes":[["列明取号和叫号时间，向机关建议优化排队提示","可","公民可以基于真实经历提出改进建议。"],["把亲历情况和转述分列，向有关机关请求核查是否存在违规","可","能反映有待核实的线索，不必先自行证明动机。"],["把猜测写成已经查实的受贿事实，并公布旁人身份证号","拒","材料不支持指控，披露无关人员信息还会损害其权益。"]],"mission":"核对两个时间点，再区分事实和猜测，最后递交整理出的建议。","steps":["查验取号凭据","查验首次叫号记录","将可核实的间隔与原因猜测分别标记","提交删去无关身份信息的建议或核查请求"],"edges":["13","23","34"],"orderNote":"这是整理反映材料的一种顺序。核对两份记录的先后可换，并不要求公民先完成调查才可反映问题。","change":"若后来大厅公告说明系统故障恰好覆盖这30分钟，该如何更新先前的反映？","probes":["公告能确认故障的什么信息？原有的两个时间记录还成立吗？","能否据时间重合判定唯一原因？怎样既能提出批评又不作无据指控？","如果实际影响窗口还不明确，会补问什么？能保留哪条服务建议？"],"models":["补交公告并更正关于故意拖延的无据推断，保留对等候提醒和应急安排的建议。","核实故障影响的窗口和时段，再请求说明具体原因。故障与排队同时发生还不足以排除其他因素。"],"limit":"批评建议、申请核查和认定违法属于不同层次。不得捏造或歪曲事实诬告陷害，不能用这一限制阻止善意反映。","refs":[["12","第41、51条","区分公民的批评建议权和对违法失职行为的申诉、控告、检举，行使权利有边界。"],["1","第1032–1034条","对涉及他人的隐私和个人信息另行保护。"]]},{"n":84,"title":"志愿时数能换上课资格吗","ask":"未参加周末志愿服务，能被取消义务教育课程资格吗？","materials":["小文是有中国国籍的适龄初中生，正在接受义务教育。","有同学提议下周只让有服务证明者上正常课程，校方没有作出这样的决定。","社区周末活动明确为自愿报名的无偿志愿服务，小文没有报名。"],"claims":[["学校已经决定禁止未参加者上正常课程","否","乙区分了学生提议和学校决定。"],["小文没有报名参加本次志愿服务","是","丙说明了报名状态。"],["小文拒绝了所有集体任务","缺","一个周末项目不能说明其他任务。"]],"proof":["辨明小文的义务教育身份和周末活动的自愿性质","甲丙","甲给出受教育的相关条件，丙说明志愿项目性质。乙提供提议的来源，本题没有要求核实是谁提议。"],"routes":[["说明正常上课的权利和义务，建议自愿活动另行安排","可","受教育既是权利也是义务，正常上课不以志愿服务记录为条件。"],["请老师澄清两种活动性质，继续正常上课，另向有意者提供报名信息","可","处理误解并保留参与选择，避免把倡导写成强制。"],["将同学提议改成全班投票，只要过半数赞成就能禁止未参加者上课","拒","表决不能给班级创设取消受教育资格的权限。"]],"mission":"结合身份和活动性质比较法定义务与自愿活动，最后给出对提议的回应。","steps":["确认受教育阶段与学生身份","查明周末活动通知写明的性质","比较法定义务和自愿活动，检验提议","提出保障上课且保留志愿选择的回应"],"edges":["13","23","34"],"orderNote":"先分别弄清两类关系再作判断，不能先把所有校内外活动都归为同一种义务。","change":"如果活动实际是学校按课程计划组织的劳动教育课，还能只凭周末志愿服务的原则判断能否缺席吗？","probes":["新材料写的是社区招募还是学校课程？怎样核对？","志愿服务原则适用到哪里？受教育的权利与义务怎样同时体现？","学生若有现实困难，按怎样的程序说明，并怎样补上学习任务？"],"models":["先核对课程性质、正式安排和适用的考勤要求，不能把志愿项目的规则直接移用。","如有实际困难，可向老师说明，按适用程序申请请假或合理调整，并明确如何补上学习任务。"],"limit":"课程安排变化需要重新查证。受教育同时是权利和义务，不能因此认为每一项公民权利都是同名义务。","refs":[["12","第46条","宪法同时规定公民受教育的权利和义务。"],["89","第4、5条","适龄儿童少年依法平等接受义务教育，并有相应义务。各主体负有相应保障责任。"],["83","第2、3条","志愿服务应遵循自愿、无偿等原则。"],["88","第11、12条","学校要保护学生的受教育权，义务教育学校不得开除或变相开除学生。"]]},{"n":99,"title":"当场作出，还是当天送达","ask":"当场作出的行政处罚与当天收到的决定，救济路径一定相同吗？","materials":["甲案文书和现场记录确认，行政机关依法适用简易程序，当场作出行政处罚决定。","乙案收件回执仅写同日收到一份行政处罚决定书，未说明作出过程。","两案当事人均对各自决定不服，想知道是否要先申请行政复议。"],"claims":[["乙案一定属于当场作出处罚","缺","收到的日期无法证明作出方式。"],["甲案在现场作出决定","是","甲有文书和现场记录支持。"],["两人都认可各自的处罚决定，没有异议","否","丙明确两人均有异议。"]],"proof":["说明甲案具备当场作出和当事人不服两个条件","甲丙","甲证明作出方式，丙说明当事人不服。乙案的回执不能用作甲案证据。"],"routes":[["甲案当事人核实管辖、期限后，在期限内向有权复议机关书面申请复议","可","第23条第1款第1项规定该类争议应先申请复议，书面申请是可行方式。"],["若甲案当事人书面申请确有困难，可在期限内向有权复议机关口头申请复议","可","第22条允许书面申请有困难时口头申请，由复议机关依法记录。"],["凭乙案回执认定两案都可跳过行政复议直接起诉","拒","乙的材料无法判断作出方式，甲案还有明确的复议前置要求。"]],"mission":"模拟甲案当事人依法维权，先查清行为再核实程序。假设复议后仍不服且符合起诉条件。","steps":["核实甲案的行政行为与异议","确认前置要求、管辖和期限","在期限内先向有权机关申请复议","对复议决定仍不服，再依法提起行政诉讼"],"edges":["12","23","34"],"orderNote":"模拟甲案选择继续寻求救济的情形。最后一步以仍不服并符合法定条件为前提，并非每个当事人都要起诉。","change":"若经核实乙案并非当场作出，能断言乙案一定可以直接起诉吗？","probes":["新材料排除了乙案的哪一种作出方式？收到日期能证明这个条件吗？","复议法第23条还有其他情形吗？该事项有没有特别规定？","向当事人提出建议前还缺哪些文书、期限和管辖信息？"],"models":["只能排除题中以当场作出处罚为依据的复议前置情形，还应核实法律、行政法规有无其他前置要求。","可先核实完整决定和救济告知、管辖、期限及起诉条件，不能把甲案结论照搬给乙。"],"limit":"当场作出、现场送达、当日收到不能互相替换。案例为程序辨析，不判断真实案件期限、受理结果或胜诉可能。","refs":[["77","第22、23条","书面申请有困难可口头申请。对当场作出的行政处罚决定不服应先申请行政复议。"],["44","第51、52条","简易程序下当场作出处罚决定有特定条件和程序，应核实文书与实际经过。"]]},{"n":108,"title":"邻市能复制试点吗","ask":"甲市减少了审批材料，乙市能凭一份经验通报照办吗？","materials":["甲市公布一份试点评估，反映办理时间缩短。","乙市有关部门拟在今年内对事项丙直接照搬，没有提供其他授权。","课堂假设全国人大常委会授权仅在甲市、仅对事项丙，在今年内暂时停止适用某法律的部分规定。"],"claims":[["甲市的授权明确包括乙市","否","丙限定了地域。"],["乙市已取得另一份独立授权","缺","没有提供文件不等于已经查明有或没有其他授权。"],["两市讨论的是同一事项","是","乙和丙都指向事项丙。"]],"proof":["判断乙市拟办事项和时段相符，但地点不在该授权范围内","乙丙","对照授权文字及拟实施方案即可。成效资料不会改变授权地域。"],"routes":[["保留现行法定步骤，在权限内改进提示和窗口衔接","可","借鉴服务方法可以与依法履职并行，不能擅自停用法律规定。"],["提交试点评估和扩大范围的建议，未获有效依据前继续依法办理","可","可以提出建议，建议本身不会扩张原授权。"],["把经验通报作为跨市授权书，直接停用相同法律规定","拒","通报成效与决定授权不同。还须查授权机关、事项、地域和期限。"]],"mission":"比对两份材料，找出超出授权的内容，再给出应对办法。","steps":["标出原授权的地域、期限和事项","列出乙市方案涉及的地域、期限和事项","逐项对照，识别授权不覆盖的部分","对缺乏依据的变更不予实施并提出合规方案"],"edges":["13","23","34"],"orderNote":"对照材料可以先看原决定或先看方案。审批的实际法定程序不由这张课堂流程卡创设。","change":"若改为甲市明年继续试点，但尚未查到延期决定，仅凭原授权能继续停用规定吗？","probes":["材料中哪些范围相同，哪个时间条件改变了？","谁有权决定延期？原决定在何时失去对本题事项的支持？","若未查到延期或修法，怎样兼顾依法办事和提高效率？"],"models":["原授权有时限，不能只凭旧文件继续。核实是否已有延期决定和新的适用范围。","还应核实法律是否已经修改或恢复施行相关规定，按届时有效依据处理。"],"limit":"经验有价值与有权暂停适用法律是两个判断。这里的甲乙两市和事项丙均为虚构，不能当成真实试点文件。","refs":[["41","第16条","特定改革授权受期限、范围等约束。后续修改、延期或恢复适用需看有权机关的法律决定。"]]},{"n":148,"title":"去名的表格仍能认出谁","ask":"阅读角调查删掉姓名，就能把逐行结果贴在走廊吗？","materials":["学校调查的唯一目的是统计阅读角使用时段，表格已去掉姓名。","工作组计划只在走廊展示一周，尚未发布。","表中仍有班级、社团和时段。全校只有一人符合某行的班级与社团组合，同学据此能认出本人。"],"claims":[["同学仍能识别其中一人","是","丙给出了重新识别个人的条件。"],["调查已在走廊公示","否","乙明确尚未发布。"],["所有受访者都同意公开逐行资料","缺","没有给出该项授权或其他合法依据。"]],"proof":["说明表格确已去名，但仍存在识别具体人员的风险","甲丙","甲证明删名，丙说明间接识别。展示多久不能决定表格是否匿名。"],"routes":[["只做时段汇总，合并过小分组，确认无法识别个人且符合要求后展示必要结果","可","根据统计目的减少信息，并检查能否结合其他资料重新识别。"],["不公开逐行记录，按学校合规流程在必要范围内评估使用时段","可","调查目的不要求公开。保留和处理原数据也要有相应依据、权限和期限。"],["缩短为公示一天，保留班级、社团和时段明细，就能确保匿名","拒","展示时间缩短没有消除重新识别的条件。"]],"mission":"先写明统计目的和最少所需项目，再制作汇总表，核查识别风险后决定是否展示。","steps":["写明统计目的和最少所需项目","按目的删减字段并汇总","核查汇总结果是否仍可能识别个人","根据风险和合法依据决定是否展示及展示范围"],"edges":["12","23","34"],"orderNote":"先确定所需信息，再处理表格。发布前应重新检查处理后的结果，这套流程不替代法定合规要求。","change":"若汇总表仅写一个时段人数为1，其他公开资料能确定该人身份，该怎样修改发布方案？","probes":["材料给出的公开信息能怎样和人数为1的小组合起来识别人？","去名、去标识化和匿名化如何区分？合并后是否仍能反推个人？","若无法消除识别风险，能否只报告调整结论？原始记录怎样限制使用？"],"models":["合并相邻时段或隐藏相互可推算的小分组，重新检查关联识别风险后再决定是否发布。","若难以避免识别，就只说明开放时段调整结论，不发布细表，按规定管理原始资料。"],"limit":"去名不必然达到匿名化。没有统一的安全人数阈值，须结合可用信息、重识别和恢复可能性判断。课堂无需填写真实资料。","refs":[["38","第4、6、13、25、73条","数据是否可识别要结合上下文判断。匿名化还要求不能复原。限制收集范围并单独核查公开依据。"]]}],"seminarRevision":"D3-f001d9d0e194"};</script>
+<script>'use strict';
+// Source order describes meaning. Buttons carry display positions only.
+window.civicsPractice=(()=>{
+  function shuffle(items,random=Math.random){
+    const copy=[...items];
+    for(let i=copy.length-1;i>0;i--){
+      const j=Math.floor(random()*(i+1));
+      [copy[i],copy[j]]=[copy[j],copy[i]];
+    }
+    return copy;
+  }
+  function task(x,level){
+    const c=x.card;
+    if(level===0)return {
+      title:'哪项能从给出的材料直接确认？',options:[c.fact,c.assumption],
+      why:`材料只支持“${c.fact}”。“${c.assumption}”缺少材料支持，不能当作本题已知事实`,
+      name:'混淆事实与推测'
+    };
+    if(level===1)return {
+      title:'结合材料和本课知识，哪种判断更有依据？',options:[c.inference,c.unsound],
+      why:`${x.rule}。据此可判断“${c.inference}”。要避免“${c.unsound}”这一误解`,
+      name:'判断依据不当'
+    };
+    if(level===2)return {
+      title:c.challenge,options:[c.correct,c.mistake],why:c.why,name:'新条件下的判断失误'
+    };
+    throw new RangeError('选择题级别无效');
+  }
+  function writing(x,level){
+    if(level===3)return {
+      title:`有人主张“${x.trap}”。如何结合材料回应？`,
+      judgment:'找出主张忽略的事实或条件，说明会造成什么误判。',
+      support:'用一条原则或反例解释，再给出更恰当的做法。',
+      model:`先核实“${x.card.fact}”。${x.rule}。本例可以考虑“${x.action}”。`,
+      criteria:['指出了主张中的问题','引用题中具体信息并说明关联','给出有依据的修正或反例']
+    };
+    return {
+      title:x.transfer,
+      judgment:'结合新条件写出判断或做法，并说明理由。',
+      support:'追问　'+x.card.probe,
+      model:x.key+'。<br><br><strong>追问参考</strong>　'+x.card.explanation+'。',
+      criteria:['回应迁移题的新情况','用适用原则或证据说明理由','另行回答追问，说明关键条件怎样影响结论']
+    };
+  }
+  function validPair(first,second){
+    const normalize=s=>s.match(/[\p{L}\p{N}]/gu)?.join('')||'';
+    const a=normalize(first),b=normalize(second);
+    return a.length>=8&&b.length>=8&&a!==b;
+  }
+  function sample(lessons,scope,count,random=Math.random){
+    // The all-books draw intentionally excludes the provisional edition and capstones.
+    const pool=lessons.filter(x=>scope==='main'?x.n<=133:scope==='project'?x.n>147:x.n<=147&&x.book===scope);
+    return shuffle(pool,random).slice(0,count).map(x=>({x,order:shuffle([0,1],random)}));
+  }
+  return {shuffle,task,writing,validPair,sample};
+})();</script>
+<script>'use strict';
+// Classroom ordering constraints are local to the stated task. Independent steps may commute.
+window.seminarRules=(()=>{
+ const kinds={'是':'直接支持','否':'与材料冲突','缺':'信息不足'};
+ const reviewLabels=['教材位置与版本','证据与推断','法条与程序','合理的不同答案','迁移题与评价标准'];
+ const states=['待核对','需调整','已对照'];
+ function verdict(c,level,answer){
+   const result=(ok,headline,lines=[])=>({ok,headline,lines});
+   const incomplete=t=>result(false,t);
+   if(level===0){
+     if(answer.length!==3||answer.some(v=>!Object.hasOwn(kinds,v)))return incomplete('请为三项说法分别选择判断。');
+     const lines=c.claims.map(([,key,reason],i)=>`${i+1} · ${key===answer[i]?'相符':'请复查'}　${kinds[key]}。${reason}`);
+     const ok=answer.every((v,i)=>v===c.claims[i][1]);
+     return result(ok,ok?'三项判断都有依据':'区分已有反证和缺少信息',lines);
+   }
+   if(level===1){
+     if(!answer.length)return incomplete('请选择能共同支持这一判断的材料。');
+     const expected=[...c.proof[1]];
+     const missing=expected.filter(k=>!answer.includes(k));
+     const extra=answer.filter(k=>!expected.includes(k));
+     const ok=!missing.length&&!extra.length&&answer.length===expected.length;
+     const issues=[missing.length?'缺少'+missing.join('、'):'',extra.length?'可去掉'+extra.join('、'):''].filter(Boolean);
+     return result(ok,ok?'证据足够且没有多选':'再检查证据范围',[...issues,c.proof[2]]);
+   }
+   if(level===2){
+     if(!answer.length)return incomplete('请选至少一种做法。可以只选其中一条可行路径。');
+     if(answer.some(i=>!Number.isInteger(i)||!c.routes[i]))return incomplete('请检查选择。');
+     const ok=answer.every(i=>c.routes[i][1]==='可');
+     const lines=answer.map(i=>`${c.routes[i][1]==='可'?'可行':'需改'}　${c.routes[i][2]}`);
+     if(ok)c.routes.forEach(([action,valid],i)=>{
+       if(valid==='可'&&!answer.includes(i))lines.push('另一条可行路径　'+action+'。');
+     });
+     return result(ok,ok?'所选做法可行，允许不同路径':'有一条做法超出条件，请单独检查',lines);
+   }
+   if(level===3){
+     if(answer.length!==4||new Set(answer).size!==4||answer.some(n=>![1,2,3,4].includes(n)))return incomplete('请将四个步骤全部放入流程。');
+     const broken=c.edges.filter(([a,b])=>answer.indexOf(+a)>answer.indexOf(+b));
+     return result(!broken.length,broken.length?'有步骤缺少前提':'这一顺序满足任务条件',[
+       ...broken.map(([a,b])=>`应先“${c.steps[a-1]}”，再“${c.steps[b-1]}”。`),c.orderNote
+     ]);
+   }
+   throw new RangeError('开放回答不自动评分');
+ }
+ function validLog(data,ids,revision){
+   if(!data||data.revision!==revision||!Array.isArray(data.rows)||data.rows.length!==ids.length)return false;
+   return data.rows.every((row,i)=>Array.isArray(row)&&row[0]===ids[i]&&row.length===reviewLabels.length+1&&row.slice(1).every(s=>states.includes(s)));
+ }
+ return {kinds,verdict,reviewLabels,states,validLog};
+})();</script>
+<script>'use strict';
+(()=>{
+ const {lessons,seminars,sources,seminarRevision}=window.CIVICS;
+ const {verdict,kinds,reviewLabels,states,validLog}=window.seminarRules;
+ const {shuffle,validPair}=window.civicsPractice;
+ const $=id=>document.getElementById(id);
+ const steps=['辨事实','选证据','找路径','排步骤','换条件'];
+ const marks=['甲','乙','丙'];
+ const id=n=>'EPC'+String(n).padStart(3,'0');
+ const label=c=>id(c.n)+' · '+c.title;
+ const ids=seminars.map(c=>id(c.n));
+ const book=n=>lessons.find(x=>x.n===n);
+ const pairs=x=>x.map(v=>`<p>${v}</p>`).join('');
+ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const action=(key,value,caption,cls='')=>`<button type="button" data-op="${key}" data-value="${value}" class="${cls}">${caption}</button>`;
+ const focus=el=>{if(el.tagName==='H3')el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});};
+ const rows=ids.map(code=>[code,...reviewLabels.map(()=>states[0])]);
+ let c,level,teacher=false,answers,results,randomRoutes,randomOrder,reflect,shown,finished;
+ const list=vals=>vals.map((v,i)=>`<label class="pick"><input type="checkbox" name="choice" value="${v[0]}"><span>${v[1]}</span></label>`).join('');
+ function select(){
+   c=seminars.find(x=>id(x.n)===location.hash.slice(1))||seminars[0];
+   level=0;answers=[[],[],[],[],['','']];results=[];shown=finished=false;reflect=[];
+   randomRoutes=shuffle([0,1,2]);randomOrder=shuffle([1,2,3,4]);
+   const x=book(c.n);
+   $('selector').value=x.id;
+   $('reader').href='index.html#'+x.id;
+   $('mapping').textContent=x.id+' · '+x.map;
+   $('ask').textContent=c.ask;
+   document.title=c.title+' · 案例研讨';
+   $('materials').innerHTML=c.materials.map((t,i)=>`<div><strong>材料${marks[i]}</strong><p>${t}</p></div>`).join('');
+   $('sources').innerHTML=sourceNotes(c,x);
+   $('basis').open=teacher;
+   render();
+ }
+ function link(k){
+   const [name,url]=sources[k];
+   return `<a href="${esc(url)}" rel="noopener noreferrer" target="_blank">${esc(name)}</a><small class="printURL">${esc(url)}</small>`;
+ }
+ function sourceNotes(c,x){
+   const catalog=x.n===148?[]:x.refs.filter(k=>[x.book,x.book+'1','B','C','90','91','92'].includes(k));
+   return `<h3>${x.map}</h3><p>${x.version}。${x.n===148?'此处用自编阅读角任务检验隐私保护。':'以目录和教研材料定位，未逐页核验教材正文。'}</p>
+     <p>第四学段 · ${x.theme}。${link('S')}，印刷页 ${x.pages}。2025 修订全文待核。</p>
+     ${catalog.length?`<ul>${catalog.map(k=>`<li>${link(k)}</li>`).join('')}</ul>`:''}
+     <h3>法律与规章核对</h3>
+     ${c.refs.map(([k,article,summary])=>`<div class="citation">${link(k)}<p><strong>${article}</strong>　${summary}</p></div>`).join('')}
+     <p class="sub">以上为教学概括。外部原文链接需联网查看。实际适用须重查有效版本、时间、主体和事实。</p>`;
+ }
+ function sequence(){
+   const selected=answers[3];
+   return `<p>依次点选步骤。点已选步骤可以撤回，必须符合题中工作要求。</p>
+    <div class="sequence">${selected.map((n,i)=>action('remove',n,`<b>${i+1}</b> ${c.steps[n-1]} <small>撤回</small>`)).join('')||'流程尚为空'}</div>
+    <div class="pool">${randomOrder.filter(n=>!selected.includes(n)).map(n=>action('take',n,'＋ '+c.steps[n-1])).join('')}</div>
+    ${selected.length?action('restart',0,'重新排序'):''}`;
+ }
+ function written(){
+   const labels=['新条件改变了哪一项判断？引用一条材料或规则。','提出可行办法，并说明限制或另一种可能。'];
+   return `<h2>${c.change}</h2><p class="sub">每栏至少 8 个文字或数字，不填写真实个人信息。系统只检查填写和自评状态。</p>
+     ${labels.map((v,i)=>`<label class="written">${v}<textarea data-slot="${i}" rows="3" maxlength="450" ${shown?'readonly':''}>${esc(answers[4][i])}</textarea></label>`).join('')}
+     ${shown?`<section class="feedback"><h3>两种论证角度，可以组合或另提思路</h3>${pairs(c.models)}</section>
+      <div class="warn"><h3>必须守住的边界</h3>${c.limit}</div>
+      <h3>逐项对照，未确定可留给老师复核</h3>
+      ${['指出变化的条件并联系材料','交代适用依据和范围','说明做法的理由、限制或备选方案'].map((v,i)=>`<label class="pick"><input type="checkbox" data-reflect="${i}" ${reflect[i]?'checked':''}>${v}</label>`).join('')}`:''}`;
+ }
+ function exercise(){
+   if(level===0)return `<h2>判断三条说法</h2><p class="sub">材料已明确否定的说法点“与材料冲突”。尚不能确定的点“信息不足”。</p>
+    ${c.claims.map(([q],i)=>`<fieldset><legend>${i+1}. ${q}</legend>
+     ${Object.entries(kinds).map(([k,name])=>`<label class="radio"><input type="radio" name="claim${i}" value="${k}" ${answers[0][i]===k?'checked':''}>${name}</label>`).join('')}</fieldset>`).join('')}`;
+   if(level===1)return `<h2>${c.proof[0]}</h2><p>选能共同完成这个任务的最少材料。</p>`+
+    list(marks.map((m,i)=>[m,`材料${m}　${c.materials[i]}`]));
+   if(level===2)return `<h2>哪种做法站得住？</h2><p>可以选一条，也可同时指出几条备选路径。逐条判断，无需全部选出。</p>`+
+    list(randomRoutes.map(i=>[i,c.routes[i][0]]));
+   if(level===3)return '<h2>按课堂任务排出一条合理流程</h2><p>'+c.mission+'</p><p class="sub">有些步骤可以交换。课堂整理顺序与法定先后要求分开判断。</p>'+sequence();
+   return written();
+ }
+ function feedback(){
+   const r=results[level];
+   $('check').innerHTML=r?`<div class="${r.ok?'feedback':'warn'}"><h3>${r.headline}</h3>${pairs(r.lines)}</div>`:'';
+   $('controls').innerHTML=(level?action('level',level-1,'上一级'):'')+
+    `<button class="primary" type="submit">${level<4?'检查判断':shown?'记录自评':'对照不同思路'}</button>`+
+    (level<4&&r?.ok?action('level',level+1,'下一级 →','primary'):'')+
+    (level===4&&shown?action('edit',0,'保留文字再改'):'');
+ }
+ function render(){
+   $('learner').hidden=teacher;$('teacher').hidden=!teacher;
+   $('mode').textContent=teacher?'回到练习':'教师核查';
+   if(teacher){review();return;}
+   $('levels').innerHTML=steps.map((s,i)=>`<button data-op="level" data-value="${i}" aria-pressed="${i===level}"><b>${i+1}${i===4?(finished?' · 已自评':''):(results[i]?.ok?' ✓':'')}</b>${s}</button>`).join('');
+   $('problem').innerHTML=exercise();
+   $('problem').querySelectorAll('input[name=choice]').forEach(input=>input.checked=answers[level].includes(level===1?input.value:+input.value));
+   feedback();receipt();
+ }
+ function receipt(){
+   $('receipt').hidden=!finished;
+   if(finished)$('receipt').innerHTML=`<p>本案前四级已核对 ${results.slice(0,4).filter(r=>r?.ok).length}/4 项。第五级已自评，未判定答案正误。</p><p>可回到对应级别补充理由，或换一个案例。</p>`;
+ }
+ function review(){
+   const i=seminars.indexOf(c);
+   const notes=c.routes.map(([path,valid,note])=>`<li><strong>${valid==='可'?'可行':'不成立'}</strong>　${path}。${note}</li>`).join('');
+   $('teacher').innerHTML=`<div class="row">${action('print',0,'打印本案核查页','primary')}${action('export',0,'导出全部核查记录')}</div>
+    <p class="sub">仅保存案例编号与五项核查状态。未导出前，刷新即清空。记录不含学生回答，也不构成签字验收。</p>
+    <label class="load">载入本版记录（替换本页核查选择）<input type="file" accept=".json,application/json" id="importLog"></label>
+    <p id="logStatus" role="status"></p>
+    <h2>核查用参考 · ${label(c)}</h2>
+    <h3>一　逐句核实</h3>${pairs(c.claims.map(([q,k,reason])=>q+'　'+kinds[k]+'。'+reason))}
+    <h3>二　最小证据组合</h3><p>${c.proof[0]}。材料${c.proof[1]}。${c.proof[2]}</p>
+    <h3>三　可接受的不同路径</h3><ul>${notes}</ul>
+    <h3>四　顺序与可交换步骤</h3><p>${c.mission}</p><ol>${c.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <p>上列顺序是一例。必须满足 ${c.edges.map(([a,b])=>a+' 在 '+b+' 前').join('，')}。${c.orderNote}</p>
+    <h3>五　迁移追问</h3><p><strong>${c.change}</strong></p>${pairs(c.models)}<p>${c.limit}</p>
+    <p>接受有材料支持、适用条件正确、能比较后果的其他方案。无据断言或错误扩大权限时，请指出应补核的事实或法条再讨论。</p>
+    <h3>按学生自评的缺项追问</h3><ol>${c.probes.map(q=>`<li>${q}</li>`).join('')}</ol>
+    <h3>教师核查表</h3>
+    ${reviewLabels.map((s,j)=>`<label class="reviewLine">${s}<select data-review="${j+1}">${states.map(state=>`<option ${rows[i][j+1]===state?'selected':''}>${state}</option>`).join('')}</select></label>`).join('')}
+    <small>题本 ${seminarRevision} · 真实教师验收另行记录</small>
+    <div class="paperNote">授课用书印次与页码 ____________________　核对日期 ____________<br>
+    待补材料、适用法条或不同答案的理由 _____________________________________</div>`;
+ }
+ function clearResult(){
+   results[level]=null;feedback();receipt();
+   $('levels').children[level].querySelector('b').textContent=String(level+1);
+ }
+ $('solve').oninput=e=>{
+   const el=e.target;
+   if(el.matches('textarea')){
+     answers[4][Number(el.dataset.slot)]=el.value;clearResult();
+   }
+ };
+ $('solve').onchange=e=>{
+   const el=e.target;
+   // Text inputs are handled on input. Replacing the submit button on blur loses the first click.
+   if(el.matches('textarea'))return;
+   if(el.hasAttribute('data-reflect')){
+     reflect[+el.dataset.reflect]=el.checked;finished=false;$('receipt').hidden=true;
+   }else if(level===0){
+     const form=new FormData($('solve'));
+     answers[level]=[0,1,2].map(i=>form.get('claim'+i));
+   }else if(level<3){
+     answers[level]=new FormData($('solve')).getAll('choice').map(v=>level===1?v:+v);
+   }
+   clearResult();
+ };
+ $('solve').onsubmit=e=>{
+   e.preventDefault();
+   if(level<4)results[level]=verdict(c,level,answers[level]);
+   else if(!shown){
+     if(!validPair(...answers[4]))results[4]={ok:false,headline:'每栏请分别写出至少 8 个文字或数字，内容不要重复。',lines:[]};
+     else {shown=true;results[4]=null;}
+   }else{
+     const missing=c.probes.flatMap((q,i)=>reflect[i]?[]:[['材料核对','适用边界','备选方案'][i]+'　'+q]);
+     finished=!missing.length;
+     results[4]={ok:finished,headline:finished?'已记录自评，仍可请老师复核':'请按实际情况补充或请老师协助',lines:missing};
+   }
+   render();
+   focus(shown&&!results[4]&&level===4?$('problem').querySelector('.feedback h3'):$('check'));
+ };
+ $('mode').onclick=()=>{teacher=!teacher;$('basis').open=teacher;render();};
+ $('selector').innerHTML=seminars.map(item=>`<option value="${id(item.n)}">${label(item)}</option>`).join('');
+ $('selector').onchange=()=>location.hash=$('selector').value;
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('[data-op]');if(!b)return;
+   const {op,value}=b.dataset;
+   if(op==='print'){$('basis').open=true;window.print();return;}
+   if(op==='export'){
+     const data=JSON.stringify({revision:seminarRevision,rows},null,2);
+     const a=document.createElement('a');
+     a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+     a.download='civics-review-'+seminarRevision+'.json';a.click();
+     setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+     $('logStatus').textContent='已请求下载本版核查状态，请妥善保存文件。';return;
+   }
+   if(op==='level')level=Number(value);
+   if(op==='edit'){shown=finished=false;reflect=[];results[4]=null;}
+   if(['take','remove','restart'].includes(op)){
+     if(op==='take')answers[3].push(+value);
+     if(op==='remove')answers[3]=answers[3].filter(v=>v!==+value);
+     if(op==='restart')answers[3]=[];
+     results[3]=null;
+   }
+   render();
+   if(op==='level')focus($('levels').children[level]);
+   else if(op==='edit')$('problem').querySelector('textarea').focus();
+   else focus($('problem').querySelector('.pool button')||$('controls').querySelector('[type=submit]'));
+ });
+ $('teacher').onchange=async e=>{
+   const el=e.target;
+   if(el.hasAttribute('data-review'))rows[seminars.indexOf(c)][+el.dataset.review]=el.value;
+   if(el.id!=='importLog'||!el.files.length)return;
+   const file=el.files[0];
+   try{
+     if(file.size>16000)throw Error();
+     const data=JSON.parse(await file.text());
+     if(!validLog(data,ids,seminarRevision))throw Error();
+     if(!el.isConnected)return;
+     rows.splice(0,rows.length,...data.rows);review();
+     $('logStatus').textContent='已载入本版 10 个案例的核查状态。';
+   }catch{
+     if(el.isConnected)$('logStatus').textContent='记录与本版不符或文件格式错误，原有选择已保留。';
+   }
+ };
+ window.addEventListener('hashchange',select);
+ select();
+})();</script>
+</body>
+</html>

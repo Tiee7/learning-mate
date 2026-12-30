@@ -121,3 +121,4 @@ output{display:block;border-left:4px solid var(--green);padding:10px 14px;backgr
   .blind .case,.blind .feedback,.blind .warn{padding:10px}
 }
 @media(max-height:530px){.tools{position:static}}
+.seminarLink{display:block;font-size:15px;font-weight:650;text-decoration:none;margin-top:12px;padding:11px 14px;color:#07594d;background:#e3f0e9;border-radius:10px}
