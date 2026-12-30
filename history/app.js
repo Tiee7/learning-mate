@@ -1,0 +1,256 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const key='mrcloud.history.study.v1';
+const names=['研读史料','时空地图','五级练习','单元通关'];
+const bar=(items,selected,text,action)=>items.map((item,i)=>'<button data-'+action+'="'+i+'" aria-current="'+(i===selected)+'">'+esc(text(item,i))+'</button>').join('');
+const link=(url,text)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+' ↗</a>';
+const button=(act,txt,cls='')=>'<button class="'+cls+'" data-action="'+act+'">'+esc(txt)+'</button>';
+const jump=(l,txt,cls='')=>'<button class="'+cls+'" data-jump="'+l.id+'">'+esc(txt)+'</button>';
+const flagged=l=>l.book.code==='9B';
+let progress={done:{},wrong:{},pass:{}}, writable=true;
+try{
+  const old=JSON.parse(localStorage.getItem(key));
+  if(old?.done&&old?.wrong&&old?.pass)progress=old;
+}catch{writable=false}
+let lesson=Course.get(location.hash.slice(1))||Course.get(progress.last)||Course.get('7B01');
+let passedThisRun=new Set();
+let tab=0, step=0, attempt=0, testIndex=0, focus=lesson, globalMap=false;
+function status(){
+  const b=lesson.book;
+  const done=b.items.filter(x=>complete(x)).length;
+  $('progress').textContent=done+' / '+b.items.length+' 课';
+  document.querySelector('progress').value=100*done/b.items.length;
+  $('wrong').textContent='错题本 · '+Object.keys(progress.wrong).length;
+  $('storage').textContent=writable?'学习记录仅存本机浏览器':'本次学习记录仅在当前页面有效';
+}
+function save(){
+  try{progress.last=lesson.id;localStorage.setItem(key,JSON.stringify(progress));writable=true}catch{writable=false}
+  status();
+}
+const complete=l=>[1,2,3,4,5].every(i=>progress.done[l.id+'-'+i]);
+const unitKey=()=>lesson.book.code+'-'+lesson.u;
+function toc(){
+  const q=$('search').value.trim().toLowerCase();
+  const pool=q?Course.lessons.filter(x=>[x.id,x.title,x.name,x.date,x.place,x.notes,x.source,x.event].join(' ').toLowerCase().includes(q)):lesson.book.items;
+  let prev='';
+  $('toc').innerHTML=pool.map(x=>{
+    const group=x.name+' · '+x.u+'  '+x.unitTitle;
+    const header=group===prev?'':'<div class="unit">'+esc(group)+'</div>';
+    prev=group;
+    return header+'<button data-jump="'+x.id+'" aria-current="'+(lesson===x)+'"><span class="ordinal">'+(complete(x)?'✓':String(x.n).padStart(2,'0'))+'</span>'+esc(x.title)+'</button>';
+  }).join('')||'<p class="small">没有找到匹配内容，试试其他关键词。</p>';
+}
+function route(l,write=true){
+  lesson=focus=l;
+  passedThisRun.clear();
+  tab=step=testIndex=0;
+  $('search').value='';
+  $('cross').open=false;
+  $('sidebar').classList.remove('open');
+  $('drawer').textContent='展开目录与搜索';
+  $('drawer').setAttribute('aria-expanded','false');
+  if(write&&location.hash!=='#'+l.id)history.pushState(null,'','#'+l.id);
+  $('books').innerHTML=bar(Course.books,Course.books.indexOf(l.book),x=>x.name,'book');
+  $('bookName').textContent=l.name+' · '+(l.name.startsWith('九')?'世界历史':'中国历史');
+  document.title=l.name+' · '+l.title+' | 云先生历史';
+  $('intro').innerHTML='<div class="eyebrow">'+l.name+'　/　第 '+l.u+' 单元　/　第 '+l.n+' 课'+(flagged(l)?' · 目录暂编':'')+'</div><h1>'+esc(l.title)+'</h1><p>'+esc(l.question)+'</p>';
+  const pre=Course.get(l.pre), next=Course.next(l);
+  $('path').innerHTML=(pre?jump(pre,'← 前置 · '+pre.name+' '+pre.title):'起点 · 认识证据')+'<span>本课 · '+esc(l.event)+'</span>'+
+    (l.video?link(l.video,'七上旧片 '+l.video.slice(-2)):'')+(l.name==='七上'?link(Course.archive+'13','材料题方法课'):'');
+  const urls=[...(typeof references==='undefined'?[]:references[l.id]||[]),...l.book.urls];
+  $('after').innerHTML='<details class="reference"><summary>版本与材料出处 · '+l.standard.label+'</summary>'+esc(l.book.version)+'<br>课标按主题对应，章节归类为教学建议。'+link(l.standard.url,'义教历史课标 2022')+'<br>材料线索 · '+esc(l.source)+'（教学转述）<br>'+
+    [...new Set(urls)].map((url,i)=>link(url,(i+1)+' · '+new URL(url).hostname)).join('　')+'</details>'+
+    (next?jump(next,'下一课 → '+Course.preview(l),'preview'):'<div class="preview">'+Course.preview(l)+' '+button('cross','开始研习')+'</div>');
+  toc();save();render();
+  const active=$('toc').querySelector('[aria-current=true]');
+  if(active)$('sidebar').scrollTop=Math.max(0,active.offsetTop-$('sidebar').clientHeight*.5);
+  window.scrollTo(0,0);
+}
+function render(){
+  $('tabs').innerHTML=bar(names,tab,x=>x,'tab');
+  if(tab===0)study();
+  if(tab===1)atlas();
+  if(tab>=2)practice();
+}
+function study(){
+  const l=lesson;
+  $('panel').innerHTML='<section class="card"><div class="line"><div><div class="kicker">'+esc(l.date)+'　·　'+esc(l.place)+'</div><h2>'+esc(l.event)+'</h2></div>'+button('map','在地图上看 →')+'</div><p>'+esc(l.notes)+'</p></section>'+
+  '<div class="split"><section class="card"><div class="kicker">材料研读　/　内容转述</div><h2>'+esc(l.source)+'</h2><p class="quote">'+esc(l.material)+'</p><p>哪些信息能支持你的判断？</p></section>'+
+  '<section class="card"><div class="kicker">例题　/　判断证据边界</div><h3>同学写下这句话，材料足以支持吗？</h3><p class="exhibit">'+esc(l.trap)+'</p>'+
+  '<details id="example"><summary>展开分析与改写</summary><p class="note">这项推断缺乏材料支持。</p><p>'+esc(l.material)+'据此可写为“'+esc(l.claim)+'”。</p></details></section></div>'+
+  '<div class="actions">'+button('practice','先做诊断，再练五级','primary')+button('exam','挑战单元测验')+'</div>';
+}
+// Natural Earth land coordinates, equirectangular projection. No historical boundaries or invented routes.
+const coast=land.map(r=>'M'+r.map(([x,y])=>x+','+(-y)).join(' ')+'Z').join('');
+function atlas(){
+  const l=focus, timeline=l.book.timeline, idx=timeline.indexOf(l);
+  const group=Course.unit(l);
+  const minX=Math.min(...group.map(x=>x.lon)), maxX=Math.max(...group.map(x=>x.lon));
+  const minY=Math.min(...group.map(x=>x.lat)), maxY=Math.max(...group.map(x=>x.lat));
+  const w=globalMap?360:Math.min(360,Math.max(l.name.startsWith('九')?56:35,(maxX-minX)*1.38,(maxY-minY)*2.5));
+  const h=globalMap?180:Math.min(180,Math.max(w*.5,(maxY-minY)*1.48));
+  const west=globalMap?-180:Math.max(-180,Math.min(180-w,(minX+maxX-w)*.5));
+  const top=globalMap?90:Math.min(90,Math.max(-90+h,(minY+maxY+h)*.5));
+  const pin=p=>'<button class="pin '+(l===p?'active':'')+'" style="left:'+100*(p.lon-west)/w+'%;top:'+100*(top-p.lat)/h+'%" title="'+esc(p.place)+'" aria-label="'+esc(p.place+' · '+p.event)+'" data-focus="'+p.id+'"></button>';
+  const spots=[];
+  const width=Math.max(250,$('panel').clientWidth-50);
+  for(const x of group){
+    // Do not offset overlapping coordinates. The lesson buttons always remain available.
+    if([l,...spots].every(y=>Math.hypot((x.lon-y.lon)/w,(x.lat-y.lat)/(h*2.3))*width>36))spots.push(x);
+  }
+  const coord=(x,a,b)=>Math.abs(x).toFixed(1)+'°'+(x<0?b:a);
+  $('panel').innerHTML='<section class="card"><div class="line"><h2>沿时间看地点</h2>'+button('scale',globalMap?'聚焦单元':'查看全球')+'</div>'+
+    '<div class="map-label"><strong>'+esc(l.date+' · '+l.event)+'</strong><span>'+esc(l.place)+'　'+coord(l.lat,'N','S')+' '+coord(l.lon,'E','W')+'</span></div>'+
+    '<div class="map"><svg aria-hidden="true" viewBox="'+[west,-top,w,h].join(' ')+'" preserveAspectRatio="none"><path fill="#b3cfb6" stroke="#628d7d" stroke-width="'+w/1000+'" fill-rule="evenodd" d="'+coast+'"/></svg>'+spots.map(pin).join('')+pin(l)+'<span aria-hidden="true" class="place '+((l.lon-west)/w>.68?'align-right':(l.lon-west)/w<.32?'align-left':'')+'" style="left:'+100*(l.lon-west)/w+'%;top:'+100*(top-l.lat)/h+'%">'+esc(l.place.split('（')[0])+'</span></div>'+
+    '<p class="small">赭色为所选点，绿色为同单元参照点。位置取近似值，含相关材料地，重叠点可用下方课签切换。现代海岸线仅作定位。'+link('https://www.naturalearthdata.com/','Natural Earth')+'</p>'+
+    '<div class="legend">'+group.map(x=>'<button class="'+(l===x?'selected':'')+'" data-focus="'+x.id+'">'+x.n+' · '+esc(x.place)+'</button>').join('')+'</div>'+
+    '<div class="line"><h3>'+l.name+'时间线</h3><span class="small">按大致时段排列 · 间距不代表时长</span></div>'+
+    '<input aria-label="按年代浏览" type="range" min="0" max="'+(timeline.length-1)+'" value="'+idx+'" aria-valuetext="'+esc(l.date+' '+l.event)+'">'+
+    '<div class="timeline">'+timeline.map(x=>'<button data-focus="'+x.id+'" aria-current="'+(x===l)+'"><strong>'+esc(x.date)+'</strong>'+esc(x.event)+'</button>').join('')+'</div>'+
+    '<p>'+esc(l.notes)+'</p><div class="actions">'+(l===lesson?button('practice','进入练习','primary'):jump(l,'进入第 '+l.n+' 课','primary')+button('resetFocus','回到本课'))+'</div></section>';
+  const selected=$('panel').querySelector('.timeline [aria-current=true]');
+  selected.parentNode.scrollLeft=selected.offsetLeft-selected.parentNode.offsetLeft-selected.parentNode.clientWidth/2+80;
+}
+function practice(){
+  const exam=tab===3, rows=Course.unit(lesson), idx=exam?6:step;
+  if(exam&&testIndex===rows.length){
+    testIndex=rows.findIndex(r=>!passedThisRun.has(r.id));
+    if(testIndex>=0)return practice();
+    testIndex=rows.length;
+    progress.pass[unitKey()]=true;
+    save();
+    const next=Course.next(rows.at(-1));
+    $('panel').innerHTML='<div class="card"><h2>单元通关</h2><p>本单元 '+rows.length+' 课的展签均已判对，含订正。</p><div class="actions">'+button('restart','重新测验')+(next?jump(next,'下一单元 → '+next.title,'primary'):'')+'</div></div>';
+    return;
+  }
+  const l=exam?rows[testIndex]:lesson;
+  const tasks=activities(l,Course,attempt);
+  const task=tasks[idx], id=l.id+'-'+idx;
+  const nav=exam?'<div class="kicker">'+esc(l.unitTitle)+' · 第 '+(testIndex+1)+' / '+rows.length+' 题 · 已答对 '+passedThisRun.size+' 题'+(progress.pass[unitKey()]?' · 曾通关':'')+'</div>':
+    '<div class="levels">'+bar(tasks.slice(0,6),step,(x,i)=>(progress.done[l.id+'-'+i]?'✓ ':'')+(i?i+' 级':'前置诊断'),'level')+'</div>';
+  $('panel').innerHTML=nav+'<form id="quiz" class="card"><p class="kicker">'+task.name+(task.multi?'　/　多选':'　/　单选')+'</p>'+
+    '<h2 id="prompt">'+esc(task.prompt)+'</h2>'+(task.material?'<div class="quote"><b>材料转述</b>'+esc(task.material)+'</div>':'')+
+    '<div class="options" role="group" aria-labelledby="prompt">'+task.options.map((text,i)=>'<label><input type="'+(task.multi?'checkbox':'radio')+'" name="answer" value="'+i+'"><span>'+esc(text)+'</span></label>').join('')+
+    '</div><div class="feedback" role="status"></div><div class="actions"><button type="submit" class="primary">核对答案</button></div></form>';
+  const form=$('quiz');
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(form.dataset.checked)return;
+    const selected=new FormData(form).getAll('answer').map(i=>task.options[i]);
+    const feedback=form.querySelector('.feedback');
+    if(selected.length!==task.answers.length){feedback.textContent='请选 '+task.answers.length+' 项再核对。';return}
+    form.dataset.checked="true";
+    const ok=correct(task,selected);
+    for(const opt of form.querySelectorAll('input')){
+      opt.disabled=true;
+      if(opt.checked&&!task.answers.includes(task.options[opt.value]))opt.parentNode.classList.add('bad');
+    }
+    if(ok){progress.done[id]=true;delete progress.wrong[id];if(exam){
+      passedThisRun.add(l.id);
+      if(passedThisRun.size===rows.length)progress.pass[unitKey()]=true;
+      $('panel').querySelector('.kicker').textContent=l.unitTitle+' · 已答对 '+passedThisRun.size+' / '+rows.length+' 题';
+    }}
+    else{delete progress.done[id];progress.wrong[id]={id:l.id,index:idx,error:task.error};if(exam)delete progress.pass[unitKey()]}
+    feedback.classList.toggle('bad',!ok);
+    feedback.textContent=(ok?'判断正确。':'再想一想 · '+task.error+'。')+'\n'+task.why+'\n参考答案　'+task.answers.join('；');
+    const proceed=exam?(passedThisRun.size===rows.length?'查看通关结果':'下一道'):step===5?'进入单元通关':'继续练习';
+    const goBack=idx===0?Course.get(l.pre):l;
+    form.querySelector('.actions').innerHTML=ok?button('advance',proceed,'primary'):button('retry','换序再答','primary')+(goBack?jump(goBack,'回看相关材料'):'');
+    save();toc();
+    feedback.scrollIntoView({block:'nearest'});
+  };
+}
+function review(){
+  $('mistakes').innerHTML=Object.values(progress.wrong).map(x=>{
+    const l=Course.get(x.id);
+    return l?'<button data-review="'+x.id+'-'+x.index+'">'+esc(l.name+' '+l.n+' · '+l.title+' / '+x.error)+'</button>':'';
+  }).join('')||'<p>目前没有待订正的题目。答错后可在这里重新练习。</p>';
+  $('review').showModal();
+}
+function rowsNextIndex(){
+  const rows=Course.unit(lesson);
+  const index=rows.findIndex(x=>!passedThisRun.has(x.id));
+  return index===-1?rows.length:index;
+}
+function setTab(i){
+  tab=i;focus=lesson;testIndex=0;passedThisRun.clear();step=0;render();
+  if($('tabs').getBoundingClientRect().top<0)$('tabs').scrollIntoView({block:'start'});
+}
+$('search').oninput=toc;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  const d=b.dataset;
+  if(d.book!==undefined)return route(Course.books[+d.book].items[0]);
+  if(d.tab!==undefined)return tab===+d.tab?undefined:setTab(+d.tab);
+  if(d.jump)return route(Course.get(d.jump));
+  if(d.focus){focus=Course.get(d.focus);return atlas()}
+  if(d.level!==undefined){if(step===+d.level)return;step=+d.level;return practice()}
+  if(d.review){
+    $('review').close();
+    const [id,n]=d.review.split('-');
+    route(Course.get(id));step=+n;tab=step===6?3:2;
+    if(tab===3)testIndex=Course.unit(lesson).indexOf(lesson);
+    render();$('tabs').scrollIntoView();return;
+  }
+  if(!d.action)return;
+  e.preventDefault();
+  switch(d.action){
+    case 'contents':{
+      const open=$('sidebar').classList.toggle('open');
+      b.textContent=open?'收起目录':'展开目录与搜索';b.setAttribute('aria-expanded',String(open));$('sidebar').scrollTop=0;if(open)$('sidebar').scrollIntoView({block:'start'});return;
+    }
+    case 'errors':return review();
+    case 'cross':$('cross').open=true;$('cross').scrollIntoView();return;
+    case 'close':return $('review').close();
+    case 'map':return setTab(1);
+    case 'scale':globalMap=!globalMap;return atlas();
+    case 'resetFocus':focus=lesson;return atlas();
+    case 'practice':return setTab(2);
+    case 'exam':return setTab(3);
+    case 'restart':attempt++;return setTab(3);
+    case 'advance':
+      if(tab===3)testIndex=rowsNextIndex();
+      else if(step<5)step++;
+      else return setTab(3);
+      break;
+    case 'retry':attempt++;break;
+    default:return;
+  }
+  practice();$('tabs').scrollIntoView({block:'nearest'});
+});
+$('panel').addEventListener('change',e=>{
+  if(e.target.type==='range'){focus=lesson.book.timeline[+e.target.value];atlas();$('panel').querySelector('input[type=range]').focus({preventScroll:true})}
+});
+window.addEventListener('popstate',()=>route(Course.get(location.hash.slice(1))||Course.get('7B01'),false));
+history.replaceState(null,'','#'+lesson.id);
+route(lesson,false);
+
+function workshop(index){
+  const w=workshops[index];
+  requestAnimationFrame(()=>$('cross').scrollIntoView({block:'start'}));
+  $('cases').innerHTML='<div class="levels">'+bar(workshops,index,(x)=>x.title+(progress.done[x.id]?' ✓':''),'case')+'</div>'+
+    '<h2>'+esc(w.question)+'</h2><div class="split">'+w.pair.map(id=>{
+      const l=Course.get(id);
+      return '<div class="quote">'+jump(l,l.name+' · '+l.title,'text')+'<b>'+esc(l.source)+'</b>'+esc(l.material)+'</div>';
+    }).join('')+'</div><h3>'+esc(w.task)+'</h3><div class="actions">'+w.choices.map((x,j)=>'<button data-project="'+index+'-'+j+'">'+esc(x)+'</button>').join('')+'</div><div class="feedback" role="status"></div>';
+}
+$('cases').addEventListener('click',e=>{
+  const d=e.target.closest('button')?.dataset;
+  if(!d)return;
+  if(d.case!==undefined)return workshop(+d.case);
+  if(!d.project)return;
+  const [i,j]=d.project.split('-').map(Number), w=workshops[i], ok=w.answer===j;
+  const f=$('cases').querySelector('.feedback');
+  f.classList.toggle('bad',!ok);
+  f.textContent=(ok?'回答正确。'+w.why:'再试试。'+w.notes);
+  if(ok){
+    progress.done[w.id]=true;save();
+    $('cases').querySelector('[aria-current=true]').textContent=w.title+' ✓';
+    if(workshops[i+1])f.innerHTML+='<br><button data-case="'+(i+1)+'">下一课 · '+workshops[i+1].title+'</button>';
+    else f.innerHTML+='<br>'+button('errors','回看错题');
+  }
+  f.scrollIntoView({block:'nearest'});
+});
+$('cross').addEventListener('toggle',()=>{if($('cross').open)workshop(0)});

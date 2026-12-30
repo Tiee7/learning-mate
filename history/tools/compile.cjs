@@ -1,0 +1,116 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const course=require('../course');
+const {activities}=require('../exercises');
+const workshops=require('../workshops');
+global.register=course.register;
+const dir=path.join(__dirname,'..');
+const files=['g7.js','g8.js','g9.js'];
+files.forEach(f=>require(path.join(dir,f)));
+const references={};
+for(const file of files){
+  const text=fs.readFileSync(path.join(dir,file),'utf8');
+  for(const [,vol,n,line] of text.matchAll(/^\/\/\s*([七八九][上下])(\d+)(?:另参|课|补充)?[^\n]*?\s+(https?:\/\/[^\n]+)$/gm)){
+    const l=course.books.find(b=>b.name===vol).items[n-1];
+    const urls=line.match(/https?:\/\/[^\s]+/g)||[];
+    references[l.id]=[...new Set([...(references[l.id]||[]),...urls])];
+  }
+}
+const output=(filename,data)=>{
+  const p=path.join(dir,filename);
+  if(process.argv.includes('--check')){
+    if(data!==fs.readFileSync(p,'utf8'))throw Error('请重新生成 '+filename);
+  }else fs.writeFileSync(p,data);
+};
+output('references.js','// Generated from the numbered references in g7.js to g9.js.\nconst references='+JSON.stringify(references,null,2)+';\n');
+const label=l=>l.id+' '+l.title;
+const prereq=l=>l.pre?label(course.get(l.pre)):'出土背景与史料类别';
+const media=l=>'定位'+l.place+'，标明“'+l.date+'”。'+l.source+'用转述卡，引用原件须核权属和年代。';
+const citing=l=>['[课标 '+l.standard.label+']('+l.standard.url+')',
+  ...(references[l.id]||[]).map((u,i)=>'[材料核查'+(i+1)+']('+u+')'),
+  ...l.book.urls.filter(x=>!x.includes("moe.gov.cn")).slice(0,4).map((u,i)=>'[目录或版本'+(i+1)+']('+u+')')].join(' · ');
+const groups=new Map();
+for(const l of course.lessons.filter(x=>x.batch)){
+  if(!groups.has(l.batch))groups.set(l.batch,[]);
+  groups.get(l.batch).push(l);
+}
+groups.get('H23').push(...workshops);
+const scope='所有材料为备课转述，引用链接含教学辅助资料。不得将转述冒充原文、将生成插画当史料，或擅自补出精确年份。';
+function questionAndAnswer(l,quiz){
+  switch(l.n%5){
+    case 1:return ['原创新题　小组打算在展板上写“'+l.trap+'”。根据上述材料，指出问题并改写一句可证实的结论。',
+      '参考答案　材料能说明的是“'+l.claim+'”。先给出“'+l.source+'”的具体线索，再指出原判断超出了证据范围。'];
+    case 2:return ['原创新题　有同学只摘录了“'+l.material+'”这段转述。请为它补出材料名称，再写一条可以支持的历史判断。',
+      '参考答案　'+l.source+'。'+l.claim+'。不能据此断言“'+l.trap+'”。'];
+    case 3:return ['原创新题　'+quiz.prompt+' 甲“'+quiz.options[0]+'”。乙“'+quiz.options[1]+'”。',
+      '参考答案　'+(quiz.options[0]===l.claim?'甲':'乙')+'。'+quiz.why];
+    case 4:return ['原创新题　把“'+l.event+'”放入本课时间线，注明准确年份或时期。另外用一句话概括所给材料能支持的判断。',
+      '参考答案　'+l.date+'。'+l.claim+'。时间标签与材料说明分别给分，约数需保留。'];
+    default:return ['原创新题　给本课时空地图补两条旁注。一条标出“'+l.event+'”的时间和相关地点，一条是所给材料的结论。',
+      '参考答案　'+l.date+' · '+l.place+'。'+l.claim+'。相关地点可能是遗址、出土地或代表地点，依课内用途表述。'];
+  }
+}
+function packet(l){
+  if(l.pair){
+    const sources=l.pair.map(course.get);
+    const next=workshops[workshops.indexOf(l)+1];
+    return [
+      '## '+label(l)+'（跨册原创专题，无教材课号）','**'+l.question+'**',
+      '前置与取材　'+sources.map(x=>label(x)+' · '+x.book.version+' · '+x.material+' '+citing(x)).join('\n\n'),
+      '教学要点与边界　'+l.notes,
+      '原创新题　'+l.task+' '+l.choices.join(' / '),
+      '答案　'+l.choices[l.answer]+'。'+l.why,'素材　将两课材料按时间、出处与证据能力分栏。原件及情境复原须明确区分。',
+      next?'下课　'+next.title+' · '+next.question:'课程收束　复核错题本，写出一条由史料支持的解释。不虚构下一课。'
+    ].join('\n\n');
+  }
+  const quiz=activities(l,course)[4];
+  return [
+    '## '+label(l),'**'+l.question+'**',
+    '教材　'+l.book.version+'。第'+l.u+'单元第'+l.n+'课。'+citing(l),
+    '前置　'+prereq(l)+'。'+l.related+'。',
+    '讲解要点　'+l.date+' · '+l.event+'。'+l.notes,
+    '史料　'+l.source+'。'+l.material,
+    '常考辨析　能够支持“'+l.claim+'”。注意不能推出“'+l.trap+'”。',
+    ...questionAndAnswer(l,quiz),
+    '素材　'+media(l),
+    '预告　'+course.preview(l)
+  ].join('\n\n');
+}
+const index=['# 历史 · 课程与交付索引',
+ '七上 13 集为旧片。其余按新版教学课号重新整理，由总调度分批交接。旧合讲稿只作核对，不能算作已由指定模型完成。课程页面入口为 [index.html](index.html)。',
+ '未授权公开的旧稿不进入本仓库。目录与页次核验范围、审查意见、测试命令见 [README](README.md)。',
+ '## 五课交接顺序',
+ '|批次|分课顺序|材料状态|音频复听 / 影片|','|---|---|---|---|'];
+for(const [id,group] of groups){
+  if(group.length!==5)throw Error(id+' 不是五课');
+  const hold=group.some(l=>l.name==='九下');
+  const state=id==='H01'?'可交 Gemini':hold?'九下版本待核，暂缓投产':'待前批通过';
+  index.push('|['+id+'](batches/'+id+'.md)|'+group.map(label).join(' → ')+'|'+state+'|待交付 / 未制作|');
+  if(id==='H01')continue;
+  const pre='H'+String(Number(id.slice(1))-1).padStart(2,'0');
+  output('batches/'+id+'.md',[
+    '# 历史 '+id+' · 五课备课包',
+    '**'+pre+' 全部独立复听通过后才由总调度提交本批。'+(hold?'须先核准九下纸本版次、课序和课名。':'')+'**',
+    '请 Gemini 使用 @oral-script-anti-hedge 按五个独立课号核对已有合讲素材并撰写口播，每课从核心疑问开始，结尾给出实际下课内容。原件保留，勿搬运外部题库。练习为原创。'+scope,
+    '仅用 Gemini TTS。按课号输出无背景音乐文件、稿本和版本。上传指定 Google Drive 后，逐课由独立人员复听多音字、人地名、年份与约数、口误和停顿，记录时间码及复验。任何一课未通过，不进入下一批或视频。',
+    ...group.map(packet)
+  ].join('\n\n')+'\n');
+}
+for(const b of course.books){
+  index.push('','## '+b.name+'　'+b.version,'','本册 '+b.items.length+' 个教材课目。单元名称为教学简称。课标为主题对应，非逐句对齐。');
+  for(const [i,title] of b.units.entries()){
+    index.push('','### 第'+(i+1)+'单元　'+title,'');
+    for(const l of b.items.filter(x=>x.u===i+1)){
+      index.push('#### ['+label(l)+'](index.html#'+l.id+')','',
+        '- 核心疑问　'+l.question,'- 知识点　'+l.notes,
+        '- 前置　'+prereq(l)+'。后续　'+course.preview(l),
+        '- 证据　'+l.material+'可支持“'+l.claim+'”。易错推断为“'+l.trap+'”。',
+        '- 素材　'+media(l),
+        '- 状态　数字课、例题、诊断、五级练习、单元测验已实现。'+l.related+'。'+(l.batch?'[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。':'[原课程]('+l.video+') · 保持原片。'),
+        '- 出处　'+citing(l),'');
+    }
+  }
+}
+output('INDEX.md',index.join('\n')+'\n');
+console.log(course.lessons.length+' 课，'+Object.keys(references).length+' 课有编号材料链接，'+groups.size+' 份五课备课包。');
+module.exports={course,references,groups};
