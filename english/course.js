@@ -93,6 +93,43 @@ window.ENGLISH = [
         "point": "先看是见面还是告别，再看时段。Hello 不限时段，晚间见面可用 Good evening，夜间道别或就寝前常用 Good night。",
         "example": "Good morning, Mr Fox!",
         "requires": [],
+        "rehearsal": {
+          "text": "Good morning, May!",
+          "word": "May",
+          "other": "pay",
+          "sounds": [
+            "m",
+            "p"
+          ],
+          "ipa": [
+            "meɪ",
+            "peɪ"
+          ],
+          "phoneticSide": 0,
+          "focus": "morning",
+          "prompt": "强调是上午",
+          "guide": "MORN-ing",
+          "blank": "早上八点见面。Good ___, Nina!",
+          "fill": "morning",
+          "error": "night",
+          "why": "night 常用于夜间道别，不用来作上午的见面问候。",
+          "grammarSide": 0,
+          "chunks": [
+            "Good",
+            "afternoon,",
+            "Mr Li!"
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "晚上见到 Ben，用 Good 开头问候。",
+          "frame": "Good ___, Ben!",
+          "aim": "evening",
+          "trap": "night",
+          "tip": "先想见面还是临睡前道别，这里用 evening 问候。"
+        },
         "next": "名牌上的 B 和 P，结尾听着一样，怎么分清？"
       },
       {
@@ -105,6 +142,43 @@ window.ENGLISH = [
         "requires": [
           "EN001"
         ],
+        "rehearsal": {
+          "text": "Write B on the card.",
+          "word": "B",
+          "other": "P",
+          "sounds": [
+            "b",
+            "p"
+          ],
+          "ipa": [
+            "biː",
+            "piː"
+          ],
+          "phoneticSide": 0,
+          "focus": "card",
+          "prompt": "突出写在哪件物品上",
+          "guide": "",
+          "blank": "B 与哪个字母名都有 /iː/？___",
+          "fill": "P",
+          "error": "K",
+          "why": "美式 B 和 P 都以 /iː/ 收尾，K 里是 /eɪ/。",
+          "grammarSide": 1,
+          "chunks": [
+            "Please",
+            "say",
+            "the letter G."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "用完整短句说明 J 和 K 共有哪个元音。",
+          "frame": "J and K ___ the vowel /eɪ/.",
+          "aim": "share",
+          "trap": "shares",
+          "tip": "J 和 K 是并列主语，share 不加 s。字母名都含双元音 /eɪ/。"
+        },
         "next": "只听到一个名字，怎样确认每个字母？"
       },
       {
@@ -117,6 +191,43 @@ window.ENGLISH = [
         "requires": [
           "EN002"
         ],
+        "rehearsal": {
+          "text": "Spell your name again.",
+          "word": "name",
+          "other": "same",
+          "sounds": [
+            "n",
+            "s"
+          ],
+          "ipa": [
+            "neɪm",
+            "seɪm"
+          ],
+          "phoneticSide": 1,
+          "focus": "again",
+          "prompt": "强调要再拼一次",
+          "guide": "a-GAIN",
+          "blank": "How do you ___ it? 请求拼出每个字母。",
+          "fill": "spell",
+          "error": "say",
+          "why": "spell 说明逐个报字母，say 未指定拼字。",
+          "grammarSide": 1,
+          "chunks": [
+            "Please",
+            "spell",
+            "your first name."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "问同伴怎样拼写 Lee，用 How 开头。",
+          "frame": "How do you ___ Lee?",
+          "aim": "spell",
+          "trap": "spells",
+          "tip": "问句里已有 do，后面用 spell 原形。"
+        },
         "next": "别人问你近况，为什么只报名字还没答到点上？"
       },
       {
@@ -130,6 +241,43 @@ window.ENGLISH = [
           "EN001",
           "EN003"
         ],
+        "rehearsal": {
+          "text": "I'm fine, thanks.",
+          "word": "thanks",
+          "other": "tanks",
+          "sounds": [
+            "θ",
+            "t"
+          ],
+          "ipa": [
+            "θæŋks",
+            "tæŋks"
+          ],
+          "phoneticSide": 1,
+          "focus": "fine",
+          "prompt": "强调自己状态不错",
+          "guide": "",
+          "blank": "How are you? — I'm ___, thanks. 问近况。",
+          "fill": "well",
+          "error": "eleven",
+          "why": "well 表示身体或近况好，eleven 常用于回答年龄。",
+          "grammarSide": 1,
+          "chunks": [
+            "I'm",
+            "great,",
+            "thank you!"
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "回应问候，说自己很好，再用 And 反问对方。",
+          "frame": "I'm fine, thanks. And ___?",
+          "aim": "you",
+          "trap": "your",
+          "tip": "And you? 省略了重复的信息。your 通常需要接名词。"
+        },
         "next": "拿到三张散开的便条，如何拼出一次完整的初见？"
       },
       {
@@ -145,6 +293,43 @@ window.ENGLISH = [
           "EN003",
           "EN004"
         ],
+        "rehearsal": {
+          "text": "See you tomorrow!",
+          "word": "you",
+          "other": "zoo",
+          "sounds": [
+            "j",
+            "z"
+          ],
+          "ipa": [
+            "juː",
+            "zuː"
+          ],
+          "phoneticSide": 0,
+          "focus": "tomorrow",
+          "prompt": "强调下次见面的日子",
+          "guide": "to-MOR-row",
+          "blank": "核对姓名后要离开。 ___, Lou!",
+          "fill": "Bye",
+          "error": "Hello",
+          "why": "Bye 可以结束会面，Hello 用来打开话轮。",
+          "grammarSide": 0,
+          "chunks": [
+            "Thanks,",
+            "Sue.",
+            "See you soon!"
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "第一次见面，先自报名字 Sam，再说很高兴认识对方。",
+          "frame": "I'm Sam. Nice to ___ you!",
+          "aim": "meet",
+          "trap": "met",
+          "tip": "这里的 to 跟动词原形 meet，met 是过去式或过去分词。"
+        },
         "next": "捡到一支笔和两支笔，指着它们提问时，哪些词要一起变？"
       }
     ],
@@ -425,6 +610,43 @@ window.ENGLISH = [
         "point": "近处一个用 this，多个用 these。改数量还要同步改 is 或 are 和可数名词的形式。远处对应 that 和 those。",
         "example": "What is this? — It's a pen. What are these? — They're pens.",
         "requires": [],
+        "rehearsal": {
+          "text": "These are my pens.",
+          "word": "pens",
+          "other": "tens",
+          "sounds": [
+            "p",
+            "t"
+          ],
+          "ipa": [
+            "penz",
+            "tenz"
+          ],
+          "phoneticSide": 0,
+          "focus": "These",
+          "prompt": "强调是近处的这些",
+          "guide": "",
+          "blank": "手上有两支笔。___ are blue pens.",
+          "fill": "These",
+          "error": "This",
+          "why": "近处复数搭配 these 和 are，this 指一个。",
+          "grammarSide": 0,
+          "chunks": [
+            "What",
+            "are",
+            "those pencils?"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "拿着一支红笔问这是什么。",
+          "frame": "What ___ this?",
+          "aim": "is",
+          "trap": "are",
+          "tip": "眼前只有一件物品，this 作主语搭配 is。"
+        },
         "next": "钥匙放在盒盖上，能说 in the box 吗？"
       },
       {
@@ -437,6 +659,43 @@ window.ENGLISH = [
         "requires": [
           "EN006"
         ],
+        "rehearsal": {
+          "text": "The bag is under the desk.",
+          "word": "bag",
+          "other": "back",
+          "sounds": [
+            "ɡ",
+            "k"
+          ],
+          "ipa": [
+            "bæɡ",
+            "bæk"
+          ],
+          "phoneticSide": 1,
+          "focus": "under",
+          "prompt": "强调在下面",
+          "guide": "UN-der",
+          "blank": "书在盒子内部。The book is ___ the box.",
+          "fill": "in",
+          "error": "on",
+          "why": "in 指内部，on 在这里表示接触上表面。",
+          "grammarSide": 1,
+          "chunks": [
+            "My ruler",
+            "is",
+            "on the chair."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说帽子在床下，用 under。",
+          "frame": "My hat is ___ the bed.",
+          "aim": "under",
+          "trap": "in",
+          "tip": "under 指在下方，in the bed 通常指在被窝里。"
+        },
         "next": "同桌问 What colour，报出文具名够吗？"
       },
       {
@@ -449,6 +708,43 @@ window.ENGLISH = [
         "requires": [
           "EN007"
         ],
+        "rehearsal": {
+          "text": "My coat is green.",
+          "word": "coat",
+          "other": "goat",
+          "sounds": [
+            "k",
+            "ɡ"
+          ],
+          "ipa": [
+            "koʊt",
+            "ɡoʊt"
+          ],
+          "phoneticSide": 0,
+          "focus": "green",
+          "prompt": "纠正颜色",
+          "guide": "",
+          "blank": "What ___ is your cap? — Yellow.",
+          "fill": "colour",
+          "error": "number",
+          "why": "colour 问颜色，number 问号码。",
+          "grammarSide": 0,
+          "chunks": [
+            "My gloves",
+            "are",
+            "dark blue."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "问这几把尺子是什么颜色。",
+          "frame": "What colour ___ these rulers?",
+          "aim": "are",
+          "trap": "is",
+          "tip": "these rulers 是复数，询问颜色也要用 are。"
+        },
         "next": "两个包都是蓝色，怎样找对装着卡片的那个？"
       },
       {
@@ -461,6 +757,43 @@ window.ENGLISH = [
         "requires": [
           "EN008"
         ],
+        "rehearsal": {
+          "text": "The key is in the blue bag.",
+          "word": "bag",
+          "other": "big",
+          "sounds": [
+            "æ",
+            "ɪ"
+          ],
+          "ipa": [
+            "bæɡ",
+            "bɪɡ"
+          ],
+          "phoneticSide": 1,
+          "focus": "blue",
+          "prompt": "突出区别两个包的颜色",
+          "guide": "",
+          "blank": "One box is by the door. The other is on a shelf. My cap is in the second box. It is ___.",
+          "fill": "on the shelf",
+          "error": "by the door",
+          "why": "second 对应后一个盒子，再追踪这个盒子的位置。",
+          "grammarSide": 0,
+          "chunks": [
+            "The keys",
+            "are in",
+            "the bag by the window."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "桌上和床下各有一只包。说明卡片在床下那只包里。",
+          "frame": "My card is in the bag ___ the bed.",
+          "aim": "under",
+          "trap": "on",
+          "tip": "under the bed 修饰 bag，先找对包再找卡片。"
+        },
         "next": "“它在下面”缺了什么，别人为什么找不到？"
       },
       {
@@ -473,6 +806,43 @@ window.ENGLISH = [
         "requires": [
           "EN009"
         ],
+        "rehearsal": {
+          "text": "The cap is on the shelf.",
+          "word": "cap",
+          "other": "cab",
+          "sounds": [
+            "p",
+            "b"
+          ],
+          "ipa": [
+            "kæp",
+            "kæb"
+          ],
+          "phoneticSide": 1,
+          "focus": "shelf",
+          "prompt": "强调具体参照物",
+          "guide": "",
+          "blank": "Two white shoes ___ by the door.",
+          "fill": "are",
+          "error": "is",
+          "why": "数量和名词决定用 are，door 只是位置参照物。",
+          "grammarSide": 1,
+          "chunks": [
+            "Find",
+            "the green ruler",
+            "in my pencil case."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "留下便条，说两把蓝伞在门后。",
+          "frame": "Two blue umbrellas ___ behind the door.",
+          "aim": "are",
+          "trap": "is",
+          "tip": "主语中心是 umbrellas，用 are。door 在介词短语里。"
+        },
         "next": "一只羊是 sheep，多只羊还要加 s 吗？"
       }
     ],
@@ -759,6 +1129,43 @@ window.ENGLISH = [
           "EN006",
           "EN007"
         ],
+        "rehearsal": {
+          "text": "I see three sheep.",
+          "word": "sheep",
+          "other": "ship",
+          "sounds": [
+            "iː",
+            "ɪ"
+          ],
+          "ipa": [
+            "ʃiːp",
+            "ʃɪp"
+          ],
+          "phoneticSide": 0,
+          "focus": "three",
+          "prompt": "突出羊的数量",
+          "guide": "",
+          "blank": "There are four ___ here.",
+          "fill": "geese",
+          "error": "goose",
+          "why": "goose 的复数是 geese，不能在 four 后用单数。",
+          "grammarSide": 1,
+          "chunks": [
+            "Two",
+            "ducks",
+            "are swimming."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "告诉游客有五只绵羊，用 I can see。",
+          "frame": "I can see five ___.",
+          "aim": "sheep",
+          "trap": "sheeps",
+          "tip": "sheep 单复数形式相同，five 后也不加 s。"
+        },
         "next": "为什么只看见一只鸭，也可以问 How many ducks？"
       },
       {
@@ -771,6 +1178,43 @@ window.ENGLISH = [
         "requires": [
           "EN011"
         ],
+        "rehearsal": {
+          "text": "How many goats are here?",
+          "word": "goats",
+          "other": "coats",
+          "sounds": [
+            "ɡ",
+            "k"
+          ],
+          "ipa": [
+            "ɡoʊts",
+            "koʊts"
+          ],
+          "phoneticSide": 1,
+          "focus": "here",
+          "prompt": "强调限定在这里",
+          "guide": "",
+          "blank": "How many ___ are in the yard?",
+          "fill": "trees",
+          "error": "tree",
+          "why": "how many 后接可数名词复数，即使答案是一也这样问。",
+          "grammarSide": 1,
+          "chunks": [
+            "How many",
+            "horses",
+            "can you see?"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "问池塘边有多少只鸭子，用 there be。",
+          "frame": "How many ducks ___ there by the pond?",
+          "aim": "are",
+          "trap": "is",
+          "tip": "how many ducks 问复数，there 后的 be 选 are。"
+        },
         "next": "对方说 Welcome to our garden! 怎样先回应再提问？"
       },
       {
@@ -783,6 +1227,43 @@ window.ENGLISH = [
         "requires": [
           "EN012"
         ],
+        "rehearsal": {
+          "text": "Welcome to our school farm!",
+          "word": "farm",
+          "other": "harm",
+          "sounds": [
+            "f",
+            "h"
+          ],
+          "ipa": [
+            "fɑːrm",
+            "hɑːrm"
+          ],
+          "phoneticSide": 0,
+          "focus": "school",
+          "prompt": "强调是学校的农场",
+          "guide": "",
+          "blank": "主人说 Welcome! 先致谢。___! What are those?",
+          "fill": "Thanks",
+          "error": "Sorry",
+          "why": "受到欢迎时用 Thanks 表示感谢，Sorry 通常表示歉意。",
+          "grammarSide": 0,
+          "chunks": [
+            "Come",
+            "and see",
+            "our rabbits!"
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "先欢迎同伴来花园，再邀请他看树。",
+          "frame": "Welcome ___ our garden! Look at the trees.",
+          "aim": "to",
+          "trap": "at",
+          "tip": "欢迎来某地用 Welcome to 加地点，注意 to 的衔接。"
+        },
         "next": "一边有三棵树，另一边有两棵，问门边数量该怎么找？"
       },
       {
@@ -795,6 +1276,43 @@ window.ENGLISH = [
         "requires": [
           "EN013"
         ],
+        "rehearsal": {
+          "text": "Four ducks are by the gate.",
+          "word": "gate",
+          "other": "late",
+          "sounds": [
+            "ɡ",
+            "l"
+          ],
+          "ipa": [
+            "ɡeɪt",
+            "leɪt"
+          ],
+          "phoneticSide": 0,
+          "focus": "Four",
+          "prompt": "强调门边那一组的数量",
+          "guide": "",
+          "blank": "Five hens are by the pond. Two more are by the wall. How many are by the wall? ___.",
+          "fill": "Two",
+          "error": "Seven",
+          "why": "by the wall 限定地点，不问两处总和。",
+          "grammarSide": 0,
+          "chunks": [
+            "Three geese",
+            "are near",
+            "the small tree."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "草坪三只鸟，树上两只。只报告树上的数量。",
+          "frame": "There are ___ birds in the tree.",
+          "aim": "two",
+          "trap": "five",
+          "tip": "只数树上的鸟，草坪上的三只不计入。"
+        },
         "next": "怎样让游客知道要看什么、去哪儿看？"
       },
       {
@@ -807,6 +1325,43 @@ window.ENGLISH = [
         "requires": [
           "EN014"
         ],
+        "rehearsal": {
+          "text": "Look at the white goat.",
+          "word": "goat",
+          "other": "vote",
+          "sounds": [
+            "ɡ",
+            "v"
+          ],
+          "ipa": [
+            "ɡoʊt",
+            "voʊt"
+          ],
+          "phoneticSide": 1,
+          "focus": "white",
+          "prompt": "突出动物的颜色",
+          "guide": "",
+          "blank": "邀请游客看羊。Look ___ the sheep on your left.",
+          "fill": "at",
+          "error": "for",
+          "why": "look at 指把视线转向，look for 指寻找。",
+          "grammarSide": 1,
+          "chunks": [
+            "Welcome",
+            "to",
+            "our little garden!"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "用 Look 开头介绍大门旁的两匹马。",
+          "frame": "Look ___ the two horses by the gate!",
+          "aim": "at",
+          "trap": "to",
+          "tip": "请对方看某物用 look at，注意 at 后接对象。"
+        },
         "next": "在报名卡上，怎么知道哪部分是姓？"
       }
     ],
@@ -1093,6 +1648,43 @@ window.ENGLISH = [
           "EN003",
           "EN004"
         ],
+        "rehearsal": {
+          "text": "My family name is Wang.",
+          "word": "name",
+          "other": "game",
+          "sounds": [
+            "n",
+            "ɡ"
+          ],
+          "ipa": [
+            "neɪm",
+            "ɡeɪm"
+          ],
+          "phoneticSide": 1,
+          "focus": "Wang",
+          "prompt": "强调姓氏本身",
+          "guide": "",
+          "blank": "Family name: Hu. Given name: Li. The family name is ___.",
+          "fill": "Hu",
+          "error": "Li",
+          "why": "根据标签认姓，不靠姓名排列顺序猜。",
+          "grammarSide": 1,
+          "chunks": [
+            "My",
+            "given name",
+            "is Wei."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "名牌写 Family name: Gao, Given name: Yun。用英语只报名字。",
+          "frame": "My given name is ___.",
+          "aim": "Yun",
+          "trap": "Gao",
+          "tip": "given name 栏写的是 Yun，Gao 是姓。"
+        },
         "next": "明明都在介绍同一对搭档，为什么一句用 is，另一句用 are？"
       },
       {
@@ -1105,6 +1697,43 @@ window.ENGLISH = [
         "requires": [
           "EN016"
         ],
+        "rehearsal": {
+          "text": "We are on the team.",
+          "word": "team",
+          "other": "teen",
+          "sounds": [
+            "m",
+            "n"
+          ],
+          "ipa": [
+            "tiːm",
+            "tiːn"
+          ],
+          "phoneticSide": 0,
+          "focus": "We",
+          "prompt": "强调加入的是我们",
+          "guide": "",
+          "blank": "Mona and I ___ classmates.",
+          "fill": "are",
+          "error": "am",
+          "why": "两人合起来相当于 we，不能只看 I。",
+          "grammarSide": 0,
+          "chunks": [
+            "My partner",
+            "is",
+            "from Hangzhou."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "介绍自己和 Tim 在同班，用 we 开头。",
+          "frame": "We ___ in the same class.",
+          "aim": "are",
+          "trap": "is",
+          "tip": "we 包含自己与 Tim，系动词用 are。"
+        },
         "next": "有人问 Are you in Class Four? 回答为什么要把 you 换掉？"
       },
       {
@@ -1117,6 +1746,43 @@ window.ENGLISH = [
         "requires": [
           "EN017"
         ],
+        "rehearsal": {
+          "text": "Are you in Class Ten?",
+          "word": "Ten",
+          "other": "den",
+          "sounds": [
+            "t",
+            "d"
+          ],
+          "ipa": [
+            "ten",
+            "den"
+          ],
+          "phoneticSide": 1,
+          "focus": "Class",
+          "prompt": "对比班级和房间，强调是班级",
+          "guide": "",
+          "blank": "Are you our guest? — Yes, I ___.",
+          "fill": "am",
+          "error": "are",
+          "why": "提问对象回答自己时用 I am，肯定简答末尾不缩略。",
+          "grammarSide": 0,
+          "chunks": [
+            "Are",
+            "you",
+            "our new monitor?"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "别人问你是不是新同学，用第一人称简短否定回答。",
+          "frame": "No, ___.",
+          "aim": "I'm not",
+          "trap": "you aren't",
+          "tip": "听到问句的 you，回答时要换成说话者 I。"
+        },
         "next": "同一个城市出现两次，能说明两人都来自那里吗？"
       },
       {
@@ -1129,6 +1795,43 @@ window.ENGLISH = [
         "requires": [
           "EN018"
         ],
+        "rehearsal": {
+          "text": "I live in Ningbo now.",
+          "word": "live",
+          "other": "leave",
+          "sounds": [
+            "ɪ",
+            "iː"
+          ],
+          "ipa": [
+            "lɪv",
+            "liːv"
+          ],
+          "phoneticSide": 0,
+          "focus": "now",
+          "prompt": "强调现在而非过去",
+          "guide": "",
+          "blank": "Kim is from Qingdao and lives in Suzhou. Where is Kim from? ___.",
+          "fill": "Qingdao",
+          "error": "Suzhou",
+          "why": "is from 引出来源，lives in 对应现居地。",
+          "grammarSide": 1,
+          "chunks": [
+            "My cousin",
+            "lives in",
+            "Wuhan now."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "Lin 来自成都，现在住南京。只转述现在住哪里。",
+          "frame": "Lin ___ in Nanjing now.",
+          "aim": "lives",
+          "trap": "live",
+          "tip": "Lin 是一个人，陈述现居地用第三人称单数 lives。"
+        },
         "next": "怎样写一句自己的信息，再自然带出搭档？"
       },
       {
@@ -1141,6 +1844,43 @@ window.ENGLISH = [
         "requires": [
           "EN019"
         ],
+        "rehearsal": {
+          "text": "We both like chess.",
+          "word": "chess",
+          "other": "Jess",
+          "sounds": [
+            "tʃ",
+            "dʒ"
+          ],
+          "ipa": [
+            "tʃes",
+            "dʒes"
+          ],
+          "phoneticSide": 1,
+          "focus": "both",
+          "prompt": "强调两人都喜欢",
+          "guide": "",
+          "blank": "Jin likes art. I like art too. We ___ like art.",
+          "fill": "both",
+          "error": "never",
+          "why": "两人的共同点用 both，never 表示从不。",
+          "grammarSide": 0,
+          "chunks": [
+            "We",
+            "are",
+            "in different classes."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "介绍搭档 Eva，再补充你们都爱阅读。",
+          "frame": "This is Eva. We both ___ reading.",
+          "aim": "like",
+          "trap": "likes",
+          "tip": "both 表示两个人都喜欢，主语 we 后接 like。"
+        },
         "next": "只看到 cousin 一词，能确定长幼和性别吗？"
       }
     ],
@@ -1426,6 +2166,43 @@ window.ENGLISH = [
           "EN016",
           "EN017"
         ],
+        "rehearsal": {
+          "text": "This is my cousin's bike.",
+          "word": "bike",
+          "other": "hike",
+          "sounds": [
+            "b",
+            "h"
+          ],
+          "ipa": [
+            "baɪk",
+            "haɪk"
+          ],
+          "phoneticSide": 1,
+          "focus": "cousin's",
+          "prompt": "强调物主是我的表亲",
+          "guide": "COUS-in's",
+          "blank": "一位表亲的书。It is my ___ book.",
+          "fill": "cousin's",
+          "error": "cousins",
+          "why": "一个人的所有格在单数名词末加撇号和 s。",
+          "grammarSide": 0,
+          "chunks": [
+            "Her",
+            "uncle",
+            "plays tennis."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "指出这是舅舅的相机，用 uncle 表示。",
+          "frame": "This is my ___ camera.",
+          "aim": "uncle's",
+          "trap": "uncles",
+          "tip": "一位舅舅拥有这台相机，单数名词后加 's。"
+        },
         "next": "为什么写 Dad cooks，却写 Dad and I cook？"
       },
       {
@@ -1438,6 +2215,43 @@ window.ENGLISH = [
         "requires": [
           "EN021"
         ],
+        "rehearsal": {
+          "text": "My dad cooks at home.",
+          "word": "dad",
+          "other": "bad",
+          "sounds": [
+            "d",
+            "b"
+          ],
+          "ipa": [
+            "dæd",
+            "bæd"
+          ],
+          "phoneticSide": 1,
+          "focus": "cooks",
+          "prompt": "强调爸爸做的是做饭",
+          "guide": "",
+          "blank": "Mum ___ a film on Fridays.",
+          "fill": "watches",
+          "error": "watch",
+          "why": "一般现在时第三人称单数，watch 末尾加 es。",
+          "grammarSide": 1,
+          "chunks": [
+            "My brother",
+            "has",
+            "a red camera."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说妹妹每天步行去学校，用 walk。",
+          "frame": "My sister ___ to school every day.",
+          "aim": "walks",
+          "trap": "walk",
+          "tip": "my sister 指一个人，习惯性动作要读出 walks 末尾的 /s/。"
+        },
         "next": "问她读不读书，为什么不用 Does she reads？"
       },
       {
@@ -1450,6 +2264,43 @@ window.ENGLISH = [
         "requires": [
           "EN022"
         ],
+        "rehearsal": {
+          "text": "Does Sam play chess?",
+          "word": "Sam",
+          "other": "ham",
+          "sounds": [
+            "s",
+            "h"
+          ],
+          "ipa": [
+            "sæm",
+            "hæm"
+          ],
+          "phoneticSide": 0,
+          "focus": "play",
+          "prompt": "强调是下棋而非教棋",
+          "guide": "",
+          "blank": "Does your aunt ___ at night?",
+          "fill": "read",
+          "error": "reads",
+          "why": "does 已承担三单标记，后面用原形。",
+          "grammarSide": 1,
+          "chunks": [
+            "Does",
+            "your cousin",
+            "like music?"
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "问爸爸是否每个星期日跑步，用 Does 开头。",
+          "frame": "Does your dad ___ every Sunday?",
+          "aim": "run",
+          "trap": "runs",
+          "tip": "does 已体现主语的人称，run 保持原形。"
+        },
         "next": "一段话有两个主人公，怎样把活动配对？"
       },
       {
@@ -1462,6 +2313,43 @@ window.ENGLISH = [
         "requires": [
           "EN023"
         ],
+        "rehearsal": {
+          "text": "Jo waters the rose.",
+          "word": "rose",
+          "other": "rope",
+          "sounds": [
+            "z",
+            "p"
+          ],
+          "ipa": [
+            "roʊz",
+            "roʊp"
+          ],
+          "phoneticSide": 0,
+          "focus": "Jo",
+          "prompt": "纠正浇花的人",
+          "guide": "",
+          "blank": "Max feeds the fish. Ada helps him. Who helps? ___.",
+          "fill": "Ada",
+          "error": "Max",
+          "why": "him 指 Max，helps 的主语是 Ada。",
+          "grammarSide": 1,
+          "chunks": [
+            "Mia",
+            "helps her dad",
+            "on Saturdays."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "Lily 浇花，Leo 帮她。转述 Leo 帮助 Lily，用代词回指。",
+          "frame": "Leo helps ___.",
+          "aim": "her",
+          "trap": "him",
+          "tip": "动作的对象是 Lily，helps 后用宾格 her。"
+        },
         "next": "写完一人一个爱好，怎么补一句两人共有的习惯？"
       },
       {
@@ -1474,6 +2362,43 @@ window.ENGLISH = [
         "requires": [
           "EN024"
         ],
+        "rehearsal": {
+          "text": "We ride together on Fridays.",
+          "word": "ride",
+          "other": "right",
+          "sounds": [
+            "d",
+            "t"
+          ],
+          "ipa": [
+            "raɪd",
+            "raɪt"
+          ],
+          "phoneticSide": 0,
+          "focus": "Fridays",
+          "prompt": "强调共同活动在哪一天",
+          "guide": "FRI-days",
+          "blank": "Kai paints. His parents paint too. They ___ together.",
+          "fill": "paint",
+          "error": "paints",
+          "why": "并列人物由 they 回指，动词用原形。",
+          "grammarSide": 0,
+          "chunks": [
+            "My parents",
+            "often cook",
+            "together."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "介绍爸爸读书、妈妈画画，最后说他们周末都游泳。",
+          "frame": "Dad reads. Mum paints. They both ___ at weekends.",
+          "aim": "swim",
+          "trap": "swims",
+          "tip": "Dad 和 Mum 合称 they，复数主语后用 swim。"
+        },
         "next": "across from 和 next to 都在说明位置，含义一样吗？"
       }
     ],
@@ -1763,6 +2688,43 @@ window.ENGLISH = [
           "EN007",
           "EN017"
         ],
+        "rehearsal": {
+          "text": "The hall is behind the gym.",
+          "word": "hall",
+          "other": "tall",
+          "sounds": [
+            "h",
+            "t"
+          ],
+          "ipa": [
+            "hɔːl",
+            "tɔːl"
+          ],
+          "phoneticSide": 1,
+          "focus": "behind",
+          "prompt": "强调在体育馆后面",
+          "guide": "be-HIND",
+          "blank": "The lab is between the hall ___ the library.",
+          "fill": "and",
+          "error": "or",
+          "why": "between A and B 同时列出两个参照物。",
+          "grammarSide": 1,
+          "chunks": [
+            "The library",
+            "is near",
+            "the east gate."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说明操场在食堂和教学楼之间，用 between。",
+          "frame": "The playground is between the dining hall ___ the classroom building.",
+          "aim": "and",
+          "trap": "but",
+          "tip": "between 后用 and 连起两个地标。"
+        },
         "next": "介绍一座楼和三间教室时，there 后面分别接什么？"
       },
       {
@@ -1775,6 +2737,43 @@ window.ENGLISH = [
         "requires": [
           "EN026"
         ],
+        "rehearsal": {
+          "text": "There are two labs upstairs.",
+          "word": "labs",
+          "other": "tabs",
+          "sounds": [
+            "l",
+            "t"
+          ],
+          "ipa": [
+            "læbz",
+            "tæbz"
+          ],
+          "phoneticSide": 0,
+          "focus": "two",
+          "prompt": "突出实验室的数量",
+          "guide": "",
+          "blank": "There ___ a garden outside our classroom.",
+          "fill": "is",
+          "error": "are",
+          "why": "单个花园用 is，our 不决定动词形式。",
+          "grammarSide": 0,
+          "chunks": [
+            "There are",
+            "three rooms",
+            "on this floor."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "告诉访客一楼有两间音乐教室。",
+          "frame": "There ___ two music rooms on the first floor.",
+          "aim": "are",
+          "trap": "is",
+          "tip": "two music rooms 为复数，there be 选 are。"
+        },
         "next": "想先确认学校有没有食堂，应该用 where 开头吗？"
       },
       {
@@ -1787,6 +2786,43 @@ window.ENGLISH = [
         "requires": [
           "EN027"
         ],
+        "rehearsal": {
+          "text": "Is there a bus stop nearby?",
+          "word": "bus",
+          "other": "buzz",
+          "sounds": [
+            "s",
+            "z"
+          ],
+          "ipa": [
+            "bʌs",
+            "bʌz"
+          ],
+          "phoneticSide": 1,
+          "focus": "nearby",
+          "prompt": "强调就在附近",
+          "guide": "near-BY",
+          "blank": "___ there a reading room here?",
+          "fill": "Is",
+          "error": "Are",
+          "why": "问一个设施是否存在，把 is 提到 there 前。",
+          "grammarSide": 0,
+          "chunks": [
+            "Where",
+            "is",
+            "the sports field?"
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "先问附近有没有图书馆，再问位置。",
+          "frame": "Is there a library nearby? Where ___ it?",
+          "aim": "is",
+          "trap": "are",
+          "tip": "第二问的 it 回指一座图书馆，搭配 is。"
+        },
         "next": "校园介绍里连续出现两次 it，怎样确定在说哪里？"
       },
       {
@@ -1799,6 +2835,43 @@ window.ENGLISH = [
         "requires": [
           "EN028"
         ],
+        "rehearsal": {
+          "text": "The pool is across from the gate.",
+          "word": "pool",
+          "other": "pull",
+          "sounds": [
+            "uː",
+            "ʊ"
+          ],
+          "ipa": [
+            "puːl",
+            "pʊl"
+          ],
+          "phoneticSide": 0,
+          "focus": "gate",
+          "prompt": "纠正游泳池对面的地标",
+          "guide": "",
+          "blank": "A hall stands near two labs. It is open today. What is open? ___.",
+          "fill": "The hall",
+          "error": "The labs",
+          "why": "it 是单数，接回 hall，labs 需要复数代词。",
+          "grammarSide": 1,
+          "chunks": [
+            "The office",
+            "is opposite",
+            "the school shop."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "The art room is near two trees. 用代词续说美术室在体育馆对面。",
+          "frame": "___ is across from the gym.",
+          "aim": "It",
+          "trap": "They",
+          "tip": "说的是一间美术室，别把旁边的两棵树当成主语。"
+        },
         "next": "新生不知道校内建筑，先报位置还是先引入地点？"
       },
       {
@@ -1811,6 +2884,43 @@ window.ENGLISH = [
         "requires": [
           "EN029"
         ],
+        "rehearsal": {
+          "text": "We meet there at noon.",
+          "word": "meet",
+          "other": "mitt",
+          "sounds": [
+            "iː",
+            "ɪ"
+          ],
+          "ipa": [
+            "miːt",
+            "mɪt"
+          ],
+          "phoneticSide": 1,
+          "focus": "noon",
+          "prompt": "强调集合时刻",
+          "guide": "",
+          "blank": "The hall opens ___ nine. 给新生标开放时间。",
+          "fill": "at",
+          "error": "on",
+          "why": "具体钟点用 at，星期或日期可用 on。",
+          "grammarSide": 0,
+          "chunks": [
+            "The school shop",
+            "is beside",
+            "the gym."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "告诉同学图书馆在操场旁，八点开门。",
+          "frame": "The library is beside the playground. It ___ at eight.",
+          "aim": "opens",
+          "trap": "open",
+          "tip": "it 回指图书馆，固定开门时间用 opens，收 /z/。"
+        },
         "next": "说 I like art 就一定表示美术排第一吗？"
       }
     ],
@@ -2098,6 +3208,43 @@ window.ENGLISH = [
           "EN022",
           "EN023"
         ],
+        "rehearsal": {
+          "text": "I like maths best.",
+          "word": "maths",
+          "other": "mats",
+          "sounds": [
+            "θ",
+            "t"
+          ],
+          "ipa": [
+            "mæθs",
+            "mæts"
+          ],
+          "phoneticSide": 0,
+          "focus": "best",
+          "prompt": "强调喜爱程度最高",
+          "guide": "",
+          "blank": "I like science, but art is my favourite. My first choice is ___.",
+          "fill": "art",
+          "error": "science",
+          "why": "favourite 给出首选，like 也可以表示一般喜爱。",
+          "grammarSide": 1,
+          "chunks": [
+            "English",
+            "is my",
+            "favourite subject."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "用 best 回答最喜欢哪一科，选历史。",
+          "frame": "I like history ___.",
+          "aim": "best",
+          "trap": "too",
+          "tip": "best 表示最喜欢，too 只能补充同样喜欢。"
+        },
         "next": "同样的两句话，换掉 and、but、because 会改变什么？"
       },
       {
@@ -2110,6 +3257,43 @@ window.ENGLISH = [
         "requires": [
           "EN031"
         ],
+        "rehearsal": {
+          "text": "I like art because we paint.",
+          "word": "art",
+          "other": "ark",
+          "sounds": [
+            "t",
+            "k"
+          ],
+          "ipa": [
+            "ɑːrt",
+            "ɑːrk"
+          ],
+          "phoneticSide": 0,
+          "focus": "because",
+          "prompt": "强调引出理由的连接词",
+          "guide": "be-CAUSE",
+          "blank": "It is difficult, ___ I still enjoy it.",
+          "fill": "but",
+          "error": "so",
+          "why": "困难与仍然喜欢形成转折，so 通常引出结果。",
+          "grammarSide": 1,
+          "chunks": [
+            "I like music",
+            "because",
+            "we sing together."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "用 because 说喜欢科学是因为可以做实验。",
+          "frame": "I like science ___ we can do experiments.",
+          "aim": "because",
+          "trap": "but",
+          "tip": "后半句说明理由，用 because 连接。"
+        },
         "next": "刚知道对方喜欢科学，怎样继续追问原因？"
       },
       {
@@ -2122,6 +3306,43 @@ window.ENGLISH = [
         "requires": [
           "EN032"
         ],
+        "rehearsal": {
+          "text": "Why do you like this class?",
+          "word": "class",
+          "other": "glass",
+          "sounds": [
+            "k",
+            "ɡ"
+          ],
+          "ipa": [
+            "klæs",
+            "ɡlæs"
+          ],
+          "phoneticSide": 0,
+          "focus": "Why",
+          "prompt": "强调想问原因",
+          "guide": "",
+          "blank": "Why do you like PE? — ___ we play outside.",
+          "fill": "Because",
+          "error": "When",
+          "why": "why 需要理由，when 询问时间。",
+          "grammarSide": 0,
+          "chunks": [
+            "Why",
+            "does Luke",
+            "like art?"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "问同伴为什么喜欢英语，用 Why 开头。",
+          "frame": "Why ___ you like English?",
+          "aim": "do",
+          "trap": "does",
+          "tip": "you 作主语，一般现在时疑问句用 do。"
+        },
         "next": "一门课一周出现四次，就说明它最受欢迎吗？"
       },
       {
@@ -2134,6 +3355,43 @@ window.ENGLISH = [
         "requires": [
           "EN033"
         ],
+        "rehearsal": {
+          "text": "The class meets on Monday.",
+          "word": "class",
+          "other": "clap",
+          "sounds": [
+            "s",
+            "p"
+          ],
+          "ipa": [
+            "klæs",
+            "klæp"
+          ],
+          "phoneticSide": 1,
+          "focus": "Monday",
+          "prompt": "纠正上课日",
+          "guide": "MON-day",
+          "blank": "We have PE every day. My favourite is Friday's art lesson. Which do I like best? ___.",
+          "fill": "Art",
+          "error": "PE",
+          "why": "课次多不等于最喜欢，按 favourite 判断。",
+          "grammarSide": 0,
+          "chunks": [
+            "We have science",
+            "twice",
+            "a week."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "一周三节数学一节音乐，最爱音乐。只说首选。",
+          "frame": "My favourite subject is ___.",
+          "aim": "music",
+          "trap": "maths",
+          "tip": "课时多不等于更喜欢，先提取偏好信息。"
+        },
         "next": "只写 It's fun，别人能想象课堂上做什么吗？"
       },
       {
@@ -2146,6 +3404,43 @@ window.ENGLISH = [
         "requires": [
           "EN034"
         ],
+        "rehearsal": {
+          "text": "We make posters in art class.",
+          "word": "make",
+          "other": "take",
+          "sounds": [
+            "m",
+            "t"
+          ],
+          "ipa": [
+            "meɪk",
+            "teɪk"
+          ],
+          "phoneticSide": 1,
+          "focus": "posters",
+          "prompt": "强调美术课的作品",
+          "guide": "POST-ers",
+          "blank": "Try drama ___ you love acting. 补上推荐理由。",
+          "fill": "because",
+          "error": "although",
+          "why": "喜欢表演直接支持推荐，用原因连词。",
+          "grammarSide": 1,
+          "chunks": [
+            "Try history",
+            "if",
+            "you like stories."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "用 because 推荐音乐课，理由是可以一起唱歌。",
+          "frame": "Try music ___ we can sing together.",
+          "aim": "because",
+          "trap": "though",
+          "tip": "推荐理由是一起唱歌，用 because，though 引出让步。"
+        },
         "next": "join a club 和 play a game 中，哪个词表示加入组织？"
       }
     ],
@@ -2433,6 +3728,43 @@ window.ENGLISH = [
         "requires": [
           "EN032"
         ],
+        "rehearsal": {
+          "text": "I want to join the drama club.",
+          "word": "join",
+          "other": "coin",
+          "sounds": [
+            "dʒ",
+            "k"
+          ],
+          "ipa": [
+            "dʒɔɪn",
+            "kɔɪn"
+          ],
+          "phoneticSide": 1,
+          "focus": "drama",
+          "prompt": "强调想加入哪个社团",
+          "guide": "DRA-ma",
+          "blank": "I want to ___ the chess club.",
+          "fill": "join",
+          "error": "play",
+          "why": "加入团体用 join，play chess 表示下棋。",
+          "grammarSide": 0,
+          "chunks": [
+            "I play",
+            "the guitar",
+            "after class."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "告诉招募者想加入游泳社，用 want to。",
+          "frame": "I want to ___ the swimming club.",
+          "aim": "join",
+          "trap": "joins",
+          "tip": "want to 后接动词原形 join，加入组织直接接组织名。"
+        },
         "next": "他会唱歌，为什么写 He can sing？"
       },
       {
@@ -2445,6 +3777,43 @@ window.ENGLISH = [
         "requires": [
           "EN036"
         ],
+        "rehearsal": {
+          "text": "She can sing well.",
+          "word": "sing",
+          "other": "thing",
+          "sounds": [
+            "s",
+            "θ"
+          ],
+          "ipa": [
+            "sɪŋ",
+            "θɪŋ"
+          ],
+          "phoneticSide": 0,
+          "focus": "well",
+          "prompt": "强调水平不错",
+          "guide": "",
+          "blank": "My friend can ___ too.",
+          "fill": "dance",
+          "error": "dances",
+          "why": "can 后接原形，第三人称单数也一样。",
+          "grammarSide": 1,
+          "chunks": [
+            "He",
+            "can play",
+            "the drums."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说 Leo 会画画，但不会游泳。",
+          "frame": "Leo can draw, but he ___ swim.",
+          "aim": "can't",
+          "trap": "can",
+          "tip": "不会游泳要用否定，回听时确认能听出 can't。"
+        },
         "next": "同伴问你会不会游泳，回答“喜欢游泳”足够吗？"
       },
       {
@@ -2457,6 +3826,43 @@ window.ENGLISH = [
         "requires": [
           "EN037"
         ],
+        "rehearsal": {
+          "text": "I can draw animals.",
+          "word": "draw",
+          "other": "drew",
+          "sounds": [
+            "ɔː",
+            "uː"
+          ],
+          "ipa": [
+            "drɔː",
+            "druː"
+          ],
+          "phoneticSide": 1,
+          "focus": "animals",
+          "prompt": "纠正会画的对象",
+          "guide": "AN-i-mals",
+          "blank": "Can you swim? — Yes, I ___.",
+          "fill": "can",
+          "error": "do",
+          "why": "按能力问句的情态动词作简答。",
+          "grammarSide": 0,
+          "chunks": [
+            "I can sing",
+            "but",
+            "I can't dance."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "报名时承认还不会弹琴，补充想学。",
+          "frame": "I ___ play the piano yet, but I want to learn.",
+          "aim": "can't",
+          "trap": "can",
+          "tip": "yet 在这里指目前还不会，后半句才表达意愿。"
+        },
         "next": "海报说可以学摄影，报名时一定要会拍照吗？"
       },
       {
@@ -2469,6 +3875,43 @@ window.ENGLISH = [
         "requires": [
           "EN038"
         ],
+        "rehearsal": {
+          "text": "You must read maps.",
+          "word": "read",
+          "other": "ride",
+          "sounds": [
+            "iː",
+            "aɪ"
+          ],
+          "ipa": [
+            "riːd",
+            "raɪd"
+          ],
+          "phoneticSide": 0,
+          "focus": "maps",
+          "prompt": "强调必须能读懂什么",
+          "guide": "",
+          "blank": "You need to run. We can teach you to skate. Which skill is required first? ___.",
+          "fill": "Running",
+          "error": "Skating",
+          "why": "need to 是门槛，can teach 是可学内容。",
+          "grammarSide": 1,
+          "chunks": [
+            "You can learn",
+            "to take",
+            "photos here."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "社团要求会唱歌，可以教跳舞。说出入团前必须会什么。",
+          "frame": "You must be able to ___.",
+          "aim": "sing",
+          "trap": "dance",
+          "tip": "要先会的是唱歌，跳舞可以入团后学。"
+        },
         "next": "怎样既说明岗位要求，又让初学者明白自己有机会？"
       },
       {
@@ -2481,6 +3924,43 @@ window.ENGLISH = [
         "requires": [
           "EN039"
         ],
+        "rehearsal": {
+          "text": "We need writers.",
+          "word": "need",
+          "other": "neat",
+          "sounds": [
+            "d",
+            "t"
+          ],
+          "ipa": [
+            "niːd",
+            "niːt"
+          ],
+          "phoneticSide": 1,
+          "focus": "writers",
+          "prompt": "强调招募的岗位",
+          "guide": "WRIT-ers",
+          "blank": "No experience needed. You can ___ here.",
+          "fill": "learn",
+          "error": "learns",
+          "why": "can 提供可能性，后接原形 learn。",
+          "grammarSide": 0,
+          "chunks": [
+            "Join us",
+            "and learn",
+            "to draw!"
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "为新手写两句招募语，说明可以在这里学摄影。",
+          "frame": "Join our club! You can ___ to take photos here.",
+          "aim": "learn",
+          "trap": "learns",
+          "tip": "can 后接原形 learn，注意 learn to 再接具体技能。"
+        },
         "next": "wake up 和 get up 一定发生在同一分钟吗？"
       }
     ],
@@ -2770,6 +4250,43 @@ window.ENGLISH = [
           "EN022",
           "EN023"
         ],
+        "rehearsal": {
+          "text": "I wake up at six.",
+          "word": "wake",
+          "other": "lake",
+          "sounds": [
+            "w",
+            "l"
+          ],
+          "ipa": [
+            "weɪk",
+            "leɪk"
+          ],
+          "phoneticSide": 1,
+          "focus": "six",
+          "prompt": "强调醒来的时刻",
+          "guide": "",
+          "blank": "I wake up at six but leave my bed at seven. I get up at ___.",
+          "fill": "seven",
+          "error": "six",
+          "why": "醒来和离床不是同一动作，get up 看离床时间。",
+          "grammarSide": 0,
+          "chunks": [
+            "I get up",
+            "ten minutes",
+            "later."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "说自己六点醒，六点半起床。",
+          "frame": "I wake up at six and ___ at six thirty.",
+          "aim": "get up",
+          "trap": "wake up",
+          "tip": "wake up 强调醒过来，get up 强调起床，两个时刻别交换。"
+        },
         "next": "为什么在七点是 at seven，在周一却是 on Monday？"
       },
       {
@@ -2782,6 +4299,43 @@ window.ENGLISH = [
         "requires": [
           "EN041"
         ],
+        "rehearsal": {
+          "text": "The bus leaves on Friday.",
+          "word": "bus",
+          "other": "bass",
+          "sounds": [
+            "ʌ",
+            "æ"
+          ],
+          "ipa": [
+            "bʌs",
+            "bæs"
+          ],
+          "phoneticSide": 0,
+          "focus": "Friday",
+          "prompt": "强调星期几发车",
+          "guide": "FRI-day",
+          "blank": "We read ___ the evening. 泛指每天晚上。",
+          "fill": "in",
+          "error": "on",
+          "why": "泛指早晚用 in，具体哪一天的晚上通常用 on。",
+          "grammarSide": 0,
+          "chunks": [
+            "School starts",
+            "at",
+            "eight thirty."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说自己星期二早上八点跑步，按时刻再星期表达。",
+          "frame": "I run at eight ___ Tuesday morning.",
+          "aim": "on",
+          "trap": "in",
+          "tip": "具体到周二早晨用 on，几点用 at。"
+        },
         "next": "问同学“几点出发”，what time 和 when 的范围相同吗？"
       },
       {
@@ -2794,6 +4348,43 @@ window.ENGLISH = [
         "requires": [
           "EN042"
         ],
+        "rehearsal": {
+          "text": "What time does the game start?",
+          "word": "game",
+          "other": "came",
+          "sounds": [
+            "ɡ",
+            "k"
+          ],
+          "ipa": [
+            "ɡeɪm",
+            "keɪm"
+          ],
+          "phoneticSide": 1,
+          "focus": "time",
+          "prompt": "强调问具体时刻",
+          "guide": "",
+          "blank": "What time ___ your first lesson begin?",
+          "fill": "does",
+          "error": "do",
+          "why": "主语是单数 first lesson，助动词用 does。",
+          "grammarSide": 1,
+          "chunks": [
+            "When",
+            "is",
+            "your birthday?"
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "要问公交几点到，用 What time。",
+          "frame": "What time does the bus ___?",
+          "aim": "arrive",
+          "trap": "arrives",
+          "tip": "does 后的谓语用原形 arrive，bus 是单数也不再加 s。"
+        },
         "next": "7:20 和 7:40 都出现了，哪一个才是到校时间？"
       },
       {
@@ -2806,6 +4397,43 @@ window.ENGLISH = [
         "requires": [
           "EN043"
         ],
+        "rehearsal": {
+          "text": "I leave at seven.",
+          "word": "leave",
+          "other": "leaf",
+          "sounds": [
+            "v",
+            "f"
+          ],
+          "ipa": [
+            "liːv",
+            "liːf"
+          ],
+          "phoneticSide": 0,
+          "focus": "seven",
+          "prompt": "纠正出发时间",
+          "guide": "SEV-en",
+          "blank": "I leave at 7:10 and arrive at 7:35. When do I get there? ___.",
+          "fill": "7:35",
+          "error": "7:10",
+          "why": "get there 表示到达，不是出发。",
+          "grammarSide": 1,
+          "chunks": [
+            "The bell rings",
+            "at",
+            "eight fifteen."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "七点半出门，八点到校。只报告到达时刻。",
+          "frame": "I arrive at school at ___.",
+          "aim": "eight",
+          "trap": "seven thirty",
+          "tip": "到校时间看 arrive，不要报成出门时间。"
+        },
         "next": "总是重复 then，怎样让一天的顺序更清楚？"
       },
       {
@@ -2818,6 +4446,43 @@ window.ENGLISH = [
         "requires": [
           "EN044"
         ],
+        "rehearsal": {
+          "text": "I walk home after practice.",
+          "word": "walk",
+          "other": "talk",
+          "sounds": [
+            "w",
+            "t"
+          ],
+          "ipa": [
+            "wɔːk",
+            "tɔːk"
+          ],
+          "phoneticSide": 0,
+          "focus": "after",
+          "prompt": "强调先训练再回家",
+          "guide": "AF-ter",
+          "blank": "He has breakfast and then ___ to school.",
+          "fill": "walks",
+          "error": "walk",
+          "why": "and 连接主语相同的两个动作，两处都要核对三单。",
+          "grammarSide": 1,
+          "chunks": [
+            "Before dinner,",
+            "I finish",
+            "my homework."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "用 after 说 Nina 吃完早饭就读书。",
+          "frame": "Nina ___ after breakfast.",
+          "aim": "reads",
+          "trap": "read",
+          "tip": "Nina 是第三人称单数，日常活动用 reads，结尾有 /dz/。"
+        },
         "next": "three 和 third 都与三有关，写日期用哪个？"
       }
     ],
@@ -3103,6 +4768,43 @@ window.ENGLISH = [
           "EN042",
           "EN043"
         ],
+        "rehearsal": {
+          "text": "The game is on May third.",
+          "word": "game",
+          "other": "gate",
+          "sounds": [
+            "m",
+            "t"
+          ],
+          "ipa": [
+            "ɡeɪm",
+            "ɡeɪt"
+          ],
+          "phoneticSide": 0,
+          "focus": "third",
+          "prompt": "强调几号",
+          "guide": "",
+          "blank": "The day after April first is April ___.",
+          "fill": "second",
+          "error": "two",
+          "why": "日期中的日子口头常读序数词，two 对应 second。",
+          "grammarSide": 0,
+          "chunks": [
+            "It's",
+            "the fifth",
+            "of June."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "用 the ... of ... 说今天是七月十二日。",
+          "frame": "Today is the ___ of July.",
+          "aim": "twelfth",
+          "trap": "twelve",
+          "tip": "日期用序数词 twelfth，注意结尾 /fθ/。"
+        },
         "next": "为什么同一场派对有时写 in May，有时写 on May 8？"
       },
       {
@@ -3115,6 +4817,43 @@ window.ENGLISH = [
         "requires": [
           "EN046"
         ],
+        "rehearsal": {
+          "text": "The date is in March.",
+          "word": "date",
+          "other": "late",
+          "sounds": [
+            "d",
+            "l"
+          ],
+          "ipa": [
+            "deɪt",
+            "leɪt"
+          ],
+          "phoneticSide": 0,
+          "focus": "March",
+          "prompt": "纠正月份",
+          "guide": "",
+          "blank": "Our party is ___ June tenth.",
+          "fill": "on",
+          "error": "in",
+          "why": "指定具体日期用 on，月份单独出现才用 in。",
+          "grammarSide": 0,
+          "chunks": [
+            "The show",
+            "is",
+            "in April."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "先说比赛在五月，再说明是五月四日。",
+          "frame": "The match is in May, ___ May fourth.",
+          "aim": "on",
+          "trap": "in",
+          "tip": "只说月份用 in，加上日期后用 on。"
+        },
         "next": "为同学挑礼物，怎么分清问年龄、问愿望和问价格？"
       },
       {
@@ -3127,6 +4866,43 @@ window.ENGLISH = [
         "requires": [
           "EN047"
         ],
+        "rehearsal": {
+          "text": "How much is this cake?",
+          "word": "cake",
+          "other": "take",
+          "sounds": [
+            "k",
+            "t"
+          ],
+          "ipa": [
+            "keɪk",
+            "teɪk"
+          ],
+          "phoneticSide": 1,
+          "focus": "much",
+          "prompt": "问价格，不问种类",
+          "guide": "",
+          "blank": "___ is the toy? — Six yuan.",
+          "fill": "How much",
+          "error": "How old",
+          "why": "yuan 是价格单位，how old 问年龄。",
+          "grammarSide": 1,
+          "chunks": [
+            "I'd like",
+            "a small",
+            "kite."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "指着这两本书问多少钱，用 How much。",
+          "frame": "How much ___ these two books?",
+          "aim": "are",
+          "trap": "is",
+          "tip": "询问两本书的价格，these two books 搭配 are。"
+        },
         "next": "旧日期和新日期同时出现，按哪天赴约？"
       },
       {
@@ -3139,6 +4915,43 @@ window.ENGLISH = [
         "requires": [
           "EN048"
         ],
+        "rehearsal": {
+          "text": "The day has changed to Sunday.",
+          "word": "day",
+          "other": "they",
+          "sounds": [
+            "d",
+            "ð"
+          ],
+          "ipa": [
+            "deɪ",
+            "ðeɪ"
+          ],
+          "phoneticSide": 1,
+          "focus": "Sunday",
+          "prompt": "强调改到周日",
+          "guide": "SUN-day",
+          "blank": "The picnic is now on July 8, not July 6. Which date should we keep? ___.",
+          "fill": "July 8",
+          "error": "July 6",
+          "why": "now 指当前安排，not 标出被撤销日期。",
+          "grammarSide": 1,
+          "chunks": [
+            "Please reply",
+            "by",
+            "June tenth."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "周五聚会改到周六，用 now 报告新安排。",
+          "frame": "The party is now on ___.",
+          "aim": "Saturday",
+          "trap": "Friday",
+          "tip": "now 提醒你报更改后的星期六。"
+        },
         "next": "只写“星期六来玩”会让客人追问哪些事？"
       },
       {
@@ -3151,6 +4964,43 @@ window.ENGLISH = [
         "requires": [
           "EN049"
         ],
+        "rehearsal": {
+          "text": "Please come at four.",
+          "word": "come",
+          "other": "some",
+          "sounds": [
+            "k",
+            "s"
+          ],
+          "ipa": [
+            "kʌm",
+            "sʌm"
+          ],
+          "phoneticSide": 1,
+          "focus": "four",
+          "prompt": "突出邀请中的钟点",
+          "guide": "",
+          "blank": "Join us ___ three in the hall.",
+          "fill": "at",
+          "error": "on",
+          "why": "钟点前用 at，场地另加介词短语。",
+          "grammarSide": 0,
+          "chunks": [
+            "Meet us",
+            "in the park",
+            "on Friday."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "邀请朋友周日两点到花园唱歌。",
+          "frame": "Come to the garden at two ___ Sunday. Let's sing!",
+          "aim": "on",
+          "trap": "in",
+          "tip": "星期几前用 on，具体时刻 two 前用 at。"
+        },
         "next": "看见一群老鼠，标签能写成 mouses 吗？"
       }
     ],
@@ -3439,6 +5289,43 @@ window.ENGLISH = [
           "EN022",
           "EN032"
         ],
+        "rehearsal": {
+          "text": "The sheep are near the pond.",
+          "word": "sheep",
+          "other": "sheet",
+          "sounds": [
+            "p",
+            "t"
+          ],
+          "ipa": [
+            "ʃiːp",
+            "ʃiːt"
+          ],
+          "phoneticSide": 0,
+          "focus": "pond",
+          "prompt": "强调动物所在位置",
+          "guide": "",
+          "blank": "笼子里有小老鼠。One mouse, three ___.",
+          "fill": "mice",
+          "error": "mouses",
+          "why": "mouse 的复数需换词形。",
+          "grammarSide": 1,
+          "chunks": [
+            "Two geese",
+            "are by",
+            "the tree."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "提醒同学标牌上画了两只狐狸。",
+          "frame": "There are two ___ on the sign.",
+          "aim": "foxes",
+          "trap": "fox",
+          "tip": "fox 的复数写作 foxes，末尾多一个 /ɪz/ 音节。"
+        },
         "next": "为什么说喜欢大象这一类，常用 elephants？"
       },
       {
@@ -3451,6 +5338,43 @@ window.ENGLISH = [
         "requires": [
           "EN051"
         ],
+        "rehearsal": {
+          "text": "I like cats because they're quiet.",
+          "word": "cats",
+          "other": "hats",
+          "sounds": [
+            "k",
+            "h"
+          ],
+          "ipa": [
+            "kæts",
+            "hæts"
+          ],
+          "phoneticSide": 0,
+          "focus": "quiet",
+          "prompt": "突出喜欢的理由",
+          "guide": "QUI-et",
+          "blank": "The dogs are ___. 描述狗的性格。",
+          "fill": "friendly",
+          "error": "friend",
+          "why": "用形容词 friendly 表示友善，friend 是名词。",
+          "grammarSide": 0,
+          "chunks": [
+            "I like birds",
+            "because",
+            "they can fly."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说你喜欢兔子，因为它们很可爱。",
+          "frame": "I like rabbits because they ___ cute.",
+          "aim": "are",
+          "trap": "is",
+          "tip": "they 回指多只兔子，后接 are 和形容词。"
+        },
         "next": "对方问 Why don't you like snakes? 该解释喜爱还是顾虑？"
       },
       {
@@ -3463,6 +5387,43 @@ window.ENGLISH = [
         "requires": [
           "EN052"
         ],
+        "rehearsal": {
+          "text": "I do like that snake.",
+          "word": "snake",
+          "other": "snail",
+          "sounds": [
+            "k",
+            "l"
+          ],
+          "ipa": [
+            "sneɪk",
+            "sneɪl"
+          ],
+          "phoneticSide": 0,
+          "focus": "do",
+          "prompt": "纠正别人认为你不喜欢的说法",
+          "guide": "",
+          "blank": "Why don't you like bees? — ___ I'm afraid of them.",
+          "fill": "Because",
+          "error": "But",
+          "why": "接受问句中的否定，再用 because 交代理由。",
+          "grammarSide": 1,
+          "chunks": [
+            "Why",
+            "don't you like",
+            "spiders?"
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "别人误以为你不喜欢狗，强调你确实喜欢。",
+          "frame": "I ___ like dogs!",
+          "aim": "do",
+          "trap": "don't",
+          "tip": "要反驳“不喜欢”，肯定句把 do 读重。"
+        },
         "next": "一只猫趴着不动，就能说它一定很懒吗？"
       },
       {
@@ -3475,6 +5436,43 @@ window.ENGLISH = [
         "requires": [
           "EN053"
         ],
+        "rehearsal": {
+          "text": "The bird is sleeping.",
+          "word": "bird",
+          "other": "burn",
+          "sounds": [
+            "d",
+            "n"
+          ],
+          "ipa": [
+            "bɝːd",
+            "bɝːn"
+          ],
+          "phoneticSide": 1,
+          "focus": "sleeping",
+          "prompt": "强调看见的动作",
+          "guide": "SLEEP-ing",
+          "blank": "The seal moves slowly. I think it is tired. 直接看见的是 ___.",
+          "fill": "slow movement",
+          "error": "tiredness",
+          "why": "可见的速度与对状态的推断要分开。",
+          "grammarSide": 1,
+          "chunks": [
+            "I think",
+            "the cat",
+            "is hungry."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "先说狗闭着眼，再用 I think 推测它困了。",
+          "frame": "The dog's eyes are closed. I ___ it is sleepy.",
+          "aim": "think",
+          "trap": "know for certain",
+          "tip": "闭眼不能证明一定困了，用 I think 保留推测。"
+        },
         "next": "写“它很可爱”之前，能先给读者看一个动作吗？"
       },
       {
@@ -3487,6 +5485,43 @@ window.ENGLISH = [
         "requires": [
           "EN054"
         ],
+        "rehearsal": {
+          "text": "The dog brings me a ball.",
+          "word": "dog",
+          "other": "log",
+          "sounds": [
+            "d",
+            "l"
+          ],
+          "ipa": [
+            "dɔːɡ",
+            "lɔːɡ"
+          ],
+          "phoneticSide": 1,
+          "focus": "ball",
+          "prompt": "强调叼来的物品",
+          "guide": "",
+          "blank": "补足喜欢的理由。I like this duck ___ it follows me.",
+          "fill": "because",
+          "error": "although",
+          "why": "后半句解释喜爱原因，不表示让步。",
+          "grammarSide": 0,
+          "chunks": [
+            "It",
+            "catches",
+            "a small fish."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说你喜欢这只猫，因为它每天和你玩。",
+          "frame": "I like this cat because it ___ with me every day.",
+          "aim": "plays",
+          "trap": "play",
+          "tip": "it 指这只猫，每天做的事用 plays，末尾 /z/。"
+        },
         "next": "No running 和 Run 表达同一个要求吗？"
       }
     ],
@@ -3776,6 +5811,43 @@ window.ENGLISH = [
         "requires": [
           "EN037"
         ],
+        "rehearsal": {
+          "text": "Please walk slowly here.",
+          "word": "walk",
+          "other": "chalk",
+          "sounds": [
+            "w",
+            "tʃ"
+          ],
+          "ipa": [
+            "wɔːk",
+            "tʃɔːk"
+          ],
+          "phoneticSide": 1,
+          "focus": "slowly",
+          "prompt": "强调行走速度",
+          "guide": "SLOW-ly",
+          "blank": "禁止跑步的标牌。No ___ here.",
+          "fill": "running",
+          "error": "run",
+          "why": "禁令用 No 加动名词，Don't 后才直接用原形。",
+          "grammarSide": 1,
+          "chunks": [
+            "Please",
+            "keep",
+            "the door closed."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "用 Don't 提醒朋友不要在走廊奔跑。",
+          "frame": "Don't ___ in the hall.",
+          "aim": "run",
+          "trap": "running",
+          "tip": "否定祈使句用 Don't 加动词原形。"
+        },
         "next": "听见 You don't have to come，来了就违反规则吗？"
       },
       {
@@ -3788,6 +5860,43 @@ window.ENGLISH = [
         "requires": [
           "EN056"
         ],
+        "rehearsal": {
+          "text": "You mustn't eat here.",
+          "word": "eat",
+          "other": "it",
+          "sounds": [
+            "iː",
+            "ɪ"
+          ],
+          "ipa": [
+            "iːt",
+            "ɪt"
+          ],
+          "phoneticSide": 1,
+          "focus": "mustn't",
+          "prompt": "强调禁止",
+          "guide": "",
+          "blank": "A ticket is optional. You ___ get one.",
+          "fill": "don't have to",
+          "error": "mustn't",
+          "why": "optional 表示可选，不能推出禁止。",
+          "grammarSide": 0,
+          "chunks": [
+            "You must",
+            "keep",
+            "your seat."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "这里禁止拍照。用 must 的否定形式说明。",
+          "frame": "You ___ take photos here.",
+          "aim": "mustn't",
+          "trap": "don't have to",
+          "tip": "mustn't 表示禁止，don't have to 只表示没有必要。"
+        },
         "next": "想知道能不能带水进去，怎么问才不会听成规定别人？"
       },
       {
@@ -3800,6 +5909,43 @@ window.ENGLISH = [
         "requires": [
           "EN057"
         ],
+        "rehearsal": {
+          "text": "May I sit here?",
+          "word": "sit",
+          "other": "seat",
+          "sounds": [
+            "ɪ",
+            "iː"
+          ],
+          "ipa": [
+            "sɪt",
+            "siːt"
+          ],
+          "phoneticSide": 0,
+          "focus": "here",
+          "prompt": "强调请求坐这个位置",
+          "guide": "",
+          "blank": "询问我能否用这支笔。May ___ use this pen?",
+          "fill": "I",
+          "error": "you",
+          "why": "发出请求的人想自己使用，用 I。",
+          "grammarSide": 0,
+          "chunks": [
+            "Can I",
+            "borrow",
+            "your ruler?"
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "礼貌问能否打开这扇窗，用 May 开头。",
+          "frame": "May I ___ this window?",
+          "aim": "open",
+          "trap": "to open",
+          "tip": "May I 后直接放原形 open，表示征求允许。"
+        },
         "next": "标牌说不许带饮料，但又允许水，怎么判断果汁？"
       },
       {
@@ -3812,6 +5958,43 @@ window.ENGLISH = [
         "requires": [
           "EN058"
         ],
+        "rehearsal": {
+          "text": "Only milk is allowed inside.",
+          "word": "milk",
+          "other": "silk",
+          "sounds": [
+            "m",
+            "s"
+          ],
+          "ipa": [
+            "mɪlk",
+            "sɪlk"
+          ],
+          "phoneticSide": 0,
+          "focus": "inside",
+          "prompt": "强调室内的限制",
+          "guide": "in-SIDE",
+          "blank": "No drinks except milk. What can I bring? ___.",
+          "fill": "Milk",
+          "error": "Juice",
+          "why": "except 把牛奶排除在禁令之外。",
+          "grammarSide": 1,
+          "chunks": [
+            "Leave all bags",
+            "except small ones",
+            "outside."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "除了水不准带其他饮料，用 except 说出例外。",
+          "frame": "No drinks ___ water.",
+          "aim": "except",
+          "trap": "including",
+          "tip": "except 把水列为例外，including 会把水也算进去。"
+        },
         "next": "想让大家轻声说话，怎么写清楚这样做的原因？"
       },
       {
@@ -3824,6 +6007,43 @@ window.ENGLISH = [
         "requires": [
           "EN059"
         ],
+        "rehearsal": {
+          "text": "Please keep your voice down.",
+          "word": "keep",
+          "other": "deep",
+          "sounds": [
+            "k",
+            "d"
+          ],
+          "ipa": [
+            "kiːp",
+            "diːp"
+          ],
+          "phoneticSide": 1,
+          "focus": "down",
+          "prompt": "强调降低音量",
+          "guide": "",
+          "blank": "People are reading. ___ here.",
+          "fill": "Please speak quietly",
+          "error": "Please shout",
+          "why": "阅读活动需要安静，提示应当和理由相符。",
+          "grammarSide": 0,
+          "chunks": [
+            "Don't",
+            "block",
+            "the door."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "礼貌提醒关门，并说明里面有人在录音。",
+          "frame": "Please ___ the door. Someone is recording.",
+          "aim": "close",
+          "trap": "closes",
+          "tip": "Please 后面的祈使句用原形 close，动词结尾读 /z/。"
+        },
         "next": "twice a week 和 every two weeks 相差在哪里？"
       }
     ],
@@ -4109,6 +6329,43 @@ window.ENGLISH = [
           "EN016",
           "EN043"
         ],
+        "rehearsal": {
+          "text": "We run twice a week.",
+          "word": "run",
+          "other": "fun",
+          "sounds": [
+            "r",
+            "f"
+          ],
+          "ipa": [
+            "rʌn",
+            "fʌn"
+          ],
+          "phoneticSide": 0,
+          "focus": "twice",
+          "prompt": "强调每周的次数",
+          "guide": "",
+          "blank": "Every two weeks 是 ___。",
+          "fill": "每两周",
+          "error": "每周两次",
+          "why": "every 后的长度是间隔，twice a week 才是每周两次。",
+          "grammarSide": 0,
+          "chunks": [
+            "We play tennis",
+            "once",
+            "a month."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说自己每周游泳三次。",
+          "frame": "I swim three ___ a week.",
+          "aim": "times",
+          "trap": "time",
+          "tip": "次数多于一次时用复数 times。"
+        },
         "next": "my racket 可以缩成 my 吗？"
       },
       {
@@ -4121,6 +6378,43 @@ window.ENGLISH = [
         "requires": [
           "EN061"
         ],
+        "rehearsal": {
+          "text": "That ball is mine.",
+          "word": "ball",
+          "other": "tall",
+          "sounds": [
+            "b",
+            "t"
+          ],
+          "ipa": [
+            "bɔːl",
+            "tɔːl"
+          ],
+          "phoneticSide": 1,
+          "focus": "mine",
+          "prompt": "强调球的归属",
+          "guide": "",
+          "blank": "Is this ___ racket?",
+          "fill": "your",
+          "error": "yours",
+          "why": "后面有 racket，要用限定名词的 your。",
+          "grammarSide": 1,
+          "chunks": [
+            "Those shoes",
+            "are",
+            "hers."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "不重复名词，说蓝色那支球拍是你的。",
+          "frame": "The blue racket is ___.",
+          "aim": "yours",
+          "trap": "your",
+          "tip": "省去 racket 后独立表示“你的”用 yours。"
+        },
         "next": "教练问 How often，回答半小时为什么不够？"
       },
       {
@@ -4133,6 +6427,43 @@ window.ENGLISH = [
         "requires": [
           "EN062"
         ],
+        "rehearsal": {
+          "text": "How often do you ride?",
+          "word": "ride",
+          "other": "red",
+          "sounds": [
+            "aɪ",
+            "e"
+          ],
+          "ipa": [
+            "raɪd",
+            "red"
+          ],
+          "phoneticSide": 0,
+          "focus": "often",
+          "prompt": "强调问频率",
+          "guide": "OF-ten",
+          "blank": "How long do you swim each time? ___.",
+          "fill": "Twenty minutes",
+          "error": "Twice a week",
+          "why": "每次多久问时长，次数留给 how often。",
+          "grammarSide": 1,
+          "chunks": [
+            "I walk",
+            "for",
+            "half an hour."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "问同伴多久打一次篮球，用 How 开头。",
+          "frame": "How ___ do you play basketball?",
+          "aim": "often",
+          "trap": "long",
+          "tip": "how often 问频率，how long 通常问持续多久。"
+        },
         "next": "练了两种运动，就说明一周只锻炼两次吗？"
       },
       {
@@ -4145,6 +6476,43 @@ window.ENGLISH = [
         "requires": [
           "EN063"
         ],
+        "rehearsal": {
+          "text": "I ran on Tuesday too.",
+          "word": "ran",
+          "other": "ram",
+          "sounds": [
+            "n",
+            "m"
+          ],
+          "ipa": [
+            "ræn",
+            "ræm"
+          ],
+          "phoneticSide": 1,
+          "focus": "Tuesday",
+          "prompt": "强调还在哪一天跑了步",
+          "guide": "TUES-day",
+          "blank": "I ran once on Monday and once on Friday. How many runs did I record? ___.",
+          "fill": "Two",
+          "error": "Five",
+          "why": "只数明确记录的两次，不能用最后一天的星期序号。",
+          "grammarSide": 1,
+          "chunks": [
+            "I swam",
+            "again",
+            "on Thursday."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "本周只在周二和周四各游了一次。用次数概括。",
+          "frame": "I swam ___ this week.",
+          "aim": "twice",
+          "trap": "once",
+          "tip": "两天各一次，一共 twice，注意收尾 /s/。"
+        },
         "next": "“经常运动”和“每周三次”哪一种方便月底核对？"
       },
       {
@@ -4157,6 +6525,43 @@ window.ENGLISH = [
         "requires": [
           "EN064"
         ],
+        "rehearsal": {
+          "text": "I train on Wednesdays.",
+          "word": "train",
+          "other": "drain",
+          "sounds": [
+            "t",
+            "d"
+          ],
+          "ipa": [
+            "treɪn",
+            "dreɪn"
+          ],
+          "phoneticSide": 0,
+          "focus": "Wednesdays",
+          "prompt": "强调固定训练日",
+          "guide": "WEDNES-days",
+          "blank": "哪条计划写清周频率？___",
+          "fill": "I'll run twice a week.",
+          "error": "I'll run often.",
+          "why": "often 没有给定可核对的次数。",
+          "grammarSide": 0,
+          "chunks": [
+            "I use",
+            "my sister's",
+            "racket."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "用将来表达每周打两次网球，并说明球拍是自己的。",
+          "frame": "I'll play tennis twice a week. The racket is ___.",
+          "aim": "mine",
+          "trap": "my",
+          "tip": "mine 可独立指我的球拍，my 后通常跟名词。"
+        },
         "next": "为什么 chicken 有时能数，有时按份点？"
       }
     ],
@@ -4445,6 +6850,43 @@ window.ENGLISH = [
           "EN012",
           "EN048"
         ],
+        "rehearsal": {
+          "text": "I want rice with chicken.",
+          "word": "rice",
+          "other": "rise",
+          "sounds": [
+            "s",
+            "z"
+          ],
+          "ipa": [
+            "raɪs",
+            "raɪz"
+          ],
+          "phoneticSide": 1,
+          "focus": "chicken",
+          "prompt": "强调搭配的食材",
+          "guide": "CHICK-en",
+          "blank": "There are two ___ in the yard. 指两只活鸡。",
+          "fill": "chickens",
+          "error": "chicken",
+          "why": "按只数时可数，表示鸡肉时通常不按整只计。",
+          "grammarSide": 0,
+          "chunks": [
+            "I'd like",
+            "some chicken",
+            "for lunch."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说要一点鸡肉，用 some，指食材。",
+          "frame": "I'd like some ___, please.",
+          "aim": "chicken",
+          "trap": "chickens",
+          "tip": "鸡肉作为食材时用不可数的 chicken，chickens 常指多只鸡。"
+        },
         "next": "点两碗米饭，复数词尾该放在 bowl 还是 rice？"
       },
       {
@@ -4457,6 +6899,43 @@ window.ENGLISH = [
         "requires": [
           "EN066"
         ],
+        "rehearsal": {
+          "text": "Please give me two bowls of rice.",
+          "word": "bowls",
+          "other": "goals",
+          "sounds": [
+            "b",
+            "ɡ"
+          ],
+          "ipa": [
+            "boʊlz",
+            "ɡoʊlz"
+          ],
+          "phoneticSide": 1,
+          "focus": "two",
+          "prompt": "纠正碗数",
+          "guide": "",
+          "blank": "How ___ bowls of soup do you need?",
+          "fill": "many",
+          "error": "much",
+          "why": "问的是可数的 bowls，用 many。",
+          "grammarSide": 0,
+          "chunks": [
+            "One bowl",
+            "of rice",
+            "is enough."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "问需要多少米饭，不用量词。",
+          "frame": "How ___ rice do you need?",
+          "aim": "much",
+          "trap": "many",
+          "tip": "rice 不可数，直接问量用 how much。"
+        },
         "next": "服务员让你在茶和水之间选，回答 Yes 能说明你选了什么吗？"
       },
       {
@@ -4469,6 +6948,43 @@ window.ENGLISH = [
         "requires": [
           "EN067"
         ],
+        "rehearsal": {
+          "text": "I'd like tea instead.",
+          "word": "tea",
+          "other": "key",
+          "sounds": [
+            "t",
+            "k"
+          ],
+          "ipa": [
+            "tiː",
+            "kiː"
+          ],
+          "phoneticSide": 0,
+          "focus": "instead",
+          "prompt": "强调要换选项",
+          "guide": "in-STEAD",
+          "blank": "Tea or water? 已选水。___",
+          "fill": "Water, please.",
+          "error": "Yes, please.",
+          "why": "在两项中明确选择，单说 yes 没说明哪项。",
+          "grammarSide": 1,
+          "chunks": [
+            "I'd like",
+            "noodles,",
+            "please."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "回应 Rice or bread? 选面包并致谢。",
+          "frame": "___, please. Thank you.",
+          "aim": "Bread",
+          "trap": "Yes",
+          "tip": "二选一时说出所选食物，Yes 没有交代是哪一种。"
+        },
         "next": "菜单列了果汁，但客人改要水，最终端哪杯？"
       },
       {
@@ -4481,6 +6997,43 @@ window.ENGLISH = [
         "requires": [
           "EN068"
         ],
+        "rehearsal": {
+          "text": "I'd like soup instead of milk.",
+          "word": "soup",
+          "other": "suit",
+          "sounds": [
+            "p",
+            "t"
+          ],
+          "ipa": [
+            "suːp",
+            "suːt"
+          ],
+          "phoneticSide": 1,
+          "focus": "milk",
+          "prompt": "强调被换掉的饮品",
+          "guide": "",
+          "blank": "Ming wants rice instead of noodles. Serve ___.",
+          "fill": "rice",
+          "error": "noodles",
+          "why": "instead of 后面是放弃的一项。",
+          "grammarSide": 1,
+          "chunks": [
+            "Can I have",
+            "water",
+            "instead of tea?"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "本来有果汁，你想改要牛奶，用 instead of。",
+          "frame": "I'd like milk instead ___ juice.",
+          "aim": "of",
+          "trap": "for",
+          "tip": "instead of 后跟被替换的果汁，核对两种饮料的顺序。"
+        },
         "next": "同伴只写 bread，如何让送餐员知道要多少？"
       },
       {
@@ -4493,6 +7046,43 @@ window.ENGLISH = [
         "requires": [
           "EN069"
         ],
+        "rehearsal": {
+          "text": "I'd like three slices of bread.",
+          "word": "bread",
+          "other": "breed",
+          "sounds": [
+            "e",
+            "iː"
+          ],
+          "ipa": [
+            "bred",
+            "briːd"
+          ],
+          "phoneticSide": 0,
+          "focus": "three",
+          "prompt": "强调片数",
+          "guide": "",
+          "blank": "Two ___ of tea, please.",
+          "fill": "cups",
+          "error": "cup",
+          "why": "数字大于一，量词变复数。",
+          "grammarSide": 0,
+          "chunks": [
+            "One egg",
+            "and two",
+            "small rolls, please."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "点两碗面和一杯牛奶，用 please 收尾。",
+          "frame": "Two ___ of noodles and a glass of milk, please.",
+          "aim": "bowls",
+          "trap": "bowl",
+          "tip": "有两碗，复数标记加在量词 bowls 上。"
+        },
         "next": "为什么 write 要去掉 e，run 却要再写一个 n？"
       }
     ],
@@ -4781,6 +7371,43 @@ window.ENGLISH = [
           "EN017",
           "EN022"
         ],
+        "rehearsal": {
+          "text": "I am writing a note now.",
+          "word": "note",
+          "other": "boat",
+          "sounds": [
+            "n",
+            "b"
+          ],
+          "ipa": [
+            "noʊt",
+            "boʊt"
+          ],
+          "phoneticSide": 0,
+          "focus": "now",
+          "prompt": "强调此刻",
+          "guide": "",
+          "blank": "She is ___ a card.",
+          "fill": "making",
+          "error": "makeing",
+          "why": "make 的 e 不发音，写现在分词时先去掉。",
+          "grammarSide": 1,
+          "chunks": [
+            "The dog",
+            "is",
+            "running fast."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "说男孩正在游泳，用 swim 的现在分词。",
+          "frame": "The boy is ___.",
+          "aim": "swimming",
+          "trap": "swiming",
+          "tip": "swim 重读闭音节，先双写 m 再加 ing，读音只发一次 /m/。"
+        },
         "next": "看到 They playing，为什么还少一个词？"
       },
       {
@@ -4793,6 +7420,43 @@ window.ENGLISH = [
         "requires": [
           "EN071"
         ],
+        "rehearsal": {
+          "text": "Our team is practising.",
+          "word": "team",
+          "other": "time",
+          "sounds": [
+            "iː",
+            "aɪ"
+          ],
+          "ipa": [
+            "tiːm",
+            "taɪm"
+          ],
+          "phoneticSide": 0,
+          "focus": "practising",
+          "prompt": "强调队伍正在训练",
+          "guide": "PRAC-tis-ing",
+          "blank": "Look! The boys ___ playing football.",
+          "fill": "are",
+          "error": "is",
+          "why": "boys 是复数，进行时要有 are。",
+          "grammarSide": 0,
+          "chunks": [
+            "I am",
+            "drawing",
+            "a small bird."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "把自己和同学正在读书的画面说出来，用 we。",
+          "frame": "We ___ reading now.",
+          "aim": "are",
+          "trap": "am",
+          "tip": "we 与 are 搭配，reading 表示正在做什么。"
+        },
         "next": "要确认朋友是不是在画画，怎么把陈述句改成问句？"
       },
       {
@@ -4805,6 +7469,43 @@ window.ENGLISH = [
         "requires": [
           "EN072"
         ],
+        "rehearsal": {
+          "text": "Is Tom drawing?",
+          "word": "Tom",
+          "other": "mom",
+          "sounds": [
+            "t",
+            "m"
+          ],
+          "ipa": [
+            "tɑːm",
+            "mɑːm"
+          ],
+          "phoneticSide": 1,
+          "focus": "drawing",
+          "prompt": "问他是不是在画画",
+          "guide": "DRAW-ing",
+          "blank": "___ Sara cooking now?",
+          "fill": "Is",
+          "error": "Does",
+          "why": "进行时疑问把 is 提前，不另加 does。",
+          "grammarSide": 1,
+          "chunks": [
+            "Are you",
+            "watching",
+            "the game?"
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "接电话时问对方现在在做什么。",
+          "frame": "What ___ you doing now?",
+          "aim": "are",
+          "trap": "do",
+          "tip": "doing 已经是现在分词，这里把 are 提到 you 前。"
+        },
         "next": "介绍了平常活动后，哪个词把镜头拉回现在？"
       },
       {
@@ -4817,6 +7518,43 @@ window.ENGLISH = [
         "requires": [
           "EN073"
         ],
+        "rehearsal": {
+          "text": "I usually read outside.",
+          "word": "read",
+          "other": "reach",
+          "sounds": [
+            "d",
+            "tʃ"
+          ],
+          "ipa": [
+            "riːd",
+            "riːtʃ"
+          ],
+          "phoneticSide": 0,
+          "focus": "outside",
+          "prompt": "强调平常在哪儿读书",
+          "guide": "out-SIDE",
+          "blank": "I usually walk to school. Right now I ___ the bus. 突出正在乘车。",
+          "fill": "am taking",
+          "error": "am take",
+          "why": "现在正在发生的动作使用 be 加现在分词。",
+          "grammarSide": 0,
+          "chunks": [
+            "I usually",
+            "play",
+            "after school."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说平时骑车，眼下却在走路。",
+          "frame": "I usually ride, but now I ___.",
+          "aim": "am walking",
+          "trap": "walked",
+          "tip": "usually 表习惯，now 表当下，第二处用 am walking。"
+        },
         "next": "直播时把动作看错了，怎样先纠正再补事实？"
       },
       {
@@ -4829,6 +7567,43 @@ window.ENGLISH = [
         "requires": [
           "EN074"
         ],
+        "rehearsal": {
+          "text": "Lee isn't singing.",
+          "word": "Lee",
+          "other": "tea",
+          "sounds": [
+            "l",
+            "t"
+          ],
+          "ipa": [
+            "liː",
+            "tiː"
+          ],
+          "phoneticSide": 1,
+          "focus": "isn't",
+          "prompt": "强调否定更正",
+          "guide": "",
+          "blank": "No, they ___ dancing. They're talking.",
+          "fill": "aren't",
+          "error": "isn't",
+          "why": "they 的否定用 are not，缩写 aren't。",
+          "grammarSide": 1,
+          "chunks": [
+            "She isn't running.",
+            "She is",
+            "walking."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "更正误报，说 Sam 没有在看书，他在写字。",
+          "frame": "Sam ___ reading. He's writing.",
+          "aim": "isn't",
+          "trap": "doesn't",
+          "tip": "reading 前否定 be 动词，用 isn't，然后说明真正的动作。"
+        },
         "next": "It's rainy 和 It's raining 的侧重点相同吗？"
       }
     ],
@@ -5116,6 +7891,43 @@ window.ENGLISH = [
           "EN042",
           "EN072"
         ],
+        "rehearsal": {
+          "text": "We have a rainy day.",
+          "word": "day",
+          "other": "pay",
+          "sounds": [
+            "d",
+            "p"
+          ],
+          "ipa": [
+            "deɪ",
+            "peɪ"
+          ],
+          "phoneticSide": 0,
+          "focus": "rainy",
+          "prompt": "强调天气特征",
+          "guide": "RAIN-y",
+          "blank": "It's ___ hard now. 描述雨正在猛烈地下。",
+          "fill": "raining",
+          "error": "rainy",
+          "why": "hard 修饰下雨的动作，用 raining，rainy 是形容词。",
+          "grammarSide": 0,
+          "chunks": [
+            "It is",
+            "a sunny",
+            "morning."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说这是个多风的日子，用 windy。",
+          "frame": "It's a ___ day.",
+          "aim": "windy",
+          "trap": "wind",
+          "tip": "wind 是名词，描述日子多风用形容词 windy。"
+        },
         "next": "这里经常下雨，眼下却在出太阳，动词分别怎么写？"
       },
       {
@@ -5128,6 +7940,43 @@ window.ENGLISH = [
         "requires": [
           "EN076"
         ],
+        "rehearsal": {
+          "text": "It rains here in June.",
+          "word": "rains",
+          "other": "lanes",
+          "sounds": [
+            "r",
+            "l"
+          ],
+          "ipa": [
+            "reɪnz",
+            "leɪnz"
+          ],
+          "phoneticSide": 1,
+          "focus": "June",
+          "prompt": "强调经常下雨的月份",
+          "guide": "",
+          "blank": "It often ___ here in winter.",
+          "fill": "snows",
+          "error": "snow",
+          "why": "常态用一般现在时，it 作主语时 snow 加 s。",
+          "grammarSide": 0,
+          "chunks": [
+            "The sun",
+            "is shining",
+            "right now."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "平时常下雨，此刻阳光正好，用 shine。",
+          "frame": "It often rains, but now the sun ___.",
+          "aim": "is shining",
+          "trap": "is shine",
+          "tip": "阳光眼下正照着，shine 去掉词尾不发音的 e 再加 ing。"
+        },
         "next": "写成 How's the weather like? 来问天气，该去掉哪个词？"
       },
       {
@@ -5140,6 +7989,43 @@ window.ENGLISH = [
         "requires": [
           "EN077"
         ],
+        "rehearsal": {
+          "text": "Is it hot there?",
+          "word": "hot",
+          "other": "hat",
+          "sounds": [
+            "ɑː",
+            "æ"
+          ],
+          "ipa": [
+            "hɑːt",
+            "hæt"
+          ],
+          "phoneticSide": 1,
+          "focus": "there",
+          "prompt": "强调对方所在地点",
+          "guide": "",
+          "blank": "What's the weather ___ in your town?",
+          "fill": "like",
+          "error": "as",
+          "why": "询问天气可用 What's the weather like，as 不适用。",
+          "grammarSide": 0,
+          "chunks": [
+            "How is",
+            "the weather",
+            "in Beijing?"
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "给朋友打电话，问现在那边是否下雨，使用进行时。",
+          "frame": "___ it raining there now?",
+          "aim": "Is",
+          "trap": "Does",
+          "tip": "raining 前用 is，问句将 is 提到 it 之前。"
+        },
         "next": "两位同学同时说 here，指的是同一处吗？"
       },
       {
@@ -5152,6 +8038,43 @@ window.ENGLISH = [
         "requires": [
           "EN078"
         ],
+        "rehearsal": {
+          "text": "It's cold in Leeds.",
+          "word": "cold",
+          "other": "gold",
+          "sounds": [
+            "k",
+            "ɡ"
+          ],
+          "ipa": [
+            "koʊld",
+            "ɡoʊld"
+          ],
+          "phoneticSide": 1,
+          "focus": "Leeds",
+          "prompt": "强调冷的是哪个城市",
+          "guide": "",
+          "blank": "It's sunny in City A but windy in City B. Which city is windy? ___.",
+          "fill": "B",
+          "error": "A",
+          "why": "but 后给出第二座城市，不能把两个地点的天气对调。",
+          "grammarSide": 1,
+          "chunks": [
+            "Here in York,",
+            "it's",
+            "cloudy."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "杭州有雾，上海有雨。只报告杭州的天气。",
+          "frame": "It's ___ in Hangzhou.",
+          "aim": "foggy",
+          "trap": "rainy",
+          "tip": "地点锁定杭州，别把上海的雨移到杭州。"
+        },
         "next": "看到有人带伞，就能报道此刻正在下雨吗？"
       },
       {
@@ -5164,6 +8087,43 @@ window.ENGLISH = [
         "requires": [
           "EN079"
         ],
+        "rehearsal": {
+          "text": "It may rain later.",
+          "word": "may",
+          "other": "say",
+          "sounds": [
+            "m",
+            "s"
+          ],
+          "ipa": [
+            "meɪ",
+            "seɪ"
+          ],
+          "phoneticSide": 0,
+          "focus": "later",
+          "prompt": "强调天气变化可能发生的时间",
+          "guide": "LA-ter",
+          "blank": "Clouds are gathering. It ___ later today.",
+          "fill": "may rain",
+          "error": "has certainly rained",
+          "why": "later 指稍后，云层只能支持一种可能。",
+          "grammarSide": 1,
+          "chunks": [
+            "The sky",
+            "is",
+            "dark now."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说现在干燥，但稍后可能下雪。",
+          "frame": "It's dry now, but it may ___ later.",
+          "aim": "snow",
+          "trap": "snows",
+          "tip": "may 后接原形 snow，含有不确定性。"
+        },
         "next": "都写 ed，为什么 visited 要多读一个音节？"
       }
     ],
@@ -5449,6 +8409,43 @@ window.ENGLISH = [
           "EN022",
           "EN042"
         ],
+        "rehearsal": {
+          "text": "I watched the match yesterday.",
+          "word": "match",
+          "other": "much",
+          "sounds": [
+            "æ",
+            "ʌ"
+          ],
+          "ipa": [
+            "mætʃ",
+            "mʌtʃ"
+          ],
+          "phoneticSide": 0,
+          "focus": "yesterday",
+          "prompt": "强调看比赛的日子",
+          "guide": "YES-ter-day",
+          "blank": "哪个过去式末尾多一个音节？___",
+          "fill": "needed",
+          "error": "washed",
+          "why": "need 以 /d/ 收尾，ed 在这里读 /ɪd/。wash 后的 ed 读 /t/。",
+          "grammarSide": 0,
+          "chunks": [
+            "We visited",
+            "a farm",
+            "last weekend."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说昨天和朋友踢了球，用 play 的过去式，读清词尾。",
+          "frame": "I ___ football with friends yesterday.",
+          "aim": "played",
+          "trap": "play",
+          "tip": "yesterday 定位到过去，played 的 ed 读 /d/，不另加一拍。"
+        },
         "next": "同是昨天，为什么一句用 was，另一句用 went？"
       },
       {
@@ -5461,6 +8458,43 @@ window.ENGLISH = [
         "requires": [
           "EN081"
         ],
+        "rehearsal": {
+          "text": "The trip was short.",
+          "word": "trip",
+          "other": "drip",
+          "sounds": [
+            "t",
+            "d"
+          ],
+          "ipa": [
+            "trɪp",
+            "drɪp"
+          ],
+          "phoneticSide": 1,
+          "focus": "short",
+          "prompt": "突出行程长短",
+          "guide": "",
+          "blank": "We ___ at home last night.",
+          "fill": "were",
+          "error": "was",
+          "why": "过去的状态用 be，we 对应 were。",
+          "grammarSide": 1,
+          "chunks": [
+            "I went",
+            "to the park",
+            "yesterday."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说当时累了所以回家了，用 be 和 go 的过去式。",
+          "frame": "I ___ tired, so I went home.",
+          "aim": "was",
+          "trap": "am",
+          "tip": "当时感到累，I 搭配过去式 was，与 went 前后呼应。"
+        },
         "next": "把 You saw the show 改成问句时，saw 为什么变了？"
       },
       {
@@ -5473,6 +8507,43 @@ window.ENGLISH = [
         "requires": [
           "EN082"
         ],
+        "rehearsal": {
+          "text": "Did they win again?",
+          "word": "win",
+          "other": "wing",
+          "sounds": [
+            "n",
+            "ŋ"
+          ],
+          "ipa": [
+            "wɪn",
+            "wɪŋ"
+          ],
+          "phoneticSide": 1,
+          "focus": "again",
+          "prompt": "追问是否再次获胜",
+          "guide": "a-GAIN",
+          "blank": "Did you ___ our coach yesterday?",
+          "fill": "meet",
+          "error": "met",
+          "why": "did 已经表示过去，meet 不再变为 met。",
+          "grammarSide": 1,
+          "chunks": [
+            "Were you",
+            "at",
+            "the show?"
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "用 Did 问同伴上周是否看见那只狐狸。",
+          "frame": "Did you ___ the fox last week?",
+          "aim": "see",
+          "trap": "saw",
+          "tip": "Did 已经表示过去，see 恢复原形。"
+        },
         "next": "回忆从最精彩的结尾讲起，怎样还原真正发生的顺序？"
       },
       {
@@ -5485,6 +8556,43 @@ window.ENGLISH = [
         "requires": [
           "EN083"
         ],
+        "rehearsal": {
+          "text": "We tested the boat at ten.",
+          "word": "boat",
+          "other": "coat",
+          "sounds": [
+            "b",
+            "k"
+          ],
+          "ipa": [
+            "boʊt",
+            "koʊt"
+          ],
+          "phoneticSide": 0,
+          "focus": "ten",
+          "prompt": "纠正测试时刻",
+          "guide": "",
+          "blank": "We sailed at noon. Before that, we tested the boat. What happened first? ___.",
+          "fill": "The test",
+          "error": "The sail",
+          "why": "before that 把后叙述的测试放在时间线上更早的位置。",
+          "grammarSide": 1,
+          "chunks": [
+            "We built",
+            "the model",
+            "before lunch."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "先造船，再测试。用 before 和两个过去式表达。",
+          "frame": "We ___ the boat before we tested it.",
+          "aim": "built",
+          "trap": "build",
+          "tip": "建造和测试都已完成，build 的过去式为 built。"
+        },
         "next": "只列行程之外，怎样让人明白哪一刻最难忘？"
       },
       {
@@ -5497,6 +8605,43 @@ window.ENGLISH = [
         "requires": [
           "EN084"
         ],
+        "rehearsal": {
+          "text": "I lost my map on Sunday.",
+          "word": "map",
+          "other": "mat",
+          "sounds": [
+            "p",
+            "t"
+          ],
+          "ipa": [
+            "mæp",
+            "mæt"
+          ],
+          "phoneticSide": 0,
+          "focus": "Sunday",
+          "prompt": "强调事情发生在哪一天",
+          "guide": "SUN-day",
+          "blank": "The bus came back, and I ___ relieved then.",
+          "fill": "felt",
+          "error": "feel",
+          "why": "then 指当时的感受，feel 过去式为 felt。",
+          "grammarSide": 0,
+          "chunks": [
+            "A friend",
+            "found",
+            "my ticket."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说上周六找到了丢失的钥匙，自己很开心。",
+          "frame": "I found my key last Saturday. I ___ happy then.",
+          "aim": "was",
+          "trap": "am",
+          "tip": "then 指上周六找到钥匙的时候，心情也用过去式。"
+        },
         "next": "found、lost 和 brought 分别藏着哪些动词原形？"
       }
     ],
@@ -5785,6 +8930,43 @@ window.ENGLISH = [
           "EN082",
           "EN084"
         ],
+        "rehearsal": {
+          "text": "The fox found a ring.",
+          "word": "fox",
+          "other": "box",
+          "sounds": [
+            "f",
+            "b"
+          ],
+          "ipa": [
+            "fɑːks",
+            "bɑːks"
+          ],
+          "phoneticSide": 1,
+          "focus": "ring",
+          "prompt": "强调发现的物品",
+          "guide": "",
+          "blank": "The child ___ the stone home. 表示带回来而非购买。",
+          "fill": "brought",
+          "error": "bought",
+          "why": "bring 对应 brought，buy 才对应 bought。",
+          "grammarSide": 0,
+          "chunks": [
+            "The little bird",
+            "lost",
+            "a feather."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "用过去式说兔子找到了胡萝卜并带回家。",
+          "frame": "The rabbit ___ a carrot and brought it home.",
+          "aim": "found",
+          "trap": "finded",
+          "tip": "find 的过去式是不规则变化 found，别自行加 ed。"
+        },
         "next": "讲过去的小事用 shared，为什么最后可以写 I think？"
       },
       {
@@ -5797,6 +8979,43 @@ window.ENGLISH = [
         "requires": [
           "EN086"
         ],
+        "rehearsal": {
+          "text": "I think the bird was kind.",
+          "word": "think",
+          "other": "sink",
+          "sounds": [
+            "θ",
+            "s"
+          ],
+          "ipa": [
+            "θɪŋk",
+            "sɪŋk"
+          ],
+          "phoneticSide": 0,
+          "focus": "kind",
+          "prompt": "突出现在对它的评价",
+          "guide": "",
+          "blank": "The boy helped a stranger yesterday. Right now I ___ he was brave.",
+          "fill": "think",
+          "error": "thought",
+          "why": "现在的看法用 think，被评述的过去行为保留过去时。",
+          "grammarSide": 1,
+          "chunks": [
+            "The boy",
+            "shared",
+            "his lunch."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "先说孩子昨天救了鸟，再说你现在觉得他勇敢。",
+          "frame": "The child saved a bird yesterday. I ___ he was brave.",
+          "aim": "think",
+          "trap": "thought",
+          "tip": "救鸟发生在昨天，但表达的是现在的判断，选 think。"
+        },
         "next": "听完故事开头，如何追问后来发生了什么？"
       },
       {
@@ -5809,6 +9028,43 @@ window.ENGLISH = [
         "requires": [
           "EN087"
         ],
+        "rehearsal": {
+          "text": "What did the bear do next?",
+          "word": "bear",
+          "other": "pair",
+          "sounds": [
+            "b",
+            "p"
+          ],
+          "ipa": [
+            "ber",
+            "per"
+          ],
+          "phoneticSide": 1,
+          "focus": "next",
+          "prompt": "强调接下来",
+          "guide": "",
+          "blank": "What ___ after the storm?",
+          "fill": "happened",
+          "error": "did happened",
+          "why": "what 自己作主语，直接用 happened。",
+          "grammarSide": 1,
+          "chunks": [
+            "What did",
+            "the mouse",
+            "do then?"
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "追问女孩后来做了什么，用 did。",
+          "frame": "What did the girl ___ next?",
+          "aim": "do",
+          "trap": "did",
+          "tip": "前面的 did 承担时态，后面的 do 表示做什么。"
+        },
         "next": "小船回来了，能确定是风把它吹回来的吗？"
       },
       {
@@ -5821,6 +9077,43 @@ window.ENGLISH = [
         "requires": [
           "EN088"
         ],
+        "rehearsal": {
+          "text": "The boat came back.",
+          "word": "boat",
+          "other": "boot",
+          "sounds": [
+            "oʊ",
+            "uː"
+          ],
+          "ipa": [
+            "boʊt",
+            "buːt"
+          ],
+          "phoneticSide": 1,
+          "focus": "back",
+          "prompt": "强调回来了",
+          "guide": "",
+          "blank": "A child rang a bell. Then a dog ran away. 能确定的是 ___。",
+          "fill": "先响铃",
+          "error": "响铃必定吓跑狗",
+          "why": "then 只给出先后关系，不能直接推出因果。",
+          "grammarSide": 0,
+          "chunks": [
+            "The rope",
+            "pulled",
+            "the boat back."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "风停后船回来了。只说先后，用 after。",
+          "frame": "The boat returned ___ the wind stopped.",
+          "aim": "after",
+          "trap": "because",
+          "tip": "after 只交代先后，because 会增加原因判断。"
+        },
         "next": "把结尾改成找到了钥匙，前面要埋下什么线索？"
       },
       {
@@ -5833,6 +9126,43 @@ window.ENGLISH = [
         "requires": [
           "EN089"
         ],
+        "rehearsal": {
+          "text": "The key was in his red bag.",
+          "word": "bag",
+          "other": "bat",
+          "sounds": [
+            "ɡ",
+            "t"
+          ],
+          "ipa": [
+            "bæɡ",
+            "bæt"
+          ],
+          "phoneticSide": 0,
+          "focus": "red",
+          "prompt": "强调是哪种颜色的包",
+          "guide": "",
+          "blank": "I heard a bell ringing inside a box. I opened ___ to find it.",
+          "fill": "the box",
+          "error": "the gate",
+          "why": "顺着声音的位置展开行动，不能无故换到大门。",
+          "grammarSide": 0,
+          "chunks": [
+            "The girl",
+            "picked up",
+            "the key."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "钥匙从口袋掉到地板上。用过去式说在地板上找到了它。",
+          "frame": "I ___ the key on the floor.",
+          "aim": "found",
+          "trap": "find",
+          "tip": "找到钥匙已经发生，find 改用 found。"
+        },
         "next": "说一趟旅行和在旅行中拍的照片，trip 和 photo 怎么分？"
       }
     ],
@@ -6116,6 +9446,43 @@ window.ENGLISH = [
           "EN082",
           "EN087"
         ],
+        "rehearsal": {
+          "text": "We found a shell on the beach.",
+          "word": "shell",
+          "other": "sell",
+          "sounds": [
+            "ʃ",
+            "s"
+          ],
+          "ipa": [
+            "ʃel",
+            "sel"
+          ],
+          "phoneticSide": 0,
+          "focus": "beach",
+          "prompt": "强调发现地点",
+          "guide": "",
+          "blank": "I took a photo of a ___ at sea. 指船只。",
+          "fill": "ship",
+          "error": "sheep",
+          "why": "ship 的元音是 /ɪ/，sheep 的元音是 /iː/。",
+          "grammarSide": 1,
+          "chunks": [
+            "I saw",
+            "something bright",
+            "near the boat."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说你在沙滩上发现了某个不寻常的东西。",
+          "frame": "I found ___ on the beach.",
+          "aim": "something unusual",
+          "trap": "unusual something",
+          "tip": "修饰不定代词 something 时，把 unusual 放在它后面。"
+        },
         "next": "“特别的东西”为什么把 special 放在后面？"
       },
       {
@@ -6128,6 +9495,43 @@ window.ENGLISH = [
         "requires": [
           "EN091"
         ],
+        "rehearsal": {
+          "text": "I saw something small in the sand.",
+          "word": "sand",
+          "other": "hand",
+          "sounds": [
+            "s",
+            "h"
+          ],
+          "ipa": [
+            "sænd",
+            "hænd"
+          ],
+          "phoneticSide": 0,
+          "focus": "small",
+          "prompt": "突出物体大小",
+          "guide": "",
+          "blank": "We noticed ___ in the cave.",
+          "fill": "something strange",
+          "error": "strange something",
+          "why": "修饰复合不定代词的形容词通常后置。",
+          "grammarSide": 0,
+          "chunks": [
+            "She found",
+            "somewhere quiet",
+            "to rest."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "告诉朋友你遇到了某个很有趣的人。",
+          "frame": "I met ___.",
+          "aim": "someone interesting",
+          "trap": "interesting someone",
+          "tip": "先说某个人 someone，再补充特征 interesting。"
+        },
         "next": "听到有人先到了，怎样问出到底是谁？"
       },
       {
@@ -6140,6 +9544,43 @@ window.ENGLISH = [
         "requires": [
           "EN092"
         ],
+        "rehearsal": {
+          "text": "Who saw the ship first?",
+          "word": "ship",
+          "other": "shop",
+          "sounds": [
+            "ɪ",
+            "ɑː"
+          ],
+          "ipa": [
+            "ʃɪp",
+            "ʃɑːp"
+          ],
+          "phoneticSide": 1,
+          "focus": "Who",
+          "prompt": "追问是谁",
+          "guide": "",
+          "blank": "Did anyone ___ the ticket?",
+          "fill": "find",
+          "error": "found",
+          "why": "助动词 did 已标过去，动词用原形。",
+          "grammarSide": 0,
+          "chunks": [
+            "Who",
+            "found",
+            "the lost bag?"
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "先问是否有人到过那里，再问谁最先到。",
+          "frame": "Did anyone get there? Who ___ first?",
+          "aim": "arrived",
+          "trap": "arrive",
+          "tip": "who 是第二问的主语，到达是过去的事，直接用 arrived。"
+        },
         "next": "人人都上船，就说明人人都拍了照片吗？"
       },
       {
@@ -6152,6 +9593,43 @@ window.ENGLISH = [
         "requires": [
           "EN093"
         ],
+        "rehearsal": {
+          "text": "Only Kim took a seat.",
+          "word": "seat",
+          "other": "seed",
+          "sounds": [
+            "t",
+            "d"
+          ],
+          "ipa": [
+            "siːt",
+            "siːd"
+          ],
+          "phoneticSide": 0,
+          "focus": "Kim",
+          "prompt": "强调唯一坐下的人",
+          "guide": "",
+          "blank": "Everyone boarded the bus. Only Rob waved. How many people waved? ___.",
+          "fill": "One",
+          "error": "Everyone",
+          "why": "only 限定挥手的人，不能把上车的范围移过来。",
+          "grammarSide": 1,
+          "chunks": [
+            "Everyone",
+            "joined",
+            "the tour."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "全班登船，只有 Pat 拍照片。只转述谁拍了照片。",
+          "frame": "___ took photos.",
+          "aim": "Only Pat",
+          "trap": "Everyone",
+          "tip": "只有 Pat 拍照，别把登船的人都算成拍照的人。"
+        },
         "next": "雨天没出海，怎样写出意外收获？"
       },
       {
@@ -6164,6 +9642,43 @@ window.ENGLISH = [
         "requires": [
           "EN094"
         ],
+        "rehearsal": {
+          "text": "It rained, but we had fun.",
+          "word": "rained",
+          "other": "gained",
+          "sounds": [
+            "r",
+            "ɡ"
+          ],
+          "ipa": [
+            "reɪnd",
+            "ɡeɪnd"
+          ],
+          "phoneticSide": 1,
+          "focus": "fun",
+          "prompt": "强调转折后的感受",
+          "guide": "",
+          "blank": "The trip was short, ___ I enjoyed every minute. 表达转折。",
+          "fill": "but",
+          "error": "because",
+          "why": "but 表示与预期不同的感受，because 引出原因。",
+          "grammarSide": 1,
+          "chunks": [
+            "We stayed inside",
+            "and played",
+            "a game."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "假期风大没能出海，但参观了展览。用 but 描述转折。",
+          "frame": "We couldn't sail, ___ we visited a show.",
+          "aim": "but",
+          "trap": "so that",
+          "tip": "两件事形成转折，but 比表示目的的 so that 更合适。"
+        },
         "next": "叠毛巾和扫地能都用 sweep 吗？"
       }
     ],
@@ -6454,6 +9969,43 @@ window.ENGLISH = [
           "EN037",
           "EN057"
         ],
+        "rehearsal": {
+          "text": "Please fold the towels.",
+          "word": "fold",
+          "other": "cold",
+          "sounds": [
+            "f",
+            "k"
+          ],
+          "ipa": [
+            "foʊld",
+            "koʊld"
+          ],
+          "phoneticSide": 0,
+          "focus": "towels",
+          "prompt": "强调要叠的是毛巾",
+          "guide": "TOW-els",
+          "blank": "Please ___ the floor before lunch.",
+          "fill": "sweep",
+          "error": "drink",
+          "why": "sweep the floor 表示扫地，结合动词和宾语核对动作。",
+          "grammarSide": 0,
+          "chunks": [
+            "I usually",
+            "do",
+            "the dishes."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说自己晚饭后洗碗，用 do。",
+          "frame": "I ___ the dishes after dinner.",
+          "aim": "do",
+          "trap": "does",
+          "tip": "主语 I 说惯常的家务，用 do the dishes。"
+        },
         "next": "Could I 和 Could you 分别请谁行动？"
       },
       {
@@ -6466,6 +10018,43 @@ window.ENGLISH = [
         "requires": [
           "EN096"
         ],
+        "rehearsal": {
+          "text": "Could I use your pen?",
+          "word": "pen",
+          "other": "ten",
+          "sounds": [
+            "p",
+            "t"
+          ],
+          "ipa": [
+            "pen",
+            "ten"
+          ],
+          "phoneticSide": 1,
+          "focus": "I",
+          "prompt": "强调由自己使用",
+          "guide": "",
+          "blank": "请对方把窗打开。Could ___ open the window for me?",
+          "fill": "you",
+          "error": "I",
+          "why": "做动作的是对方，for me 说明请求受益者。",
+          "grammarSide": 0,
+          "chunks": [
+            "Could I",
+            "borrow",
+            "your broom?"
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "想自己借一下篮子，用 Could 请求许可。",
+          "frame": "Could ___ borrow your basket?",
+          "aim": "I",
+          "trap": "you",
+          "tip": "自己是借东西的人，用 Could I 请求许可。"
+        },
         "next": "想帮忙但要等一会儿，怎样给出明确答复？"
       },
       {
@@ -6478,6 +10067,43 @@ window.ENGLISH = [
         "requires": [
           "EN097"
         ],
+        "rehearsal": {
+          "text": "I can help at five.",
+          "word": "help",
+          "other": "held",
+          "sounds": [
+            "p",
+            "d"
+          ],
+          "ipa": [
+            "help",
+            "held"
+          ],
+          "phoneticSide": 0,
+          "focus": "five",
+          "prompt": "强调替代时间",
+          "guide": "",
+          "blank": "Could you help now? — Sorry, I'm busy. I ___ at six this evening. 提出稍后的方案。",
+          "fill": "can help",
+          "error": "helped",
+          "why": "用 can 给出可行安排，过去式不能表示这里的未来提议。",
+          "grammarSide": 1,
+          "chunks": [
+            "Could we",
+            "do it",
+            "after school?"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "现在没空，礼貌说明可以明早帮忙。",
+          "frame": "Sorry, I'm busy now. I can ___ tomorrow morning.",
+          "aim": "help",
+          "trap": "helps",
+          "tip": "明早愿意帮忙，can 后用原形 help。"
+        },
         "next": "我和 Kim 都出现在留言里，怎样找出最后谁洗碗？"
       },
       {
@@ -6490,6 +10116,43 @@ window.ENGLISH = [
         "requires": [
           "EN098"
         ],
+        "rehearsal": {
+          "text": "Lynn cleaned the room instead.",
+          "word": "room",
+          "other": "boom",
+          "sounds": [
+            "r",
+            "b"
+          ],
+          "ipa": [
+            "ruːm",
+            "buːm"
+          ],
+          "phoneticSide": 1,
+          "focus": "Lynn",
+          "prompt": "纠正实际打扫的人",
+          "guide": "",
+          "blank": "Ted planned to cook, but Ray cooked instead. Who cooked? ___.",
+          "fill": "Ray",
+          "error": "Ted",
+          "why": "planned 写原定安排，instead 后对应替换行动。",
+          "grammarSide": 1,
+          "chunks": [
+            "My sister",
+            "took",
+            "my turn."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "本来你要倒垃圾，后来哥哥替你倒了。用 instead 转述哥哥的动作。",
+          "frame": "My brother ___ out the rubbish instead.",
+          "aim": "took",
+          "trap": "takes",
+          "tip": "代为倒垃圾发生在过去，take 的过去式是 took。"
+        },
         "next": "只写 Help me，家人还缺什么信息？"
       },
       {
@@ -6502,6 +10165,43 @@ window.ENGLISH = [
         "requires": [
           "EN099"
         ],
+        "rehearsal": {
+          "text": "Please feed the cat before six.",
+          "word": "feed",
+          "other": "feet",
+          "sounds": [
+            "d",
+            "t"
+          ],
+          "ipa": [
+            "fiːd",
+            "fiːt"
+          ],
+          "phoneticSide": 1,
+          "focus": "six",
+          "prompt": "强调截止时间",
+          "guide": "",
+          "blank": "Could you ___ the shirts up at noon?",
+          "fill": "hang",
+          "error": "hung",
+          "why": "请求用 could 加主语再接原形，具体时间补在后面。",
+          "grammarSide": 0,
+          "chunks": [
+            "I'll",
+            "put the clothes away",
+            "tonight."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "写一句请求，请妹妹四点浇花，自己五点扫地。",
+          "frame": "Could you water the plants at four? I'll ___ at five.",
+          "aim": "sweep",
+          "trap": "swept",
+          "tip": "I'll 展开为 I will，后面接原形 sweep。"
+        },
         "next": "quiet 和 quietly 都表示安静，为什么位置不同？"
       }
     ],
@@ -6791,6 +10491,43 @@ window.ENGLISH = [
           "EN022",
           "EN052"
         ],
+        "rehearsal": {
+          "text": "She speaks quietly in class.",
+          "word": "class",
+          "other": "clash",
+          "sounds": [
+            "s",
+            "ʃ"
+          ],
+          "ipa": [
+            "klæs",
+            "klæʃ"
+          ],
+          "phoneticSide": 1,
+          "focus": "quietly",
+          "prompt": "突出说话方式",
+          "guide": "QUI-et-ly",
+          "blank": "He closes the door ___. 说明动作方式。",
+          "fill": "quietly",
+          "error": "quiet",
+          "why": "这里需要副词修饰 closes，quiet 可以描述人安静。",
+          "grammarSide": 1,
+          "chunks": [
+            "My brother",
+            "is",
+            "quiet."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "先说同伴细心，再说她写字仔细，用 careful 的两种形式。",
+          "frame": "She is careful. She writes ___.",
+          "aim": "carefully",
+          "trap": "careful",
+          "tip": "描述人用形容词 careful，修饰 writes 时用副词 carefully。"
+        },
         "next": "两人一样高和一人更高，形容词要怎样变？"
       },
       {
@@ -6803,6 +10540,43 @@ window.ENGLISH = [
         "requires": [
           "EN101"
         ],
+        "rehearsal": {
+          "text": "Jo can run as fast as Max.",
+          "word": "run",
+          "other": "sun",
+          "sounds": [
+            "r",
+            "s"
+          ],
+          "ipa": [
+            "rʌn",
+            "sʌn"
+          ],
+          "phoneticSide": 1,
+          "focus": "fast",
+          "prompt": "强调速度维度",
+          "guide": "",
+          "blank": "Ned is taller ___ Ben.",
+          "fill": "than",
+          "error": "as",
+          "why": "比较级常与 than 连用，同级比较才是 as ... as。",
+          "grammarSide": 1,
+          "chunks": [
+            "Mia",
+            "swims faster",
+            "than me."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说 Kate 和 Lin 跑得一样快，用两个 as。",
+          "frame": "Kate runs as ___ as Lin.",
+          "aim": "fast",
+          "trap": "faster",
+          "tip": "表示一样快，两个 as 中间放原级 fast。"
+        },
         "next": "听到“他更快”，怎样问清是在比什么？"
       },
       {
@@ -6815,6 +10589,43 @@ window.ENGLISH = [
         "requires": [
           "EN102"
         ],
+        "rehearsal": {
+          "text": "Does Dan swim faster?",
+          "word": "Dan",
+          "other": "can",
+          "sounds": [
+            "d",
+            "k"
+          ],
+          "ipa": [
+            "dæn",
+            "kæn"
+          ],
+          "phoneticSide": 0,
+          "focus": "swim",
+          "prompt": "强调比较游泳而非跑步",
+          "guide": "",
+          "blank": "Do you mean ___ than Pat? 比较两人身高。",
+          "fill": "taller",
+          "error": "tallest",
+          "why": "than 标出两者比较，不能直接接最高级。",
+          "grammarSide": 0,
+          "chunks": [
+            "Who",
+            "runs",
+            "more quickly?"
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "追问对方是说 Tim 跳得更高还是跑得更快。",
+          "frame": "Do you mean Tim jumps higher or runs ___?",
+          "aim": "faster",
+          "trap": "fastest",
+          "tip": "和 higher 并列的是比较级 faster，这里没问最快。"
+        },
         "next": "同样跑完一百米，秒数越大就越快吗？"
       },
       {
@@ -6827,6 +10638,43 @@ window.ENGLISH = [
         "requires": [
           "EN103"
         ],
+        "rehearsal": {
+          "text": "Our team took twelve seconds.",
+          "word": "team",
+          "other": "teach",
+          "sounds": [
+            "m",
+            "tʃ"
+          ],
+          "ipa": [
+            "tiːm",
+            "tiːtʃ"
+          ],
+          "phoneticSide": 0,
+          "focus": "twelve",
+          "prompt": "纠正比赛用时",
+          "guide": "",
+          "blank": "Same race, same distance. Amy took 14 seconds, Pia took 15. ___ ran faster.",
+          "fill": "Amy",
+          "error": "Pia",
+          "why": "同程比较，用时越少速度越快。",
+          "grammarSide": 1,
+          "chunks": [
+            "The second runner",
+            "finished",
+            "one second later."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "同一赛程 Tom 16 秒，Jo 14 秒。用 faster 报告结果。",
+          "frame": "Jo ran faster ___ Tom.",
+          "aim": "than",
+          "trap": "then",
+          "tip": "faster than 引出比较对象，then 常表示时间或顺序。"
+        },
         "next": "两人各有所长，怎样避免一句话断定谁更优秀？"
       },
       {
@@ -6839,6 +10687,43 @@ window.ENGLISH = [
         "requires": [
           "EN104"
         ],
+        "rehearsal": {
+          "text": "They both play tennis.",
+          "word": "both",
+          "other": "boat",
+          "sounds": [
+            "θ",
+            "t"
+          ],
+          "ipa": [
+            "boʊθ",
+            "boʊt"
+          ],
+          "phoneticSide": 0,
+          "focus": "tennis",
+          "prompt": "突出共同项目",
+          "guide": "TEN-nis",
+          "blank": "One girl is taller. They swim equally fast. They swim ___.",
+          "fill": "at the same speed",
+          "error": "at different speeds",
+          "why": "身高差异不足以判断速度差异，equally 直接给出依据。",
+          "grammarSide": 0,
+          "chunks": [
+            "We both",
+            "enjoy",
+            "science."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "介绍搭档比你高，你们都喜欢画画。",
+          "frame": "My partner is taller than me. We both ___ drawing.",
+          "aim": "like",
+          "trap": "likes",
+          "tip": "we both 包含两个人，表示共同爱好用 like。"
+        },
         "next": "树长得高，藤蔓伸得长，英文选词有何不同？"
       }
     ],
@@ -7125,6 +11010,43 @@ window.ENGLISH = [
         "requires": [
           "EN102"
         ],
+        "rehearsal": {
+          "text": "How long is the vine?",
+          "word": "vine",
+          "other": "wine",
+          "sounds": [
+            "v",
+            "w"
+          ],
+          "ipa": [
+            "vaɪn",
+            "waɪn"
+          ],
+          "phoneticSide": 1,
+          "focus": "long",
+          "prompt": "问长度而非高度",
+          "guide": "",
+          "blank": "问直立树木的高度。How ___ is the tree?",
+          "fill": "tall",
+          "error": "long",
+          "why": "树木高度常用 tall，沿藤蔓量的长度用 long。",
+          "grammarSide": 0,
+          "chunks": [
+            "This plant",
+            "is twenty centimetres",
+            "tall."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说明藤蔓长三米，用 long。",
+          "frame": "The vine is three metres ___.",
+          "aim": "long",
+          "trap": "tall",
+          "tip": "藤蔓的长度用 long，tall 更侧重直立高度。"
+        },
         "next": "三种动物中最安静的一种，怎样写出“最”？"
       },
       {
@@ -7137,6 +11059,43 @@ window.ENGLISH = [
         "requires": [
           "EN106"
         ],
+        "rehearsal": {
+          "text": "This tree is the tallest.",
+          "word": "tree",
+          "other": "free",
+          "sounds": [
+            "t",
+            "f"
+          ],
+          "ipa": [
+            "triː",
+            "friː"
+          ],
+          "phoneticSide": 0,
+          "focus": "tallest",
+          "prompt": "突出组内排名",
+          "guide": "TALL-est",
+          "blank": "Of the three birds, Pip is the ___. 选出最小的一只。",
+          "fill": "smallest",
+          "error": "smaller",
+          "why": "三者中最小用最高级，small 加 est。",
+          "grammarSide": 0,
+          "chunks": [
+            "It is",
+            "the heaviest",
+            "of the four."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说三只动物中这只最大，使用 big 的最高级。",
+          "frame": "This is the ___ of the three.",
+          "aim": "biggest",
+          "trap": "bigest",
+          "tip": "big 变最高级，双写 g 再加 est。"
+        },
         "next": "听到“最大”，怎样确认是班里最大还是全校最大？"
       },
       {
@@ -7149,6 +11108,43 @@ window.ENGLISH = [
         "requires": [
           "EN107"
         ],
+        "rehearsal": {
+          "text": "Is it the biggest in this park or the whole city?",
+          "word": "park",
+          "other": "bark",
+          "sounds": [
+            "p",
+            "b"
+          ],
+          "ipa": [
+            "pɑːrk",
+            "bɑːrk"
+          ],
+          "phoneticSide": 1,
+          "focus": "city",
+          "prompt": "强调更大的比较范围",
+          "guide": "CIT-y",
+          "blank": "想确认比较范围，应问 ___",
+          "fill": "In which group?",
+          "error": "At what time?",
+          "why": "group 明确样本范围，time 问的是时间。",
+          "grammarSide": 1,
+          "chunks": [
+            "Is this",
+            "the oldest tree",
+            "in our school?"
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "追问对方说的是不是这座花园里最高的树。",
+          "frame": "Do you mean the tallest tree ___ this garden?",
+          "aim": "in",
+          "trap": "than",
+          "tip": "in 引出花园这个范围，than 常引出比较对象。"
+        },
         "next": "最高的一棵，叶片也一定最多吗？"
       },
       {
@@ -7161,6 +11157,43 @@ window.ENGLISH = [
         "requires": [
           "EN108"
         ],
+        "rehearsal": {
+          "text": "Plant B has the most leaves.",
+          "word": "Plant",
+          "other": "planned",
+          "sounds": [
+            "t",
+            "d"
+          ],
+          "ipa": [
+            "plænt",
+            "plænd"
+          ],
+          "phoneticSide": 1,
+          "focus": "most",
+          "prompt": "强调叶子数量居首",
+          "guide": "",
+          "blank": "A is 20 cm tall with six leaves. B is 18 cm tall with eight leaves. Which has more leaves? ___.",
+          "fill": "B",
+          "error": "A",
+          "why": "按叶片数比较，不能看高度。",
+          "grammarSide": 1,
+          "chunks": [
+            "The tallest plant",
+            "has only",
+            "five leaves."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "三株中 A 最高，C 叶子最多。分别报告。",
+          "frame": "Plant A is the tallest, but Plant C has the ___ leaves.",
+          "aim": "most",
+          "trap": "much",
+          "tip": "leaves 是复数，比三株的数量用最高级 most。"
+        },
         "next": "只测了三片叶子，能写成世界纪录吗？"
       },
       {
@@ -7173,6 +11206,43 @@ window.ENGLISH = [
         "requires": [
           "EN109"
         ],
+        "rehearsal": {
+          "text": "This leaf is the longest in our sample.",
+          "word": "leaf",
+          "other": "beef",
+          "sounds": [
+            "l",
+            "b"
+          ],
+          "ipa": [
+            "liːf",
+            "biːf"
+          ],
+          "phoneticSide": 0,
+          "focus": "sample",
+          "prompt": "限定结论适用的范围",
+          "guide": "SAM-ple",
+          "blank": "量了三片叶子。The third is the longest ___.",
+          "fill": "of the three",
+          "error": "in the world",
+          "why": "只测了三片，不能扩展到所有叶片。",
+          "grammarSide": 0,
+          "chunks": [
+            "We measured",
+            "all four",
+            "plants."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "三棵树高 4、6、5 米。报告第二棵在三棵中最高。",
+          "frame": "The second tree is the ___ of the three.",
+          "aim": "tallest",
+          "trap": "taller",
+          "tip": "6 米超过另外两棵，of the three 提示用最高级。"
+        },
         "next": "taste 和 stir 哪个是拿勺搅拌？"
       }
     ],
@@ -7454,6 +11524,43 @@ window.ENGLISH = [
         "requires": [
           "EN067"
         ],
+        "rehearsal": {
+          "text": "Stir the soup first.",
+          "word": "Stir",
+          "other": "spur",
+          "sounds": [
+            "t",
+            "p"
+          ],
+          "ipa": [
+            "stɝː",
+            "spɝː"
+          ],
+          "phoneticSide": 1,
+          "focus": "soup",
+          "prompt": "突出要搅拌的食物",
+          "guide": "",
+          "blank": "要确认咸淡，先 ___ the soup.",
+          "fill": "taste",
+          "error": "fold",
+          "why": "taste 作动词表示品尝，fold 是折叠。",
+          "grammarSide": 1,
+          "chunks": [
+            "It tastes",
+            "a little",
+            "sweet."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说先搅汤，再尝一口，用两个祈使动作。",
+          "frame": "Stir the soup and then ___ it.",
+          "aim": "taste",
+          "trap": "tastes",
+          "tip": "and then 后接第二个祈使动作，taste 仍用原形。"
+        },
         "next": "都在夸汤好喝，为什么有时用 What，有时用 How？"
       },
       {
@@ -7466,6 +11573,43 @@ window.ENGLISH = [
         "requires": [
           "EN111"
         ],
+        "rehearsal": {
+          "text": "What a fresh cake!",
+          "word": "cake",
+          "other": "lake",
+          "sounds": [
+            "k",
+            "l"
+          ],
+          "ipa": [
+            "keɪk",
+            "leɪk"
+          ],
+          "phoneticSide": 0,
+          "focus": "fresh",
+          "prompt": "突出蛋糕很新鲜",
+          "guide": "",
+          "blank": "___ tasty bread this is!",
+          "fill": "What",
+          "error": "How",
+          "why": "中心是不可数名词 bread，用 What 且不加 a。",
+          "grammarSide": 0,
+          "chunks": [
+            "How lovely",
+            "the soup",
+            "smells!"
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "用 What 赞叹这是一顿美味的饭，保留单数 meal。",
+          "frame": "What ___ delicious meal!",
+          "aim": "a",
+          "trap": "an",
+          "tip": "meal 是单数可数名词，delicious 以辅音 /d/ 开头，选 a。"
+        },
         "next": "觉得面包松软，怎样从赞美接到请教？"
       },
       {
@@ -7478,6 +11622,43 @@ window.ENGLISH = [
         "requires": [
           "EN112"
         ],
+        "rehearsal": {
+          "text": "How soft this bread is!",
+          "word": "bread",
+          "other": "bride",
+          "sounds": [
+            "e",
+            "aɪ"
+          ],
+          "ipa": [
+            "bred",
+            "braɪd"
+          ],
+          "phoneticSide": 1,
+          "focus": "soft",
+          "prompt": "突出面包的口感",
+          "guide": "",
+          "blank": "___ sweet the apples are!",
+          "fill": "How",
+          "error": "What",
+          "why": "sweet 直接接在感叹词后，后面是主语和谓语。",
+          "grammarSide": 1,
+          "chunks": [
+            "How did you",
+            "make",
+            "this sauce?"
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "用 How 赞美蛋糕很松软，再问怎么做的。",
+          "frame": "How soft the cake ___! How did you make it?",
+          "aim": "is",
+          "trap": "does",
+          "tip": "soft 描述蛋糕本身，感叹部分按 the cake is 的顺序。"
+        },
         "next": "两次加料之间，哪一步必须先完成？"
       },
       {
@@ -7490,6 +11671,43 @@ window.ENGLISH = [
         "requires": [
           "EN113"
         ],
+        "rehearsal": {
+          "text": "Add the rice after the beans.",
+          "word": "rice",
+          "other": "race",
+          "sounds": [
+            "aɪ",
+            "eɪ"
+          ],
+          "ipa": [
+            "raɪs",
+            "reɪs"
+          ],
+          "phoneticSide": 0,
+          "focus": "after",
+          "prompt": "强调先放豆子",
+          "guide": "AF-ter",
+          "blank": "Wash the beans before you cook them. What comes first? ___.",
+          "fill": "Washing",
+          "error": "Cooking",
+          "why": "before 后接较晚发生的动作。",
+          "grammarSide": 0,
+          "chunks": [
+            "After lunch,",
+            "wash",
+            "the bowls."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "告诉同伴加奶前先搅拌，使用 before。",
+          "frame": "Stir it ___ you add milk.",
+          "aim": "before",
+          "trap": "after",
+          "tip": "先搅再加奶，before 后接后发生的动作。"
+        },
         "next": "同一句 delicious 写三遍，读者能想象味道吗？"
       },
       {
@@ -7502,6 +11720,43 @@ window.ENGLISH = [
         "requires": [
           "EN114"
         ],
+        "rehearsal": {
+          "text": "I love the sweet taste.",
+          "word": "taste",
+          "other": "waste",
+          "sounds": [
+            "t",
+            "w"
+          ],
+          "ipa": [
+            "teɪst",
+            "weɪst"
+          ],
+          "phoneticSide": 0,
+          "focus": "sweet",
+          "prompt": "突出味道偏甜",
+          "guide": "",
+          "blank": "The cook added lemon. I tasted something sour. 直接记录的口感是 ___.",
+          "fill": "sour",
+          "error": "salty",
+          "why": "味觉词来自品尝记录，不靠材料推定。",
+          "grammarSide": 1,
+          "chunks": [
+            "What",
+            "a lovely",
+            "salad!"
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说汤尝起来很鲜美，再用 What 感叹。",
+          "frame": "The soup tastes good. ___ delicious soup!",
+          "aim": "What",
+          "trap": "How",
+          "tip": "delicious soup 是名词短语，用 What。此处 soup 作不可数名词。"
+        },
         "next": "提高写作是目标，每天写一句又是什么？"
       }
     ],
@@ -7790,6 +12045,43 @@ window.ENGLISH = [
           "EN042",
           "EN072"
         ],
+        "rehearsal": {
+          "text": "My goal is to write better.",
+          "word": "goal",
+          "other": "coal",
+          "sounds": [
+            "ɡ",
+            "k"
+          ],
+          "ipa": [
+            "ɡoʊl",
+            "koʊl"
+          ],
+          "phoneticSide": 1,
+          "focus": "write",
+          "prompt": "强调要提高写作",
+          "guide": "",
+          "blank": "My first ___ is to start a diary.",
+          "fill": "step",
+          "error": "steps",
+          "why": "first 后跟单个步骤，is 也提示单数。",
+          "grammarSide": 1,
+          "chunks": [
+            "I plan",
+            "to practise",
+            "every day."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说目标是读得更快，第一步每天读一页。",
+          "frame": "My goal is ___ faster. I'll start with a page a day.",
+          "aim": "to read",
+          "trap": "reads",
+          "tip": "目标是一个动作，is 后用 to read 说明目标内容。"
+        },
         "next": "主语换成 my friends，哪部分要跟着变？"
       },
       {
@@ -7802,6 +12094,43 @@ window.ENGLISH = [
         "requires": [
           "EN116"
         ],
+        "rehearsal": {
+          "text": "We are going to paint tomorrow.",
+          "word": "paint",
+          "other": "faint",
+          "sounds": [
+            "p",
+            "f"
+          ],
+          "ipa": [
+            "peɪnt",
+            "feɪnt"
+          ],
+          "phoneticSide": 0,
+          "focus": "tomorrow",
+          "prompt": "强调计划日期",
+          "guide": "to-MOR-row",
+          "blank": "Eva ___ going to try a new sport.",
+          "fill": "is",
+          "error": "are",
+          "why": "Eva 是第三人称单数，be going to 中的 be 用 is。",
+          "grammarSide": 0,
+          "chunks": [
+            "They are",
+            "going to join",
+            "our group."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说我打算周五开始，使用 be going to。",
+          "frame": "I ___ going to start on Friday.",
+          "aim": "am",
+          "trap": "is",
+          "tip": "I 与 am 配对，再接 going to start。"
+        },
         "next": "对方只说打算学画，怎样问出练习频率？"
       },
       {
@@ -7814,6 +12143,43 @@ window.ENGLISH = [
         "requires": [
           "EN117"
         ],
+        "rehearsal": {
+          "text": "How often will you train this week?",
+          "word": "train",
+          "other": "trail",
+          "sounds": [
+            "n",
+            "l"
+          ],
+          "ipa": [
+            "treɪn",
+            "treɪl"
+          ],
+          "phoneticSide": 0,
+          "focus": "week",
+          "prompt": "强调只问本周",
+          "guide": "",
+          "blank": "___ will you draw? — Three times a week.",
+          "fill": "How often",
+          "error": "How long",
+          "why": "次数加单位时间回答频率。",
+          "grammarSide": 0,
+          "chunks": [
+            "When",
+            "are you going to",
+            "begin?"
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "追问搭档打算什么时候开始阅读。",
+          "frame": "When are you going to ___ reading?",
+          "aim": "start",
+          "trap": "started",
+          "tip": "be going to 表示打算，后面接原形 start。"
+        },
         "next": "时间表上打算做的事都做完了吗？"
       },
       {
@@ -7826,6 +12192,43 @@ window.ENGLISH = [
         "requires": [
           "EN118"
         ],
+        "rehearsal": {
+          "text": "I read six pages yesterday.",
+          "word": "read",
+          "other": "bed",
+          "sounds": [
+            "r",
+            "b"
+          ],
+          "ipa": [
+            "red",
+            "bed"
+          ],
+          "phoneticSide": 1,
+          "focus": "six",
+          "prompt": "突出实际读了多少页",
+          "guide": "",
+          "blank": "I planned to learn ten words but learnt eight. How many did I learn? ___.",
+          "fill": "Eight",
+          "error": "Ten",
+          "why": "planned to 表示打算，learnt 给出实际结果。",
+          "grammarSide": 1,
+          "chunks": [
+            "I finished",
+            "the last two",
+            "today."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "原打算跑五圈，只跑三圈。用 but 说明计划和结果。",
+          "frame": "I planned to run five laps, but I ___ only three.",
+          "aim": "ran",
+          "trap": "run",
+          "tip": "计划与实际都发生在过去，run 的过去式是 ran。"
+        },
         "next": "月底怎样看出自己兑现了承诺？"
       },
       {
@@ -7838,6 +12241,43 @@ window.ENGLISH = [
         "requires": [
           "EN119"
         ],
+        "rehearsal": {
+          "text": "I'll check my work on Friday.",
+          "word": "work",
+          "other": "word",
+          "sounds": [
+            "k",
+            "d"
+          ],
+          "ipa": [
+            "wɝːk",
+            "wɝːd"
+          ],
+          "phoneticSide": 1,
+          "focus": "Friday",
+          "prompt": "强调检查时间",
+          "guide": "FRI-day",
+          "blank": "哪一项写清了每天的具体行数？___",
+          "fill": "I will write five lines a day.",
+          "error": "I will write more.",
+          "why": "five lines a day 明确了每天要写多少行。",
+          "grammarSide": 0,
+          "chunks": [
+            "I'll test myself",
+            "without",
+            "my notes."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说你从周一起每天读十页，周五检查。",
+          "frame": "I'll ___ ten pages a day from Monday and check on Friday.",
+          "aim": "read",
+          "trap": "reads",
+          "tip": "will 后接原形 read，元音读 /iː/。"
+        },
         "next": "听见 I predict，明年骑车的人会增加是预测还是已定安排？"
       }
     ],
@@ -8126,6 +12566,43 @@ window.ENGLISH = [
           "EN027",
           "EN117"
         ],
+        "rehearsal": {
+          "text": "I think we'll need umbrellas.",
+          "word": "think",
+          "other": "pink",
+          "sounds": [
+            "θ",
+            "p"
+          ],
+          "ipa": [
+            "θɪŋk",
+            "pɪŋk"
+          ],
+          "phoneticSide": 0,
+          "focus": "umbrellas",
+          "prompt": "强调预测所需物品",
+          "guide": "um-BREL-las",
+          "blank": "I predict more visitors next year. 这表达 ___.",
+          "fill": "a forecast",
+          "error": "a booking",
+          "why": "predict 是预测，未表明已经预约。",
+          "grammarSide": 1,
+          "chunks": [
+            "I think",
+            "the town",
+            "will grow."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "预测明年会有更多自行车，用 I think 和 will。",
+          "frame": "I think there will ___ more bikes next year.",
+          "aim": "be",
+          "trap": "have",
+          "tip": "表示将会有，用 there will be。若用 have 需要具体的拥有者。"
+        },
         "next": "说“将有两个教室”，be 需要换成 are 吗？"
       },
       {
@@ -8138,6 +12615,43 @@ window.ENGLISH = [
         "requires": [
           "EN121"
         ],
+        "rehearsal": {
+          "text": "There will be a new pool.",
+          "word": "pool",
+          "other": "cool",
+          "sounds": [
+            "p",
+            "k"
+          ],
+          "ipa": [
+            "puːl",
+            "kuːl"
+          ],
+          "phoneticSide": 0,
+          "focus": "new",
+          "prompt": "强调设施是新的",
+          "guide": "",
+          "blank": "There will ___ three playgrounds.",
+          "fill": "be",
+          "error": "are",
+          "why": "will 后使用 be，不能随复数改成 are。",
+          "grammarSide": 0,
+          "chunks": [
+            "Each room",
+            "will have",
+            "a screen."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说新学校将有两间实验室，使用 there。",
+          "frame": "There ___ two labs at the new school.",
+          "aim": "will be",
+          "trap": "will have",
+          "tip": "新校内将有实验室，there 后放 will be，名词复数也一样。"
+        },
         "next": "想邀请同学一起做模型，为什么用 Shall we？"
       },
       {
@@ -8150,6 +12664,43 @@ window.ENGLISH = [
         "requires": [
           "EN122"
         ],
+        "rehearsal": {
+          "text": "Shall we build a model?",
+          "word": "build",
+          "other": "built",
+          "sounds": [
+            "d",
+            "t"
+          ],
+          "ipa": [
+            "bɪld",
+            "bɪlt"
+          ],
+          "phoneticSide": 1,
+          "focus": "model",
+          "prompt": "强调一起制作的物品",
+          "guide": "MOD-el",
+          "blank": "Shall we ___ at noon?",
+          "fill": "meet",
+          "error": "met",
+          "why": "shall 提建议时后接主语和动词原形。",
+          "grammarSide": 0,
+          "chunks": [
+            "Shall we",
+            "count",
+            "the bikes?"
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "建议大家一起画校园地图，用 Shall we。",
+          "frame": "Shall we ___ a map of the school?",
+          "aim": "draw",
+          "trap": "drawing",
+          "tip": "Shall we 后用 draw 原形向同伴提议。"
+        },
         "next": "学校已有几台机器人，哪一项只是明年的预测？"
       },
       {
@@ -8162,6 +12713,43 @@ window.ENGLISH = [
         "requires": [
           "EN123"
         ],
+        "rehearsal": {
+          "text": "We have two robots in the lab.",
+          "word": "lab",
+          "other": "lap",
+          "sounds": [
+            "b",
+            "p"
+          ],
+          "ipa": [
+            "læb",
+            "læp"
+          ],
+          "phoneticSide": 1,
+          "focus": "two",
+          "prompt": "纠正已有数量",
+          "guide": "",
+          "blank": "We have four buses. I think we'll have six next year. How many now? ___.",
+          "fill": "Four",
+          "error": "Six",
+          "why": "have 描述现状，will have 在这里是预测。",
+          "grammarSide": 1,
+          "chunks": [
+            "One day",
+            "we may have",
+            "more space."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "现在有两块球场，预测将来有四块，分别使用 have 和 will。",
+          "frame": "We have two courts now. I think we'll ___ four.",
+          "aim": "have",
+          "trap": "had",
+          "tip": "已有主语 we 表示拥有，will 后用原形 have。"
+        },
         "next": "未来会增加自行车架，为什么这样想？"
       },
       {
@@ -8174,6 +12762,43 @@ window.ENGLISH = [
         "requires": [
           "EN124"
         ],
+        "rehearsal": {
+          "text": "More students ride to school now.",
+          "word": "ride",
+          "other": "road",
+          "sounds": [
+            "aɪ",
+            "oʊ"
+          ],
+          "ipa": [
+            "raɪd",
+            "roʊd"
+          ],
+          "phoneticSide": 0,
+          "focus": "school",
+          "prompt": "突出骑行目的地",
+          "guide": "",
+          "blank": "More students cycle, ___ we may need extra racks. 引出推论。",
+          "fill": "so",
+          "error": "but",
+          "why": "so 引出据此作出的判断，may 保留不确定性。",
+          "grammarSide": 1,
+          "chunks": [
+            "Shall we",
+            "count",
+            "the empty seats?"
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "根据人数增加预测需要更多桌子，再提议数一下。",
+          "frame": "We have more students, so we may ___ more desks. Shall we count them?",
+          "aim": "need",
+          "trap": "needs",
+          "tip": "may 说明只是预测，后面接原形 need。"
+        },
         "next": "hear 和 listen to 都有“听”的意思，区别在哪？"
       }
     ],
@@ -8467,6 +13092,43 @@ window.ENGLISH = [
           "EN032",
           "EN122"
         ],
+        "rehearsal": {
+          "text": "Please listen to the bell carefully.",
+          "word": "bell",
+          "other": "sell",
+          "sounds": [
+            "b",
+            "s"
+          ],
+          "ipa": [
+            "bel",
+            "sel"
+          ],
+          "phoneticSide": 1,
+          "focus": "carefully",
+          "prompt": "强调听的方式",
+          "guide": "CARE-ful-ly",
+          "blank": "I heard music and stopped to listen ___ it.",
+          "fill": "to",
+          "error": "at",
+          "why": "listen 带对象时这里要有 to，hear 可以直接接宾语。",
+          "grammarSide": 0,
+          "chunks": [
+            "I heard",
+            "a voice",
+            "outside."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "用过去时说听到了声音，停下来仔细听。",
+          "frame": "I heard a sound and stopped to ___.",
+          "aim": "listen",
+          "trap": "listened",
+          "tip": "stopped to listen 表示停下手头的事去听，to 后用原形。"
+        },
         "next": "明天才发生的事，为什么 if 后用现在时？"
       },
       {
@@ -8479,6 +13141,43 @@ window.ENGLISH = [
         "requires": [
           "EN126"
         ],
+        "rehearsal": {
+          "text": "If you call, I'll answer.",
+          "word": "call",
+          "other": "tall",
+          "sounds": [
+            "k",
+            "t"
+          ],
+          "ipa": [
+            "kɔːl",
+            "tɔːl"
+          ],
+          "phoneticSide": 0,
+          "focus": "answer",
+          "prompt": "强调将做出的回应",
+          "guide": "AN-swer",
+          "blank": "If Jo ___ tomorrow, I'll talk to her.",
+          "fill": "comes",
+          "error": "will come",
+          "why": "这里的 if 引出未来条件，常用一般现在时。",
+          "grammarSide": 1,
+          "chunks": [
+            "If it rains,",
+            "we'll stay",
+            "indoors."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "如果 Max 同意就给他留言，使用 if 和 will。",
+          "frame": "If Max ___, I'll leave him a message.",
+          "aim": "agrees",
+          "trap": "agreed",
+          "tip": "if 引出的未来条件在这里用一般现在时，Max 对应 agrees。"
+        },
         "next": "没听清集合时间，怎样让对方更正你？"
       },
       {
@@ -8491,6 +13190,43 @@ window.ENGLISH = [
         "requires": [
           "EN127"
         ],
+        "rehearsal": {
+          "text": "Do you mean Tuesday?",
+          "word": "mean",
+          "other": "men",
+          "sounds": [
+            "iː",
+            "e"
+          ],
+          "ipa": [
+            "miːn",
+            "men"
+          ],
+          "phoneticSide": 1,
+          "focus": "Tuesday",
+          "prompt": "纠正约定日期",
+          "guide": "TUES-day",
+          "blank": "没听清钟点，选确认表达。___",
+          "fill": "Do you mean five?",
+          "error": "I refuse to go.",
+          "why": "重述所听到的内容才能让对方核对。",
+          "grammarSide": 1,
+          "chunks": [
+            "Do you mean",
+            "the front",
+            "gate?"
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "向同伴确认他说的是下午三点吗，用 mean。",
+          "frame": "Do you ___ three in the afternoon?",
+          "aim": "mean",
+          "trap": "meant",
+          "tip": "确认当前的意思，用 Do you 加原形 mean。"
+        },
         "next": "朋友没回信息，就能断定他生气了吗？"
       },
       {
@@ -8503,6 +13239,43 @@ window.ENGLISH = [
         "requires": [
           "EN128"
         ],
+        "rehearsal": {
+          "text": "My phone was off.",
+          "word": "phone",
+          "other": "bone",
+          "sounds": [
+            "f",
+            "b"
+          ],
+          "ipa": [
+            "foʊn",
+            "boʊn"
+          ],
+          "phoneticSide": 1,
+          "focus": "off",
+          "prompt": "强调手机状态",
+          "guide": "",
+          "blank": "Sam didn't reply. Later I learnt he was asleep. 有依据的是 ___",
+          "fill": "He was asleep.",
+          "error": "He was angry.",
+          "why": "没有回复不能直接推断情绪，后一句补充了事实。",
+          "grammarSide": 0,
+          "chunks": [
+            "I thought",
+            "he was",
+            "upset."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说自己原以为她生气了，后来才知道她在忙。",
+          "frame": "I ___ she was angry, but she was busy.",
+          "aim": "thought",
+          "trap": "thinked",
+          "tip": "think 的过去式是不规则的 thought，末尾收 /t/。"
+        },
         "next": "怎样把“你从不听我说”改成能继续对话的短信？"
       },
       {
@@ -8515,6 +13288,43 @@ window.ENGLISH = [
         "requires": [
           "EN129"
         ],
+        "rehearsal": {
+          "text": "Could we talk later?",
+          "word": "talk",
+          "other": "tall",
+          "sounds": [
+            "k",
+            "l"
+          ],
+          "ipa": [
+            "tɔːk",
+            "tɔːl"
+          ],
+          "phoneticSide": 0,
+          "focus": "later",
+          "prompt": "突出另选时间",
+          "guide": "LA-ter",
+          "blank": "If you're free, ___? 选择可协商的表达。",
+          "fill": "can we talk",
+          "error": "you never listen",
+          "why": "提出问题给对方选择，避免无依据地指责。",
+          "grammarSide": 0,
+          "chunks": [
+            "I felt sad",
+            "when you",
+            "left early."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "如果你今晚有空，我们能再谈一次吗？",
+          "frame": "If you ___ free tonight, can we talk again?",
+          "aim": "are",
+          "trap": "will be",
+          "tip": "问将来的真实条件是否满足，if 分句用一般现在时 are。"
+        },
         "next": "活动令人放松，自己感到放松，词尾怎么选？"
       }
     ],
@@ -8802,6 +13612,43 @@ window.ENGLISH = [
           "EN037",
           "EN117"
         ],
+        "rehearsal": {
+          "text": "This song is relaxing.",
+          "word": "song",
+          "other": "long",
+          "sounds": [
+            "s",
+            "l"
+          ],
+          "ipa": [
+            "sɔːŋ",
+            "lɔːŋ"
+          ],
+          "phoneticSide": 0,
+          "focus": "relaxing",
+          "prompt": "突出给人带来的感受",
+          "guide": "re-LAX-ing",
+          "blank": "I feel ___ after a walk.",
+          "fill": "relaxed",
+          "error": "relaxing",
+          "why": "表达自己的放松状态用 relaxed。",
+          "grammarSide": 0,
+          "chunks": [
+            "Drawing",
+            "helps me",
+            "relax."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "用 relax 的两种派生形式表示阅读令人放松、我感到放松。",
+          "frame": "Reading is relaxing. I feel ___.",
+          "aim": "relaxed",
+          "trap": "relaxing",
+          "tip": "阅读令人放松用 relaxing，自己感到放松用 relaxed。"
+        },
         "next": "同一个 to read，什么时候交代目的，什么时候补充人的动作？"
       },
       {
@@ -8814,6 +13661,43 @@ window.ENGLISH = [
         "requires": [
           "EN131"
         ],
+        "rehearsal": {
+          "text": "I came to read outside.",
+          "word": "read",
+          "other": "need",
+          "sounds": [
+            "r",
+            "n"
+          ],
+          "ipa": [
+            "riːd",
+            "niːd"
+          ],
+          "phoneticSide": 0,
+          "focus": "outside",
+          "prompt": "强调在哪里阅读",
+          "guide": "out-SIDE",
+          "blank": "Mum asked me ___ here.",
+          "fill": "to wait",
+          "error": "wait",
+          "why": "ask someone to do，动作由 me 承担。",
+          "grammarSide": 1,
+          "chunks": [
+            "Dad let",
+            "me choose",
+            "a book."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "用 let 表达老师让我们选活动。",
+          "frame": "Our teacher let us ___ an activity.",
+          "aim": "choose",
+          "trap": "to choose",
+          "tip": "let us 后面直接接 choose，主动句中这里不加 to。"
+        },
         "next": "不能赴约又想参加，怎样把谈话接下去？"
       },
       {
@@ -8826,6 +13710,43 @@ window.ENGLISH = [
         "requires": [
           "EN132"
         ],
+        "rehearsal": {
+          "text": "Could we meet on Saturday?",
+          "word": "meet",
+          "other": "seat",
+          "sounds": [
+            "m",
+            "s"
+          ],
+          "ipa": [
+            "miːt",
+            "siːt"
+          ],
+          "phoneticSide": 0,
+          "focus": "Saturday",
+          "prompt": "强调改到哪一天",
+          "guide": "SAT-ur-day",
+          "blank": "Would you like ___ tomorrow?",
+          "fill": "to skate",
+          "error": "skated",
+          "why": "would like 后可接带 to 的不定式。",
+          "grammarSide": 1,
+          "chunks": [
+            "How about",
+            "Sunday",
+            "afternoon?"
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "先说周五没空，再提议星期天见。",
+          "frame": "I'm busy on Friday. How about ___ on Sunday?",
+          "aim": "meeting",
+          "trap": "meet",
+          "tip": "about 是介词，提议见面用 meeting。"
+        },
         "next": "去了公园就一定是为了跑步吗？"
       },
       {
@@ -8838,6 +13759,43 @@ window.ENGLISH = [
         "requires": [
           "EN133"
         ],
+        "rehearsal": {
+          "text": "I went to the park to sketch.",
+          "word": "park",
+          "other": "part",
+          "sounds": [
+            "k",
+            "t"
+          ],
+          "ipa": [
+            "pɑːrk",
+            "pɑːrt"
+          ],
+          "phoneticSide": 1,
+          "focus": "sketch",
+          "prompt": "强调去公园的目的",
+          "guide": "",
+          "blank": "I went out to buy paper but met Joe instead. 原本目的是什么？___",
+          "fill": "To buy paper",
+          "error": "To meet Joe",
+          "why": "to buy 说明目的，but 后是后来发生的事。",
+          "grammarSide": 0,
+          "chunks": [
+            "We went",
+            "to the lake",
+            "to paint."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说去图书馆是为了学习，后来遇到了朋友。",
+          "frame": "I went to the library ___, but I met a friend.",
+          "aim": "to study",
+          "trap": "studied",
+          "tip": "去图书馆的目的用 to study，遇见朋友是实际发生的事。"
+        },
         "next": "别人看完邀请，知道为什么来、什么时候来吗？"
       },
       {
@@ -8850,6 +13808,43 @@ window.ENGLISH = [
         "requires": [
           "EN134"
         ],
+        "rehearsal": {
+          "text": "Join our club at four.",
+          "word": "club",
+          "other": "cluck",
+          "sounds": [
+            "b",
+            "k"
+          ],
+          "ipa": [
+            "klʌb",
+            "klʌk"
+          ],
+          "phoneticSide": 1,
+          "focus": "four",
+          "prompt": "强调活动时刻",
+          "guide": "",
+          "blank": "We invite you ___ our reading group.",
+          "fill": "to join",
+          "error": "join",
+          "why": "invite 后面先说邀请对象，再用 to do 标明行动。",
+          "grammarSide": 1,
+          "chunks": [
+            "Come to",
+            "the art room",
+            "to relax."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "邀请朋友周二参加绘画社，用 invite。",
+          "frame": "I invite you ___ our art club on Tuesday.",
+          "aim": "to join",
+          "trap": "joining",
+          "tip": "邀请某人做某事用 invite someone to do。"
+        },
         "next": "闭眼歇五分钟就一定睡着了吗？"
       }
     ],
@@ -9141,6 +14136,43 @@ window.ENGLISH = [
         "requires": [
           "EN097"
         ],
+        "rehearsal": {
+          "text": "I took a rest at noon.",
+          "word": "rest",
+          "other": "west",
+          "sounds": [
+            "r",
+            "w"
+          ],
+          "ipa": [
+            "rest",
+            "west"
+          ],
+          "phoneticSide": 0,
+          "focus": "noon",
+          "prompt": "强调休息时刻",
+          "guide": "",
+          "blank": "I rested with my eyes closed. 这就证明睡着了吗？___",
+          "fill": "No",
+          "error": "Yes",
+          "why": "rest 可以指清醒时的休息，未说明入睡。",
+          "grammarSide": 0,
+          "chunks": [
+            "I didn't",
+            "fall asleep",
+            "on the bus."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说自己休息了一下但没睡着，用 fall asleep。",
+          "frame": "I rested, but I didn't ___ asleep.",
+          "aim": "fall",
+          "trap": "fell",
+          "tip": "didn't 已经标过去，后面的 fall 不能再变成 fell。"
+        },
         "next": "要提醒朋友照顾自己，为什么不能说 take care of myself？"
       },
       {
@@ -9153,6 +14185,43 @@ window.ENGLISH = [
         "requires": [
           "EN136"
         ],
+        "rehearsal": {
+          "text": "Please give yourself a break.",
+          "word": "give",
+          "other": "live",
+          "sounds": [
+            "ɡ",
+            "l"
+          ],
+          "ipa": [
+            "ɡɪv",
+            "lɪv"
+          ],
+          "phoneticSide": 1,
+          "focus": "yourself",
+          "prompt": "强调照顾的是听者自己",
+          "guide": "your-SELF",
+          "blank": "Jo, you should look after ___.",
+          "fill": "yourself",
+          "error": "yourselves",
+          "why": "这里单独对 Jo 说，用单数第二人称反身代词。",
+          "grammarSide": 1,
+          "chunks": [
+            "We should",
+            "give ourselves",
+            "some time."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "建议两位朋友照顾好自己，使用复数反身代词。",
+          "frame": "You two should look after ___.",
+          "aim": "yourselves",
+          "trap": "yourself",
+          "tip": "you two 明确有两个人，反身代词结尾用 selves。"
+        },
         "next": "朋友说方案不适合自己，怎样给出另一个选择？"
       },
       {
@@ -9165,6 +14234,43 @@ window.ENGLISH = [
         "requires": [
           "EN137"
         ],
+        "rehearsal": {
+          "text": "You could try walking.",
+          "word": "try",
+          "other": "dry",
+          "sounds": [
+            "t",
+            "d"
+          ],
+          "ipa": [
+            "traɪ",
+            "draɪ"
+          ],
+          "phoneticSide": 1,
+          "focus": "walking",
+          "prompt": "强调备选活动",
+          "guide": "WALK-ing",
+          "blank": "I can't run here. — You could ___ instead.",
+          "fill": "walk",
+          "error": "walking",
+          "why": "could 加原形，表示给对方一个可选方案。",
+          "grammarSide": 1,
+          "chunks": [
+            "Why not",
+            "try",
+            "another time?"
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "朋友晚上没空，建议他可以早上阅读。",
+          "frame": "You could ___ in the morning instead.",
+          "aim": "read",
+          "trap": "reads",
+          "tip": "could 在这里提出建议，后面的 read 用原形，读 /riːd/。"
+        },
         "next": "作息表能证明哪一个习惯一定导致了疲劳吗？"
       },
       {
@@ -9177,6 +14283,43 @@ window.ENGLISH = [
         "requires": [
           "EN138"
         ],
+        "rehearsal": {
+          "text": "I felt tired on Monday.",
+          "word": "felt",
+          "other": "belt",
+          "sounds": [
+            "f",
+            "b"
+          ],
+          "ipa": [
+            "felt",
+            "belt"
+          ],
+          "phoneticSide": 1,
+          "focus": "Monday",
+          "prompt": "突出记录的日期",
+          "guide": "MON-day",
+          "blank": "I stayed up and felt tired the next day. 能断定唯一原因吗？___",
+          "fill": "No",
+          "error": "Yes",
+          "why": "记录给出先后，尚缺排除其他原因的证据。",
+          "grammarSide": 0,
+          "chunks": [
+            "I also had",
+            "an early",
+            "class."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "用 might 说疲劳可能有不同原因，保留不确定性。",
+          "frame": "There might ___ different reasons for feeling tired.",
+          "aim": "be",
+          "trap": "is",
+          "tip": "there might be 表示可能存在，不用 is。"
+        },
         "next": "只写 You should rest 能解决收拾得太晚的问题吗？"
       },
       {
@@ -9189,6 +14332,43 @@ window.ENGLISH = [
         "requires": [
           "EN139"
         ],
+        "rehearsal": {
+          "text": "You should pack earlier.",
+          "word": "pack",
+          "other": "back",
+          "sounds": [
+            "p",
+            "b"
+          ],
+          "ipa": [
+            "pæk",
+            "bæk"
+          ],
+          "phoneticSide": 0,
+          "focus": "earlier",
+          "prompt": "强调调整时间",
+          "guide": "EAR-li-er",
+          "blank": "Your mornings are busy. You should ___ at night.",
+          "fill": "pack",
+          "error": "packs",
+          "why": "should 加动词原形，建议对应早晨匆忙的问题。",
+          "grammarSide": 0,
+          "chunks": [
+            "You could",
+            "make",
+            "a list first."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "先建议晚饭后整理书包，再提供早一点的替代时间。",
+          "frame": "You should pack after dinner. Or you could ___ before dinner.",
+          "aim": "pack",
+          "trap": "packing",
+          "tip": "早一点是另一个选项，could 后用原形 pack。"
+        },
         "next": "决定做一件事，decide 和 decision 能直接换位吗？"
       }
     ],
@@ -9478,6 +14658,43 @@ window.ENGLISH = [
           "EN032",
           "EN127"
         ],
+        "rehearsal": {
+          "text": "I decided to cook alone.",
+          "word": "cook",
+          "other": "look",
+          "sounds": [
+            "k",
+            "l"
+          ],
+          "ipa": [
+            "kʊk",
+            "lʊk"
+          ],
+          "phoneticSide": 0,
+          "focus": "alone",
+          "prompt": "强调独立完成",
+          "guide": "a-LONE",
+          "blank": "It was my first ___.",
+          "fill": "decision",
+          "error": "decide",
+          "why": "my first 后需要名词，decide 是动词。",
+          "grammarSide": 1,
+          "chunks": [
+            "I made",
+            "a difficult",
+            "decision."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "说自己决定学习缝纫，使用 decide 的过去式。",
+          "frame": "I decided ___ to sew.",
+          "aim": "to learn",
+          "trap": "learning",
+          "tip": "decide 接不定式，过去时只改 decided，保留 to learn。"
+        },
         "next": "虽然很难、直到成功、为了进步和如果有空，分别怎样连句？"
       },
       {
@@ -9490,6 +14707,43 @@ window.ENGLISH = [
         "requires": [
           "EN141"
         ],
+        "rehearsal": {
+          "text": "I kept trying although the task was hard.",
+          "word": "task",
+          "other": "mask",
+          "sounds": [
+            "t",
+            "m"
+          ],
+          "ipa": [
+            "tæsk",
+            "mæsk"
+          ],
+          "phoneticSide": 1,
+          "focus": "although",
+          "prompt": "突出让步关系",
+          "guide": "al-THOUGH",
+          "blank": "Although I failed, ___.",
+          "fill": "I tried again",
+          "error": "but I tried again",
+          "why": "常规英语中前面用了 although，主句不再叠加 but。",
+          "grammarSide": 0,
+          "chunks": [
+            "I practised",
+            "until",
+            "I could do it."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "用 until 说直到天黑才停止练习。",
+          "frame": "I didn't stop practising ___ it got dark.",
+          "aim": "until",
+          "trap": "because",
+          "tip": "not ... until 表示一直到某个时间才停止。"
+        },
         "next": "怎样追问同伴做记录是为了什么？"
       },
       {
@@ -9502,6 +14756,43 @@ window.ENGLISH = [
         "requires": [
           "EN142"
         ],
+        "rehearsal": {
+          "text": "Why did you keep a diary?",
+          "word": "keep",
+          "other": "sheep",
+          "sounds": [
+            "k",
+            "ʃ"
+          ],
+          "ipa": [
+            "kiːp",
+            "ʃiːp"
+          ],
+          "phoneticSide": 1,
+          "focus": "diary",
+          "prompt": "强调问的是记日记",
+          "guide": "DI-a-ry",
+          "blank": "I took notes ___ I could check my progress. 表目的。",
+          "fill": "so that",
+          "error": "until",
+          "why": "so that 指向希望实现的目标，until 标时间边界。",
+          "grammarSide": 0,
+          "chunks": [
+            "What made you",
+            "try",
+            "again?"
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "用 so that 解释记下步骤是为了不忘记它们。",
+          "frame": "I wrote down the steps ___ I wouldn't forget them.",
+          "aim": "so that",
+          "trap": "but",
+          "tip": "记步骤的目的是避免遗忘，用 so that 引出。"
+        },
         "next": "第一天看别人做，第二天有人帮忙，何时才算独立完成？"
       },
       {
@@ -9514,6 +14805,43 @@ window.ENGLISH = [
         "requires": [
           "EN143"
         ],
+        "rehearsal": {
+          "text": "I made the meal alone.",
+          "word": "meal",
+          "other": "mill",
+          "sounds": [
+            "iː",
+            "ɪ"
+          ],
+          "ipa": [
+            "miːl",
+            "mɪl"
+          ],
+          "phoneticSide": 0,
+          "focus": "alone",
+          "prompt": "突出没有别人帮忙",
+          "guide": "a-LONE",
+          "blank": "I watched on Monday, helped on Tuesday and cooked alone on Friday. 明确写出独立做饭的是 ___.",
+          "fill": "Friday",
+          "error": "Monday",
+          "why": "watched 是观察，alone 才标明独立完成。",
+          "grammarSide": 1,
+          "chunks": [
+            "I finally",
+            "did it",
+            "on my own."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说直到星期六才独立骑车，用 not ... until。",
+          "frame": "I didn't ride on my own ___ Saturday.",
+          "aim": "until",
+          "trap": "afterwards",
+          "tip": "until 可直接接星期六，afterwards 是副词。"
+        },
         "next": "困难和最终行动之间用一个转折标记够吗？"
       },
       {
@@ -9526,6 +14854,43 @@ window.ENGLISH = [
         "requires": [
           "EN144"
         ],
+        "rehearsal": {
+          "text": "I was shy, but I asked.",
+          "word": "shy",
+          "other": "sigh",
+          "sounds": [
+            "ʃ",
+            "s"
+          ],
+          "ipa": [
+            "ʃaɪ",
+            "saɪ"
+          ],
+          "phoneticSide": 0,
+          "focus": "asked",
+          "prompt": "突出后来主动提问",
+          "guide": "",
+          "blank": "I was nervous, ___ I still spoke. 表转折。",
+          "fill": "but",
+          "error": "because",
+          "why": "前后意思形成转折，不要把紧张说成发言的原因。",
+          "grammarSide": 1,
+          "chunks": [
+            "Although I was tired,",
+            "I kept",
+            "going."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "用 Although 表示虽然失败了，但我学到了东西。",
+          "frame": "Although I failed, ___ something.",
+          "aim": "I learnt",
+          "trap": "but I learnt",
+          "tip": "Although 已引出让步，主句直接说 I learnt，去掉重复的 but。"
+        },
         "next": "同一条河有几个数字，怎样区分长、宽、深？"
       }
     ],
@@ -9819,6 +15184,43 @@ window.ENGLISH = [
         "requires": [
           "EN107"
         ],
+        "rehearsal": {
+          "text": "The lake is ten metres deep.",
+          "word": "lake",
+          "other": "rake",
+          "sounds": [
+            "l",
+            "r"
+          ],
+          "ipa": [
+            "leɪk",
+            "reɪk"
+          ],
+          "phoneticSide": 0,
+          "focus": "deep",
+          "prompt": "强调测的是深度",
+          "guide": "",
+          "blank": "从一岸到另一岸量河面，用 ___。",
+          "fill": "wide",
+          "error": "deep",
+          "why": "wide 是横跨的宽度，deep 是水面向下的深度。",
+          "grammarSide": 0,
+          "chunks": [
+            "The river",
+            "is three metres",
+            "wide here."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "说小溪有两米深，单位用 metres。",
+          "frame": "The stream is two metres ___.",
+          "aim": "deep",
+          "trap": "long",
+          "tip": "深度数字后用 deep，long 会说成长短。"
+        },
         "next": "甲池宽十米，乙池宽二十米，怎样说清两者的宽度之比？"
       },
       {
@@ -9831,6 +15233,43 @@ window.ENGLISH = [
         "requires": [
           "EN146"
         ],
+        "rehearsal": {
+          "text": "The pool is twice as wide.",
+          "word": "pool",
+          "other": "tool",
+          "sounds": [
+            "p",
+            "t"
+          ],
+          "ipa": [
+            "puːl",
+            "tuːl"
+          ],
+          "phoneticSide": 1,
+          "focus": "twice",
+          "prompt": "强调宽度倍数",
+          "guide": "",
+          "blank": "A is 12 m wide and B is 6 m wide. A is twice as ___ as B.",
+          "fill": "wide",
+          "error": "wider",
+          "why": "宽度之比二比一，同级比较中间保留原级。",
+          "grammarSide": 0,
+          "chunks": [
+            "This road",
+            "is wider",
+            "than that one."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "甲河宽九米，乙河宽三米。用三倍表达。",
+          "frame": "River A is three ___ as wide as River B.",
+          "aim": "times",
+          "trap": "time",
+          "tip": "9 除以 3 是 3，倍数用 three times as wide as。"
+        },
         "next": "听到“五十米”，怎样确定这是深度还是宽度？"
       },
       {
@@ -9843,6 +15282,43 @@ window.ENGLISH = [
         "requires": [
           "EN147"
         ],
+        "rehearsal": {
+          "text": "How wide is the road?",
+          "word": "road",
+          "other": "load",
+          "sounds": [
+            "r",
+            "l"
+          ],
+          "ipa": [
+            "roʊd",
+            "loʊd"
+          ],
+          "phoneticSide": 0,
+          "focus": "wide",
+          "prompt": "强调问路宽",
+          "guide": "",
+          "blank": "How ___ is the lake? — Ten metres from surface to bottom.",
+          "fill": "deep",
+          "error": "long",
+          "why": "水面到底部指深度，提问用 deep。",
+          "grammarSide": 1,
+          "chunks": [
+            "How high",
+            "is",
+            "that hill?"
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "问这座桥有多长，用 How。",
+          "frame": "How ___ is this bridge?",
+          "aim": "long",
+          "trap": "tall",
+          "tip": "桥的长度问 How long，tall 指高度。"
+        },
         "next": "1,200 米和 1.1 千米，哪个距离更长？"
       },
       {
@@ -9855,6 +15331,43 @@ window.ENGLISH = [
         "requires": [
           "EN148"
         ],
+        "rehearsal": {
+          "text": "The path is one kilometre long.",
+          "word": "path",
+          "other": "bath",
+          "sounds": [
+            "p",
+            "b"
+          ],
+          "ipa": [
+            "pæθ",
+            "bæθ"
+          ],
+          "phoneticSide": 1,
+          "focus": "kilometre",
+          "prompt": "强调长度单位",
+          "guide": "ki-LOM-e-tre",
+          "blank": "A is 900 m long. B is 1 km long. ___ is longer.",
+          "fill": "B",
+          "error": "A",
+          "why": "1 km 等于 1,000 m，比 900 m 长。",
+          "grammarSide": 1,
+          "chunks": [
+            "The second path",
+            "is one hundred metres",
+            "longer."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "甲路 1.5 km，乙路 1,200 m。说甲路比乙路长多少米。",
+          "frame": "Path A is ___ metres longer than Path B.",
+          "aim": "300",
+          "trap": "30",
+          "tip": "先统一为米，再用 1500 减 1200，差是 300。"
+        },
         "next": "三座山的测量值，能直接推出全国最高峰吗？"
       },
       {
@@ -9867,6 +15380,43 @@ window.ENGLISH = [
         "requires": [
           "EN149"
         ],
+        "rehearsal": {
+          "text": "It's the highest hill in this group.",
+          "word": "hill",
+          "other": "fill",
+          "sounds": [
+            "h",
+            "f"
+          ],
+          "ipa": [
+            "hɪl",
+            "fɪl"
+          ],
+          "phoneticSide": 1,
+          "focus": "group",
+          "prompt": "限定比较范围",
+          "guide": "",
+          "blank": "Three hills measure 100, 150 and 140 metres. The ___ is the highest.",
+          "fill": "second",
+          "error": "third",
+          "why": "比较三个同单位数值，150 最大。",
+          "grammarSide": 0,
+          "chunks": [
+            "The widest river",
+            "is in",
+            "the north."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "湖泊只测了四个。限定范围说第一个最深。",
+          "frame": "The first lake is the deepest ___.",
+          "aim": "of the four",
+          "trap": "in the world",
+          "tip": "比较范围只有四个湖，结论不要扩大到世界。"
+        },
         "next": "看到一道光和听到一声响，分别用哪个词？"
       }
     ],
@@ -10151,6 +15701,43 @@ window.ENGLISH = [
           "EN072",
           "EN082"
         ],
+        "rehearsal": {
+          "text": "I heard thunder.",
+          "word": "heard",
+          "other": "hurt",
+          "sounds": [
+            "d",
+            "t"
+          ],
+          "ipa": [
+            "hɝːd",
+            "hɝːt"
+          ],
+          "phoneticSide": 0,
+          "focus": "thunder",
+          "prompt": "强调听到的自然现象",
+          "guide": "THUN-der",
+          "blank": "I saw a flash of ___.",
+          "fill": "lightning",
+          "error": "thunder",
+          "why": "lightning 是闪电，thunder 是雷声。",
+          "grammarSide": 0,
+          "chunks": [
+            "We heard",
+            "a loud",
+            "crash."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说先看到闪电，接着听到雷声。",
+          "frame": "I saw lightning and then ___ thunder.",
+          "aim": "heard",
+          "trap": "saw",
+          "tip": "闪电用 saw，雷声用 heard，两者是不同的感官。"
+        },
         "next": "说“雨开始时我正在画画”，两件事都要用过去进行时吗？"
       },
       {
@@ -10163,6 +15750,43 @@ window.ENGLISH = [
         "requires": [
           "EN151"
         ],
+        "rehearsal": {
+          "text": "I was reading a book when it started.",
+          "word": "book",
+          "other": "look",
+          "sounds": [
+            "b",
+            "l"
+          ],
+          "ipa": [
+            "bʊk",
+            "lʊk"
+          ],
+          "phoneticSide": 1,
+          "focus": "started",
+          "prompt": "突出事件开始那一刻",
+          "guide": "START-ed",
+          "blank": "We ___ waiting when it started to rain.",
+          "fill": "were",
+          "error": "was",
+          "why": "we 搭配 were 加现在分词，交代背景。",
+          "grammarSide": 1,
+          "chunks": [
+            "The lights",
+            "went out",
+            "suddenly."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "用过去进行时说灯灭时自己正在写字。",
+          "frame": "I ___ when the lights went out.",
+          "aim": "was writing",
+          "trap": "am writing",
+          "tip": "灯灭是过去发生的事，持续的背景动作是 was writing。"
+        },
         "next": "要问昨晚八点正在做什么，怎样避免问成今天的安排？"
       },
       {
@@ -10175,6 +15799,43 @@ window.ENGLISH = [
         "requires": [
           "EN152"
         ],
+        "rehearsal": {
+          "text": "What were you doing at home then?",
+          "word": "home",
+          "other": "foam",
+          "sounds": [
+            "h",
+            "f"
+          ],
+          "ipa": [
+            "hoʊm",
+            "foʊm"
+          ],
+          "phoneticSide": 1,
+          "focus": "then",
+          "prompt": "突出当时而非现在",
+          "guide": "",
+          "blank": "What ___ you doing at nine last night?",
+          "fill": "were",
+          "error": "are",
+          "why": "明确的过去时刻搭配过去进行时。",
+          "grammarSide": 1,
+          "chunks": [
+            "I was",
+            "listening to",
+            "the rain."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "问朋友昨天下午四点正在做什么。",
+          "frame": "What ___ you doing at four yesterday afternoon?",
+          "aim": "were",
+          "trap": "did",
+          "tip": "昨天下午四点的进行动作，you 前用 were，再接 doing。"
+        },
         "next": "树枝掉落时，两个人是不是都在看树？"
       },
       {
@@ -10187,6 +15848,43 @@ window.ENGLISH = [
         "requires": [
           "EN153"
         ],
+        "rehearsal": {
+          "text": "Mum was cooking while I read.",
+          "word": "Mum",
+          "other": "sum",
+          "sounds": [
+            "m",
+            "s"
+          ],
+          "ipa": [
+            "mʌm",
+            "sʌm"
+          ],
+          "phoneticSide": 0,
+          "focus": "cooking",
+          "prompt": "突出妈妈当时的动作",
+          "guide": "COOK-ing",
+          "blank": "Dad was working while I was sleeping. 两件事 ___。",
+          "fill": "有重叠",
+          "error": "前后绝不重叠",
+          "why": "while 在这里标出两个动作同时进行的时段。",
+          "grammarSide": 0,
+          "chunks": [
+            "I was drawing",
+            "while Ben",
+            "was reading."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "描述当时你在看树，妹妹在写字。",
+          "frame": "I was watching the tree while my sister ___ writing.",
+          "aim": "was",
+          "trap": "were",
+          "tip": "my sister 是第三人称单数，过去进行时用 was writing。"
+        },
         "next": "怎样让读者知道风起时哪些事还没停？"
       },
       {
@@ -10199,6 +15897,43 @@ window.ENGLISH = [
         "requires": [
           "EN154"
         ],
+        "rehearsal": {
+          "text": "A page flew away.",
+          "word": "page",
+          "other": "cage",
+          "sounds": [
+            "p",
+            "k"
+          ],
+          "ipa": [
+            "peɪdʒ",
+            "keɪdʒ"
+          ],
+          "phoneticSide": 0,
+          "focus": "away",
+          "prompt": "突出被风吹走的方向",
+          "guide": "a-WAY",
+          "blank": "I was taking notes when the wind ___ yesterday.",
+          "fill": "rose",
+          "error": "rises",
+          "why": "昨天的突发变化用一般过去时，rise 变为 rose。",
+          "grammarSide": 1,
+          "chunks": [
+            "Rain",
+            "hit",
+            "the roof."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "昨晚我们在吃饭时，暴雨开始。用 when 串联。",
+          "frame": "We were eating when the storm ___ last night.",
+          "aim": "started",
+          "trap": "starts",
+          "tip": "吃饭是背景，昨晚暴雨开始这个事件用 started。"
+        },
         "next": "一场表演让人惊喜，表演和观众能都用 surprised 吗？"
       }
     ],
@@ -10489,6 +16224,43 @@ window.ENGLISH = [
           "EN087",
           "EN137"
         ],
+        "rehearsal": {
+          "text": "The show was surprising.",
+          "word": "show",
+          "other": "so",
+          "sounds": [
+            "ʃ",
+            "s"
+          ],
+          "ipa": [
+            "ʃoʊ",
+            "soʊ"
+          ],
+          "phoneticSide": 0,
+          "focus": "surprising",
+          "prompt": "突出表演给人的感受",
+          "guide": "sur-PRIS-ing",
+          "blank": "The guests looked ___ at the news. 表达他们的感受。",
+          "fill": "surprised",
+          "error": "surprising",
+          "why": "surprised 说明人感到惊讶，surprising 描述引发惊讶。",
+          "grammarSide": 0,
+          "chunks": [
+            "I found",
+            "the ending",
+            "surprising."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说故事令人惊讶，自己也感到惊讶。",
+          "frame": "The story was surprising. I was ___ too.",
+          "aim": "surprised",
+          "trap": "surprising",
+          "tip": "事物令人惊讶常用 surprising，体验者感到惊讶用 surprised。"
+        },
         "next": "怎样分别表达“如此……以至于”“除非”和“一……就”？"
       },
       {
@@ -10501,6 +16273,43 @@ window.ENGLISH = [
         "requires": [
           "EN156"
         ],
+        "rehearsal": {
+          "text": "I'll call as soon as I arrive.",
+          "word": "call",
+          "other": "fall",
+          "sounds": [
+            "k",
+            "f"
+          ],
+          "ipa": [
+            "kɔːl",
+            "fɔːl"
+          ],
+          "phoneticSide": 0,
+          "focus": "arrive",
+          "prompt": "强调一到达就行动",
+          "guide": "ar-RIVE",
+          "blank": "The hall was so crowded ___ we waited outside. 补结果。",
+          "fill": "that",
+          "error": "unless",
+          "why": "so ... that 引出结果，unless 引出例外。",
+          "grammarSide": 0,
+          "chunks": [
+            "Don't go in",
+            "unless",
+            "they invite you."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说一到家就发消息，用 as soon as。",
+          "frame": "I'll send a message as soon as I ___ home.",
+          "aim": "get",
+          "trap": "will get",
+          "tip": "这里 as soon as 引导时间从句，主句用 will，从句用 get。"
+        },
         "next": "到朋友家门口，怎样知道这家是否需要换鞋？"
       },
       {
@@ -10513,6 +16322,43 @@ window.ENGLISH = [
         "requires": [
           "EN157"
         ],
+        "rehearsal": {
+          "text": "Should I take off my shoes here?",
+          "word": "shoes",
+          "other": "choose",
+          "sounds": [
+            "ʃ",
+            "tʃ"
+          ],
+          "ipa": [
+            "ʃuːz",
+            "tʃuːz"
+          ],
+          "phoneticSide": 1,
+          "focus": "here",
+          "prompt": "强调这一次的地点",
+          "guide": "",
+          "blank": "礼貌确认主人意愿。Would you like me ___ outside?",
+          "fill": "to wait",
+          "error": "waiting",
+          "why": "would like someone to do 表示希望某人做某事。",
+          "grammarSide": 1,
+          "chunks": [
+            "May I",
+            "sit",
+            "by the window?"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "问主人是否应该把包放门边，用 Should I。",
+          "frame": "Should I ___ my bag by the door?",
+          "aim": "leave",
+          "trap": "leaves",
+          "tip": "Should I 征询建议，后面直接用原形 leave。"
+        },
         "next": "同一个城市，两家人都得六点吃饭吗？"
       },
       {
@@ -10525,6 +16371,43 @@ window.ENGLISH = [
         "requires": [
           "EN158"
         ],
+        "rehearsal": {
+          "text": "At our house we eat at six.",
+          "word": "eat",
+          "other": "each",
+          "sounds": [
+            "t",
+            "tʃ"
+          ],
+          "ipa": [
+            "iːt",
+            "iːtʃ"
+          ],
+          "phoneticSide": 1,
+          "focus": "our",
+          "prompt": "强调只描述自己家",
+          "guide": "",
+          "blank": "Our family eats early. 可以推广为整个国家吗？___",
+          "fill": "No",
+          "error": "Yes",
+          "why": "our family 限定范围，缺少其他家庭的数据。",
+          "grammarSide": 0,
+          "chunks": [
+            "Our neighbours",
+            "eat",
+            "at seven."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "用 In my family 限定早餐习惯，说明周日一起吃早饭。",
+          "frame": "In my family, we ___ breakfast together on Sundays.",
+          "aim": "eat",
+          "trap": "eats",
+          "tip": "in my family 限定范围，主语是 we，动词用 eat。"
+        },
         "next": "想表达“除非主人同意，否则不要拍照”，否定放在哪儿？"
       },
       {
@@ -10537,6 +16420,43 @@ window.ENGLISH = [
         "requires": [
           "EN159"
         ],
+        "rehearsal": {
+          "text": "Please wait unless they call.",
+          "word": "wait",
+          "other": "late",
+          "sounds": [
+            "w",
+            "l"
+          ],
+          "ipa": [
+            "weɪt",
+            "leɪt"
+          ],
+          "phoneticSide": 1,
+          "focus": "call",
+          "prompt": "突出可以不用等的条件",
+          "guide": "",
+          "blank": "Don't take photos ___ the host agrees. 表示除非同意。",
+          "fill": "unless",
+          "error": "so that",
+          "why": "unless 指例外条件，不能用目的连词替换。",
+          "grammarSide": 1,
+          "chunks": [
+            "Please ask",
+            "before you",
+            "go in."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "告诉访客除非收到邀请，否则别进去。",
+          "frame": "Don't enter ___ you're invited.",
+          "aim": "unless",
+          "trap": "because",
+          "tip": "unless 表示除非，条件是已受邀，because 只表示原因。"
+        },
         "next": "review 和 ending 哪个能告诉读者评论者的看法？"
       }
     ],
@@ -10823,6 +16743,43 @@ window.ENGLISH = [
           "EN082",
           "EN087"
         ],
+        "rehearsal": {
+          "text": "Don't tell me the ending.",
+          "word": "tell",
+          "other": "sell",
+          "sounds": [
+            "t",
+            "s"
+          ],
+          "ipa": [
+            "tel",
+            "sel"
+          ],
+          "phoneticSide": 1,
+          "focus": "ending",
+          "prompt": "强调不要透露哪部分",
+          "guide": "END-ing",
+          "blank": "A review can recommend a book without ___ the ending.",
+          "fill": "revealing",
+          "error": "reveal",
+          "why": "without 是介词，后接动名词形式。",
+          "grammarSide": 0,
+          "chunks": [
+            "The first clue",
+            "made me",
+            "curious."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "推荐一本书，说不会透露结局，用 won't。",
+          "frame": "Try this book. I won't ___ away the ending.",
+          "aim": "give",
+          "trap": "gave",
+          "tip": "won't 表否定，后面的 give 保持原形，give away 在此指泄露。"
+        },
         "next": "同样写 read，为什么谈经历和谈上周的时态不同？"
       },
       {
@@ -10835,6 +16792,43 @@ window.ENGLISH = [
         "requires": [
           "EN161"
         ],
+        "rehearsal": {
+          "text": "I read it last Friday.",
+          "word": "read",
+          "other": "head",
+          "sounds": [
+            "r",
+            "h"
+          ],
+          "ipa": [
+            "red",
+            "hed"
+          ],
+          "phoneticSide": 0,
+          "focus": "Friday",
+          "prompt": "强调具体过去时间",
+          "guide": "FRI-day",
+          "blank": "I ___ the book yesterday.",
+          "fill": "finished",
+          "error": "have finished",
+          "why": "明确结束的昨天用一般过去时。",
+          "grammarSide": 1,
+          "chunks": [
+            "I've read",
+            "that novel",
+            "twice."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "先说至今读了两遍，再说第一次是上个月。",
+          "frame": "I've read it twice. I ___ it for the first time last month.",
+          "aim": "read",
+          "trap": "have read",
+          "tip": "后一句有 last month，用一般过去时。两处 read 都读 /red/。"
+        },
         "next": "别人问 Have you finished yet? 读到一半算完成吗？"
       },
       {
@@ -10847,6 +16841,43 @@ window.ENGLISH = [
         "requires": [
           "EN162"
         ],
+        "rehearsal": {
+          "text": "I haven't finished the book yet.",
+          "word": "book",
+          "other": "cook",
+          "sounds": [
+            "b",
+            "k"
+          ],
+          "ipa": [
+            "bʊk",
+            "kʊk"
+          ],
+          "phoneticSide": 0,
+          "focus": "yet",
+          "prompt": "强调到现在还没有",
+          "guide": "",
+          "blank": "Have you finished the story? — No, I ___.",
+          "fill": "haven't",
+          "error": "didn't",
+          "why": "问句以 Have 开头，简答回用同一个助动词。",
+          "grammarSide": 0,
+          "chunks": [
+            "I've just",
+            "started",
+            "chapter two."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说还没读完这本小说，用 yet。",
+          "frame": "I ___ the novel yet.",
+          "aim": "haven't finished",
+          "trap": "didn't finished",
+          "tip": "yet 表到现在还没有，选 haven't 加过去分词 finished。"
+        },
         "next": "同学说已经借了三本，能推断三本都读过吗？"
       },
       {
@@ -10859,6 +16890,43 @@ window.ENGLISH = [
         "requires": [
           "EN163"
         ],
+        "rehearsal": {
+          "text": "I borrowed three books but finished one.",
+          "word": "three",
+          "other": "free",
+          "sounds": [
+            "θ",
+            "f"
+          ],
+          "ipa": [
+            "θriː",
+            "friː"
+          ],
+          "phoneticSide": 0,
+          "focus": "one",
+          "prompt": "突出实际读完的数量",
+          "guide": "",
+          "blank": "I have borrowed six books and read four of them. How many have I read? ___.",
+          "fill": "Four",
+          "error": "Six",
+          "why": "borrowed 记录借来，read 记录已读，两者不能混同。",
+          "grammarSide": 1,
+          "chunks": [
+            "I haven't",
+            "opened",
+            "the last one."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "借五本，只读完三本。用完成时分别说清。",
+          "frame": "I've borrowed five books but ___ only three.",
+          "aim": "finished",
+          "trap": "finish",
+          "tip": "finished 和 borrowed 共用前面的 have，两个都用过去分词。"
+        },
         "next": "怎样写出真实阅读感，又不泄露谜底？"
       },
       {
@@ -10871,6 +16939,43 @@ window.ENGLISH = [
         "requires": [
           "EN164"
         ],
+        "rehearsal": {
+          "text": "The plot is clever.",
+          "word": "plot",
+          "other": "slot",
+          "sounds": [
+            "p",
+            "s"
+          ],
+          "ipa": [
+            "plɑːt",
+            "slɑːt"
+          ],
+          "phoneticSide": 1,
+          "focus": "clever",
+          "prompt": "突出评价情节的用词",
+          "guide": "CLEV-er",
+          "blank": "I read the book twice. I think it's exciting. 评价是 ___",
+          "fill": "It's exciting.",
+          "error": "I read it twice.",
+          "why": "exciting 体现读者判断，两次是个人经历记录。",
+          "grammarSide": 1,
+          "chunks": [
+            "Try it",
+            "if you like",
+            "mysteries."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "已读两遍，觉得结局很有意思。用 I think 补充评价。",
+          "frame": "I've read it twice. I think the ending ___ interesting.",
+          "aim": "is",
+          "trap": "are",
+          "tip": "评价对象是 ending，单数搭配 is，与阅读次数无关。"
+        },
         "next": "学生捐书、社团收书，两个动作是同一方向吗？"
       }
     ],
@@ -11157,6 +17262,43 @@ window.ENGLISH = [
         "requires": [
           "EN162"
         ],
+        "rehearsal": {
+          "text": "We gave the books to the library.",
+          "word": "gave",
+          "other": "cave",
+          "sounds": [
+            "ɡ",
+            "k"
+          ],
+          "ipa": [
+            "ɡeɪv",
+            "keɪv"
+          ],
+          "phoneticSide": 0,
+          "focus": "library",
+          "prompt": "强调受赠方",
+          "guide": "LI-bra-ry",
+          "blank": "Families donated books. Our club ___ them for the library.",
+          "fill": "collected",
+          "error": "spent",
+          "why": "donate 强调捐出，collect 在此指收集。",
+          "grammarSide": 1,
+          "chunks": [
+            "The team",
+            "collected",
+            "old toys."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说社区家庭去年捐了十箱书，用 donate。",
+          "frame": "Local families ___ ten boxes of books last year.",
+          "aim": "donated",
+          "trap": "donate",
+          "tip": "last year 是已经结束的时间，捐赠用过去式 donated。"
+        },
         "next": "“从三月起”和“已经三个月”能都用 since 吗？"
       },
       {
@@ -11169,6 +17311,43 @@ window.ENGLISH = [
         "requires": [
           "EN166"
         ],
+        "rehearsal": {
+          "text": "I've worked at this desk since May.",
+          "word": "desk",
+          "other": "disk",
+          "sounds": [
+            "e",
+            "ɪ"
+          ],
+          "ipa": [
+            "desk",
+            "dɪsk"
+          ],
+          "phoneticSide": 0,
+          "focus": "May",
+          "prompt": "强调服务起点",
+          "guide": "",
+          "blank": "We've worked here ___ six months.",
+          "fill": "for",
+          "error": "since",
+          "why": "six months 是时长，for 后接时段，since 后接起点。",
+          "grammarSide": 1,
+          "chunks": [
+            "I've been",
+            "a member",
+            "since June."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说自三月起你一直在这里帮忙。",
+          "frame": "I've helped here ___ March.",
+          "aim": "since",
+          "trap": "for",
+          "tip": "March 是起点，用 since。for 通常跟持续时长。"
+        },
         "next": "是问什么时候入队，还是问已服务多久？"
       },
       {
@@ -11181,6 +17360,43 @@ window.ENGLISH = [
         "requires": [
           "EN167"
         ],
+        "rehearsal": {
+          "text": "How long have you worked at the shop?",
+          "word": "shop",
+          "other": "chop",
+          "sounds": [
+            "ʃ",
+            "tʃ"
+          ],
+          "ipa": [
+            "ʃɑːp",
+            "tʃɑːp"
+          ],
+          "phoneticSide": 1,
+          "focus": "long",
+          "prompt": "强调问持续时间",
+          "guide": "",
+          "blank": "___ did you start? — Last April.",
+          "fill": "When",
+          "error": "How long",
+          "why": "回答给出起点，用 when 询问。",
+          "grammarSide": 0,
+          "chunks": [
+            "How long",
+            "have you been",
+            "a volunteer?"
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "问志愿者从什么时候开始服务，用 When 和 did。",
+          "frame": "When did you ___ volunteering?",
+          "aim": "start",
+          "trap": "started",
+          "tip": "When did 已标明问过去的起点，后面用 start 原形。"
+        },
         "next": "活动募集了一百本，新闻能写已经送出一百本吗？"
       },
       {
@@ -11193,6 +17409,43 @@ window.ENGLISH = [
         "requires": [
           "EN168"
         ],
+        "rehearsal": {
+          "text": "We sent ten boxes today.",
+          "word": "ten",
+          "other": "tin",
+          "sounds": [
+            "e",
+            "ɪ"
+          ],
+          "ipa": [
+            "ten",
+            "tɪn"
+          ],
+          "phoneticSide": 1,
+          "focus": "today",
+          "prompt": "强调送出的日期",
+          "guide": "to-DAY",
+          "blank": "We collected 40 bags and sent 25. How many have we sent? ___.",
+          "fill": "25",
+          "error": "40",
+          "why": "sent 才表示已经送出的数量。",
+          "grammarSide": 0,
+          "chunks": [
+            "The other bags",
+            "are still",
+            "here."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "一共收到 80 本，已送 65 本。报告还剩多少本。",
+          "frame": "___ books are left.",
+          "aim": "Fifteen",
+          "trap": "Fifty",
+          "tip": "80 减 65 等于 15，注意 fifteen 的 /n/，与 fifty 区分。"
+        },
         "next": "怎样写出真实贡献，又不夸大影响？"
       },
       {
@@ -11205,6 +17458,43 @@ window.ENGLISH = [
         "requires": [
           "EN169"
         ],
+        "rehearsal": {
+          "text": "We've repaired five bikes this month.",
+          "word": "five",
+          "other": "fine",
+          "sounds": [
+            "v",
+            "n"
+          ],
+          "ipa": [
+            "faɪv",
+            "faɪn"
+          ],
+          "phoneticSide": 1,
+          "focus": "month",
+          "prompt": "限定成果统计时段",
+          "guide": "",
+          "blank": "So far, our team ___ ten bags. 报告已经完成的数量。",
+          "fill": "has fixed",
+          "error": "will fix",
+          "why": "so far 连接过去到现在，will fix 指未来计划。",
+          "grammarSide": 0,
+          "chunks": [
+            "Next week",
+            "we plan",
+            "to repair more."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "先报告到现在修好八把椅子，再说下周计划。",
+          "frame": "We've fixed eight chairs so far. Next week we'll ___ two more.",
+          "aim": "fix",
+          "trap": "fixed",
+          "tip": "next week 指将来，we'll 后面使用 fix 原形。"
+        },
         "next": "桥头标牌上的 replace 和 repair，哪一个说明换了桥？"
       }
     ],
@@ -11490,6 +17780,43 @@ window.ENGLISH = [
           "EN162",
           "EN167"
         ],
+        "rehearsal": {
+          "text": "They replaced the gate with a bridge.",
+          "word": "gate",
+          "other": "date",
+          "sounds": [
+            "ɡ",
+            "d"
+          ],
+          "ipa": [
+            "ɡeɪt",
+            "deɪt"
+          ],
+          "phoneticSide": 0,
+          "focus": "bridge",
+          "prompt": "强调换成了什么",
+          "guide": "",
+          "blank": "The town replaced the old path ___ a wider one. 用新路替换旧路。",
+          "fill": "with",
+          "error": "into",
+          "why": "replace A with B 表示以 B 取代 A。",
+          "grammarSide": 1,
+          "chunks": [
+            "A new road",
+            "replaced",
+            "the old track."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说他们去年用新桥换掉了旧桥，用 replace。",
+          "frame": "They replaced the old bridge ___ a new one last year.",
+          "aim": "with",
+          "trap": "into",
+          "tip": "replace A with B 表示用 B 换掉 A，旧桥放在前面。"
+        },
         "next": "为什么去年搬家和搬来后一直住在这里要用不同的时态？"
       },
       {
@@ -11502,6 +17829,43 @@ window.ENGLISH = [
         "requires": [
           "EN171"
         ],
+        "rehearsal": {
+          "text": "We used to live here.",
+          "word": "live",
+          "other": "lip",
+          "sounds": [
+            "v",
+            "p"
+          ],
+          "ipa": [
+            "lɪv",
+            "lɪp"
+          ],
+          "phoneticSide": 1,
+          "focus": "used",
+          "prompt": "强调过去的习惯",
+          "guide": "",
+          "blank": "Did people ___ to walk to work here?",
+          "fill": "use",
+          "error": "used",
+          "why": "did 已经标明过去，采用 use to 的常规书面形式。",
+          "grammarSide": 1,
+          "chunks": [
+            "We moved",
+            "to this street",
+            "last year."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说过去经常骑车上学，但自九月起一直步行。",
+          "frame": "I used to cycle to school, but I've walked ___ September.",
+          "aim": "since",
+          "trap": "for",
+          "tip": "September 指步行习惯开始的月份，用 since。"
+        },
         "next": "想问这家店营业多久了，为什么不能只问开门几点？"
       },
       {
@@ -11514,6 +17878,43 @@ window.ENGLISH = [
         "requires": [
           "EN172"
         ],
+        "rehearsal": {
+          "text": "How long has the shop been open?",
+          "word": "shop",
+          "other": "pop",
+          "sounds": [
+            "ʃ",
+            "p"
+          ],
+          "ipa": [
+            "ʃɑːp",
+            "pɑːp"
+          ],
+          "phoneticSide": 0,
+          "focus": "open",
+          "prompt": "突出持续的营业状态",
+          "guide": "O-pen",
+          "blank": "The shop has been open ___ January.",
+          "fill": "since",
+          "error": "for",
+          "why": "月份表示开始点，前面用 since。",
+          "grammarSide": 0,
+          "chunks": [
+            "When did",
+            "the library",
+            "open?"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "询问这座公园开放了多久，用 How long。",
+          "frame": "How long ___ the park been open?",
+          "aim": "has",
+          "trap": "have",
+          "tip": "the park 是一个公园，用 has been open 询问开放多久。"
+        },
         "next": "一张没有自行车的照片能证明当时没人骑车吗？"
       },
       {
@@ -11526,6 +17927,43 @@ window.ENGLISH = [
         "requires": [
           "EN173"
         ],
+        "rehearsal": {
+          "text": "The photo shows an empty road.",
+          "word": "road",
+          "other": "rose",
+          "sounds": [
+            "d",
+            "z"
+          ],
+          "ipa": [
+            "roʊd",
+            "roʊz"
+          ],
+          "phoneticSide": 1,
+          "focus": "empty",
+          "prompt": "突出道路空荡",
+          "guide": "EMP-ty",
+          "blank": "An old photo shows no cars. 可以推断从来没有车吗？___",
+          "fill": "No",
+          "error": "Yes",
+          "why": "一张照片只记录一个时刻，不能证明从来没有。",
+          "grammarSide": 0,
+          "chunks": [
+            "The note",
+            "mentions",
+            "a daily bus."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说眼前道路看起来空荡，但附近也许有公交，用 may。",
+          "frame": "The road looks empty, but there may ___ a bus nearby.",
+          "aim": "be",
+          "trap": "is",
+          "tip": "看不见公交不代表附近没有，may 后接原形 be。"
+        },
         "next": "怎样把曾经的空地和现在的花园放在同一条图注里？"
       },
       {
@@ -11538,6 +17976,43 @@ window.ENGLISH = [
         "requires": [
           "EN174"
         ],
+        "rehearsal": {
+          "text": "This street was quiet then.",
+          "word": "street",
+          "other": "stream",
+          "sounds": [
+            "t",
+            "m"
+          ],
+          "ipa": [
+            "striːt",
+            "striːm"
+          ],
+          "phoneticSide": 0,
+          "focus": "quiet",
+          "prompt": "强调老照片中的特点",
+          "guide": "QUI-et",
+          "blank": "They built the park in 2020. It ___ open ever since.",
+          "fill": "has been",
+          "error": "was being",
+          "why": "ever since 把开放状态连接到现在。",
+          "grammarSide": 1,
+          "chunks": [
+            "There used to be",
+            "a market",
+            "here."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "以前这里是空地，五月起一直是公园。用两种时间描述。",
+          "frame": "This used to be an empty lot. It ___ a park since May.",
+          "aim": "has been",
+          "trap": "is being",
+          "tip": "since May 把过去与现在相连，用 has been 表示状态延续。"
+        },
         "next": "同伴没替你完成作品，也可能 encourage 你吗？"
       }
     ],
@@ -11827,6 +18302,43 @@ window.ENGLISH = [
           "EN132",
           "EN156"
         ],
+        "rehearsal": {
+          "text": "She encouraged me to try again.",
+          "word": "try",
+          "other": "tree",
+          "sounds": [
+            "aɪ",
+            "iː"
+          ],
+          "ipa": [
+            "traɪ",
+            "triː"
+          ],
+          "phoneticSide": 1,
+          "focus": "again",
+          "prompt": "强调再尝试一次",
+          "guide": "a-GAIN",
+          "blank": "My teacher encouraged me ___ the race.",
+          "fill": "to enter",
+          "error": "entering",
+          "why": "encourage someone to do 说明鼓励别人做某事。",
+          "grammarSide": 1,
+          "chunks": [
+            "He helped",
+            "me fix",
+            "the wheel."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说明老师鼓励你参加演出，未替你作决定。",
+          "frame": "My teacher encouraged me ___ the show.",
+          "aim": "to join",
+          "trap": "joined",
+          "tip": "encourage me to join 表鼓励，后面的动作由我完成。"
+        },
         "next": "都是 It was 开头，为什么 kind 后用 of，difficult 后用 for？"
       },
       {
@@ -11839,6 +18351,43 @@ window.ENGLISH = [
         "requires": [
           "EN176"
         ],
+        "rehearsal": {
+          "text": "It was kind of her to help.",
+          "word": "help",
+          "other": "kelp",
+          "sounds": [
+            "h",
+            "k"
+          ],
+          "ipa": [
+            "help",
+            "kelp"
+          ],
+          "phoneticSide": 0,
+          "focus": "kind",
+          "prompt": "强调对人的评价",
+          "guide": "",
+          "blank": "It was difficult ___ me to start.",
+          "fill": "for",
+          "error": "of",
+          "why": "difficult 在这里评价任务对某人的难度。",
+          "grammarSide": 1,
+          "chunks": [
+            "It was thoughtful",
+            "of Ben",
+            "to wait."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "用 kind 评价 Li 留下来帮忙的行为。",
+          "frame": "It was kind ___ Li to stay and help.",
+          "aim": "of",
+          "trap": "for",
+          "tip": "kind 评价 Li 的行为，这种表达用 of 加人。"
+        },
         "next": "别人只说她很耐心，怎样请他举个例子？"
       },
       {
@@ -11851,6 +18400,43 @@ window.ENGLISH = [
         "requires": [
           "EN177"
         ],
+        "rehearsal": {
+          "text": "Can you give an example?",
+          "word": "give",
+          "other": "sieve",
+          "sounds": [
+            "ɡ",
+            "s"
+          ],
+          "ipa": [
+            "ɡɪv",
+            "sɪv"
+          ],
+          "phoneticSide": 1,
+          "focus": "example",
+          "prompt": "强调索取实例",
+          "guide": "ex-AM-ple",
+          "blank": "She is helpful. — ___ 索要证据。",
+          "fill": "What did she do?",
+          "error": "How tall is she?",
+          "why": "追问具体行动才能支持品质评价。",
+          "grammarSide": 0,
+          "chunks": [
+            "She showed us",
+            "how to",
+            "read the map."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "追问他当时是怎样帮助他们的，用 How 和 did。",
+          "frame": "How did he ___ them?",
+          "aim": "help",
+          "trap": "helps",
+          "tip": "did 提到主语 he 前，后面的 help 用原形。"
+        },
         "next": "修好收音机和教别人修，哪项更能支持愿意分享经验？"
       },
       {
@@ -11863,6 +18449,43 @@ window.ENGLISH = [
         "requires": [
           "EN178"
         ],
+        "rehearsal": {
+          "text": "He shared his notes with everyone.",
+          "word": "notes",
+          "other": "boats",
+          "sounds": [
+            "n",
+            "b"
+          ],
+          "ipa": [
+            "noʊts",
+            "boʊts"
+          ],
+          "phoneticSide": 1,
+          "focus": "everyone",
+          "prompt": "强调受益者范围",
+          "guide": "EV-ery-one",
+          "blank": "Sam shared a guide to repairing bikes. 有依据的是 ___",
+          "fill": "He shared a method.",
+          "error": "He repaired every bike.",
+          "why": "指导他人学会方法不表示包办每件事。",
+          "grammarSide": 0,
+          "chunks": [
+            "She taught",
+            "the next team",
+            "to do it."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说她教其他学生自己修书，用 teach 的过去式。",
+          "frame": "She ___ other students to mend books themselves.",
+          "aim": "taught",
+          "trap": "teached",
+          "tip": "teach 的过去式是 taught，不能直接加 ed。"
+        },
         "next": "怎样让读者从一个动作看见体贴？"
       },
       {
@@ -11875,6 +18498,43 @@ window.ENGLISH = [
         "requires": [
           "EN179"
         ],
+        "rehearsal": {
+          "text": "She stayed to help newcomers.",
+          "word": "help",
+          "other": "yelp",
+          "sounds": [
+            "h",
+            "j"
+          ],
+          "ipa": [
+            "help",
+            "jelp"
+          ],
+          "phoneticSide": 0,
+          "focus": "newcomers",
+          "prompt": "强调帮助的对象",
+          "guide": "NEW-com-ers",
+          "blank": "Rosa explained each step twice. 哪个评价更有依据？___",
+          "fill": "Patient",
+          "error": "Fastest",
+          "why": "重复解释支持有耐心，不能据此排行速度。",
+          "grammarSide": 0,
+          "chunks": [
+            "It was kind",
+            "of her",
+            "to explain it."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说 Ben 分享了笔记，评价他很体贴。",
+          "frame": "Ben shared his notes. It was thoughtful ___ him.",
+          "aim": "of",
+          "trap": "for",
+          "tip": "thoughtful 评价 Ben 这个人做得体贴，后接 of him。"
+        },
         "next": "试了一种新 method，就说明成绩 improve 了吗？"
       }
     ],
@@ -12168,6 +18828,43 @@ window.ENGLISH = [
           "EN018",
           "EN032"
         ],
+        "rehearsal": {
+          "text": "My score went up to nine.",
+          "word": "score",
+          "other": "store",
+          "sounds": [
+            "k",
+            "t"
+          ],
+          "ipa": [
+            "skɔːr",
+            "stɔːr"
+          ],
+          "phoneticSide": 0,
+          "focus": "nine",
+          "prompt": "强调提高后的分数",
+          "guide": "",
+          "blank": "My score improved from four ___ eight.",
+          "fill": "to",
+          "error": "at",
+          "why": "from A to B 表示从起点到结果。",
+          "grammarSide": 1,
+          "chunks": [
+            "We tried",
+            "a different",
+            "method."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "说自己的成绩从五分提高到七分，用 improve。",
+          "frame": "My score ___ from five to seven.",
+          "aim": "improved",
+          "trap": "improving",
+          "tip": "从五分变到七分是已发生的变化，用 improved 作谓语。"
+        },
         "next": "为什么 I think 后能接 that，而 I wonder 后常听到 whether？"
       },
       {
@@ -12180,6 +18877,43 @@ window.ENGLISH = [
         "requires": [
           "EN181"
         ],
+        "rehearsal": {
+          "text": "I think the cards help.",
+          "word": "think",
+          "other": "link",
+          "sounds": [
+            "θ",
+            "l"
+          ],
+          "ipa": [
+            "θɪŋk",
+            "lɪŋk"
+          ],
+          "phoneticSide": 0,
+          "focus": "help",
+          "prompt": "强调个人判断的效果",
+          "guide": "",
+          "blank": "I wonder ___ the method works.",
+          "fill": "whether",
+          "error": "because",
+          "why": "whether 引出未确定的是非问题。",
+          "grammarSide": 1,
+          "chunks": [
+            "I believe",
+            "that practice",
+            "helps."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "先说认为短笔记有帮助，再问是否适合所有人。",
+          "frame": "I think short notes help. I wonder ___ they work for everyone.",
+          "aim": "whether",
+          "trap": "that",
+          "tip": "wonder 引出不确定的问题，用 whether 表示是否。"
+        },
         "next": "想知道搭档是否愿意试一轮，怎样留出拒绝的余地？"
       },
       {
@@ -12192,6 +18926,43 @@ window.ENGLISH = [
         "requires": [
           "EN182"
         ],
+        "rehearsal": {
+          "text": "Shall we test it in pairs?",
+          "word": "test",
+          "other": "tent",
+          "sounds": [
+            "s",
+            "n"
+          ],
+          "ipa": [
+            "test",
+            "tent"
+          ],
+          "phoneticSide": 0,
+          "focus": "pairs",
+          "prompt": "强调测试的组织方式",
+          "guide": "",
+          "blank": "I wonder if you ___ to try it.",
+          "fill": "would like",
+          "error": "would liking",
+          "why": "would 后用原形 like，再接 to do。",
+          "grammarSide": 1,
+          "chunks": [
+            "Could we",
+            "compare",
+            "our results?"
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "礼貌问同伴愿不愿意一起试试卡片，用 Would。",
+          "frame": "Would you like ___ the cards with me?",
+          "aim": "to try",
+          "trap": "trying",
+          "tip": "Would you like to try 是礼貌邀请，to 后用原形。"
+        },
         "next": "三位同学进步了，就能断定方法适合全班吗？"
       },
       {
@@ -12204,6 +18975,43 @@ window.ENGLISH = [
         "requires": [
           "EN183"
         ],
+        "rehearsal": {
+          "text": "Only three students were tested.",
+          "word": "three",
+          "other": "tree",
+          "sounds": [
+            "θ",
+            "t"
+          ],
+          "ipa": [
+            "θriː",
+            "triː"
+          ],
+          "phoneticSide": 1,
+          "focus": "tested",
+          "prompt": "强调参加的是测试",
+          "guide": "TEST-ed",
+          "blank": "Four volunteers improved. Can we conclude every student improved? ___",
+          "fill": "No",
+          "error": "Yes",
+          "why": "自愿参加者的结果不等于全班的结果。",
+          "grammarSide": 0,
+          "chunks": [
+            "The others",
+            "did not take",
+            "the test."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说明只有两个组试了新方法，不对全校下结论。",
+          "frame": "___ tried the new method.",
+          "aim": "Only two groups",
+          "trap": "All students",
+          "tip": "观察只涉及两个组，All students 会把范围扩大。"
+        },
         "next": "怎样让读者知道哪句是记录，哪句是猜想？"
       },
       {
@@ -12216,6 +19024,43 @@ window.ENGLISH = [
         "requires": [
           "EN184"
         ],
+        "rehearsal": {
+          "text": "I recalled ten words today.",
+          "word": "ten",
+          "other": "men",
+          "sounds": [
+            "t",
+            "m"
+          ],
+          "ipa": [
+            "ten",
+            "men"
+          ],
+          "phoneticSide": 1,
+          "focus": "today",
+          "prompt": "强调记录日期",
+          "guide": "to-DAY",
+          "blank": "Our results changed. 选择不夸大的说法。___",
+          "fill": "I think the pictures helped.",
+          "error": "Pictures always work for everyone.",
+          "why": "一组观察支持提出假设，不能推广为人人总有效。",
+          "grammarSide": 0,
+          "chunks": [
+            "I wonder",
+            "whether music",
+            "helps too."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说今天多记住三个词，并提出是否和练习有关的问题。",
+          "frame": "I recalled three more words today. I wonder ___ practice helped.",
+          "aim": "if",
+          "trap": "so",
+          "tip": "这里 if 表示是否，so 会暗示已经有明确结果。"
+        },
         "next": "我想让同伴提醒我带钥匙，该用 remember 还是 remind？"
       }
     ],
@@ -12504,6 +19349,43 @@ window.ENGLISH = [
           "EN018",
           "EN182"
         ],
+        "rehearsal": {
+          "text": "Please remind me to bring my keys.",
+          "word": "bring",
+          "other": "brick",
+          "sounds": [
+            "ŋ",
+            "k"
+          ],
+          "ipa": [
+            "brɪŋ",
+            "brɪk"
+          ],
+          "phoneticSide": 0,
+          "focus": "keys",
+          "prompt": "强调要带什么",
+          "guide": "",
+          "blank": "Please remind me ___ Jo.",
+          "fill": "to call",
+          "error": "calling",
+          "why": "remind someone to do 提醒某人完成动作。",
+          "grammarSide": 0,
+          "chunks": [
+            "I remember",
+            "putting",
+            "the bag here."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "请朋友提醒自己明天带书，用 remind。",
+          "frame": "Please remind ___ to bring my book tomorrow.",
+          "aim": "me",
+          "trap": "I",
+          "tip": "remind 后接被提醒的人，用宾格 me。"
+        },
         "next": "Where is my bag? 放进 Do you remember 后，is 还在 my bag 前面吗？"
       },
       {
@@ -12516,6 +19398,43 @@ window.ENGLISH = [
         "requires": [
           "EN186"
         ],
+        "rehearsal": {
+          "text": "Do you know where my bag is?",
+          "word": "bag",
+          "other": "tag",
+          "sounds": [
+            "b",
+            "t"
+          ],
+          "ipa": [
+            "bæɡ",
+            "tæɡ"
+          ],
+          "phoneticSide": 1,
+          "focus": "where",
+          "prompt": "强调要问地点",
+          "guide": "",
+          "blank": "Can you tell me where ___?",
+          "fill": "the room is",
+          "error": "is the room",
+          "why": "嵌入问句使用陈述语序，主语放在 is 前面。",
+          "grammarSide": 1,
+          "chunks": [
+            "Do you know",
+            "who took",
+            "the ticket?"
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "问同伴是否记得自己把笔放在哪里。",
+          "frame": "Do you remember where ___ the pen?",
+          "aim": "you put",
+          "trap": "did you put",
+          "tip": "where 分句嵌入 remember 后，按主语 you 在前的陈述语序。"
+        },
         "next": "只记得座位，怎样避免把猜测说成事实？"
       },
       {
@@ -12528,6 +19447,43 @@ window.ENGLISH = [
         "requires": [
           "EN187"
         ],
+        "rehearsal": {
+          "text": "I know when she left.",
+          "word": "know",
+          "other": "go",
+          "sounds": [
+            "n",
+            "ɡ"
+          ],
+          "ipa": [
+            "noʊ",
+            "ɡoʊ"
+          ],
+          "phoneticSide": 0,
+          "focus": "when",
+          "prompt": "强调已知的是时间",
+          "guide": "",
+          "blank": "I'm not sure when ___.",
+          "fill": "he arrived",
+          "error": "did he arrive",
+          "why": "when 引导从句，不能照搬直接问句语序。",
+          "grammarSide": 0,
+          "chunks": [
+            "I know",
+            "where",
+            "she sat."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说知道她去了哪里，却不确定什么时候回来。",
+          "frame": "I know where she went, but I'm not sure when ___.",
+          "aim": "she returned",
+          "trap": "did she return",
+          "tip": "when 引出间接问句，she 放在 returned 前面。"
+        },
         "next": "别人四点看见书包，就能确定五点还在那里吗？"
       },
       {
@@ -12540,6 +19496,43 @@ window.ENGLISH = [
         "requires": [
           "EN188"
         ],
+        "rehearsal": {
+          "text": "I saw the bag at four.",
+          "word": "bag",
+          "other": "bug",
+          "sounds": [
+            "æ",
+            "ʌ"
+          ],
+          "ipa": [
+            "bæɡ",
+            "bʌɡ"
+          ],
+          "phoneticSide": 1,
+          "focus": "four",
+          "prompt": "突出最后目击时间",
+          "guide": "",
+          "blank": "At two I saw it by the door. I left at three without looking again. 最后确认在 ___。",
+          "fill": "two",
+          "error": "three",
+          "why": "离开时间未必是最后看见物品的时间。",
+          "grammarSide": 1,
+          "chunks": [
+            "I didn't",
+            "check",
+            "again."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "三点看到伞，四点没再查。只说明最后看到它的时刻。",
+          "frame": "I last saw the umbrella at ___.",
+          "aim": "three",
+          "trap": "four",
+          "tip": "三点是最后一次确实看见伞的时间，四点没有新证据。"
+        },
         "next": "想保留疑问，句末一定得用问号吗？"
       },
       {
@@ -12552,6 +19545,43 @@ window.ENGLISH = [
         "requires": [
           "EN189"
         ],
+        "rehearsal": {
+          "text": "I left it near the stairs.",
+          "word": "left",
+          "other": "lift",
+          "sounds": [
+            "e",
+            "ɪ"
+          ],
+          "ipa": [
+            "left",
+            "lɪft"
+          ],
+          "phoneticSide": 1,
+          "focus": "stairs",
+          "prompt": "强调遗失地点",
+          "guide": "",
+          "blank": "I know who ___ the ticket.",
+          "fill": "found",
+          "error": "did found",
+          "why": "who 自己作主语时，直接跟过去式。",
+          "grammarSide": 0,
+          "chunks": [
+            "I wonder",
+            "who moved",
+            "the box."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "先说你记得把帽子放在长椅上，再问谁移动了。",
+          "frame": "I remember leaving my cap on the bench. Do you know who ___ it?",
+          "aim": "moved",
+          "trap": "did moved",
+          "tip": "who 在从句里作主语，过去动作直接用 moved。"
+        },
         "next": "发现了一块磁铁，能说自己 invented it 吗？"
       }
     ],
@@ -12836,6 +19866,43 @@ window.ENGLISH = [
           "EN082",
           "EN162"
         ],
+        "rehearsal": {
+          "text": "We found a crack in the cup.",
+          "word": "cup",
+          "other": "cub",
+          "sounds": [
+            "p",
+            "b"
+          ],
+          "ipa": [
+            "kʌp",
+            "kʌb"
+          ],
+          "phoneticSide": 0,
+          "focus": "crack",
+          "prompt": "强调发现的缺陷",
+          "guide": "",
+          "blank": "Lin ___ a brand-new tool that had never existed.",
+          "fill": "invented",
+          "error": "discovered",
+          "why": "创造此前没有的工具用 invent，发现已有事物用 discover。",
+          "grammarSide": 0,
+          "chunks": [
+            "They discovered",
+            "a hole",
+            "in the roof."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说他们发现了裂缝，并发明了一种修补方法。",
+          "frame": "They discovered a crack and ___ a way to fix it.",
+          "aim": "invented",
+          "trap": "invent",
+          "tip": "invent 与 discovered 是并列的过去动作，两处都要标过去。"
+        },
         "next": "同一件事从工匠改成产品开头，动词要怎么变？"
       },
       {
@@ -12848,6 +19915,43 @@ window.ENGLISH = [
         "requires": [
           "EN191"
         ],
+        "rehearsal": {
+          "text": "The box was painted blue.",
+          "word": "box",
+          "other": "socks",
+          "sounds": [
+            "b",
+            "s"
+          ],
+          "ipa": [
+            "bɑːks",
+            "sɑːks"
+          ],
+          "phoneticSide": 0,
+          "focus": "blue",
+          "prompt": "突出上色的结果",
+          "guide": "",
+          "blank": "The wheel ___ by hand last year.",
+          "fill": "was made",
+          "error": "made",
+          "why": "以承受动作的 wheel 作主语，用过去被动。",
+          "grammarSide": 0,
+          "chunks": [
+            "Old posters",
+            "are cut",
+            "into strips."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "把 We repaired the lamps 改成以灯为主语的过去被动句。",
+          "frame": "The lamps ___ repaired by us.",
+          "aim": "were",
+          "trap": "was",
+          "tip": "lamps 是复数，过去被动用 were repaired。"
+        },
         "next": "想问零件能不能更换，怎样让零件作主语？"
       },
       {
@@ -12860,6 +19964,43 @@ window.ENGLISH = [
         "requires": [
           "EN192"
         ],
+        "rehearsal": {
+          "text": "Can this seat be replaced?",
+          "word": "seat",
+          "other": "sheet",
+          "sounds": [
+            "s",
+            "ʃ"
+          ],
+          "ipa": [
+            "siːt",
+            "ʃiːt"
+          ],
+          "phoneticSide": 1,
+          "focus": "replaced",
+          "prompt": "追问能否更换",
+          "guide": "re-PLACED",
+          "blank": "Can the handle ___?",
+          "fill": "be fixed",
+          "error": "fixed",
+          "why": "情态动词后的被动需要 be 加过去分词。",
+          "grammarSide": 1,
+          "chunks": [
+            "The lid",
+            "can be",
+            "removed."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "问这几个轮子能不能被修好，用 Can。",
+          "frame": "Can the wheels ___?",
+          "aim": "be repaired",
+          "trap": "be repair",
+          "tip": "轮子是被修的对象，Can 后用 be 加过去分词 repaired。"
+        },
         "next": "第一只杯子是手工做的，后来每一只也一样吗？"
       },
       {
@@ -12872,6 +20013,43 @@ window.ENGLISH = [
         "requires": [
           "EN193"
         ],
+        "rehearsal": {
+          "text": "The first cup was made by hand.",
+          "word": "cup",
+          "other": "cap",
+          "sounds": [
+            "ʌ",
+            "æ"
+          ],
+          "ipa": [
+            "kʌp",
+            "kæp"
+          ],
+          "phoneticSide": 0,
+          "focus": "hand",
+          "prompt": "突出首件的制作方式",
+          "guide": "",
+          "blank": "The first was handmade. Most are now made by machine. 当前多数使用 ___.",
+          "fill": "machines",
+          "error": "hands only",
+          "why": "most 和 now 限定批量生产的现状。",
+          "grammarSide": 1,
+          "chunks": [
+            "The first model",
+            "was built",
+            "in March."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "先说首件由手工完成，再说现在多数由机器制造。",
+          "frame": "The first was made by hand. Most ___ made by machine now.",
+          "aim": "are",
+          "trap": "were",
+          "tip": "now 提示现在，Most 在这里代表多件物品，用 are made。"
+        },
         "next": "不知道制作者姓名，展签怎样写才不漏关键事实？"
       },
       {
@@ -12884,6 +20062,43 @@ window.ENGLISH = [
         "requires": [
           "EN194"
         ],
+        "rehearsal": {
+          "text": "The base is made of wood.",
+          "word": "base",
+          "other": "face",
+          "sounds": [
+            "b",
+            "f"
+          ],
+          "ipa": [
+            "beɪs",
+            "feɪs"
+          ],
+          "phoneticSide": 1,
+          "focus": "wood",
+          "prompt": "突出底座的材料",
+          "guide": "",
+          "blank": "The cover is made ___ glass. 表明材质。",
+          "fill": "of",
+          "error": "in",
+          "why": "made of 后是能辨认的原材料，made in 常跟产地。",
+          "grammarSide": 1,
+          "chunks": [
+            "The frame",
+            "can be made",
+            "of metal."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "说灯罩是纸制的，底座可以用木头做。",
+          "frame": "The shade is made of paper. The base can ___ of wood.",
+          "aim": "be made",
+          "trap": "make",
+          "tip": "底座是被制作的，can 后用 be made，of 引出材料。"
+        },
         "next": "新闻里的 launch 和 land 分别放在任务的哪一端？"
       }
     ],
@@ -13175,6 +20390,43 @@ window.ENGLISH = [
           "EN122",
           "EN192"
         ],
+        "rehearsal": {
+          "text": "The ship landed at noon.",
+          "word": "ship",
+          "other": "chip",
+          "sounds": [
+            "ʃ",
+            "tʃ"
+          ],
+          "ipa": [
+            "ʃɪp",
+            "tʃɪp"
+          ],
+          "phoneticSide": 0,
+          "focus": "noon",
+          "prompt": "突出降落的时刻",
+          "guide": "",
+          "blank": "The model rocket ___ safely back on the ground. 表示着陆。",
+          "fill": "landed",
+          "error": "launched",
+          "why": "land 指落地，launch 指发射或启动。",
+          "grammarSide": 0,
+          "chunks": [
+            "Our model",
+            "was launched",
+            "at ten."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "报告模型火箭先发射后降落，两个动作都已经发生。",
+          "frame": "The model rocket was launched and then ___.",
+          "aim": "landed",
+          "trap": "lands",
+          "tip": "模型降落已发生，land 在这里用主动过去式 landed。"
+        },
         "next": "为什么 The robot will send 和 The robot will be sent 意思不同？"
       },
       {
@@ -13187,6 +20439,43 @@ window.ENGLISH = [
         "requires": [
           "EN196"
         ],
+        "rehearsal": {
+          "text": "The team will send the robot.",
+          "word": "team",
+          "other": "seem",
+          "sounds": [
+            "t",
+            "s"
+          ],
+          "ipa": [
+            "tiːm",
+            "siːm"
+          ],
+          "phoneticSide": 1,
+          "focus": "send",
+          "prompt": "强调负责发出",
+          "guide": "",
+          "blank": "The sensor will ___ tomorrow.",
+          "fill": "be sent",
+          "error": "be send",
+          "why": "传感器是被送出的物品，send 的过去分词是 sent。",
+          "grammarSide": 1,
+          "chunks": [
+            "The probe",
+            "will send",
+            "photos home."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "报告相机将被送到实验室，用将来被动语态。",
+          "frame": "The camera will ___ to the lab.",
+          "aim": "be sent",
+          "trap": "send",
+          "tip": "相机由别人送走，用 will be 加 send 的过去分词 sent。"
+        },
         "next": "同伴只说样品要保存，怎样追问存放在哪里？"
       },
       {
@@ -13199,6 +20488,43 @@ window.ENGLISH = [
         "requires": [
           "EN197"
         ],
+        "rehearsal": {
+          "text": "Where will the tools be stored?",
+          "word": "tools",
+          "other": "pools",
+          "sounds": [
+            "t",
+            "p"
+          ],
+          "ipa": [
+            "tuːlz",
+            "puːlz"
+          ],
+          "phoneticSide": 1,
+          "focus": "stored",
+          "prompt": "强调要问存放环节",
+          "guide": "",
+          "blank": "When ___ tested?",
+          "fill": "will the lights be",
+          "error": "will be the lights",
+          "why": "will 提到主语前，被动结构 be tested 留在后面。",
+          "grammarSide": 0,
+          "chunks": [
+            "Who will",
+            "check",
+            "the camera?"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "追问机器人将在何时被送出，用 When 开头。",
+          "frame": "When will the robot ___?",
+          "aim": "be sent",
+          "trap": "sent",
+          "tip": "疑问句把 will 提前，主语后仍保留被动的 be sent。"
+        },
         "next": "简报写了 will be tested，能宣布测试成功了吗？"
       },
       {
@@ -13211,6 +20537,43 @@ window.ENGLISH = [
         "requires": [
           "EN198"
         ],
+        "rehearsal": {
+          "text": "The test is planned for Friday.",
+          "word": "test",
+          "other": "best",
+          "sounds": [
+            "t",
+            "b"
+          ],
+          "ipa": [
+            "test",
+            "best"
+          ],
+          "phoneticSide": 1,
+          "focus": "Friday",
+          "prompt": "强调计划日期",
+          "guide": "FRI-day",
+          "blank": "The machine will be tested next week. Can we report a pass now? ___",
+          "fill": "No",
+          "error": "Yes",
+          "why": "计划测试没有提供任何测试结果。",
+          "grammarSide": 0,
+          "chunks": [
+            "No results",
+            "are available",
+            "yet."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说明测试将在明天进行，结果尚未公布。",
+          "frame": "The test ___ tomorrow. No results are available yet.",
+          "aim": "will be held",
+          "trap": "was held",
+          "tip": "tomorrow 表示尚未发生，使用将来被动 will be held。"
+        },
         "next": "同一页里既有已交付的设备又有待安装的零件，怎样避免混淆？"
       },
       {
@@ -13223,6 +20586,43 @@ window.ENGLISH = [
         "requires": [
           "EN199"
         ],
+        "rehearsal": {
+          "text": "The lights were installed yesterday.",
+          "word": "lights",
+          "other": "rights",
+          "sounds": [
+            "l",
+            "r"
+          ],
+          "ipa": [
+            "laɪts",
+            "raɪts"
+          ],
+          "phoneticSide": 0,
+          "focus": "yesterday",
+          "prompt": "强调已完成的时间",
+          "guide": "YES-ter-day",
+          "blank": "The seats arrived yesterday. Tomorrow they ___.",
+          "fill": "will be fitted",
+          "error": "were fitted",
+          "why": "tomorrow 指将来，座位是安装对象。",
+          "grammarSide": 1,
+          "chunks": [
+            "The date",
+            "has not been",
+            "decided yet."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "先说门已装好，周一将测试。用两个被动结构。",
+          "frame": "The door was installed. It ___ on Monday.",
+          "aim": "will be tested",
+          "trap": "tested",
+          "tip": "门是被测试的，未来安排保留 will be tested 三部分。"
+        },
         "next": "拍子的快慢一样，长短组合不同，还算同一种节奏吗？"
       }
     ],
@@ -13513,6 +20913,43 @@ window.ENGLISH = [
           "EN017",
           "EN182"
         ],
+        "rehearsal": {
+          "text": "The beat stayed steady.",
+          "word": "beat",
+          "other": "bit",
+          "sounds": [
+            "iː",
+            "ɪ"
+          ],
+          "ipa": [
+            "biːt",
+            "bɪt"
+          ],
+          "phoneticSide": 0,
+          "focus": "steady",
+          "prompt": "强调节拍稳定",
+          "guide": "STEAD-y",
+          "blank": "两组速度相同。They played at the same ___.",
+          "fill": "tempo",
+          "error": "instrument",
+          "why": "tempo 说明速度，instrument 是乐器。",
+          "grammarSide": 1,
+          "chunks": [
+            "The two groups",
+            "used different",
+            "rhythms."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说明速度一样但节奏型不同，用 same 和 different。",
+          "frame": "The tempo was the same, but the rhythms ___ different.",
+          "aim": "were",
+          "trap": "was",
+          "tip": "rhythms 是复数，描述过去的差异用 were。"
+        },
         "next": "为什么有的 that 可以删，有的删掉就少了主语？"
       },
       {
@@ -13525,6 +20962,43 @@ window.ENGLISH = [
         "requires": [
           "EN201"
         ],
+        "rehearsal": {
+          "text": "I like the drum that fell.",
+          "word": "drum",
+          "other": "dream",
+          "sounds": [
+            "ʌ",
+            "iː"
+          ],
+          "ipa": [
+            "drʌm",
+            "driːm"
+          ],
+          "phoneticSide": 0,
+          "focus": "fell",
+          "prompt": "指出是哪面鼓",
+          "guide": "",
+          "blank": "The girl who ___ the drum is Jo.",
+          "fill": "plays",
+          "error": "play",
+          "why": "who 在从句里作主语，指代单数 girl。",
+          "grammarSide": 1,
+          "chunks": [
+            "The flute",
+            "that I bought",
+            "is small."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "介绍自己做的鼓很轻，不重复主句主语。",
+          "frame": "The drum that I made ___ light.",
+          "aim": "is",
+          "trap": "it is",
+          "tip": "The drum 已是主句主语，that I made 修饰它，不再加 it。"
+        },
         "next": "两位乐手都站在左边，只说 on the left 够吗？"
       },
       {
@@ -13537,6 +21011,43 @@ window.ENGLISH = [
         "requires": [
           "EN202"
         ],
+        "rehearsal": {
+          "text": "The boy who wears green is Max.",
+          "word": "boy",
+          "other": "joy",
+          "sounds": [
+            "b",
+            "dʒ"
+          ],
+          "ipa": [
+            "bɔɪ",
+            "dʒɔɪ"
+          ],
+          "phoneticSide": 1,
+          "focus": "green",
+          "prompt": "强调穿衣颜色",
+          "guide": "",
+          "blank": "I mean the player ___ wears glasses.",
+          "fill": "who",
+          "error": "where",
+          "why": "先行词是人，空格代替那个人作从句主语。",
+          "grammarSide": 0,
+          "chunks": [
+            "I like",
+            "the dancer",
+            "who spins."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "用 who 说喜欢那位会演奏两种乐器的学生。",
+          "frame": "I like the student who ___ two instruments.",
+          "aim": "plays",
+          "trap": "play",
+          "tip": "who 指一个学生，在定语从句中作主语，后接 plays。"
+        },
         "next": "海报里写了两件乐器，哪一件是同学借来的？"
       },
       {
@@ -13549,6 +21060,43 @@ window.ENGLISH = [
         "requires": [
           "EN203"
         ],
+        "rehearsal": {
+          "text": "This is the bell that Jo made.",
+          "word": "bell",
+          "other": "ball",
+          "sounds": [
+            "e",
+            "ɔː"
+          ],
+          "ipa": [
+            "bel",
+            "bɔːl"
+          ],
+          "phoneticSide": 1,
+          "focus": "Jo",
+          "prompt": "纠正制作者",
+          "guide": "",
+          "blank": "Nora brought a box that Leo made. Who made the box? ___",
+          "fill": "Leo",
+          "error": "Nora",
+          "why": "brought 和 made 的主语不同，看清从句中的人物。",
+          "grammarSide": 0,
+          "chunks": [
+            "I borrowed",
+            "the flute",
+            "that Kim bought."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "用 that 介绍我带来的是 Sue 修好的鼓。",
+          "frame": "I brought the drum that Sue ___.",
+          "aim": "repaired",
+          "trap": "repaired it",
+          "tip": "that 指鼓，在从句里作 repaired 的宾语，不再重复 it。"
+        },
         "next": "怎样把两个重复出现乐器名称的短句合起来？"
       },
       {
@@ -13561,6 +21109,43 @@ window.ENGLISH = [
         "requires": [
           "EN204"
         ],
+        "rehearsal": {
+          "text": "Try the song that we chose.",
+          "word": "song",
+          "other": "wrong",
+          "sounds": [
+            "s",
+            "r"
+          ],
+          "ipa": [
+            "sɔːŋ",
+            "rɔːŋ"
+          ],
+          "phoneticSide": 0,
+          "focus": "we",
+          "prompt": "强调由谁挑选",
+          "guide": "",
+          "blank": "推荐适合安静场地的乐器。Try the bell ___.",
+          "fill": "that sounds soft",
+          "error": "that is the loudest",
+          "why": "根据场地需求给出具体音量依据。",
+          "grammarSide": 1,
+          "chunks": [
+            "I recommend",
+            "the player",
+            "who helped us."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "用 who 推荐一位能清楚讲解节奏的鼓手。",
+          "frame": "I recommend the drummer who ___ rhythm clearly.",
+          "aim": "explains",
+          "trap": "explain",
+          "tip": "who 指单数 drummer，用 explains 描述其特点。"
+        },
         "next": "relay 指的是传递的那根棒，还是整场接力赛？"
       }
     ],
@@ -13850,6 +21435,43 @@ window.ENGLISH = [
           "EN017",
           "EN022"
         ],
+        "rehearsal": {
+          "text": "Lee passed the baton to Jo.",
+          "word": "Lee",
+          "other": "see",
+          "sounds": [
+            "l",
+            "s"
+          ],
+          "ipa": [
+            "liː",
+            "siː"
+          ],
+          "phoneticSide": 0,
+          "focus": "Jo",
+          "prompt": "强调接棒的人",
+          "guide": "",
+          "blank": "The runner passed the ___ to Pat.",
+          "fill": "baton",
+          "error": "relay",
+          "why": "baton 是接力棒，relay 指接力赛或接力活动。",
+          "grammarSide": 1,
+          "chunks": [
+            "Our team",
+            "won",
+            "the relay."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说第二棒把接力棒递给了 Max，用过去时。",
+          "frame": "The second runner ___ the baton to Max.",
+          "aim": "passed",
+          "trap": "pass",
+          "tip": "交棒发生在过去，passed 的 ed 发 /t/。"
+        },
         "next": "为什么 each of the runners 后面常接 is？"
       },
       {
@@ -13862,6 +21484,43 @@ window.ENGLISH = [
         "requires": [
           "EN206"
         ],
+        "rehearsal": {
+          "text": "Each team has a coach.",
+          "word": "team",
+          "other": "theme",
+          "sounds": [
+            "t",
+            "θ"
+          ],
+          "ipa": [
+            "tiːm",
+            "θiːm"
+          ],
+          "phoneticSide": 1,
+          "focus": "has",
+          "prompt": "强调确实配有教练",
+          "guide": "",
+          "blank": "Each of the players ___ ready.",
+          "fill": "is",
+          "error": "are",
+          "why": "每人分别看作单数，别让 of 后的复数干扰。",
+          "grammarSide": 0,
+          "chunks": [
+            "Both coaches",
+            "are",
+            "here."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "先说每位队员都有号码，再说两位教练在场。",
+          "frame": "Each player ___ a number. Both coaches are here.",
+          "aim": "has",
+          "trap": "have",
+          "tip": "each player 强调每一位，搭配 has。both coaches 才是复数。"
+        },
         "next": "同伴问两人是否都到场，只知道一人来了怎么说？"
       },
       {
@@ -13874,6 +21533,43 @@ window.ENGLISH = [
         "requires": [
           "EN207"
         ],
+        "rehearsal": {
+          "text": "Are both runners here?",
+          "word": "both",
+          "other": "booth",
+          "sounds": [
+            "oʊ",
+            "uː"
+          ],
+          "ipa": [
+            "boʊθ",
+            "buːθ"
+          ],
+          "phoneticSide": 1,
+          "focus": "here",
+          "prompt": "确认是否已到场",
+          "guide": "",
+          "blank": "I see Mia, but I'm not sure about Sam. Can I confirm both are here? ___",
+          "fill": "No",
+          "error": "Yes",
+          "why": "确认一人不能推出两人都到齐。",
+          "grammarSide": 0,
+          "chunks": [
+            "We are",
+            "still waiting",
+            "for Jo."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "用 both 问两位替补是否准备好了。",
+          "frame": "___ both reserves ready?",
+          "aim": "Are",
+          "trap": "Is",
+          "tip": "both reserves 指两位替补，be 提前后仍用 Are。"
+        },
         "next": "排在第二的队就没有展现合作吗？"
       },
       {
@@ -13886,6 +21582,43 @@ window.ENGLISH = [
         "requires": [
           "EN208"
         ],
+        "rehearsal": {
+          "text": "He lent her his shoes.",
+          "word": "lent",
+          "other": "sent",
+          "sounds": [
+            "l",
+            "s"
+          ],
+          "ipa": [
+            "lent",
+            "sent"
+          ],
+          "phoneticSide": 0,
+          "focus": "shoes",
+          "prompt": "突出借出的物品",
+          "guide": "",
+          "blank": "Our team finished third. Nina helped Bo tie his shoes. 互助证据是 ___.",
+          "fill": "tying shoes",
+          "error": "third place",
+          "why": "名次不直接说明谁做了帮助别人的动作。",
+          "grammarSide": 1,
+          "chunks": [
+            "A teammate",
+            "brought me",
+            "water."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说我们得了第二名，另外提到 Jo 帮了我。",
+          "frame": "We came second. Jo ___ me during the race.",
+          "aim": "helped",
+          "trap": "helps",
+          "tip": "during the race 指刚才提到的那场比赛，helped 收 /t/。"
+        },
         "next": "怎样让赛后报道既有成绩又有人的行动？"
       },
       {
@@ -13898,6 +21631,43 @@ window.ENGLISH = [
         "requires": [
           "EN209"
         ],
+        "rehearsal": {
+          "text": "The team finished third.",
+          "word": "team",
+          "other": "tame",
+          "sounds": [
+            "iː",
+            "eɪ"
+          ],
+          "ipa": [
+            "tiːm",
+            "teɪm"
+          ],
+          "phoneticSide": 1,
+          "focus": "third",
+          "prompt": "突出最终名次",
+          "guide": "",
+          "blank": "Both runners ___ Mia after yesterday's race.",
+          "fill": "thanked",
+          "error": "thanks",
+          "why": "昨天的赛后行为要用过去式。",
+          "grammarSide": 0,
+          "chunks": [
+            "Each runner",
+            "has",
+            "a role."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "描述昨天赛果是第一名，每位队员都向教练道了谢。",
+          "frame": "We came first. Each runner ___ the coach yesterday.",
+          "aim": "thanked",
+          "trap": "thank",
+          "tip": "yesterday 指过去，thank 加 ed，读时留住 /kt/。"
+        },
         "next": "celebrate 和 celebration 放在同一处都能用吗？"
       }
     ],
@@ -14188,6 +21958,43 @@ window.ENGLISH = [
           "EN032",
           "EN137"
         ],
+        "rehearsal": {
+          "text": "We celebrate the end of term.",
+          "word": "end",
+          "other": "and",
+          "sounds": [
+            "e",
+            "æ"
+          ],
+          "ipa": [
+            "end",
+            "ænd"
+          ],
+          "phoneticSide": 0,
+          "focus": "term",
+          "prompt": "强调庆祝的节点",
+          "guide": "",
+          "blank": "The ___ starts at seven.",
+          "fill": "celebration",
+          "error": "celebrate",
+          "why": "冠词 the 后在这里需要名词作主语。",
+          "grammarSide": 0,
+          "chunks": [
+            "We celebrate",
+            "our school's",
+            "birthday."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "说本次庆祝活动将在周五举行，用 celebration。",
+          "frame": "The celebration ___ on Friday.",
+          "aim": "is",
+          "trap": "are",
+          "tip": "celebration 为单数，已定的日期可用 is on Friday。"
+        },
         "next": "一句话里有两个动作，就一定是两个完整分句吗？"
       },
       {
@@ -14200,6 +22007,43 @@ window.ENGLISH = [
         "requires": [
           "EN211"
         ],
+        "rehearsal": {
+          "text": "I cooked and Dan washed up.",
+          "word": "Dan",
+          "other": "dad",
+          "sounds": [
+            "n",
+            "d"
+          ],
+          "ipa": [
+            "dæn",
+            "dæd"
+          ],
+          "phoneticSide": 0,
+          "focus": "washed",
+          "prompt": "强调第二个人承担的动作",
+          "guide": "",
+          "blank": "哪句有两套明确主谓？___",
+          "fill": "I danced and Jo sang.",
+          "error": "I danced and sang.",
+          "why": "I 和 Jo 各有自己的谓语，另一种是两个动作共用 I。",
+          "grammarSide": 0,
+          "chunks": [
+            "We ate",
+            "and shared",
+            "stories."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "我点灯，May 唱歌。用 and 连接两个各有主语的分句。",
+          "frame": "I lit the lamps, and ___.",
+          "aim": "May sang",
+          "trap": "sang",
+          "tip": "唱歌的人换成 May，需要明确说出第二个主语。"
+        },
         "next": "对方问 Why do you light lamps? 怎样避免只报出时间？"
       },
       {
@@ -14212,6 +22056,43 @@ window.ENGLISH = [
         "requires": [
           "EN212"
         ],
+        "rehearsal": {
+          "text": "Why do you light lanterns?",
+          "word": "light",
+          "other": "right",
+          "sounds": [
+            "l",
+            "r"
+          ],
+          "ipa": [
+            "laɪt",
+            "raɪt"
+          ],
+          "phoneticSide": 1,
+          "focus": "lanterns",
+          "prompt": "强调想了解哪项庆祝活动",
+          "guide": "LAN-terns",
+          "blank": "We light candles ___ we want to welcome guests. 说明原因。",
+          "fill": "because",
+          "error": "although",
+          "why": "because 引出动机，although 表示让步。",
+          "grammarSide": 1,
+          "chunks": [
+            "Please join us",
+            "in the hall",
+            "at six."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "先邀请朋友参加灯会，再问为什么要写祝福。",
+          "frame": "Join us at the fair! Why ___ we write wishes?",
+          "aim": "do",
+          "trap": "does",
+          "tip": "提问的主语 we 是复数，一般现在时用 do。"
+        },
         "next": "两家人同去灯会，就一定有相同的准备习惯吗？"
       },
       {
@@ -14224,6 +22105,43 @@ window.ENGLISH = [
         "requires": [
           "EN213"
         ],
+        "rehearsal": {
+          "text": "Only one family makes lanterns.",
+          "word": "one",
+          "other": "sun",
+          "sounds": [
+            "w",
+            "s"
+          ],
+          "ipa": [
+            "wʌn",
+            "sʌn"
+          ],
+          "phoneticSide": 1,
+          "focus": "lanterns",
+          "prompt": "强调手作项目",
+          "guide": "LAN-terns",
+          "blank": "Both families came, but only Jo's family danced. Who danced? ___",
+          "fill": "Jo's family",
+          "error": "Both families",
+          "why": "both 修饰参加，only 限定跳舞的家庭。",
+          "grammarSide": 1,
+          "chunks": [
+            "Both families",
+            "visited",
+            "the fair."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "两家都来了，只有林家带了蛋糕。用 only 表达。",
+          "frame": "Both families came. ___ the Lin family brought a cake.",
+          "aim": "Only",
+          "trap": "Every",
+          "tip": "两家都来了，但只有林家带了蛋糕，Only 限定主语。"
+        },
         "next": "如何用一句话让朋友知道下雨后活动会怎样安排？"
       },
       {
@@ -14236,6 +22154,43 @@ window.ENGLISH = [
         "requires": [
           "EN214"
         ],
+        "rehearsal": {
+          "text": "If it rains, we'll meet inside.",
+          "word": "rains",
+          "other": "pains",
+          "sounds": [
+            "r",
+            "p"
+          ],
+          "ipa": [
+            "reɪnz",
+            "peɪnz"
+          ],
+          "phoneticSide": 0,
+          "focus": "inside",
+          "prompt": "强调备用地点",
+          "guide": "in-SIDE",
+          "blank": "If the weather ___, we'll use the hall.",
+          "fill": "changes",
+          "error": "will change",
+          "why": "将来条件从句常用一般现在时，主句说明安排。",
+          "grammarSide": 1,
+          "chunks": [
+            "The show",
+            "starts",
+            "at seven."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "邀请大家周六六点来，下雨就改在大厅。",
+          "frame": "Come at six on Saturday. If it rains, we ___ in the hall.",
+          "aim": "will meet",
+          "trap": "met",
+          "tip": "周六下雨是未来的条件，主句用 will meet。"
+        },
         "next": "旧箱子上的一个字母，是 clue 还是完整答案？"
       }
     ],
@@ -14526,6 +22481,43 @@ window.ENGLISH = [
           "EN037",
           "EN142"
         ],
+        "rehearsal": {
+          "text": "The key has a number.",
+          "word": "key",
+          "other": "pea",
+          "sounds": [
+            "k",
+            "p"
+          ],
+          "ipa": [
+            "kiː",
+            "piː"
+          ],
+          "phoneticSide": 0,
+          "focus": "number",
+          "prompt": "强调可观察的标记",
+          "guide": "NUM-ber",
+          "blank": "A card has the letter M. Does this prove it belonged to Max? ___",
+          "fill": "No",
+          "error": "Yes",
+          "why": "一个字母可能对应多个名字，不能唯一确定。",
+          "grammarSide": 1,
+          "chunks": [
+            "The mark",
+            "might be",
+            "a date."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "牌上有数字，可能是日期。用 might 区分观察和推测。",
+          "frame": "There is a number. It might ___ a date.",
+          "aim": "be",
+          "trap": "is",
+          "tip": "观察到数字后只能推测，might 后用 be 原形。"
+        },
         "next": "同一个旧物为什么有时用 might，有时用 can't？"
       },
       {
@@ -14538,6 +22530,43 @@ window.ENGLISH = [
         "requires": [
           "EN216"
         ],
+        "rehearsal": {
+          "text": "It must be a coin.",
+          "word": "coin",
+          "other": "coil",
+          "sounds": [
+            "n",
+            "l"
+          ],
+          "ipa": [
+            "kɔɪn",
+            "kɔɪl"
+          ],
+          "phoneticSide": 1,
+          "focus": "must",
+          "prompt": "突出强推断",
+          "guide": "",
+          "blank": "It is either glass or wood. It isn't glass. It ___ be wood.",
+          "fill": "must",
+          "error": "might not",
+          "why": "只给两个可能并排除其一，剩下的可作强推断。",
+          "grammarSide": 0,
+          "chunks": [
+            "It could be",
+            "an old",
+            "ticket."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "不知道这把钥匙的用途，谨慎推测它可能属于书桌。",
+          "frame": "It ___ belong to a desk.",
+          "aim": "might",
+          "trap": "must",
+          "tip": "缺少钥匙用途的证据，might 比 must 更符合把握程度。"
+        },
         "next": "同伴说这一定是奖牌，怎样请他指出依据？"
       },
       {
@@ -14550,6 +22579,43 @@ window.ENGLISH = [
         "requires": [
           "EN217"
         ],
+        "rehearsal": {
+          "text": "What makes you think so?",
+          "word": "think",
+          "other": "wink",
+          "sounds": [
+            "θ",
+            "w"
+          ],
+          "ipa": [
+            "θɪŋk",
+            "wɪŋk"
+          ],
+          "phoneticSide": 1,
+          "focus": "so",
+          "prompt": "突出想核实对方刚才的判断",
+          "guide": "",
+          "blank": "想追问推断的证据。What ___ you think that?",
+          "fill": "makes",
+          "error": "make",
+          "why": "what 作主语时这里使用第三人称单数 makes。",
+          "grammarSide": 1,
+          "chunks": [
+            "Can we",
+            "check",
+            "the label?"
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "先问依据，再说这个记号可能只是装饰。",
+          "frame": "What makes you think so? It might ___ just a decoration.",
+          "aim": "be",
+          "trap": "being",
+          "tip": "might 后接原形 be，decoration 表示装饰。"
+        },
         "next": "盒子在 1990 年封存，此后没打开，里面能有 2001 年才发行的票吗？"
       },
       {
@@ -14562,6 +22628,43 @@ window.ENGLISH = [
         "requires": [
           "EN218"
         ],
+        "rehearsal": {
+          "text": "The box was sealed in June.",
+          "word": "box",
+          "other": "locks",
+          "sounds": [
+            "b",
+            "l"
+          ],
+          "ipa": [
+            "bɑːks",
+            "lɑːks"
+          ],
+          "phoneticSide": 0,
+          "focus": "June",
+          "prompt": "突出封存时间",
+          "guide": "",
+          "blank": "A box sealed in 1990 has stayed shut. A coin minted in 2002 ___ be inside.",
+          "fill": "can't",
+          "error": "must",
+          "why": "物品出现晚于封存时间，而且没有再打开过。",
+          "grammarSide": 0,
+          "chunks": [
+            "The date",
+            "rules out",
+            "that idea."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "学校 2000 年才建立。说 1990 年的照片不可能拍的是开校那天。",
+          "frame": "This 1990 photo ___ show the opening of our school in 2000.",
+          "aim": "can't",
+          "trap": "must",
+          "tip": "照片拍摄早于建校时间，排除这种解释用 can't。"
+        },
         "next": "找不到物主名字，怎样让展签有信息又不乱猜？"
       },
       {
@@ -14574,6 +22677,43 @@ window.ENGLISH = [
         "requires": [
           "EN219"
         ],
+        "rehearsal": {
+          "text": "The name is still unknown.",
+          "word": "name",
+          "other": "fame",
+          "sounds": [
+            "n",
+            "f"
+          ],
+          "ipa": [
+            "neɪm",
+            "feɪm"
+          ],
+          "phoneticSide": 1,
+          "focus": "unknown",
+          "prompt": "强调尚未确定",
+          "guide": "un-KNOWN",
+          "blank": "A pen has no label or record of ownership. 选择审慎展签。___",
+          "fill": "The owner is unknown.",
+          "error": "It was certainly Ben's.",
+          "why": "没有署名不支持确定归属。",
+          "grammarSide": 0,
+          "chunks": [
+            "We found",
+            "a mark",
+            "on the back."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "写两句展签，描述墨迹并说明用途未明。",
+          "frame": "There is an ink stain. The purpose ___ unknown.",
+          "aim": "is",
+          "trap": "are",
+          "tip": "用途是一个待解的问题，the purpose 搭配 is。"
+        },
         "next": "看见 gallery 就知道展的是哪类画吗？"
       }
     ],
@@ -14866,6 +23006,43 @@ window.ENGLISH = [
           "EN132",
           "EN177"
         ],
+        "rehearsal": {
+          "text": "The wall shows a portrait.",
+          "word": "wall",
+          "other": "call",
+          "sounds": [
+            "w",
+            "k"
+          ],
+          "ipa": [
+            "wɔːl",
+            "kɔːl"
+          ],
+          "phoneticSide": 1,
+          "focus": "portrait",
+          "prompt": "突出画的是人物",
+          "guide": "POR-trait",
+          "blank": "A painting of mountains and fields is a ___.",
+          "fill": "landscape",
+          "error": "portrait",
+          "why": "landscape 描绘风景，portrait 通常描绘人物。",
+          "grammarSide": 1,
+          "chunks": [
+            "The gallery",
+            "has three",
+            "portraits."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说画廊里有一幅肖像和两幅风景画。",
+          "frame": "The gallery has one portrait and two ___.",
+          "aim": "landscapes",
+          "trap": "landscape",
+          "tip": "two 后面的风景画用复数 landscapes。"
+        },
         "next": "I decided to draw 和 I asked Mia to pose，谁作画、谁摆姿势？"
       },
       {
@@ -14878,6 +23055,43 @@ window.ENGLISH = [
         "requires": [
           "EN221"
         ],
+        "rehearsal": {
+          "text": "I moved closer to see the face.",
+          "word": "face",
+          "other": "phase",
+          "sounds": [
+            "s",
+            "z"
+          ],
+          "ipa": [
+            "feɪs",
+            "feɪz"
+          ],
+          "phoneticSide": 0,
+          "focus": "closer",
+          "prompt": "强调观察位置的变化",
+          "guide": "CLOS-er",
+          "blank": "The artist asked us ___ closely.",
+          "fill": "to look",
+          "error": "looked",
+          "why": "asked 后先说对象，再用不定式说明他们要做的动作。",
+          "grammarSide": 0,
+          "chunks": [
+            "She decided",
+            "to paint",
+            "a city."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "说自己决定画一棵树，请同伴站在树旁。",
+          "frame": "I decided to draw a tree. I asked my friend ___ beside it.",
+          "aim": "to stand",
+          "trap": "stand",
+          "tip": "ask my friend 后用 to stand 表示请对方做的动作。"
+        },
         "next": "怎样委婉地请观众先看边角，再看中央？"
       },
       {
@@ -14890,6 +23104,43 @@ window.ENGLISH = [
         "requires": [
           "EN222"
         ],
+        "rehearsal": {
+          "text": "Look at the left side first.",
+          "word": "side",
+          "other": "sight",
+          "sounds": [
+            "d",
+            "t"
+          ],
+          "ipa": [
+            "saɪd",
+            "saɪt"
+          ],
+          "phoneticSide": 0,
+          "focus": "left",
+          "prompt": "强调先看左边",
+          "guide": "",
+          "blank": "Could you ___ at the centre first?",
+          "fill": "look",
+          "error": "to look",
+          "why": "could 后的实义动词用原形。",
+          "grammarSide": 0,
+          "chunks": [
+            "Please stand",
+            "a little",
+            "further back."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "用 Could 礼貌请观众先观察四个角。",
+          "frame": "Could you ___ the four corners first?",
+          "aim": "check",
+          "trap": "checking",
+          "tip": "Could you 之后用原形 check，提出礼貌请求。"
+        },
         "next": "画家用了银纸，就能断定他想画月亮吗？"
       },
       {
@@ -14902,6 +23153,43 @@ window.ENGLISH = [
         "requires": [
           "EN223"
         ],
+        "rehearsal": {
+          "text": "The artist used gold to show the sun.",
+          "word": "gold",
+          "other": "hold",
+          "sounds": [
+            "ɡ",
+            "h"
+          ],
+          "ipa": [
+            "ɡoʊld",
+            "hoʊld"
+          ],
+          "phoneticSide": 0,
+          "focus": "sun",
+          "prompt": "强调材料要表现的对象",
+          "guide": "",
+          "blank": "I cut holes to let light through. 目的是什么？___",
+          "fill": "To let light through",
+          "error": "To block light",
+          "why": "目的不定式交代为什么打孔。",
+          "grammarSide": 1,
+          "chunks": [
+            "She used",
+            "blue paper",
+            "to show rain."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "说明用银纸是为了表现河流，用 to 表目的。",
+          "frame": "I used silver paper ___ the river.",
+          "aim": "to show",
+          "trap": "showed",
+          "tip": "银纸是材料，to show 引出使用它的目的。"
+        },
         "next": "同样写 to，怎样交代自己的计划和给观众的要求？"
       },
       {
@@ -14914,6 +23202,43 @@ window.ENGLISH = [
         "requires": [
           "EN224"
         ],
+        "rehearsal": {
+          "text": "Please don't touch the frame.",
+          "word": "touch",
+          "other": "much",
+          "sounds": [
+            "t",
+            "m"
+          ],
+          "ipa": [
+            "tʌtʃ",
+            "mʌtʃ"
+          ],
+          "phoneticSide": 1,
+          "focus": "frame",
+          "prompt": "强调请勿触碰的对象",
+          "guide": "",
+          "blank": "We asked visitors ___ on the wall.",
+          "fill": "not to lean",
+          "error": "not lean",
+          "why": "ask 要求某人不做某事，可用 not to do。",
+          "grammarSide": 1,
+          "chunks": [
+            "I decided",
+            "to use",
+            "clay."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "先说决定做一座纸城，再请观众不要碰它。",
+          "frame": "I decided to make a paper city. Please don't ___ it.",
+          "aim": "touch",
+          "trap": "touched",
+          "tip": "否定祈使句在 don't 后保留 touch 原形。"
+        },
         "next": "把旧盒子直接当笔筒，为什么更接近 reuse？"
       }
     ],
@@ -15207,6 +23532,43 @@ window.ENGLISH = [
           "EN137",
           "EN187"
         ],
+        "rehearsal": {
+          "text": "We reused the bag twice.",
+          "word": "bag",
+          "other": "bad",
+          "sounds": [
+            "ɡ",
+            "d"
+          ],
+          "ipa": [
+            "bæɡ",
+            "bæd"
+          ],
+          "phoneticSide": 1,
+          "focus": "twice",
+          "prompt": "强调再次使用的次数",
+          "guide": "",
+          "blank": "The glass was melted to make new bottles. This is ___.",
+          "fill": "recycling",
+          "error": "reusing without processing",
+          "why": "熔化后再制属于重新加工，和原物直接再用不同。",
+          "grammarSide": 0,
+          "chunks": [
+            "We used",
+            "fewer",
+            "paper cups."
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "说昨天把罐子再次用来放笔。",
+          "frame": "We ___ the jars to hold pens yesterday.",
+          "aim": "reused",
+          "trap": "reuse",
+          "tip": "yesterday 表明已发生，reused 的词尾读 /zd/。"
+        },
         "next": "I wonder if it will rain 和 If it rains, we will stay in 的 if 都是如果吗？"
       },
       {
@@ -15219,6 +23581,43 @@ window.ENGLISH = [
         "requires": [
           "EN226"
         ],
+        "rehearsal": {
+          "text": "I wonder if the shop takes jars.",
+          "word": "shop",
+          "other": "shot",
+          "sounds": [
+            "p",
+            "t"
+          ],
+          "ipa": [
+            "ʃɑːp",
+            "ʃɑːt"
+          ],
+          "phoneticSide": 0,
+          "focus": "jars",
+          "prompt": "强调哪类容器",
+          "guide": "",
+          "blank": "I wonder if they collect paper. 此处 if 表 ___。",
+          "fill": "是否",
+          "error": "如果",
+          "why": "wonder 后提出待查问题，没有给出行动条件。",
+          "grammarSide": 1,
+          "chunks": [
+            "If they do,",
+            "I'll take",
+            "mine there."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "问是否收纸，再说明如果收你就带去。",
+          "frame": "Do they take paper? If they ___, I'll bring mine.",
+          "aim": "do",
+          "trap": "will do",
+          "tip": "if 从句里的 do 代替 take paper，这里用现在时表示未来条件。"
+        },
         "next": "别人问 Why did you bring a cup? 为什么只说在哪儿买的不够？"
       },
       {
@@ -15231,6 +23630,43 @@ window.ENGLISH = [
         "requires": [
           "EN227"
         ],
+        "rehearsal": {
+          "text": "I brought a cup to reduce waste.",
+          "word": "cup",
+          "other": "cut",
+          "sounds": [
+            "p",
+            "t"
+          ],
+          "ipa": [
+            "kʌp",
+            "kʌt"
+          ],
+          "phoneticSide": 1,
+          "focus": "waste",
+          "prompt": "强调减废目的",
+          "guide": "",
+          "blank": "Do you know where ___?",
+          "fill": "the bins are",
+          "error": "are the bins",
+          "why": "where 后接陈述语序的从句。",
+          "grammarSide": 1,
+          "chunks": [
+            "We walked",
+            "because",
+            "the bus was full."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "说自己带杯子是为了减少垃圾，再问哪里能洗。",
+          "frame": "I brought a cup to reduce waste. Do you know where ___ wash it?",
+          "aim": "I can",
+          "trap": "can I",
+          "tip": "where 分句中主语 I 放在 can 之前，主句已有 Do 提问。"
+        },
         "next": "写着计划少用一百只纸杯，就能报告已经省下一百只吗？"
       },
       {
@@ -15243,6 +23679,43 @@ window.ENGLISH = [
         "requires": [
           "EN228"
         ],
+        "rehearsal": {
+          "text": "We saved six bags.",
+          "word": "bags",
+          "other": "tags",
+          "sounds": [
+            "b",
+            "t"
+          ],
+          "ipa": [
+            "bæɡz",
+            "tæɡz"
+          ],
+          "phoneticSide": 1,
+          "focus": "six",
+          "prompt": "突出实际节省数量",
+          "guide": "",
+          "blank": "We used 90 cups before and 60 now. How many fewer? ___",
+          "fill": "30",
+          "error": "60",
+          "why": "原来用量减现有用量，不能把剩余用量当减少量。",
+          "grammarSide": 0,
+          "chunks": [
+            "Our target",
+            "was",
+            "twenty fewer cups."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "从 50 个减少到 40 个，用 fewer 报告实际差值。",
+          "frame": "We used ___ fewer cups.",
+          "aim": "ten",
+          "trap": "forty",
+          "tip": "50 减 40 是差值 10，40 是减少后剩下的数量。"
+        },
         "next": "如何同时写出未知数和有条件的行动？"
       },
       {
@@ -15255,6 +23728,43 @@ window.ENGLISH = [
         "requires": [
           "EN229"
         ],
+        "rehearsal": {
+          "text": "Let's count the returns daily.",
+          "word": "count",
+          "other": "mount",
+          "sounds": [
+            "k",
+            "m"
+          ],
+          "ipa": [
+            "kaʊnt",
+            "maʊnt"
+          ],
+          "phoneticSide": 0,
+          "focus": "daily",
+          "prompt": "突出统计频率",
+          "guide": "DAI-ly",
+          "blank": "If the shop agrees, we ___ the boxes tomorrow.",
+          "fill": "will count",
+          "error": "counted",
+          "why": "主句说满足条件后将采取的行动。",
+          "grammarSide": 0,
+          "chunks": [
+            "We need to know",
+            "whether",
+            "the plan works."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "提出先了解店家收不收瓶子，若收就每周统计。",
+          "frame": "We need to know whether the shop accepts bottles. If it does, we'll ___ them weekly.",
+          "aim": "count",
+          "trap": "counted",
+          "tip": "whether 问是否，if 表条件，主句 will 后接 count 原形。"
+        },
         "next": "同样写 graduate，放在 will 后和 a 后读法一样吗？"
       }
     ],
@@ -15545,6 +24055,43 @@ window.ENGLISH = [
           "EN152",
           "EN162"
         ],
+        "rehearsal": {
+          "text": "I'll graduate from this school in June.",
+          "word": "school",
+          "other": "stool",
+          "sounds": [
+            "k",
+            "t"
+          ],
+          "ipa": [
+            "skuːl",
+            "stuːl"
+          ],
+          "phoneticSide": 1,
+          "focus": "June",
+          "prompt": "突出毕业月份",
+          "guide": "",
+          "blank": "She is a ___ of our school.",
+          "fill": "graduate",
+          "error": "graduated",
+          "why": "a 后需要表示人的名词 graduate，末音节弱读。",
+          "grammarSide": 1,
+          "chunks": [
+            "We will",
+            "graduate",
+            "next year."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "先介绍来宾是校友，再说我们明年毕业。",
+          "frame": "Our guest is a graduate. We will ___ next year.",
+          "aim": "graduate",
+          "trap": "graduated",
+          "tip": "will 后用动词原形 graduate，动词末音节含 /eɪ/，名词末音节通常弱读。"
+        },
         "next": "写毕业回忆时为什么不能从头到尾都用过去式？"
       },
       {
@@ -15557,6 +24104,43 @@ window.ENGLISH = [
         "requires": [
           "EN231"
         ],
+        "rehearsal": {
+          "text": "I was packing when Jo called.",
+          "word": "Jo",
+          "other": "go",
+          "sounds": [
+            "dʒ",
+            "ɡ"
+          ],
+          "ipa": [
+            "dʒoʊ",
+            "ɡoʊ"
+          ],
+          "phoneticSide": 0,
+          "focus": "called",
+          "prompt": "强调突然发生的动作",
+          "guide": "",
+          "blank": "I ___ when she called last night.",
+          "fill": "was writing",
+          "error": "am writing",
+          "why": "过去时刻正在进行的动作要用过去进行时。",
+          "grammarSide": 0,
+          "chunks": [
+            "We've stayed",
+            "in touch",
+            "since then."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "说上学期相识，一直保持联系，七月还会见面。",
+          "frame": "We met last term. We ___ in touch since then. We'll meet in July.",
+          "aim": "have stayed",
+          "trap": "has stayed",
+          "tip": "since then 对应现在完成时，主语 we 与 have 搭配。"
+        },
         "next": "听到 I want to be a writer，怎样把愿望问成计划？"
       },
       {
@@ -15569,6 +24153,43 @@ window.ENGLISH = [
         "requires": [
           "EN232"
         ],
+        "rehearsal": {
+          "text": "I'll write the first draft tomorrow.",
+          "word": "write",
+          "other": "white",
+          "sounds": [
+            "r",
+            "w"
+          ],
+          "ipa": [
+            "raɪt",
+            "waɪt"
+          ],
+          "phoneticSide": 1,
+          "focus": "tomorrow",
+          "prompt": "突出行动日期",
+          "guide": "to-MOR-row",
+          "blank": "What ___ you do first next week?",
+          "fill": "will",
+          "error": "did",
+          "why": "next week 指未来，will 后接动词原形。",
+          "grammarSide": 0,
+          "chunks": [
+            "I'll send",
+            "my story",
+            "on Friday."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "问毕业后朋友首先打算做什么，用 will。",
+          "frame": "What will you ___ first after graduation?",
+          "aim": "do",
+          "trap": "did",
+          "tip": "will 表将来，主语后接原形 do，询问打算。"
+        },
         "next": "两人都想参加夏令营，谁已经交了申请？"
       },
       {
@@ -15581,6 +24202,43 @@ window.ENGLISH = [
         "requires": [
           "EN233"
         ],
+        "rehearsal": {
+          "text": "Only May has applied.",
+          "word": "May",
+          "other": "lay",
+          "sounds": [
+            "m",
+            "l"
+          ],
+          "ipa": [
+            "meɪ",
+            "leɪ"
+          ],
+          "phoneticSide": 0,
+          "focus": "applied",
+          "prompt": "强调已采取的行动",
+          "guide": "ap-PLIED",
+          "blank": "Both plan to join. Lin has sent the application form. Sue hasn't. Who has applied? ___",
+          "fill": "Lin",
+          "error": "Sue",
+          "why": "想参加是计划，sent the application form 才表示已提交。",
+          "grammarSide": 1,
+          "chunks": [
+            "Sue is",
+            "still filling in",
+            "the form."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "说两人都想加入，但只有 Leo 已经发了邮件。",
+          "frame": "Both want to join, but only Leo ___ sent an email.",
+          "aim": "has",
+          "trap": "have",
+          "tip": "递交邮件的只有 Leo 一人，用单数 has。"
+        },
         "next": "一年后的自己怎样检查今天的计划有没有落实？"
       },
       {
@@ -15593,6 +24251,43 @@ window.ENGLISH = [
         "requires": [
           "EN234"
         ],
+        "rehearsal": {
+          "text": "I write every weekend now.",
+          "word": "write",
+          "other": "bite",
+          "sounds": [
+            "r",
+            "b"
+          ],
+          "ipa": [
+            "raɪt",
+            "baɪt"
+          ],
+          "phoneticSide": 0,
+          "focus": "weekend",
+          "prompt": "突出持续习惯的频率",
+          "guide": "WEEK-end",
+          "blank": "I finished a story last week. Next month I ___ it to our class paper.",
+          "fill": "will send",
+          "error": "sent",
+          "why": "未来行动不同于已完成的经历。",
+          "grammarSide": 1,
+          "chunks": [
+            "I started",
+            "a journal",
+            "last year."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "给未来自己留言，去年开始跑步，现在每周跑两次，明年要参赛。",
+          "frame": "I started running last year. I run twice a week. Next year I'll ___ a race.",
+          "aim": "enter",
+          "trap": "entered",
+          "tip": "回顾、日常、展望分开，I'll 后接 enter 原形。"
+        },
         "next": "剧本里方括号中的 turns away，要让角色自己念出来吗？"
       }
     ],
@@ -15885,6 +24580,43 @@ window.ENGLISH = [
           "EN087",
           "EN222"
         ],
+        "rehearsal": {
+          "text": "Kim says, “Please wait.”",
+          "word": "Kim",
+          "other": "him",
+          "sounds": [
+            "k",
+            "h"
+          ],
+          "ipa": [
+            "kɪm",
+            "hɪm"
+          ],
+          "phoneticSide": 0,
+          "focus": "wait",
+          "prompt": "强调台词要求的动作",
+          "guide": "",
+          "blank": "[Jo waves.] “Come in!” 需要念出的部分是 ___",
+          "fill": "Come in!",
+          "error": "Jo waves.",
+          "why": "舞台提示指挥动作，角色念出台词。",
+          "grammarSide": 0,
+          "chunks": [
+            "Please",
+            "wait",
+            "for me!"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "扮演举起信的角色，只说“这封信给你”，不要念动作。",
+          "frame": "This letter is ___ you.",
+          "aim": "for",
+          "trap": "from",
+          "tip": "for you 指收信人，from you 指寄信人，动作说明不用念。"
+        },
         "next": "promised not to open 和 did not promise to open 意思相同吗？"
       },
       {
@@ -15897,6 +24629,43 @@ window.ENGLISH = [
         "requires": [
           "EN236"
         ],
+        "rehearsal": {
+          "text": "I promised not to open the box.",
+          "word": "box",
+          "other": "rocks",
+          "sounds": [
+            "b",
+            "r"
+          ],
+          "ipa": [
+            "bɑːks",
+            "rɑːks"
+          ],
+          "phoneticSide": 1,
+          "focus": "not",
+          "prompt": "突出承诺不做",
+          "guide": "",
+          "blank": "I promised not to call. 我作出的承诺是 ___。",
+          "fill": "不打电话",
+          "error": "没有承诺打电话",
+          "why": "否定词放在不定式前，约束后面的动作。",
+          "grammarSide": 1,
+          "chunks": [
+            "I didn't promise",
+            "to show",
+            "the letter."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "用 promise 和 not to 承诺在周五前不展示海报。",
+          "frame": "I promise ___ the poster before Friday.",
+          "aim": "not to show",
+          "trap": "to show",
+          "tip": "承诺不做某事，把 not 放在 to show 前面。"
+        },
         "next": "朋友想提前看展品，怎样守约又给他一个选择？"
       },
       {
@@ -15909,6 +24678,43 @@ window.ENGLISH = [
         "requires": [
           "EN237"
         ],
+        "rehearsal": {
+          "text": "I can show you tomorrow.",
+          "word": "show",
+          "other": "shoe",
+          "sounds": [
+            "oʊ",
+            "uː"
+          ],
+          "ipa": [
+            "ʃoʊ",
+            "ʃuː"
+          ],
+          "phoneticSide": 1,
+          "focus": "tomorrow",
+          "prompt": "强调替代时间",
+          "guide": "to-MOR-row",
+          "blank": "承诺今天保密，怎样拒绝并改期？___",
+          "fill": "Let's talk tomorrow.",
+          "error": "Here it is now.",
+          "why": "给出稍后再谈的选择，同时遵守今天的承诺。",
+          "grammarSide": 0,
+          "chunks": [
+            "I'm sorry,",
+            "I promised",
+            "to wait."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "礼貌说明现在不能给对方看，可以周一再来。",
+          "frame": "Sorry, I ___ show you now. Please come back on Monday.",
+          "aim": "can't",
+          "trap": "can",
+          "tip": "现在不能展示，先用 can't 说明限制，再约时间。"
+        },
         "next": "人物只说了一句稍等，哪个动作能说明她确实没有提前展示？"
       },
       {
@@ -15921,6 +24727,43 @@ window.ENGLISH = [
         "requires": [
           "EN238"
         ],
+        "rehearsal": {
+          "text": "She kept it sealed until Friday.",
+          "word": "kept",
+          "other": "wept",
+          "sounds": [
+            "k",
+            "w"
+          ],
+          "ipa": [
+            "kept",
+            "wept"
+          ],
+          "phoneticSide": 0,
+          "focus": "Friday",
+          "prompt": "强调封存期限",
+          "guide": "FRI-day",
+          "blank": "承诺周五前不拆。周四封条仍完好，周五首次打开。___",
+          "fill": "守约",
+          "error": "违约",
+          "why": "首次开封没有早于约定日期。",
+          "grammarSide": 0,
+          "chunks": [
+            "He closed",
+            "the drawer",
+            "again."
+          ],
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "cue": "周四有人想拆信，但 Mia 让信一直封到星期五。转述她做了什么。",
+          "frame": "Mia ___ the letter sealed until Friday.",
+          "aim": "kept",
+          "trap": "keep",
+          "tip": "保持信封封闭是已发生的事，keep 变 kept，末尾读 /pt/。"
+        },
         "next": "只写她很犹豫，演员能用什么动作让观众看见？"
       },
       {
@@ -15933,6 +24776,43 @@ window.ENGLISH = [
         "requires": [
           "EN239"
         ],
+        "rehearsal": {
+          "text": "Ray reached out, then stopped.",
+          "word": "Ray",
+          "other": "way",
+          "sounds": [
+            "r",
+            "w"
+          ],
+          "ipa": [
+            "reɪ",
+            "weɪ"
+          ],
+          "phoneticSide": 1,
+          "focus": "stopped",
+          "prompt": "突出犹豫时停下的动作",
+          "guide": "",
+          "blank": "哪项能直接表演出犹豫？___",
+          "fill": "He lifts the lid, then pauses.",
+          "error": "He has complex feelings.",
+          "why": "抬盖和停顿可以观察，抽象心理还需要转换成动作。",
+          "grammarSide": 1,
+          "chunks": [
+            "She picked up",
+            "the envelope",
+            "and paused."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "扮演把盒子放回去的人，解释自己答应过等待。",
+          "frame": "I promised ___ for Jo.",
+          "aim": "to wait",
+          "trap": "waiting",
+          "tip": "promise 后接 to wait 表示承诺的内容。"
+        },
         "next": "一张卡片写着 prop，能据此认定物品的材质吗？"
       }
     ],
@@ -16222,6 +25102,43 @@ window.ENGLISH = [
           "EN217",
           "EN239"
         ],
+        "rehearsal": {
+          "text": "The ring is made of paper.",
+          "word": "ring",
+          "other": "wing",
+          "sounds": [
+            "r",
+            "w"
+          ],
+          "ipa": [
+            "rɪŋ",
+            "wɪŋ"
+          ],
+          "phoneticSide": 0,
+          "focus": "paper",
+          "prompt": "强调真实材质",
+          "guide": "PA-per",
+          "blank": "A label says the crown is made of wood. 它亮闪闪，材料依据是什么？___",
+          "fill": "The label",
+          "error": "The shine",
+          "why": "外观不能确认材质，标签明确给出材料。",
+          "grammarSide": 1,
+          "chunks": [
+            "The prop",
+            "looks",
+            "expensive."
+          ],
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "cue": "道具看起来像金的，标签却写纸制。用 but 解释。",
+          "frame": "It looks like gold, but the label says it's ___.",
+          "aim": "paper",
+          "trap": "gold",
+          "tip": "区分外观与标签证据，but 后保留材质 paper。"
+        },
         "next": "She thought it was made of gold 能证明物品真是金子做的吗？"
       },
       {
@@ -16234,6 +25151,43 @@ window.ENGLISH = [
         "requires": [
           "EN241"
         ],
+        "rehearsal": {
+          "text": "I thought the cup was silver.",
+          "word": "cup",
+          "other": "pup",
+          "sounds": [
+            "k",
+            "p"
+          ],
+          "ipa": [
+            "kʌp",
+            "pʌp"
+          ],
+          "phoneticSide": 0,
+          "focus": "silver",
+          "prompt": "强调当时猜测的材质",
+          "guide": "SIL-ver",
+          "blank": "He thought the stones were real. 这句话单独能证实吗？___",
+          "fill": "No",
+          "error": "Yes",
+          "why": "thought 转述人物看法，不能单靠看法确认真伪。",
+          "grammarSide": 0,
+          "chunks": [
+            "The maker",
+            "showed us",
+            "the wood."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "转述自己当时以为花是真的，用 thought。",
+          "frame": "I thought the flowers ___ real.",
+          "aim": "were",
+          "trap": "was",
+          "tip": "flowers 是复数，当时的想法用 were real 转述。"
+        },
         "next": "看到亮光就说 It must be gold，怎样请对方重新考虑？"
       },
       {
@@ -16246,6 +25200,43 @@ window.ENGLISH = [
         "requires": [
           "EN242"
         ],
+        "rehearsal": {
+          "text": "It might be a ring.",
+          "word": "ring",
+          "other": "king",
+          "sounds": [
+            "r",
+            "k"
+          ],
+          "ipa": [
+            "rɪŋ",
+            "kɪŋ"
+          ],
+          "phoneticSide": 1,
+          "focus": "might",
+          "prompt": "突出不确定",
+          "guide": "",
+          "blank": "证据不足，选保留余地的说法。It ___ be a key.",
+          "fill": "might",
+          "error": "must",
+          "why": "might 保留其他可能，must 表示把握更强。",
+          "grammarSide": 0,
+          "chunks": [
+            "Can we",
+            "check",
+            "the mark?"
+          ],
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "cue": "道具看起来像银的，但也可能是涂的。用 might。",
+          "frame": "It looks like silver, but it might ___.",
+          "aim": "be painted",
+          "trap": "is painted",
+          "tip": "道具可能经过上色，用 might be 加过去分词 painted。"
+        },
         "next": "观众看到了空箱，刚进场的角色也知道里面是空的吗？"
       },
       {
@@ -16258,6 +25249,43 @@ window.ENGLISH = [
         "requires": [
           "EN243"
         ],
+        "rehearsal": {
+          "text": "The audience saw the box was empty.",
+          "word": "box",
+          "other": "knocks",
+          "sounds": [
+            "b",
+            "n"
+          ],
+          "ipa": [
+            "bɑːks",
+            "nɑːks"
+          ],
+          "phoneticSide": 0,
+          "focus": "empty",
+          "prompt": "突出观众已知的状态",
+          "guide": "EMP-ty",
+          "blank": "[Jo hides the key. Pat enters later.] 谁确定看见藏钥匙的动作？___",
+          "fill": "The audience",
+          "error": "Pat",
+          "why": "观众看见提示中的动作，Pat 后入场，不能假定他也看到。",
+          "grammarSide": 1,
+          "chunks": [
+            "Pat thinks",
+            "the key",
+            "is inside."
+          ],
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "cue": "观众早看见空盒，Ben 却以为戒指在里面。用 thought 说明他的误解。",
+          "frame": "Ben thought the ring ___ inside the box.",
+          "aim": "was",
+          "trap": "were",
+          "tip": "转述 Ben 当时的想法，ring 是单数，从句用 was。"
+        },
         "next": "最后突然换一个答案，怎样避免观众觉得毫无来由？"
       },
       {
@@ -16270,6 +25298,43 @@ window.ENGLISH = [
         "requires": [
           "EN244"
         ],
+        "rehearsal": {
+          "text": "The hat was behind the chair.",
+          "word": "hat",
+          "other": "ham",
+          "sounds": [
+            "t",
+            "m"
+          ],
+          "ipa": [
+            "hæt",
+            "hæm"
+          ],
+          "phoneticSide": 1,
+          "focus": "chair",
+          "prompt": "突出结尾揭示的位置",
+          "guide": "",
+          "blank": "[A ticket falls under a seat.] 哪个动作最可能找到票？___",
+          "fill": "She looks under the seat.",
+          "error": "She opens an unrelated box.",
+          "why": "结尾动作应回应票掉落时的线索。",
+          "grammarSide": 1,
+          "chunks": [
+            "He moved",
+            "the chair",
+            "and smiled."
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "cue": "票滑到了椅子下。扮演找到票的人，告诉同伴刚才在哪儿找到。",
+          "frame": "I found it ___ the chair.",
+          "aim": "under",
+          "trap": "above",
+          "tip": "票在椅子下，用 under，above 会把方位说反。"
+        },
         "next": ""
       }
     ],

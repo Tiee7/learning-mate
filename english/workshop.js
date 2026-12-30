@@ -43,17 +43,6 @@ class EnglishWorkshop extends HTMLElement {
     this.pronunciation = unit.sound;
     this.states = Array.from({length: 5}, () => ({refs: new Set(), draft: '', done: false}));
     this.step = Number(this.dataset.start);
-    this.serial = 0;
-    this.onBackground = () => {
-      if (document.hidden && this.step >= 3) this.discard('切到后台，录音已清除。');
-    };
-    this.onLeave = () => this.discard();
-    this.onDialog = () => {
-      if (this.pending || this.capture) this.discard('离开话轮，录音已清除。');
-    };
-    document.addEventListener('visibilitychange', this.onBackground);
-    window.addEventListener('pagehide', this.onLeave);
-    document.addEventListener('english-dialog', this.onDialog);
     this.onclick = e => {
       const button = e.target.closest('button[data-lab]');
       if (button && !button.disabled && e.detail <= 1) this.act(button);
@@ -70,12 +59,6 @@ class EnglishWorkshop extends HTMLElement {
       }
     };
     this.render();
-  }
-  disconnectedCallback() {
-    document.removeEventListener('visibilitychange', this.onBackground);
-    window.removeEventListener('pagehide', this.onLeave);
-    document.removeEventListener('english-dialog', this.onDialog);
-    this.discard();
   }
   get state() { return this.states[this.step]; }
   get task() {
@@ -97,11 +80,7 @@ class EnglishWorkshop extends HTMLElement {
       this.voice ? '<p class="hint">先看短文，再合上短文开口回答。对照录音或输入的内容自查，系统不识别语音、不判口语分。</p>' :
         '<small class="lab-help"></small>',
       this.voice ? '<details open><summary>展开或收起短文</summary><div class="strips"></div></details>' : '<div class="strips"></div>',
-      this.voice ? '<div class="recorder stack"><div class="row"><strong>本机回听 · 自选</strong><small>最多 30 秒</small></div>' +
-        '<small>只说虚构信息。点击录音才会请求麦克风，录音仅在本页临时回放，不上传。切换级别、课程或切到后台会清除录音。</small>' +
-        '<div class="tokens"><button data-lab="record">开始录音</button><button data-lab="stop" disabled>停止</button>' +
-        '<button data-lab="discard" disabled>清除录音</button></div><small class="mic-note" role="status"></small>' +
-        '<audio controls hidden controlslist="nodownload noplaybackrate" aria-label="回听自己刚才的回答"></audio></div>' : '',
+      this.voice ? '<local-recorder></local-recorder>' : '',
       this.evidence ? '' : this.voice ?
         '<label>试着写下刚才说的话<textarea class="response" maxlength="400" lang="en" autocomplete="off" spellcheck="false"></textarea></label>' :
         '<label>按原句填一个词<input class="response" lang="en" maxlength="45" autocomplete="off" autocapitalize="off" spellcheck="false"></label>',
@@ -140,7 +119,6 @@ class EnglishWorkshop extends HTMLElement {
     if (this.response) this.response.value = this.state.draft;
     this.querySelector('[data-lab=check]').textContent = this.voice ? '对照我写的内容' : this.evidence ? '核对证据' : '核对单词';
     this.querySelector('[data-lab=next]').textContent = this.step === 4 ? '回到短文' : '下一步 · ' + this.labels[this.step + 1];
-    if (this.voice) this.micStatus(this.canRecord ? '也可跳过录音，直接试说和输入。' : '此处无法录音，可以直接试说和输入。');
     if (this.state.done) this.check(false);
   }
   updateTabs() {
@@ -166,7 +144,6 @@ class EnglishWorkshop extends HTMLElement {
       case 'to':
       case 'next':
         if (this.step === index) break;
-        this.discard();
         this.step = Number.isInteger(index) ? index : (this.step + 1) % 5;
         this.render();
         this.querySelector('.lab-prompt').focus({preventScroll: true});
@@ -174,9 +151,6 @@ class EnglishWorkshop extends HTMLElement {
         break;
       case 'reveal': this.check(true, true); break;
       case 'check': this.check(); break;
-      case 'record': this.start(); break;
-      case 'stop': this.stop(); break;
-      case 'discard': this.discard('本次录音已清除。'); break;
     }
   }
   check(focus = true, reveal = false) {
@@ -234,6 +208,7 @@ class EnglishWorkshop extends HTMLElement {
         if (found.length) add('写到了参考词语 · ' + found.join(' / '));
         if (missing.length) add('可对照这些表达 · ' + missing.join(' / '));
         add('只比对词语，未判断正误、否定、语序或发音。其他说法也可能合适。');
+        for (const hint of EnglishRehearsal.grammar(text)) add(hint);
         add(EnglishWorkshop.checkDraft(text));
         this.state.done = /[a-z]/i.test(text);
       }
@@ -249,6 +224,46 @@ class EnglishWorkshop extends HTMLElement {
     }
   }
 
+}
+customElements.define('english-workshop', EnglishWorkshop);
+
+// Shared by lesson rehearsal and unit dialogue. Only one active capture per page.
+class LocalRecorder extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = '<div class="recorder stack"><div class="row"><strong>本机回听 · 自选</strong><small>最多 30 秒</small></div>' +
+        '<small>只说虚构信息。点击录音才会请求麦克风，录音仅在本页临时回放，不上传。切换级别、课程或切到后台会清除录音。</small>' +
+        '<div class="tokens"><button data-lab="record">开始录音</button><button data-lab="stop" disabled>停止</button>' +
+        '<button data-lab="discard" disabled>清除录音</button></div><small class="mic-note" role="status"></small>' +
+        '<audio controls hidden controlslist="nodownload noplaybackrate" aria-label="回听自己刚才的回答"></audio></div>';
+    this.serial = (this.serial || 0) + 1;
+    this.onBackground = () => {
+      if (document.hidden) this.discard('切到后台，录音已清除。');
+    };
+    this.onLeave = () => this.discard();
+    this.onDialog = () => {
+      if (this.pending || this.capture || this.url) this.discard('离开话轮，录音已清除。');
+    };
+    document.addEventListener('visibilitychange', this.onBackground);
+    window.addEventListener('pagehide', this.onLeave);
+    document.addEventListener('english-dialog', this.onDialog);
+    this.micStatus(this.canRecord ? '也可跳过录音，直接试说和输入。' : '此处无法录音，可以直接试说和输入。');
+    this.onclick = event => {
+      const button = event.target.closest('button[data-lab]');
+      if (!button || button.disabled || event.detail > 1) return;
+      event.stopPropagation();
+      switch (button.dataset.lab) {
+        case 'record': this.start(); break;
+        case 'stop': this.stop(); break;
+        case 'discard': this.discard('本次录音已清除。'); break;
+      }
+    };
+  }
+  disconnectedCallback() {
+    document.removeEventListener('visibilitychange', this.onBackground);
+    window.removeEventListener('pagehide', this.onLeave);
+    document.removeEventListener('english-dialog', this.onDialog);
+    this.discard();
+  }
   get canRecord() {
     return !!(window.isSecureContext && navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
   }
@@ -294,6 +309,7 @@ class EnglishWorkshop extends HTMLElement {
   }
   async start() {
     if (!this.canRecord || this.pending || this.capture) return;
+    document.dispatchEvent(new Event('english-dialog'));
     this.discard();
     const serial = this.serial;
     this.pending = true;
@@ -335,4 +351,4 @@ class EnglishWorkshop extends HTMLElement {
     }
   }
 }
-customElements.define('english-workshop', EnglishWorkshop);
+customElements.define('local-recorder', LocalRecorder);

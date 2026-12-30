@@ -1,6 +1,7 @@
 """Compile original authoring sheets into an offline lesson bank and production index."""
 from pathlib import Path
 import argparse, json, random, re
+from oral import sequences
 
 ROOT = Path(__file__).resolve().parent
 BOOKS = dict(zip(('七上','七下','八上','八下','九上','九下'),('7s','7x','8s','8x','9s','9x')))
@@ -98,6 +99,7 @@ def layout(qs, n):
         q['displayOrder']=[0,1] if 'AB'[q['answer']]==side else [1,0]
 
 def compile_course():
+    practice = sequences()
     scenes=workshops()
     drills = typed_drills()
     units = []
@@ -114,7 +116,7 @@ def compile_course():
             if n==1 and index in (3,4):
                 refs = ['EN001','EN003'] if index==3 else [eid(i) for i in range(1,5)]
             lessons.append(dict(id=eid(num),title=label,focus=(START if n==1 else FOCUS)[index],
-                                 ask=ask,point=point,example=example,requires=refs))
+                                 ask=ask,point=point,example=example,requires=refs,rehearsal=practice[eid(num)]))
         qs = [question(f'{bid}-{name}', row) for name,row in zip(('D','L1','L2','L3','L4','L5','T1','T2','T3'),rows[8:])]
         layout(qs, n)
         units.append(dict(id=bid,scene=scenes[bid],book=book,unit=unit,title=title,pending=book=='九下',prereq=prereq,
@@ -153,7 +155,7 @@ def generate_brief(u):
 def generate_index(units):
     out=['# 英语 · 六册课程任务树','',
          '每行是一批五课。课号可从同目录的静态服务直达。点资料包查看各课疑问、知识边界、例题、复听要求和下一课。电子版完整字段见 [course.js](../course.js)。前置建议仅用于补学。','',
-         '每批均已编写五张知识卡、一次前置诊断、一次词块演示、五道键入变式、一篇原创短文及五级读说练习、五级选择练习与三道通关题，含错因与口笔任务。文字练习可运行。待完成项适用于每一课，包括正式印次核实、学科教师终审、Gemini 稿、Gemini TTS、Drive、复听、字幕、无 BGM 成片、归档和媒体时间码。口笔表达为自评，不以选择题代替听说验收。','']
+         '每批均已编写五张知识卡、一次前置诊断、一次词块演示、五道键入变式、一篇原创短文及五级读说练习、五级选择练习与三道通关题，含错因与口笔任务。另有逐课独立[口语五级活动](../practice/ORAL.md)。[B01 首次独立听审退修](../audit/B01-LISTENING.md)，其余批次待提交 Gemini、配音、Drive 交付及复听。全套待正式印次核实、教师终审、字幕、无 BGM 成片、归档和媒体时间码。口笔表达为自评，不以选择题代替听说验收。','']
     for book in BOOKS:
         out += [f'## {book}', '', '九下仅有数量获官方证实。所有标题、对应关系和次序待核，暂缓送配音。' if book=='九下' else '单元顺序按出版社配套目录。细目为自拟教学路径。','',
                 '|批次与资料|教材位置|前置与诊断|单元交付|','|---|---|---|---|']
