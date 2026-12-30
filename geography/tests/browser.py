@@ -34,7 +34,11 @@ def environment():
         worker.join()
 
 def route(page,path):
-    page.evaluate('(h)=>location.hash=h',path)
+    page.evaluate('''h => new Promise(resolve => {
+        if(location.hash==='#'+h) return resolve()
+        window.addEventListener('hashchange',()=>resolve(),{once:true})
+        location.hash=h
+    })''',path)
     page.wait_for_function('(h)=>location.hash==="#"+h',arg=path)
     page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
 
@@ -136,7 +140,7 @@ def check_books(page):
     page.locator('#search').fill('台湾省')
     assert page.locator('.entry').count()==1
     page.locator('.entry').click()
-    assert '台湾省' in page.locator('h1').inner_text()
+    page.wait_for_function('location.hash === "#lesson/G65" && document.querySelector("h1")?.textContent.includes("台湾省")')
     route(page,'lesson/EPG001')
     for row in page.evaluate('course'):
         page.wait_for_function('id=>location.hash==="#lesson/"+id',arg=row['id'])
