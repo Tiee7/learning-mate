@@ -10,6 +10,7 @@
 python3 -B build.py --check
 python3 -B tests/content.py
 python3 -B tests/review.py
+python3 -B tests/b02_b03.py
 node --check app.js
 node --check workshop.js
 node --check oral.js
@@ -31,6 +32,12 @@ python3 -B audit/score.py
 |独立复听表|空表返回 B01 尚未完成，缺行、换序和课题变更均被拒绝。只核记录完整性，未生成声音，也未替真实听辨作结论。|
 
 第三轮回归时 `course.js` SHA-256 为 `fb08999e7a4bc64b6cdb656a1cce30caf09892d0e24b6f11ff9b2f7cc47dc6ad`。可用 `sha256sum course.js` 比对。视口为无界面 Chromium 模拟，非真机或系统级字体缩放。云端 Chromium 策略不允许直接导航至 file://，仅验证了静态 HTTP 方式。
+
+## B02 首次交付与 B03 备料
+
+- [首版独立复听](audit/B02-LISTENING.md)核查五篇稿、五条原音和校音表。实听结论另存于仓库外的独立记录。检查器返回 B02 退修 EN006、EN007、EN009、EN010，保留 EN008。
+- [EN008 云端成片](https://github.com/Tiee7/mrcloud/tree/edu/20261231-english/english/episodes/EN008)已核对解码的 2,162 帧、46 条字幕和 187 个变化帧。私有云盘回读的成片已完整复听，视频、字幕、报告和工程包逐字节一致。其余四课没有制片。
+- 用 `python3 -B tests/b02_b03.py --source 私有短名目录` 对照 11 份文件指纹并重新解码实测留白。无参数时只查表中记录及[下批备料](briefs/B03-HANDOFF.md)的五课主问题、示例、题目、答案、预告、复用行号和两条数字线索。未启动下一批。
 
 ## 第五次课程馆复核与 B01 归档更新
 
@@ -77,7 +84,7 @@ python3 -B audit/score.py
 
 ## 交接次序
 
-1. [B01 最新记录](audit/EN005-v3-listening.md)已登记。B02 提交权保留给总调度。
+1. [B02 首次复听](audit/B02-LISTENING.md)已登记。四课定点返修后须逐课重新实听。B03 的提交权保留给总调度。
 2. 以学校实用版权页和九下正式目录校验印次、页码、题名、戏剧顺序和语法范围，再重验相邻预告。需补词表逐项覆盖、长篇阅读、自由表达评价和真实听辨。
 3. 通过独立复听后才制作无背景音乐的视频，按 [mrcloud 目录标准](https://github.com/Tiee7/mrcloud/blob/522dfffeccebf8eb6860fe92d85edcc921db0ca3/COURSE-STRUCTURE.md)另行归档，保留旧文件。
 4. 本分支未提供可核对的分项积分计量数据，无法报告实际用量。未申请或购买任何额外额度。
