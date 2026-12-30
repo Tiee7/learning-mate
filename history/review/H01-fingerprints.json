@@ -1,0 +1,27 @@
+{
+  "7B01": {
+    "audio": "7df01502dff4bc2cd65f51ae6e3df65d7cf6aa777f89bd5da4ce17c60fe4c9f9",
+    "script": "3460fca0e9646563e5d41fc4f2973fa9f82a3df81820e179ccfa72d43e42a162",
+    "think": 5, "endCue": 162.37, "firstAnswer": 167.43
+  },
+  "7B02": {
+    "audio": "5a0b6e920b6045dafc610f51234d145e7ee53e9d54d471a3b605730a60d772ce",
+    "script": "672888408653fc786b3238461f2cfb6b919398b4e986a164c15f5d641106f81b",
+    "think": 3, "endCue": 125.05, "firstAnswer": 128.08
+  },
+  "7B03": {
+    "audio": "85e7c30e3451f2ae9ca20ee1e4f1f9936c2ec99c3441ef60df1a1e2f5bde2f9d",
+    "script": "7018b0fc282bcd9c48f32e1b052ec9643945770d8e5225839e20fcdf03891acf",
+    "think": 3, "endCue": 114.70, "firstAnswer": 117.72
+  },
+  "7B04": {
+    "audio": "4735193866725a296df173739e7fbb0893c8405691a3649bb3ea1a61e0e3c2ab",
+    "script": "7df856ac8c31bc0008dd5fbc153bcffaa02fdc421c4eebd41564093f743d673e",
+    "think": 5, "endCue": 135.01, "firstAnswer": 140.06
+  },
+  "7B05": {
+    "audio": "a3a898aa974053d61959ee748fb56a65ffd276f9a64ca6730c348ac550a342e7",
+    "script": "ce1cf770aac833205e27db5489b3e59d03285c319bb3cab02780a6728d7b45bb",
+    "think": 3, "endCue": 124.46, "firstAnswer": 125.29
+  }
+}
