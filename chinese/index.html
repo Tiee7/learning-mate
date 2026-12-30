@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143d38">
+  <meta name="color-scheme" content="light">
+  <title>语文研读室 · 云先生课堂</title>
+  <link rel="stylesheet" href="interactive/reader.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap line">
+      <a class="brand" href="#B01"><span class="seal" aria-hidden="true">文</span>语文研读室</a>
+      <div class="line meta"><span>云先生课堂</span><a href="curriculum/TREE.md">课程索引</a></div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <nav class="shelf" aria-label="按册选课" id="books"></nav>
+    <div class="layout">
+      <aside>
+        <label for="unitList">单元目录</label>
+        <select id="unitList" aria-label="选择单元"></select>
+        <div id="units"></div>
+        <div class="sideinfo">
+          <button class="plain" id="review">错题回看 <span id="errors"></span></button>
+          <a href="curriculum/SOURCES.md">教材依据与版本说明</a>
+          <span id="storage" role="status">进度与习作保存在本机浏览器</span>
+        </div>
+      </aside>
+      <section aria-label="单元学习" class="lesson">
+        <div id="heading"></div>
+        <nav id="steps" aria-label="学习环节"></nav>
+        <article id="desk" tabindex="-1" aria-live="polite"></article>
+      </section>
+    </div>
+    <footer>六三制 · 统编语文配套练习　<span>教材篇名仅供定位，题目及演示例句为教学自编。</span></footer>
+  </main>
+  <noscript>请启用 JavaScript 打开本地练习。</noscript>
+  <script src="curriculum/model.js"></script>
+  <script src="curriculum/7a.js"></script>
+  <script src="curriculum/7b.js"></script>
+  <script src="curriculum/8a.js"></script>
+  <script src="curriculum/8b.js"></script>
+  <script src="curriculum/9a.js"></script>
+  <script src="curriculum/9b.js"></script>
+  <script src="practice/extension.js"></script>
+  <script src="interactive/study.js"></script>
+  <script src="interactive/reader.js"></script>
+</body>
+</html>
