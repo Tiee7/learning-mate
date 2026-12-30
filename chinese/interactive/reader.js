@@ -240,6 +240,32 @@
       if (keep) document.querySelector(".response")?.scrollIntoView({ block:"nearest" });
     }
   }
+  // The optional book-level reading room does not change chapter scores.
+  function closeRead(taskIndex = 0, selection) {
+    const passage = passages[unit.book];
+    const [question, target, why] = passage.prompts[taskIndex];
+    const correct = selection === target;
+    const seq = taskIndex + 1;
+    const rows = passage.text.map((sentence,i) => {
+      const picked = selection === i+1;
+      const cls = picked ? (correct ? "correct" : "wrong") : "";
+      return `<button class="sentence ${cls}" data-do="evidence" data-val="${taskIndex}-${i+1}"
+         aria-pressed="${picked}" ${correct ? "disabled" : ""}><span>${i+1}</span>${sentence}</button>`;
+    });
+    const nextQuestion = seq < passage.prompts.length ? action("下一问 →","reading",seq)
+       : `<p>延伸练笔　${passage.rewrite}</p>${clickable("再读一遍","reading",0,"plain")}`;
+    const feedbackBlock = correct ? `<div class="response"><b>找到了</b><p>${why}</p>${nextQuestion}</div>`
+       : selection ? '<p class="response caution">这句话还不能直接回答问题。看清题目要找的对象，再选一句。</p>' : "";
+    $("desk").innerHTML = `<div class="kicker">${books[unit.book][0]} · 原创短文 · ${seq} / 3</div>
+      <h2>${passage.title}</h2><p class="reason"><b>${question}</b></p>
+      <p class="reference">点选最能支持判断的一句。此项不计入单元通关。</p>
+      <div class="sentences">${rows.join("")}</div>
+      ${passage.note ? "<p>"+passage.note+"</p>" : ""}${feedbackBlock}
+      ${clickable("返回本单元","step",Math.max(0,status().done.indexOf(false)),"plain")}`;
+    if (!selection) $("desk").scrollIntoView({block:"start"});
+    else $("desk").querySelector(".response")?.scrollIntoView({block:"nearest"});
+  }
+
   function download() {
     const data = [unit.title,unit.write,"初稿",state.draft,"修订稿",state.revision].join("\n\n");
     const url = URL.createObjectURL(new Blob([data], {type:"text/plain;charset=utf-8"}));
@@ -253,6 +279,11 @@
     const { do: command, val } = btn.dataset;
     const n = Number(val);
     switch (command) {
+      case "reading": return closeRead(n);
+      case "evidence": {
+        const [taskIndex,sentenceIndex] = val.split("-").map(Number);
+        return closeRead(taskIndex,sentenceIndex);
+      }
       case "unit": return go(val);
       case "book": return go(units[n*6].batch);
       case "step": step = n; retesting = false; break;
@@ -288,6 +319,47 @@
     }
     render();
   });
+  function searchCatalog() {
+    const term = $("query").value.toLowerCase().replace(/[\s《》]/g, "");
+    const hits = Chinese.lessons.filter(task => {
+      const u = path(task.batch);
+      const searchable = [
+        task.code, task.anchor, task.name, task.question, task.skill,
+        skills[task.skill][0], u.title, u.batch, books[u.book][0]
+      ].join("|");
+      return searchable.replace(/[\s《》]/g, "").toLowerCase().includes(term);
+    });
+    $("matches").textContent = hits.length ? hits.length + " 课" : "没有找到，请换个关键词。";
+    $("results").innerHTML = hits.map(task => {
+      const u = path(task.batch);
+      const label = books[u.book][0] + " · " + u.batch + " · " + task.code;
+      return `<button data-id="${task.id}"><small>${label}</small>
+        <strong>${task.name}</strong>　${task.anchor}</button>`;
+    }).join("");
+    $("results").scrollTop = 0;
+  }
+  $("lookup").onclick = () => {
+    $("query").value = "";
+    searchCatalog();
+    $("catalog").showModal();
+    $("query").focus();
+  };
+  $("results").onclick = event => {
+    const row = event.target.closest("button");
+    if (!row) return;
+    const task = Chinese.lessons[Number(row.dataset.id)-1];
+    $("catalog").close();
+    go(task.batch, task.id);
+  };
+  $("query").oninput = searchCatalog;
+  $("catalog").onkeydown = event => {
+    if (event.key === "Escape" && !event.isComposing) {
+      event.preventDefault();
+      $("catalog").close();
+    }
+  };
+
+  $("evidence").onclick = () => { step = 6; frame(); closeRead(); };
   $("review").onclick = () => { step = 5; render(); };
   $("unitList").onchange = event => go(event.target.value);
   window.addEventListener("popstate", () => start(location.hash.slice(1)));

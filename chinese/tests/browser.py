@@ -50,6 +50,7 @@ def start_browser():
         page.click('[data-do=step][data-val="2"]')
         capture(page, "chinese-mobile")
         exercise(page, url)
+        reading_and_search(page)
         sweep(page)
         complete_course(page)
         assert not errors, errors
@@ -152,6 +153,40 @@ def exercise(page, url):
     assert "诊断" in page.inner_text("#desk")
     page.goto(url)
     print("B01 manual answer path, feedback, grammar, export, recovery, prerequisites, final lesson OK")
+
+
+
+def reading_and_search(page):
+    page.set_viewport_size({"width": 320, "height": 740})
+    page.locator("#lookup").click()
+    assert page.locator("#results button").count() == 180
+    page.fill("#query", "EPC009")
+    assert page.locator("#results button").count() == 1
+    page.locator("#results button").first.click()
+    assert "谁在说话" in page.inner_text("#desk")
+    page.locator("#lookup").click()
+    page.fill("#query", "《三峡》")
+    assert page.locator("#results button").count() == 1
+    page.keyboard.press("Escape")
+    assert not page.locator("#catalog").is_visible()
+    for book, solutions in enumerate(((3,2,6),(2,3,5),(1,4,5),(4,5,6),(3,4,6),(1,3,5))):
+        page.locator(f'[data-do=book][data-val="{book}"]').click()
+        page.locator("#evidence").click()
+        progress = page.inner_text(".score")
+        for index, solution in enumerate(solutions):
+            page.locator(".sentence").nth(solution % 6).click()
+            assert page.locator(".sentence.wrong").count() == 1
+            page.locator(".sentence").nth(solution - 1).click()
+            assert page.locator(".sentence.correct").count() == 1
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            if index < 2:
+                page.locator('[data-do=reading]').click()
+            else:
+                assert "延伸练笔" in page.inner_text("#desk")
+        assert page.inner_text(".score") == progress
+        if book == 1:
+            capture(page, "chinese-close-reading")
+    print("Search, keyboard dismissal, 6 passages, 18 manually keyed evidence questions OK")
 
 
 def sweep(page):

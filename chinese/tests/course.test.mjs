@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Chinese as C, Study as S, extensions, read } from '../curriculum/load.mjs';
+import { Chinese as C, Study as S, extensions, passages, read } from '../curriculum/load.mjs';
 
 const quizzes = u => [{ ...u.diagnostic, key: "diagnostic" }, ...S.activities(u), { ...u.exit, key: "exit" }];
 
@@ -106,6 +106,20 @@ test("36 份备课资料逐课对照索引与真实后继", () => {
       const next = C.lessons[t.id];
       if (next) assert.ok(packet.includes(next.code));
       if (u.index) assert.ok(packet.includes(C.preview(t)));
+    }
+  }
+});
+
+test("各册原创精读包含三个独立定位目标和延伸写作", () => {
+  assert.deepEqual(Object.keys(passages),Object.keys(C.books));
+  for (const key of Object.keys(C.books)) {
+    const material = passages[key];
+    assert.equal(material.text.length,6);
+    assert.equal(material.prompts.length,3);
+    assert.equal(new Set(material.prompts.map(row=>row[1])).size,3);
+    assert.ok(material.rewrite);
+    for (const [question,n,why] of material.prompts) {
+      assert.ok(question && why && material.text[n-1]);
     }
   }
 });
