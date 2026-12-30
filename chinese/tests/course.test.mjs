@@ -31,8 +31,8 @@ test("6 册，36 批，180 个唯一知识点，所有前置可达且无环", ()
 });
 test("题目字段、干扰项和重试换序均有效", () => {
   const all = C.units.flatMap(quizzes);
-  assert.equal(extensions.size,10);
-  assert.equal(all.length,292);
+  assert.equal(extensions.size,44);
+  assert.equal(all.length,428);
   assert.equal(new Set(all.map(item=>item.question)).size,all.length);
   for (const item of all) {
     assert.match(item.question,/？$/);
@@ -46,7 +46,7 @@ test("题目字段、干扰项和重试换序均有效", () => {
   }
   for (const task of C.lessons) {
     const items = S.activities(C.units.find(u=>u.batch===task.batch)).filter(q=>q.task.id===task.id);
-    assert.equal(items.length,task.id<=10?5:1);
+    assert.equal(items.length,task.id<=10 || task.id%5===0 ? 5 : 1);
   }
 });
 test("逐题先错后对，通关后错答和修改作文使通关失效", () => {
@@ -87,6 +87,7 @@ test("损坏的本地数据不能跳过练习，开放题不用关键词打分",
   const restored = S.restore({ passed:{exit:true,"EPC001-1":"1"}, draft:[],revision:5,checks:[true],seen:99,misses:{bad:3} });
   assert.equal(S.status(C.units[0],restored).complete,false);
   assert.equal(restored.draft,"");
+  assert.equal(S.validDraft({draft:"\u200b".repeat(8),revision:"\u200c".repeat(8)}),false);
   assert.equal(Object.keys(restored.misses).length,0);
   assert.equal(S.validDraft({draft:"........",revision:"！".repeat(12)}),false);
   assert.equal(S.validDraft({draft:"树上最后的果子落下了",revision:"树下的草丛接住了最后一颗梨"}),true);
@@ -100,7 +101,7 @@ test("36 份备课资料逐课对照索引与真实后继", () => {
     assert.match(packet,/Gemini TTS/);
     assert.match(packet,/www.moe.gov.cn/);
     for (const t of u.tasks) {
-      assert.ok(index.includes("|"+t.code+"|"+t.name+"|"+t.anchor));
+      assert.ok(index.includes("|"+t.code+"|"+t.name+(extensions.has(t.id)?"（五级）":"")+"|"+t.anchor));
       assert.ok(packet.includes(t.code+"｜"+t.name) && packet.includes(t.question));
       const next = C.lessons[t.id];
       if (next) assert.ok(packet.includes(next.code));

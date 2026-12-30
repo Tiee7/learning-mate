@@ -15,12 +15,12 @@ const doc = (path, value) => {
 const index = [
   '# 初中语文任务树 · 统编六三制',
   '按教学顺序编号，一单元一个五课批次。点批次可看每课的原创新题、答案、素材、前置、易错边界及相邻预告。预告从下一知识点自动读取，末课收束。B01 为首批定制资料，后续均为未放行的备课底稿。',
-  '覆盖 6 册、36 单元、180 个自编能力点。已编单元诊断、对读、五课核心题、写作自评、通关。B01–02 每课五题，B03–36 每课一题，逐课更多变式待补。各批均待任课教师审阅、Gemini 稿件、配音、独立复听、成片与时间码。九下的教材映射须先核新版。',
+  '覆盖 6 册、36 单元、180 个自编能力点。已编单元诊断、对读、五课核心题、写作自评、通关。B01–02 每课五题，B03–36 每批末课五题，其余每课一题。44 课具五级练习，136 课待补逐课变式。各批均待任课教师审阅、Gemini 稿件、配音、独立复听、成片与时间码。九下的教材映射须先核新版。',
   '[版本和证据](SOURCES.md) · [网页入口](../index.html) · [运行与核验](../README.md)',
   '读、表、梳按第四学段的阅读与鉴赏、表达与交流、梳理与探究栏内序号定位。课次为项目编号。单元标题为自定，不等同于教材原题。'
 ];
 function example(q) {
-  return q.question + '　甲选 ' + q.answer + '，乙选 ' + q.trap + '。参考解为甲。' + q.why;
+  return q.question + '　参考解　' + q.answer + '。易混项　' + q.trap + '。解析　' + q.why;
 }
 for (const u of units) {
   const [year,version,gap] = books[u.book];
@@ -39,14 +39,14 @@ for (const u of units) {
   if (u.no===1) index.push('## '+year+' · '+version, gap+'。');
   index.push('### 第'+n+'单元　['+title+'](../briefs/'+u.batch+'.md) · 精练 '+Study.activities(u).length+' 题',
     '|编号|课题|篇目或栏目|课标|建议前置|\n|---|---|---|---|---|\n'+
-    u.tasks.map(q => '|'+[q.code,q.name,q.anchor,q.skill,q.prereq.map(Chinese.eid).join('、')||'简单问答'].join('|')+'|').join('\n'));
+    u.tasks.map(q => '|'+[q.code,q.name+(extensions.has(q.id)?"（五级）":""),q.anchor,q.skill,q.prereq.map(Chinese.eid).join('、')||'简单问答'].join('|')+'|').join('\n'));
   for (const q of u.tasks) {
     const [skill,material] = skills[q.skill];
     lines.push('## '+q.code+'｜'+q.name,
       '**核心疑问**　'+q.question,
       '- 课内定位　'+q.anchor+'。主关联 '+q.skill+'，'+skill+'。\n'+
       '- 前置　'+pre(q)+'。\n'+
-      '- 原创新题　围绕上面的问题，比较下列判断。甲为 '+q.answer+'，乙为 '+q.trap+'。\n'+
+      '- 原创新题　围绕上面的问题作判断，易混项为 '+q.trap+'。\n'+
       '- 参考解与边界　'+q.answer+'。'+q.why+'\n'+
       '- 素材　'+material+'。本课只需文字排版。\n'+
       '- '+(Chinese.lessons[q.id]?'下节　':'结课　')+preview(q));

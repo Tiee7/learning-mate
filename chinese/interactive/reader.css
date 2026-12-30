@@ -120,3 +120,5 @@ footer { border-top:1px solid var(--line);padding:1.1rem 0 2rem }
   .tools { font-size:.9rem }
   .response { padding:.8rem }
 }
+.passage small { display:block;color:var(--quiet);font:600 .86rem system-ui;margin-bottom:.5rem }
+.passage:not(.active) { background:#f8f8f0;border-color:var(--line) }

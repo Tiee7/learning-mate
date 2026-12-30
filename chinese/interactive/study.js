@@ -40,7 +40,7 @@ const Study = (() => {
     state.misses[item.key] = (state.misses[item.key] || 0) + 1;
     return false;
   }
-  const compact = s => s.replace(/[\p{P}\p{Z}\s]/gu, "");
+  const compact = s => s.replace(/[\p{P}\p{Cf}\p{Z}\s]/gu, "");
   const validDraft = state => {
     const a = compact(state.draft), b = compact(state.revision);
     return Array.from(a).length >= 8 && Array.from(b).length >= 8 && a !== b;

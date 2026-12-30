@@ -51,6 +51,7 @@ def start_browser():
         capture(page, "chinese-mobile")
         exercise(page, url)
         sweep(page)
+        complete_course(page)
         assert not errors, errors
         browser.close()
 
@@ -76,6 +77,8 @@ def exercise(page, url):
     assert page.locator("#desk mark").first.inner_text() == "风"
     click("demo", 2)
     assert page.locator("#desk mark").first.inner_text() == "窗"
+    assert "甲" in page.locator(".passage").first.inner_text()
+    assert "乙" in page.locator(".passage").last.inner_text()
     page.locator("#desk summary").click()
     click("phrase", 2)
     assert "再想一想" in page.inner_text(".comment")
@@ -95,7 +98,7 @@ def exercise(page, url):
         "突出“窗”", "明天", "小岚", "老师／正在", "突出“一本”",
         "移动的过程", "掠", "速度和力度", "放在空地", "缓缓铺向岸边",
         "前者比喻", "豆子的形态", "只是推测", "偷偷缝写成", "还要看是否",
-        "结合末句", "夜深、只剩", "可能在期待", "最热的汤", "后句写出迎接",
+        "结合诗中其他线索", "夜深、只剩", "可能在期待", "最热的汤", "后句写出迎接",
         "檐角还在滴水", "鞋尖", "透出一小块蓝", "墙后", "湿土的气味"
     ]
     for i, fragment in enumerate(answer_keys):
@@ -119,6 +122,8 @@ def exercise(page, url):
     choose("强调“棚顶”")
     click("step", 4)
     assert "已通关" in page.inner_text("#desk")
+    click("again")
+    assert "单元通关" in page.inner_text("#desk")
     page.reload()
     assert "已通关" in page.inner_text("#desk")
     click("step", 3)
@@ -178,6 +183,58 @@ def sweep(page):
         }""")
         assert not problems, (width, problems)
         print(f"{width}px × 36 units × (5 activity views + 5 lesson selections) OK")
+
+
+
+def complete_course(page):
+    # Exercise browser handlers for every loaded item. This is an integration check,
+    # separate from the manually keyed B01 answers used in exercise().
+    results = page.evaluate("""() => {
+      const totals = {questions:0, complete:0};
+      const click = (action,val) => {
+        const button=document.querySelector('[data-do="'+action+'"][data-val="'+val+'"]');
+        if(!button || button.disabled) throw Error(action+" "+val);
+        button.click();
+      };
+      const correct = item => {
+        const answer = [...document.querySelectorAll(".choice span")].find(s=>s.textContent===item.answer);
+        if (!answer) throw Error("Missing answer for "+item.question);
+        answer.click();
+        if(!document.querySelector(".response:not(.caution)")) throw Error(item.question);
+        totals.questions++;
+      };
+      for (const unit of Chinese.units) {
+        click("book",Math.floor(unit.index/6));
+        click("unit",unit.batch);
+        click("step",0);
+        correct(unit.diagnostic);
+        click("step",1);
+        click("demo",2);
+        click("step",2);
+        const tasks=Study.activities(unit);
+        for(let i=0;i<tasks.length;i++){
+          const item=tasks[i];
+          if(item.level === 1) click("lesson",item.task.id);
+          if(document.querySelector('.levels [data-val="'+item.key+'"]')) click("jump",item.key);
+          correct(item);
+        }
+        click("step",3);
+        for (const name of ["draft","revision"]) {
+           const e=document.getElementById(name);
+           e.value=name==="draft" ? "严格依据现场记录核实每一处说法。" : "根据当天的现场记录，补充两个细节。";
+           e.dispatchEvent(new Event("input",{bubbles:true}));
+        }
+        for(const input of document.querySelectorAll("[data-check]")) input.click();
+        click("step",4);
+        correct(unit.exit);
+        click("step",4);
+        if(!document.querySelector("#desk h2").textContent.includes("已通关")) throw Error(unit.batch);
+        totals.complete++;
+      }
+      return totals;
+    }""")
+    assert results == {"questions": 428, "complete": 36}, results
+    print("DOM event paths and successful chapter checks", results)
 
 
 if __name__ == "__main__":

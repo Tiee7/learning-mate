@@ -19,7 +19,7 @@
     }
     return memory.get(batch);
   }
-  let unit, state, items, step, pos, feedback, selected, activeDemo, seed = 0;
+  let unit, state, items, step, pos, feedback, selected, activeDemo, retesting = false, seed = 0;
   const status = () => Study.status(unit, state);
   const save = () => {
     try { localStorage.setItem(storeKey + unit.batch, JSON.stringify(state)); }
@@ -29,6 +29,7 @@
   const path = batch => units.find(u => u.batch === batch);
   function start(batch, target) {
     unit = path(batch) || units[0];
+    retesting = false;
     state = recall(unit.batch);
     items = Study.activities(unit);
     pos = Math.max(0, items.findIndex(item => !state.passed[item.key]));
@@ -83,7 +84,7 @@
     const tab = t => {
       const subset = items.filter(q => q.task === t);
       const complete = subset.every(q => state.passed[q.key]);
-      return `<button data-do="lesson" data-val="${t.id}" aria-pressed="${t === task}">${complete ? "✓ " : ""}${t.name}</button>`;
+      return `<button data-do="lesson" data-val="${t.id}" aria-pressed="${t === task}">${complete ? "✓ " : ""}${t.name}${subset.length === 5 && unit.index >= 2 ? " · 五级" : ""}</button>`;
     };
     return `<div class="topics">${unit.tasks.map(tab).join("")}</div>
     <div class="kicker">${task.code} · ${skills[task.skill][0]}</div>
@@ -116,7 +117,7 @@
         : index >= 0 ? action("继续练习 →","jump",items[index].key) : action("去写作 →","step",3);
       info = `<div class="response ${feedback ? "" : "caution"}">
         <strong>${feedback ? "判断正确" : "再看一处线索"}</strong>
-        <p>${feedback ? "" : "容易误选“"+q.trap+"”。"}${q.why}</p>
+        <p>${feedback ? "" : "容易误选【"+q.trap+"】。"}${q.why}</p>
         ${!feedback ? `<div>可以回看　${prerequisites(q.task || unit.tasks[0])}</div>` : ""}
         ${feedback ? onward : action("换序再试","retry")}</div>`;
     }
@@ -129,11 +130,13 @@
     const mark = sentence => sentence.replace(/\[([^\]]+)\]/g, "<mark>$1</mark>");
     const button = (n, name) => `<button data-do="demo" data-val="${n}" aria-pressed="${activeDemo === n}">${name}</button>`;
     const ready = state.seen === 3;
+    const sentence = (n, label, text) =>
+      `<div class="passage ${activeDemo === n ? "active" : ""}"><small>${label}</small>${activeDemo === n ? mark(text) : text.replace(/[\[\]]/g,"")}</div>`;
     return `<div class="kicker">对读实验 · 看看哪里变了</div>
       <h2>试读两种表达</h2>
       <div class="levels">${button(1,"读甲句")}${button(2,"读乙句")}</div>
-      <div class="passage">${mark(activeDemo === 1 ? unit.before : unit.after)}</div>
-      ${ready ? `<p>${mark(activeDemo === 1 ? unit.after : unit.before)}</p>
+      ${sentence(1,"甲",unit.before)}
+      ${ready ? `${sentence(2,"乙",unit.after)}
         <p class="response">${unit.compare}</p>${action("开始精练 →","step",2)}`
       : '<p>选另一句，比较标记处的意思和语气，再看解读。</p>'}
       <details><summary>语法小练习 · 调整句子成分</summary>
@@ -202,7 +205,7 @@
   }
   function summary() {
     const { count, total, done, ready, complete } = status();
-    if (complete && feedback == null) {
+    if (complete && feedback == null && !retesting) {
       const next = units[unit.index+1];
       return `<div class="kicker">单元学习记录</div><h2>《${unit.title}》已通关</h2>
         <p>通过 ${count} 道精练、课前诊断与新情境判断，完成两稿自评。</p>
@@ -252,7 +255,7 @@
     switch (command) {
       case "unit": return go(val);
       case "book": return go(units[n*6].batch);
-      case "step": step = n; break;
+      case "step": step = n; retesting = false; break;
       case "demo": activeDemo = n; break;
       case "lesson": {
         const find = q => q.task.id === n;
@@ -266,15 +269,16 @@
         const item = current();
         selected = Study.choices(item,seed)[n];
         feedback = Study.mark(state,item,selected);
+        retesting = false;
         save();
         return render(true,true);
       }
       case "retry": seed++; break;
       case "review": step = 5; break;
-      case "again": delete state.passed.exit; save(); step = 4; break;
+      case "again": retesting = true; step = 4; break;
       case "jump":
         if (val === "diagnostic") step = 0;
-        else if (val === "exit") { step = 4; delete state.passed.exit; save(); }
+        else if (val === "exit") { step = 4; retesting = true; }
         else { step = 2; pos = items.findIndex(item=>item.key === val); }
         break;
       case "grammar": return grammar(n);
