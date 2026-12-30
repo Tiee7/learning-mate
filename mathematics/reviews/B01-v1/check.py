@@ -94,7 +94,7 @@ def checked_files(directory):
     return tracks
 
 def render(tracks,path):
-    if path.suffix!='.html' or HERE.parents[2] in path.resolve().parents:
+    if path.suffix!='.html' or any((folder/'.git').is_file() or (folder/'.git'/'HEAD').is_file() for folder in path.resolve().parents):
         raise ValueError('Choose a new HTML path outside the repository')
     body=[HEADER]
     for n,begin,end,title,note in CLIPS:
