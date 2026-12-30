@@ -58,3 +58,19 @@ test('response-specific checks and edge cases',()=>{
   assert.match(miss(68,3,'4'),/端点/)
   assert.match(miss(98,5,'3'),/原分母/)
 })
+test('geometry data admit real constructions and scale factors point in the requested direction',()=>{
+  const item=(lesson,level)=>lessons[lesson-1].drills[level-1]
+  const e85=item(85,5),e173=item(173,4),e179=item(179,5)
+  const [base,perimeter]=e85.question.match(/\d+/g).map(Number)
+  const leg=(perimeter-base)/2
+  assert.ok(leg>base && base>0 && 2*leg>base)
+  assert.match(e85.question,/∠A＝∠B＞∠C/)
+  assert.ok(isRight(e85,String(leg)))
+  // The 5–12–13 right triangle witnesses all of the givens in this exercise.
+  const [p,r]=e173.question.match(/\d+/g).map(Number)
+  assert.equal(p,5+12+Math.hypot(5,12))
+  assert.equal(r,5*12/p)
+  assert.ok(isRight(e173,String(5*12/2)))
+  assert.match(e179.explain,/35\/21＝5\/3/)
+  assert.ok(isRight(e179,String((21-5-7)*35/21)))
+})
