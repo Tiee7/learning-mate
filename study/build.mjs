@@ -2,13 +2,15 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
-import {Chinese,Study} from '../chinese/curriculum/load.mjs'
+import {Chinese,Study,passages} from '../chinese/curriculum/load.mjs'
 import {readDrills} from '../mathematics/progression.mjs'
 import {parseCourse,books as mathBooks} from '../mathematics/course.mjs'
 import {lessons as phys,chapters as physCh,books as physBooks} from '../physics/course.js'
+import {expected,chapterProblems} from '../physics/applied.js'
+import {scenarios} from '../physics/transfer.js'
 import {drills,exams} from '../physics/training.js'
 import {exercises} from '../physics/assessments.js'
-import {validate,inspect} from './contract.mjs'
+import {validate,inspect,signature} from './contract.mjs'
 
 const path=x=>new URL('../'+x,import.meta.url)
 const read=x=>readFileSync(path(x),'utf8')
@@ -36,9 +38,9 @@ function subject(id,storage,source) {
     s.lessons.push({id:code,title,book,unit,hook,context,requires,hold,note,route,kind})
     return code
   }
-  function task(owner,key,kind,prompt,answer,why,level=0,context='') {
+  function task(owner,key,kind,prompt,answer,why,level=0,context='',track='') {
     assert([prompt,answer,why].every(x=>typeof x==='string'&&x.trim()),[id,owner,key,'empty question or feedback'].join(' '))
-    s.tasks.push({owner,key,kind,prompt,level,...(context?{context}:{})})
+    s.tasks.push({owner,key,kind,prompt,level,...(context?{context}:{}),...(track?{track}:{})})
   }
   return {s,group,lesson,task}
 }
@@ -50,6 +52,10 @@ function subject(id,storage,source) {
     const item=(owner,key,kind,q,level)=>task(owner,u.batch+':'+key,kind,q.question,q.answer,q.why,level)
     item(unit,'diagnostic','diagnostic',u.diagnostic)
     item(unit,'exit','exam',u.exit)
+    const passage=passages[u.batch]
+    passage.prompts.forEach(([prompt,line,why],i)=>{
+      task(unit,u.batch+':read'+(i+1),'practice',prompt,passage.text[line-1],why,0,passage.title,'reading')
+    })
     for(const x of u.tasks){
       lesson(x.code,x.name,b,unit,x.question,x.anchor,x.prereq.map(n=>'EPC'+pad(n)),u.book==='9b'?'目录待核，暂停新版录制':'',note,u.batch)
       const qs=Study.activities(u).filter(q=>q.task===x)
@@ -85,10 +91,15 @@ function subject(id,storage,source) {
     item('diagnostic',u.diagnosis)
     u.levels.forEach((q,i)=>item('level',q,i+1))
     u.exam.forEach(q=>item('exam',q))
+    const scene=u.scene
+    ;[scene.fact,scene.gap,scene.pair,...scene.turns].forEach((q,i)=>{
+      const answer=q.refs?q.refs.map(k=>scene.lines[k]).join(' '):q.word||q.example
+      task(unit,u.id+'-W'+(i+1),'level',q.prompt||q.ask||q.hint,answer,q.why||q.hint,i+1,scene.title,'workshop')
+    })
     u.lessons.forEach((x,i)=>{
       lesson(x.id,x.title,u.book,unit,x.ask,x.focus,x.requires||[],u.pending?'候选单元，禁止配音':'')
       const q=u.drill[i]
-      task(x.id,q.id,'practice',q.prompt,q.accept[0],q.why)
+      task(unit,q.id,'level',q.prompt,q.accept[0],q.why,i+1,'','typed')
     })
   }
 }
@@ -100,10 +111,19 @@ function subject(id,storage,source) {
     const unit=group(c.number,c.title,b(c.book),c.book===3?'project':'unit',c.lessons[0].code)
     for(const q of exercises[i])item(unit,q.level?'level':'diagnostic',q)
     for(const q of exams[i])item(unit,'exam',q)
+    const extended=chapterProblems[i]
+    task(unit,extended.key,'exam',extended.question,String(expected(extended)),extended.proof,0,'','applied')
     for(const x of c.lessons){
       const note=['','印次待核','全年一册，印次待核','自编跨册实践'][x.book]
       lesson(x.code,x.title,b(x.book),unit,x.question,x.locator,x.prereqs.map(n=>phys[n-1].code),'',note,x.code,x.book===3?'project':'lesson')
       for(const q of drills[x.id-1])item(x.code,'level',q)
+    }
+  }
+  for(const sc of scenarios){
+    const owner=group(sc.key,sc.name,'跨册','topic',phys[sc.source-1].code+'/'+sc.key)
+    for(const q of sc.tasks){
+      const answer=q.type==='quantity'?String(expected(q)):q.type==='choice'?q.options[0][0]:q.proof
+      task(owner,q.key,'level',q.question,answer,q.proof,q.level,sc.name,'scenario')
     }
   }
 }
@@ -130,14 +150,19 @@ function subject(id,storage,source) {
 }
 {
   const {group,lesson,task}=subject('geography','learning-mate.geography.xj.v1','EVIDENCE.md')
-  const {course,labs}=load('geography','catalog labs','({course,labs})')
-  const keys=new Set()
+  const {course,labs,bank}=load('geography','catalog labs assessment/7a assessment/7b assessment/8a assessment/8b assessment/core',
+    '({course,labs,bank:createAssessment(course,[bank7a,bank7b,bank8a,bank8b])})')
   for(const x of course){
-    const b=term(x.book),key=b+x.chapter
-    keys.add(key)
-    const unit=group([...keys].indexOf(key)+1,x.chapter,b,'unit','lesson/'+x.id)
+    const pack=bank.packs.get(x.id),chapter=pack.chapter
+    const b=term(x.book),unit=group(chapter.id,chapter.title,b,'unit','exam/'+chapter.id)
     lesson(x.id,x.title,b,unit,x.question,x.section,x.pre,'',b==='七上'?'旧片与重制需求须先查重':'已有旧稿音，禁止重配','lesson/'+x.id)
-    task(x.id,x.id,'diagnostic',x.exercise,x.answer,x.trap)
+    const add=(owner,key,kind,i=0)=>{
+      const q=bank.items.get(key)
+      task(owner,key,kind,q.prompt,q.correct,q.why,i)
+    }
+    add(x.id,x.id,'diagnostic')
+    pack.variants.forEach((k,i)=>add(x.id,k,'level',i+1))
+    pack.tests.forEach(k=>add(unit,k,'exam'))
   }
   for(const lab of labs){
     const unit=group(lab.key,lab.title,term(course.find(x=>x.id===lab.link).book),'topic','lab/'+lab.key)
@@ -146,10 +171,20 @@ function subject(id,storage,source) {
 }
 {
   const {group,lesson,task}=subject('history','mrcloud.history.study.v1','INDEX.md')
-  const {Course,activities,workshops}=load('history','course g7 g8 g9 exercises workshops','({Course,activities,workshops})')
+  const {Course,activities,workshops,Chronology}=load('history','course g7 g8 g9 inquiries exercises workshops chronology','({Course,activities,workshops,Chronology})')
   for(const x of Course.lessons){
     const unit=group(x.book.code+'-'+x.u,x.unitTitle,x.name,'unit',x.id)
     lesson(x.id,x.title,x.name,unit,x.question,short([x.event,x.place,x.date]),x.pre?[x.pre]:[],x.book.code==='9B'?'九下修订目录暂编':'')
+    if(x===Course.unit(x)[0]){
+      const {cards,why}=Chronology.get(x)
+      const events=cards.map(c=>c.event)
+      assert(events.every(Boolean))
+      task(unit,x.id+'-7','exam','按时间先后排一排',events.join(' '),why,0,[...events].sort().join(' / '),'order')
+    }
+    activities(x,Course,0,1).slice(1,6).forEach((q,i)=>{
+      assert(q.answers.every(a=>q.options.includes(a)))
+      task(x.id,x.id+'-'+(i+1)+'-B','level',q.prompt,q.answers.join(' '),q.why,i+1,q.material,'B')
+    })
     activities(x,Course).forEach((q,i)=>{
       assert(q.answers.every(a=>q.options.includes(a)))
       task(i===6?unit:x.id,x.id+'-'+i,i===0?'diagnostic':i===6?'exam':'level',q.prompt,q.answers.join(' '),q.why,i>0&&i<6?i:0,q.material)
@@ -161,14 +196,11 @@ function subject(id,storage,source) {
   }
 }
 {
-  const {group,lesson,task}=subject('civics','learning-mate.civics.v1','SOURCES.md')
-  const {lessons,chapters}=load('civics','interactive/course','window.CIVICS')
+  const {group,lesson,task}=subject('civics','learning-mate.civics.v2','SOURCES.md')
+  const {lessons,chapters,task:choice,writing}=load('civics','interactive/course interactive/exercises','({...window.CIVICS,...window.civicsPractice})')
   const app=read('civics/interactive/app.js')
-  const part=(start,end)=>app.slice(app.indexOf(start),app.indexOf(end,app.indexOf(start)))
-  // Use the exact student-facing task functions, including both self-assessed responses.
-  const questions=runInNewContext('const lesson=n=>lessons[n-1];'+part('function question(x)','function ordered(q)')+
-    'function free(x){'+part('const rebut=level','const special=')+'return {target,model}};'+
-    'let step,level; (x,s,l)=>{step=s;level=l;return l>=3?free(x):question(x)}',{lessons,chapters})
+  const qfn=app.slice(app.indexOf('function question(x)'),app.indexOf('function questionHTML(x)'))
+  const diagnostic=runInNewContext('const lesson=n=>lessons[n-1],step=0;'+qfn+';question',{lessons,chapters})
   for(const [j,c] of chapters.entries()){
     const x=lessons[c.start-1],project=x.n>=148,b=project?'跨册':x.book
     const unit=group(j,c.name,b,project?'project':'unit',x.id)
@@ -176,8 +208,8 @@ function subject(id,storage,source) {
     for(const l of lessons.slice(c.start-1,c.start-1+c.count)){
       lesson(l.id,l.title,b,unit,l.hook,short([l.focus,l.map]),l.pre?[lessons[l.pre-1].id]:[],!project&&b==='九下'?'旧版过渡，暂停新版录制':'','',l.id,project?'project':'lesson')
       for(let i=-1;i<5;i++){
-        const q=questions(l,i<0?0:2,Math.max(i,0))
-        task(l.id,l.id+'-'+(i<0?'pre':i),i<0?'diagnostic':'level',q.title||q.target,q.options?.[0]||q.model,q.why||q.model,i+1,i>=0&&i<=2?l.scene:'')
+        const q=i<0?diagnostic(l):i<3?choice(l,i):writing(l,i)
+        task(l.id,l.id+'-'+(i<0?'pre':i),i<0?'diagnostic':'level',q.title,q.options?.[0]||q.model,q.why||q.model,i+1,i>=0&&i<2?l.scene:i===4?q.support:'')
       }
     }
   }
@@ -194,6 +226,11 @@ for(const [id,s] of Object.entries(out)){
   emit(id,s)
   console.log(id,JSON.stringify(inspect(s)))
 }
+const duplicates=Object.values(out).map(s=>({
+  id:s.id,sha:s.sha,
+  repeated:[...Map.groupBy(s.tasks,signature).values()].filter(g=>g.length>1).map(g=>g.map(q=>q.key))
+}))
+emit('duplicates',duplicates)
 emit('index',Object.values(out).map(s=>({id:s.id,sha:s.sha,...inspect(s)})))
 
 // Independent policy table for the common browser / CLI gate. Never export course text or keys here.

@@ -106,7 +106,7 @@ h2{font-size:1.04rem}
 .reader a{font-size:.84rem}
 }
 @media(max-width:620px){
-#summary{font-size:.8rem}
+#summary{font-size:.8rem;text-wrap:balance}
 .shelf{grid-template-columns:repeat(3,1fr)}
 .shelf button{padding:7px 9px}
 .shelf strong{font-size:.89rem}

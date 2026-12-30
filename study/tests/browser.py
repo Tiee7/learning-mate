@@ -46,6 +46,10 @@ def run(browser,base,w):
     capture(p,'courses-'+str(w))
     p.locator('#notice').click()
     expect(p.locator('#audit tr')).to_have_count(9)
+    expect(p.locator('#audit')).to_contain_text('133 / 131')
+    expect(p.locator('#audit')).to_contain_text('46 个重复题位')
+    p.locator('#notice').scroll_into_view_if_needed()
+    capture(p,'audit-'+str(w))
     check_width(p)
     p.locator('#notice').click()
     p.locator('#q').fill('EPC001')
@@ -91,14 +95,14 @@ def run(browser,base,w):
         for kind in ['level','exam']:
             qs=[q for q in s['tasks'] if q['kind']==kind]
             if not qs:continue
-            q=next((t for t in qs if not t['owner'].startswith('@')),qs[0])
+            q=next((t for t in qs if not t['owner'].startswith('@')),next((t for t in qs if not t.get('track')),qs[0]))
             go('?s='+sub)
             p.locator('#kind').select_option(kind)
             p.locator('#q').fill(q['prompt'])
             expect(p.locator('.title').first).to_have_text(q['prompt'])
             enter()
-            expect(frame().locator('body')).to_contain_text({'chinese':'精练','mathematics':'诊断','geography':'先诊断','physics':'五级变式','chemistry':'复习','history':'单元通关','english':'单元通关','civics':'章节测验'}[sub])
-            if sub in ['chemistry','history','physics'] or kind=='level' and sub in ['chinese','civics','mathematics']:
+            expect(frame().locator('body')).to_contain_text({'chinese':'精练','mathematics':'诊断','geography':'五级变式' if kind=='level' else '章测','physics':'五级变式','chemistry':'复习','history':'单元通关','english':'单元通关','civics':'章节测验'}[sub])
+            if sub in ['chemistry','history','physics','geography'] or kind=='level' and sub in ['chinese','civics','mathematics']:
                 expect(frame().locator('body')).to_contain_text(q['prompt'][:14])
             check_width(p)
         print(w,sub,'first, last and available task routes OK',flush=True)
@@ -106,7 +110,7 @@ def run(browser,base,w):
     enter()
     f=frame()
     f.locator('[data-go=step-0]').first.click()
-    f.locator('[data-go=answer-1]').first.click()
+    f.get_by_text('先答应，等任务开始再说',exact=True).click()
     expect(f.locator('#study')).to_contain_text('待订正')
     p.locator('#back').click()
     p.locator('#clear').click()
@@ -115,7 +119,7 @@ def run(browser,base,w):
     p.reload()
     expect(p.locator('.row')).to_have_count(1)
     enter()
-    frame().locator('[data-go=answer-0]').first.click()
+    frame().get_by_text('核对自己的时间后再承诺',exact=True).click()
     p.locator('#back').click()
     expect(p.locator('#list')).to_contain_text('暂无匹配')
     go('?s=english&state=hold')

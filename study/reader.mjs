@@ -17,8 +17,14 @@ async function start(){
   const unit=id.startsWith('@'),anchor=unit?s.lessons.find(l=>l.unit===x.id):x
   const exam=q?.kind==='exam',level=q?.level||0
   let route=x.route
-  if(subject==='physics'&&q)route+='/'+(exam?'exam':unit?(level?'unit':'notes'):'practice')
-  if(subject==='english'&&unit&&q)route+=exam?'-3':level?'-2':''
+  if(subject==='physics'&&q&&q.track!=='scenario')route+='/'+(exam?'exam':unit?(level?'unit':'notes'):'practice')
+  if(subject==='geography'&&level&&!unit)route='practice/'+id
+  if(subject==='english'&&unit&&q){
+    const lessons=s.lessons.filter(l=>l.unit===x.id)
+    if(q.track==='typed')route=lessons[1].id
+    else if(q.track==='workshop')route=lessons[level>3?2:3].id
+    else route+=exam?'-3':level?'-2':''
+  }
   const url='../'+s.id+'/#'+route
   $('raw').href=url
   $('title').textContent=document.title=s.name+' · '+x.title
@@ -30,7 +36,15 @@ async function start(){
     const d=frame.contentDocument
     if(!d?.body){hint='无法读取教材，请返回目录。';warn();return}
     const click=sel=>d.querySelector(sel)?.click()
-    if(subject==='chinese'){
+    if(subject==='english'&&q){
+      if(q.track==='typed')click('[data-act=drill-to][data-value="'+(level-1)+'"]')
+      if(q.track==='workshop')click('[data-lab=to][data-index="'+(level-1)+'"]')
+      if(q.track)d.querySelector(q.track==='typed'?'#drill':'english-workshop')?.scrollIntoView()
+    }
+    if(subject==='geography'&&q&&level&&!unit)click('[data-level="'+level+'"]')
+    if(subject==='chinese'&&q?.track==='reading'){
+      click('#evidence')
+    }else if(subject==='chinese'){
       click('[data-do=step][data-val="'+(unit?(exam?4:0):2)+'"]')
       if(!unit){
         click('[data-do=lesson][data-val="'+Number(id.slice(3))+'"]')
@@ -45,6 +59,7 @@ async function start(){
       }else if(q){
         click('[data-tab="'+(exam?3:2)+'"]')
         if(!exam)click('[data-level="'+level+'"]')
+        if(q.track==='B')click('[data-variation="1"]')
       }
     }
     if(subject==='chemistry'&&q){
@@ -52,7 +67,7 @@ async function start(){
       else {click('[data-tab="'+(level?2:0)+'"]');if(level)click('[data-level="'+level+'"]')}
     }
     if(subject==='mathematics'&&(unit||level)){
-      // The math reader loads four text files after module evaluation.
+      // The math reader loads five text files after module evaluation.
       const ready=new MutationObserver(choose)
       function choose(){
         if(!d.querySelector('#question h2'))return
@@ -72,7 +87,7 @@ async function start(){
       const hash=frame.contentWindow.location.hash.slice(1)
       const active=subject==='chinese'?d.querySelector('[data-do="lesson"][aria-pressed=true]')?.dataset.val:''
       const cross=subject==='history'&&d.querySelector('#cross[open] [data-case][aria-current=true]')
-      const key=active?'EPC'+active.padStart(3,'0'):cross?'R'+(Number(cross.dataset.case)+1):hash.replace(/^lesson\//,'').split('/')[0]
+      const key=active?'EPC'+active.padStart(3,'0'):cross?'R'+(Number(cross.dataset.case)+1):hash.replace(/^(?:lesson|practice)\//,'').split('/')[0]
       if(last===key)return
       last=key
       const current=s.lessons.find(l=>l.id===key)

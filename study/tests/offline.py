@@ -1,0 +1,87 @@
+"""Verify the exported artifact in an isolated Chromium profile with the server actually stopped."""
+from pathlib import Path
+from urllib.parse import urlencode
+from functools import partial
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from threading import Thread
+from tempfile import TemporaryDirectory
+import sys,json,zipfile,hashlib,shutil,subprocess
+from playwright.sync_api import sync_playwright,expect
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+
+def test(temp,bundle):
+    with zipfile.ZipFile(bundle) as z:
+        assert z.testzip() is None
+        assert all('..' not in Path(k).parts and not Path(k).is_absolute() for k in z.namelist())
+        z.extractall(temp)
+    lines=(temp/'SHA256SUMS').read_text().splitlines()
+    for line in lines:
+        digest,filename=line.split('  ',1)
+        assert hashlib.sha256((temp/filename).read_bytes()).hexdigest()==digest
+    print('Archive verified',len(lines),'checksums',flush=True)
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(temp))) as srv, sync_playwright() as pw:
+        t=Thread(target=srv.serve_forever,daemon=True);t.start()
+        base=f'http://127.0.0.1:{srv.server_port}'
+        browser=pw.chromium.launch(executable_path=shutil.which('chromium'),headless=True)
+        c=browser.new_context(viewport={'width':390,'height':844})
+        errors=[]
+        c.on('request',lambda req:errors.append(req.url) if not req.url.startswith(base+'/') else None)
+        p=c.new_page()
+        p.on('pageerror',lambda err:errors.append(str(err)))
+        p.goto(base+'/study/')
+        p.locator('#offline').click()
+        expect(p.locator('#offline')).to_have_text('已保存，可离线使用',timeout=60000)
+        p.wait_for_function('!!navigator.serviceWorker.controller')
+        srv.shutdown();srv.server_close();t.join()
+        c.set_offline(True)
+        p.on('requestfailed',lambda req:print('offline failure',req.url,req.failure,flush=True))
+        rows=json.loads((temp/'study/data/index.json').read_text())
+        for width in (390,1366):
+            p.set_viewport_size({'width':width,'height':844})
+            p.goto(base+'/study/')
+            expect(p.locator('.shelf button')).to_have_count(10)
+            p.locator('#q').fill('EPM200')
+            expect(p.locator('.row').first).to_have_attribute('data-id','EPM200')
+            for item in rows:
+                if not item['lessons']:continue
+                sub=item['id']
+                s=json.loads((temp/f'study/data/{sub}.json').read_text())
+                x=s['lessons'][0]
+                p.goto(base+'/study/reader.html?s='+sub+'&id='+x['id'])
+                content=x['hook'] if sub in ('physics','civics') else x['title']
+                expect(p.frame_locator('#lesson').locator('body')).to_contain_text(content[:12],timeout=7000)
+                checked=[]
+                for track,level in [('reading',0),('workshop',1),('workshop',4),('typed',2),('scenario',1),('applied',0),('B',1),('order',0)]:
+                    task=next((q for q in s['tasks'] if q.get('track')==track and q['level']==level),None)
+                    if not task:continue
+                    params=urlencode(dict(s=sub,id=task['owner'],q=task['key']))
+                    p.goto(base+'/study/reader.html?'+params)
+                    # Chronology opens within the exam only after completing its other questions.
+                    needle='另有排序挑战' if track=='order' else task['prompt'][:10]
+                    expect(p.frame_locator('#lesson').get_by_text(needle).first).to_be_visible()
+                    checked.append(task['key'])
+                print(width,sub,'offline',*checked,flush=True)
+            p.goto(base+'/study/reader.html?s=civics&id=EPC001')
+            f=p.frame_locator('#lesson')
+            f.locator('[data-go=step-0]').first.click()
+            f.get_by_text('先答应，等任务开始再说',exact=True).click()
+            expect(f.locator('#study')).to_contain_text('待订正')
+            p.reload()
+            f.locator('[data-go=step-0]').first.click()
+            f.get_by_text('核对自己的时间后再承诺',exact=True).click()
+            expect(f.locator('#study')).not_to_contain_text('待订正')
+            p.goto(base+'/platform/#batches')
+            p.locator('#demo').click()
+            expect(p.locator('#feedback')).to_contain_text('示例')
+        assert not errors,errors[:8]
+        print('Offline reload, search, native answer correction and batch check passed without external requests.')
+        browser.close()
+
+if __name__=='__main__':
+    with TemporaryDirectory() as td:
+        root=Path(td)
+        bundle=Path(sys.argv[1]) if len(sys.argv)>1 else root/'study.zip'
+        if len(sys.argv)==1:
+            subprocess.run([sys.executable,'-B',str(Path(__file__).resolve().parents[1]/'package.py'),str(bundle)],check=True)
+        test(root/'site',bundle)

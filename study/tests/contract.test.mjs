@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {validate,inspect,entries,find,release} from '../contract.mjs'
+import {validate,inspect,entries,find,release,signature} from '../contract.mjs'
 import {storage,status,remember} from '../state.mjs'
 import {subjects} from '../../platform/gate.mjs'
 const read=file=>JSON.parse(readFileSync(new URL(file,import.meta.url)))
@@ -21,7 +21,7 @@ test('every pinned lesson and exercise belongs to a valid course and is indexed 
   for(const [id,s] of courses){
     assert(validate(s))
     assert.equal(s.sha,locks[id]?.sha||inventory.archive)
-    assert.equal(select({subject:id,kind:'task'}).length,s.tasks.length)
+    assert.equal(select({subject:id,kind:'task'}).length,inspect(s).items)
     assert.equal(select({subject:id,kind:'course'}).length,s.lessons.length)
     for(const row of entries(s)){
       const key=id+'/'+(row.q?'q/'+row.q.key:'l/'+row.x.id)
@@ -34,27 +34,29 @@ test('every pinned lesson and exercise belongs to a valid course and is indexed 
 })
 test('scope-aware totals are pinned independently of the generated index',()=>{
   const expected={
-    chinese:[180,44,0,36,36,428],mathematics:[200,200,34,34,34,1404],
-    english:[245,0,49,49,147,686],physics:[95,95,23,23,95,708],
+    chinese:[180,180,0,36,36,1080],mathematics:[200,200,34,34,34,1404],
+    english:[245,0,147,49,147,931],physics:[95,95,26,23,118,746],
     chemistry:[45,45,0,11,45,327],biology:[0,0,0,0,0,0],
-    geography:[85,0,9,0,0,139],history:[136,133,0,34,133,934],civics:[150,150,0,68,68,968]
+    geography:[85,85,9,18,98,662],history:[136,133,0,34,167,1587],civics:[150,150,0,68,68,939]
   }
   for(const [id,s] of courses){
     const a=inspect(s)
     assert.deepEqual([a.lessons,a.local,a.shared,a.exams,a.examItems,a.items],expected[id],id)
-    assert.equal(s.tasks.filter(q=>q.kind==='level').length,5*(a.local+a.shared))
+    assert.equal(s.tasks.filter(q=>q.kind==='level').length,5*(a.localSets+a.shared))
   }
   assert.equal(select({kind:'course',state:'hold'}).length,126+50)
-  assert.equal(select({kind:'task'}).length,5594)
+  assert.equal(select({kind:'task'}).length,7676)
   assert.equal(select({kind:'course'}).length,1136+50)
 })
 test('bad references, repeated levels, empty feedback index and duplicate IDs fail closed',()=>{
   for(const mutate of [
     s=>s.lessons.push(s.lessons[0]),s=>s.lessons[0].requires=['EPP095'],
     s=>s.tasks.push(s.tasks[0]),s=>s.tasks[0].owner='missing',s=>s.tasks[0].prompt='',
-    s=>s.tasks.find(q=>q.level===3).level=4,s=>s.tasks.pop(),
+    s=>s.tasks.find(q=>q.level===3).level=4,s=>s.tasks.splice(s.tasks.findIndex(q=>q.level===5),1),
     s=>s.tasks.find(q=>q.level===2).prompt=s.tasks.find(q=>q.level===1).prompt,
-    s=>s.tasks.find(q=>q.kind==='exam').owner='EPP001'
+    s=>s.tasks.find(q=>q.kind==='exam').owner='EPP001',
+    s=>s.tasks.find(q=>q.kind==='exam').owner='@heat',s=>s.lessons[1].unit='EPP001',
+    s=>s.tasks.find(q=>q.level===3).level='3'
   ]){
     const s=structuredClone(courses.get('physics'))
     mutate(s)
@@ -64,7 +66,7 @@ test('bad references, repeated levels, empty feedback index and duplicate IDs fa
 test('a shared chapter exercise or single exit does not imply an individual five-level set',()=>{
   const m=courses.get('english'),g=courses.get('geography')
   assert(release(m).some(s=>s.includes('245 课')))
-  assert(release(g).some(s=>s.includes('章测')))
+  assert(!release(g).some(s=>s.includes('章测')))
   assert(release(courses.get('biology')).some(s=>s.includes('旧审稿')))
   const p=structuredClone(courses.get('physics'))
   p.tasks=p.tasks.filter(q=>q.kind!=='exam')
@@ -134,7 +136,7 @@ function auditOne(subject,id,sha){
 test('production and digital checks use independently verified, subject-scoped evidence',()=>{
   const geo=auditOne('geography','G15',locks.geography.sha)
   assert(geo.brief.some(s=>s.includes('禁')))
-  assert(geo.digital.some(s=>s.includes('章测')))
+  assert(!geo.digital.some(s=>s.includes('该快照缺对应章测')))
   assert(!geo.digital.some(s=>s.includes('禁止重配')))
   assert(auditOne('english','EN001').digital.some(s=>s.includes('逐课五级')))
   assert(!auditOne('physics','EPP001').digital.some(s=>s.includes('逐课五级')))
@@ -143,4 +145,54 @@ test('production and digital checks use independently verified, subject-scoped e
   assert(auditOne('chinese','EPC999',locks.chinese.sha).brief.some(s=>s.includes('集成提交')))
   assert(!auditOne('chinese','EPC138').brief.some(s=>s.includes('旧版过渡')))
   assert(auditOne('civics','EPC138').brief.some(s=>s.includes('旧版过渡')))
+})
+test('each question is counted once per subject and supporting material survives normalization',()=>{
+  const repeated=read('../data/duplicates.json')
+  const total=k=>[...courses.values()].reduce((n,s)=>n+inspect(s)[k],0)
+  assert.deepEqual(['lessons','raw','stems','items','local','exclusive','localSets','shared','sharedOwners','units','exams','examItems'].map(total),
+                   [1136,7751,6534,7676,888,886,1021,216,118,273,273,713])
+  for(const {id,sha,repeated:groups} of repeated){
+    const s=courses.get(id)
+    assert.equal(s.sha,sha)
+    const tasks=new Map(s.tasks.map(q=>[q.key,q]))
+    assert.equal(groups.reduce((n,g)=>n+g.length-1,0),({history:46,civics:29})[id]||0)
+    for(const g of groups){
+      assert.equal(new Set(g.map(k=>signature(tasks.get(k)))).size,1)
+      for(const k of g)assert(select({subject:id,kind:'task',query:k}).some(r=>r.q.key===k),k)
+    }
+  }
+  const a={prompt:' 哪句更合适？',context:'甲发言'}
+  assert.equal(signature(a),signature({...a,prompt:'哪句更合适?',key:'another'}))
+  assert.notEqual(signature(a),signature({...a,context:'乙发言'}))
+  assert.notEqual(signature({prompt:'-2+5'}),signature({prompt:'2+5'}))
+})
+test('shared exercises, additional forms and chapter grades stay independent',()=>{
+  const db=local()
+  const geo=courses.get('geography'),h=courses.get('history'),zh=courses.get('chinese'),eng=courses.get('english')
+  db.set(geo.storage,{exams:{c01:{best:geo.tasks.filter(q=>q.kind==='exam'&&q.owner==='@c01').length}}})
+  assert.equal(status(db,geo).passed,1)
+  const total=h.tasks.filter(q=>q.owner==='@7A-1'&&q.kind==='exam').length
+  db.set(h.storage,{pass:{'7A-1':true}})
+  assert.equal(status(db,h).passed,0)
+  db.set(h.storage,{revision:2,pass:{'7A-1':{first:1,total}},wrong:{'7A01-1-B':{id:'7A01'}}})
+  assert.equal(status(db,h).passed,1)
+  assert.equal(status(db,h).pending.size,1)
+  db.set(zh.storage+'B01',{passed:{exit:true}})
+  assert.equal(status(db,zh).passed,0)
+  db.set(zh.storage+'B01',{passed:{exit:true},checkEdition:2})
+  assert.equal(status(db,zh).passed,1)
+  assert.equal(inspect(eng).sharedOwners,49)
+  assert.equal(inspect(eng).local,0)
+  const altered=structuredClone(eng)
+  altered.tasks.find(q=>q.track==='typed'&&q.level===1).track='workshop'
+  assert.throws(()=>validate(altered))
+})
+test('duplicate positions do not overstate per-lesson coverage or filtered totals',()=>{
+  const h=courses.get('history')
+  assert.equal(inspect(h).exclusive,131)
+  assert(release(h).some(m=>m.includes('46 个重复题位')))
+  assert(release(h).some(m=>m.includes('2 课的每套五级')))
+  const held=select({state:'hold',kind:'task'})
+  assert.equal(new Set(held.map(r=>r.s.id+'/'+signature(r.q))).size,held.length)
+  assert(held.every(r=>r.x.hold))
 })

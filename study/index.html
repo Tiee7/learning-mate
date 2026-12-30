@@ -22,8 +22,8 @@
 <section class="shelf" aria-label="学科与进度" id="shelf"></section>
 <section id="versions">
   <details id="report"><summary id="notice">版本与覆盖情况</summary>
-  <p>逐课五级需要本课独有的五个层级。共享组包括章节、单元和专题。章测计独立题组，单题出口也单列题数。跨册活动包含在课时内，旧稿另计。</p>
-  <div class="table"><table><thead><tr><th>学科与版本</th><th>课时</th><th>逐课五级</th><th>共享五级</th><th>章测组 / 章</th><th>章测题</th><th>差错与缺项</th></tr></thead><tbody id="audit"></tbody></table></div>
+  <p>逐课五级按本课是否配齐 1 到 5 级计算。无重复课要求至少一整套题在科内没有重复。共享组包括章节、单元和专题。章测计独立题组，单题出口也单列题数。逐课五级按课计，历史 A、B 两套不重复计课。英语按单元分选择、键入和读说三组。跨册活动包含在课时内，旧稿另计。按科比较规范化题干及作答所需材料，忽略编号、选项顺序和课号。同题可用原题号定位，错题保留各次记录。</p>
+  <div class="table"><table><thead><tr><th>学科与版本</th><th>课时</th><th>去重题 / 原题位</th><th>逐课五级 / 其中无重复课</th><th>共享五级</th><th>章测组 / 章</th><th>章测题</th><th>差错与缺项</th></tr></thead><tbody id="audit"></tbody></table></div>
   <p>原页判定通过的章测、个人标记和错题分别统计。记录仅存当前浏览器。资料发往 Gemini 前还须查重、核版并按五课批次验收。<a href="../platform/#batches">查看制作门禁 ↗</a></p>
   </details>
 </section>
@@ -31,7 +31,7 @@
   <div class="controls">
     <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="搜索课名、课号、章节或题干" aria-label="搜索课名、课号、章节或题干"></label>
     <select aria-label="册次" id="book"><option value="">全部册次</option><option>七上</option><option>七下</option><option>八上</option><option>八下</option><option>九上</option><option>九下</option><option>九全</option><option>跨册</option></select>
-    <select aria-label="题型" id="kind"><option value="">课程与题目</option><option value="course">课程</option><option value="task">全部题目</option><option value="level">五级变式</option><option value="exam">章测题</option></select>
+    <select aria-label="题型" id="kind"><option value="">全部题型</option><option value="course">课程</option><option value="task">全部题目</option><option value="level">五级变式</option><option value="exam">章测题</option></select>
     <select aria-label="状态" id="state"><option value="">全部状态</option><option value="mark">已标记学完</option><option value="review">计划复习</option><option value="miss">待订正</option><option value="hold">版本待核</option><option value="gap">缺逐课五级</option></select>
   </div>
   <div class="line"><h2 id="results" aria-live="polite"></h2><button id="clear">重置筛选</button></div>

@@ -13,12 +13,12 @@ def files():
     for group in [*locks,'study','platform']:
         for path in (ROOT/group).rglob('*'):
             parts=path.relative_to(ROOT).parts
-            if not path.is_file() or path.is_symlink() or set(parts)&{'tests','tools','review','private','reports','node_modules','.git'}:continue
-            if path.name in {'build.mjs','load.mjs','standalone.mjs','offline.mjs','check.mjs','package.json'}:continue
+            if not path.is_file() or path.is_symlink() or set(parts)&{'tests','tools','review','portable','private','reports','node_modules','.git'}:continue
+            if path.name in {'build.mjs','load.mjs','standalone.mjs','offline.mjs','check.mjs','package.json','audit.mjs'}:continue
             if path.suffix in {'.mjs','.js','.css','.html','.svg'}:yield path
             elif group=='study' and path.suffix in {'.json','.md'}:yield path
             elif group=='platform' and path.suffix in {'.md','.json'}:yield path
-            elif group=='mathematics' and path.name in {'lessons.txt','practice.txt','exit.txt','drills.txt'}:yield path
+            elif group=='mathematics' and path.name in {'lessons.txt','practice.txt','exit.txt','drills.txt','feedback.txt'}:yield path
             elif group=='history' and path.name=='river.png':yield path
 
 intro="""# 学伴 · 初中课程馆
@@ -31,21 +31,32 @@ python3 -m http.server 3177 --bind 127.0.0.1
 
 打开 http://127.0.0.1:3177/study/ 即可。从课程馆右上角可进入教研室。
 
+可选择“保存离线课程”，等待完成后，可在同一浏览器用原地址重新打开。离线缓存可能因清除浏览器数据或空间不足失效。
 学习页与检索可离线使用，原站地图、资料原件、旧资源和来源链接需要网络及相应访问权限。
 本包保留原数字教材文件与集成页面，未包含旧版教材影印页或私人交付数据。详见 study/AUDIT.md。
 源码和测试位于 https://github.com/Tiee7/learning-mate/tree/edu/20261231-integration 。
 """
 with zipfile.ZipFile(TARGET,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
     sums=[]
+    assets=[]
     def add(name,data):
+        assets.append(name)
         sums.append(hashlib.sha256(data).hexdigest()+'  '+name)
         z.writestr(name,data)
     add('README.md',intro.encode())
     for path in sorted(files()):
         name=path.relative_to(ROOT).as_posix()
         data=path.read_bytes()
+        if name=='study/index.html':
+            html=data.decode().replace('</head>','<script type="module" src="install.js"></script></head>')
+            html=html.replace('<aside id="resume"></aside>','<div><aside id="resume"></aside><button id="offline" hidden>保存离线课程</button></div>')
+            data=html.encode()
         if name=='platform/inventory.json':
             data=data.replace(b'../index.html#geo-',b'https://tiee7.github.io/learning-mate/#geo-')
         add(name,data)
+    add('study/install.js',(ROOT/'study/portable/install.js').read_bytes())
+    version=hashlib.sha256('\n'.join(sums).encode()).hexdigest()
+    source='const VERSION='+json.dumps(version)+',FILES='+json.dumps(assets)+';\n'
+    add('course-worker.js',source.encode()+(ROOT/'study/portable/cache.js').read_bytes())
     z.writestr('SHA256SUMS','\n'.join(sums)+'\n')
 print(TARGET,len(sums),'assets')

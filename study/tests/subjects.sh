@@ -7,18 +7,19 @@ export PYTHONDONTWRITEBYTECODE=1
 run() {
   local name=$1
   shift
+  if [[ -n "${SUBJECTS:-}" && " $SUBJECTS " != *" $name "* ]]; then return; fi
   echo "---- $name"
   (cd "$name" && bash -e -o pipefail -c "$1")
 }
-run chinese 'node --test tests/course.test.mjs && python3 tests/browser.py'
-run geography 'node build.cjs --check && node --test tests/*.test.cjs && python3 tests/browser.py'
+run chinese 'node curriculum/build.mjs --check && node --test tests/course.test.mjs && python3 tests/browser.py'
+run geography 'node build.cjs --check && node --test tests/*.test.cjs && python3 tests/browser.py && python3 tests/assessment_browser.py'
 if [[ -n "${MRCLOUD_GEO:-}" ]]; then
   run geography "python3 tests/trace.py --check && python3 tests/media_inventory.py && python3 tests/audit_archive.py --check"
 fi
-run mathematics 'node --test tests/*.test.mjs && python3 tests/ui.py && python3 tests/blind.py && python3 tests/standalone.py'
+run mathematics 'node audit.mjs --check && node --test tests/*.test.mjs && python3 tests/ui.py && python3 tests/blind.py && python3 tests/standalone.py'
 run physics 'node --test tests/*.test.mjs && node build.mjs --check && python3 tests/browser.py'
-run chemistry 'node tests/check.cjs && node tests/ui.cjs'
-run history 'node tools/check.cjs && node tools/browser.cjs'
+run chemistry 'node tests/check.cjs && node tests/investigations.cjs && node tests/ui.cjs && CHEM_BUNDLE=1 node tests/ui.cjs && node tests/accessible.cjs && CHEM_BUNDLE=1 node tests/accessible.cjs'
+run history 'node tools/check.cjs && node tools/blind.cjs score 20261231 < review/blind-final.txt && node tools/blind-order.cjs score < review/blind-order.txt && node tools/browser.cjs'
 run civics 'node build.mjs --check && node tests/audit.mjs && python3 tests/browser.py'
-run english 'python3 build.py --check && python3 tests/content.py && python3 tests/review.py && python3 tests/browser.py'
+run english 'python3 build.py --check && python3 tests/content.py && python3 tests/review.py && python3 tests/browser.py && python3 tests/workshop.py && python3 audit/score.py'
 run platform 'node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 tests/browser.py'

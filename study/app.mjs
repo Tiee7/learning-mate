@@ -31,12 +31,12 @@ function renderShelf(){
   const real=all.filter(s=>stats.get(s.id).lessons)
   const total=totals(all,'lessons'),holds=totals(all,'holds')
   const n=[...progress.values()].reduce((sum,p)=>sum+p.pending.size,0)
-  $('summary').textContent=real.length+' 科已接入 · '+total+' 课时 · '+totals(all,'items')+' 道题 · '+n+' 道待订正'
+  $('summary').textContent=real.length+' 科已接入 · '+total+' 课时 · '+totals(all,'items')+' 道去重题 · '+n+' 道待订正'
   $('notice').textContent='版本与覆盖　'+holds+' 课版本待核或沿用旧版'+(real.length<all.length?' · 生物仅旧稿':'')+'　查看明细'
   $('audit').innerHTML=all.map(s=>{
     const a=stats.get(s.id),issues=release(s)
     return '<tr><td><a target="_blank" rel="noopener" href="'+source(s)+'">'+s.name+' · '+s.sha.slice(0,8)+'</a></td>'+
-      [a.lessons,a.local,a.shared,a.exams+' / '+a.units,a.examItems,issues.join(' · ')||'题组齐，待教研审核'].map(t=>'<td>'+escape(t)+'</td>').join('')+'</tr>'
+      [a.lessons,a.items+' / '+a.raw,a.local+' / '+a.exclusive,a.shared,a.exams+' / '+a.units,a.examItems,issues.join(' · ')||'题组齐，待教研审核'].map(t=>'<td>'+escape(t)+'</td>').join('')+'</tr>'
   }).join('')
   $('shelf').innerHTML=[null,...all].map(s=>{
     const key=s?.id||'',pool=s?[s]:real,number=totals(pool,'lessons'),done=pool.reduce((n,t)=>n+progress.get(t.id).count,0)
@@ -64,7 +64,7 @@ function render(reset=false){
   $('scope').hidden=!s
   if(s){
     const a=stats.get(sub)
-    $('scope').textContent=a.lessons?'逐课五级 '+a.local+' / '+a.lessons+'　共享五级 '+a.shared+' 组　章测通关 '+progress.get(sub).passed+' / '+a.exams+' 组　'+(a.holds?a.holds+' 课版本待核。':'')+(s.id==='geography'?'七下、八年级旧稿音禁止重配。':'')+(s.id==='civics'?'第 4、5 级含自评。':''):'仅供查阅旧稿，暂缺可验证的数字教材。'
+    $('scope').textContent=a.lessons?'去重题 '+a.items+' / '+a.raw+'　逐课五级 '+a.local+' / '+a.lessons+'（其中全组无重复 '+a.exclusive+' 课）　共享五级 '+a.shared+' 组　章测通关 '+progress.get(sub).passed+' / '+a.exams+' 组　'+(a.holds?a.holds+' 课版本待核。':'')+(s.id==='geography'?'七下、八年级旧稿音禁止重配。':'')+(s.id==='civics'?'第 4、5 级含自评。':s.id==='english'?'每单元共享选择、键入和读说各一组。':s.id==='geography'?'章测按历史满分计。':s.id==='history'?'历史 A、B 两套合计 '+a.localSets+' 组。':''):'仅供查阅旧稿，暂缺可验证的数字教材。'
   }
   $('list').innerHTML=matches.slice((page-1)*size,page*size).map(({s,x,q,label,parent,local,shared})=>{
     const p=progress.get(s.id),state=p.results.get(x.id),draft=x.kind==='draft',warning=x.hold||x.note

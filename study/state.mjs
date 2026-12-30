@@ -65,12 +65,17 @@ export function status(store,s){
     if(s.id==='civics'&&n.miss?.[x.id+'-exam'])fail(x.id+'-exam')
     if(tasks.some(q=>q.kind==='exam')){
       switch(s.id){
-        case 'chinese': passed=group.passed?.exit===true;break
+        case 'chinese': passed=group.checkEdition===2&&group.passed?.exit===true;break
         case 'mathematics':passed=tasks.every(q=>n.ok?.[q.key]===true);break
         case 'english':passed=group.passed===true;break
-        case 'physics':passed=tasks.filter(q=>q.kind!=='diagnostic').every(q=>n.answers?.[q.key]?.correct===true);break
+        case 'physics':passed=tasks.filter(q=>q.kind!=='diagnostic'&&q.track!=='applied').every(q=>n.answers?.[q.key]?.correct===true);break
         case 'chemistry':passed=tasks.every(q=>n.review?.[q.key]?.solved===true)&&s.lessons.filter(l=>l.unit===x.id).every(l=>n[l.id.slice(2)]?.passed===true);break
-        case 'history':passed=n.pass?.[id]===true;break
+        case 'history':{
+          const score=n.pass?.[id],total=tasks.filter(q=>q.kind==='exam').length
+          passed=n.revision===2&&score?.total===total&&Number.isInteger(score.first)&&score.first>=0&&score.first<=total
+          break
+        }
+        case 'geography':passed=n.exams?.[id]?.best===tasks.filter(q=>q.kind==='exam').length;break
         case 'civics':passed=n.exams?.[id]===true;break
       }
     }

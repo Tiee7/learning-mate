@@ -12,6 +12,17 @@ python3 -m http.server 3177 --bind 127.0.0.1
 - “已学”和“待复习”由学生手动切换。章测通关和待订正按学科页读取，均不替代听审。保存位置是当前浏览器、当前站点与端口，换设备不会同步。禁用存储时会提示，临时标记仅在当前页面有效。旧稿、外部引用及来源链接需联网访问。
 - 版本标签随学科记录展示。教研室和命令行依据同一份 [限制表](../platform/snapshot.mjs)，对标记了版本或稿音复用限制的课保留拦截。具体纸书版次、地方教学进度与人工审核请回看各科出处。
 
+## 离线运行包
+
+从仓库根目录执行以下命令。在单独的空目录解压 ZIP，按包内 README 启动服务。访问本机回环地址的 `/study/`，点“保存离线课程”，等到提示已保存再断网或关闭服务。需要支持 Service Worker 的浏览器。源仓库的根页与静态服务不会自动注册缓存。离线按钮只出现在导出包的本机地址。请给这个包使用独立端口，不与其他应用或私人材料共用。清除站点数据也会清除进度与离线内容。
+
+```sh
+python3 -B study/package.py /tmp/learning-mate.zip
+python3 -B study/tests/offline.py /tmp/learning-mate.zip
+```
+
+包内 SHA256SUMS 列出每个运行文件。离线实测先逐项校验摘要，再断开网络、关闭服务，使用原网址复测。教材页和本地验收示例可离线使用，外部出处、原站地图、旧媒体及 GitHub 原件仍需联网。
+
 ## 数字课程接口 v1
 
 每科提供一份 UTF-8 JSON。由 [build.mjs](build.mjs) 读取固定版课程模型、原生题组和学科题目函数生成。构建会检查题干、答案或参考思路、反馈，输出只保留检索字段。主键为学科与本地编号的组合，不成套的层级、丢失的前置、错位的课号、重复题号或章测归属异常均阻断构建。
@@ -21,26 +32,29 @@ python3 -m http.server 3177 --bind 127.0.0.1
 | 课程 | v 为 1，id、name、sha、storage、source 对应学科、名称、完整提交、原页存储键和来源路径。groups、lessons、tasks 各为有序数组 |
 | groups | id 以 @ 开头。title、book、route 为分组名、册次和原页锚点。kind 取 unit、project 或 topic。专题不计教材章 |
 | lessons | id、title、book、unit、hook、context、requires、route 为本地课号、名称、册次、分组、首问、检索提示、先修列表、原页锚点。kind 取 lesson、project 或 draft。hold 为版本或录制限制，note 记录其他证据边界 |
-| tasks | key 为科内唯一题号，owner 指向本课或共享分组。kind 取 diagnostic、level、exam 或 practice。五级组的 level 恰为 1 到 5，其余为 0。prompt 是搜索题干，context 可给材料背景。章测归属分组，避免重复计入各课 |
+| tasks | key 为科内唯一题号，owner 指向本课或共享分组。kind 取 diagnostic、level、exam 或 practice。五级组的 level 恰为 1 到 5，其余为 0。prompt 是搜索题干，context 可给材料背景。track 区分同一归属下的多套练习或扩展活动。章测归属分组，避免重复计入各课 |
 | 状态 | [state.mjs](state.mjs) 读取各科真实错题与通关记录。只写 learning-mate.study.v1. 加学科名的键，存课号、打开时间、复习和学习标记。不上传学生答案或作文 |
 | 生产证据 | [教研室清单 v1](../platform/README.md) 保留稿音与教材分离的门禁。可附 snapshotSha 与本次学科提交绑定，标明时拒绝未知课号、提交不符。新版本需复核后重新生成限制表。旧稿不能当作新课通过 |
 
+[统计索引](data/index.json) 的 raw 为题位，stems 为按科内题干去重的数量，items 为按题干与所需材料去重的数量。[重复记录](data/duplicates.json)保留原题号及 SHA。local 为有逐课五级的课数，localSets 是逐课套数。exclusive 为至少一套题在学科内都不重复的课数。shared 与 sharedOwners 分别为共享套数和共享分组数。units 不含专题，exams 与 examItems 分别统计有出口题的分组和去重章测题。成绩沿用学科原页规则，历史排序需按单元流程解锁，物理单元拓展计算不作为通关条件，地理按最佳满分计。
+
 ## 复核与更新
 
-静态运行无需 Node。重新构建使用 Node 24 和 Python 3.11+。测试还使用 Playwright、独立无头 Chromium。完整旧片检查需固定版 mrcloud 目录、ffprobe、ffmpeg。以下从仓库根目录运行。
+静态运行无需 Node。重新构建使用 Node 24 和 Python 3.11+。测试还使用 Python 和 Node 的 Playwright、独立无头 Chromium、化学测试用的 axe-core 4.10.3。Node 的模块可单独装在仓库外并用 NODE_PATH 指向对应 node_modules。完整旧片检查需固定版 mrcloud 目录、ffprobe、ffmpeg。以下从仓库根目录运行。
 
 ```sh
 python3 -B study/sync.py
 node study/check.mjs
 node --test study/tests/*.test.mjs platform/tests/*.test.mjs
-(cd platform && python3 -B -m unittest discover -s tests)
+(cd platform && python3 -B -m unittest discover -s tests && python3 -B tests/browser.py && python3 -B tests/standalone.py)
 python3 -B study/tests/browser.py
+python3 -B study/tests/offline.py
 bash study/tests/subjects.sh
 node study/check.mjs --full
 ```
 
 `sync.py` 需本地已有锁定提交的 Git 对象。首次浅克隆可执行 `git fetch --no-tags origin 'refs/heads/edu/20261231-*:refs/remotes/origin/edu/20261231-*'`。脚本比对工作树、暂存区和各科固定提交中的文件对象，核查体积与隐私风险。运行原科脚本时若设置 MRCLOUD_GEO 指向固定提交的 geography 目录，将额外执行 410 条记录溯源及 15 个旧视频归档检查。集成浏览器检查可指定 STUDY_CAPTURES 为仓库外目录。
 
-`check.mjs` 检查快照可复现性，`--full` 额外要求逐课五级、分组章测、无版本阻塞且九科都可用。当前快照的完整覆盖检查预期退出 1。生成成功不放行任何音视频批次。
+`check.mjs` 检查快照可复现性，`--full` 额外要求逐课五级、分组章测、无待核重复题位、无版本阻塞且九科都可用。当前快照的完整覆盖检查预期退出 1。生成成功不放行任何音视频批次。
 
 升级某科时只在新集成工作区检出该科已审核目录，保留各科原分支，写入 lock.json 的精确 SHA。重新核查数据模型、路由与本地状态适配器，再运行 `python3 -B study/sync.py --write` 和 `node study/build.mjs --write`，审阅实测差异后更新独立期望值及审查报告。历史大幅审查截图不随工作树交付，源分支仍保留。运行包可用 `python3 -B study/package.py /tmp/learning-mate.zip` 生成。
