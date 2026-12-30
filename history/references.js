@@ -5,7 +5,8 @@ const references={
     "https://www.shidianguji.com/book/HY2295/chapter/1kw42qsi1j37u"
   ],
   "7A01": [
-    "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742735/364347/index.html"
+    "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742735/364347/index.html",
+    "https://www.ncsti.gov.cn/kjdt/kjrd/qtrd_kjrd/202602/t20260228_239291.html"
   ],
   "7A02": [
     "https://www.mct.gov.cn/ggfw/zyjzzt/zhanlan/zhanlanwqhg/202311/t20231127_949939.html"
@@ -17,7 +18,8 @@ const references={
     "https://www.chnmuseum.cn/zp/zpml/kgfjp/202108/t20210802_250932.shtml"
   ],
   "7A05": [
-    "https://www.shidianguji.com/book/NCL012550004A/chapter/1moi3z1frmyor"
+    "https://www.shidianguji.com/book/NCL012550004A/chapter/1moi3z1frmyor",
+    "https://zh.wikisource.org/zh-hans/春秋左傳正義/卷12"
   ],
   "7A06": [
     "https://www.shidianguji.com/book/HY2295/chapter/1kw42rfiby80q"
@@ -26,7 +28,8 @@ const references={
     "https://www.shidianguji.com/book/NGJ892411999016483216989/chapter/1lmzgwn8h23pb"
   ],
   "7A08": [
-    "https://cssn.cn/skgz/bwyc/202606/t20260610_6053121.shtml"
+    "https://cssn.cn/skgz/bwyc/202606/t20260610_6053121.shtml",
+    "https://www.hnzx.gov.cn/2026/05-08/4365092.html"
   ],
   "7A09": [
     "https://www.chnmuseum.cn/zp/zpml/csp/202008/t20200826_247416.shtml"
@@ -44,10 +47,12 @@ const references={
     "https://www.shidianguji.com/book/SJwSMQvJLG/chapter/1m8macj9bbrqe"
   ],
   "7A15": [
-    "https://www.shidianguji.com/book/CADAL01026176/chapter/1lfti0pnqzynb"
+    "https://www.shidianguji.com/book/CADAL01026176/chapter/1lfti0pnqzynb",
+    "https://www.gswbj.gov.cn/a/2024/09/29/22425.html"
   ],
   "7A16": [
-    "https://www.shidianguji.com/book/HY2495/chapter/1mbddn7bb28sz"
+    "https://www.shidianguji.com/book/HY2495/chapter/1mbddn7bb28sz",
+    "https://www.nju.edu.cn/info/1056/344251.htm"
   ],
   "7A17": [
     "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7003"
@@ -69,8 +74,11 @@ const references={
     "https://zh.wikisource.org/zh-hans/%E9%9A%8B%E6%9B%B8/%E5%8D%B703"
   ],
   "7B05": [
+    "https://toutiao.xzdw.gov.cn/ly/202404/t20240418_460033.html",
     "https://www.xizang.gov.cn/xwzx_406/bmkx/201812/t20181216_20480.html",
-    "https://minghuaji.dpm.org.cn/paint/detail?id=4b24c04a7a544661a1d523b98f74fdd3&topicType=14"
+    "https://minghuaji.dpm.org.cn/paint/detail?id=4b24c04a7a544661a1d523b98f74fdd3&topicType=14",
+    "https://www.chnmuseum.cn/zp/zpml/gjwxbt/202008/t20200824_247157.shtml",
+    "https://xzmz.cbpt.cnki.net/portal/journal/portal/client/paper/37ea88456291450b816f45b441955e1f"
   ],
   "7B08": [
     "https://zy.21cnjy.com/22836049",
@@ -78,7 +86,9 @@ const references={
   ],
   "7B11": [
     "https://zy.21cnjy.com/22608777",
-    "https://zh.wikisource.org/zh-hans/%E5%85%83%E5%8F%B2/%E5%8D%B7087"
+    "https://zh.wikisource.org/zh-hans/%E5%85%83%E5%8F%B2/%E5%8D%B7087",
+    "https://zh.wikisource.org/zh-hant/元史/卷091",
+    "https://www.beijing.gov.cn/renwen/sy/whkb/201907/t20190715_1866582.html"
   ],
   "7B15": [
     "https://zy.21cnjy.com/22305073",
@@ -90,7 +100,8 @@ const references={
   ],
   "7B18": [
     "https://zy.21cnjy.com/25707710",
-    "https://www.shidianguji.com/book/HY4765/chapter/1mbbz64plgjl5"
+    "https://www.shidianguji.com/book/HY4765/chapter/1mbbz64plgjl5",
+    "https://zh.wikisource.org/zh-hant/臺灣通志/疆域/建革"
   ],
   "7B19": [
     "https://zy.21cnjy.com/22349958",
@@ -119,7 +130,9 @@ const references={
     "https://www.shidianguji.com/book/SK0753/chapter/1kfest391foqy"
   ],
   "7B10": [
-    "https://www.shidianguji.com/book/NGJ8924119990125431003/chapter/1lq395zq0cv1u"
+    "https://www.shidianguji.com/book/NGJ8924119990125431003/chapter/1lq395zq0cv1u",
+    "https://zh.wikisource.org/zh-hant/宋史紀事本末/卷72",
+    "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201404/P020240923616206405975.pdf#page=182"
   ],
   "7B12": [
     "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7175"
@@ -131,7 +144,8 @@ const references={
     "https://www.shidianguji.com/book/SBCK364/chapter/SBCK364_36"
   ],
   "7B17": [
-    "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B724"
+    "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B724",
+    "https://zh.wikisource.org/zh-hans/清史稿/卷3"
   ],
   "7B20": [
     "https://dfzb.suzhou.gov.cn/dfzb/szdq/202209/019e4a808e4d4a05a6b54b470fe763ef.shtml"
@@ -143,7 +157,8 @@ const references={
     "https://ccj.pku.edu.cn/Article/DownLoad?id=332842911&type=ArticleFile#page=5"
   ],
   "8A02": [
-    "https://www.zhonghuashu.com/wiki/%E8%8B%B1%E6%B3%95%E5%8C%97%E4%BA%AC%E5%92%8C%E7%B4%84"
+    "https://modernchina.org/article/6395.html",
+    "https://www.dpm.org.cn/lemmas/241740.html"
   ],
   "8A03": [
     "https://zh.wikisource.org/zh-hans/%E5%A4%A9%E6%9C%9D%E7%94%B0%E4%BA%A9%E5%88%B6%E5%BA%A6"
@@ -164,7 +179,8 @@ const references={
     "https://www.chnmuseum.cn/zp/zpml/gmww/202104/t20210402_249479.shtml"
   ],
   "8A09": [
-    "https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737257.html"
+    "https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737257.html",
+    "https://zh.wikisource.org/zh-hans/申報/1912/03/01"
   ],
   "8A10": [
     "https://museum.zuel.edu.cn/zghb_dc/zghb_cont/pic2-20246.html"
@@ -182,7 +198,8 @@ const references={
     "https://www.shkjdw.gov.cn/c/2014-05-13/489631.shtml"
   ],
   "8A15": [
-    "https://www.jssjw.gov.cn/art/2016/7/5/art_437_31258.html"
+    "https://www.jssjw.gov.cn/art/2016/7/5/art_437_31258.html",
+    "https://dl.mof.gov.cn/lianzhengjianshe/202202/t20220225_3790594.htm"
   ],
   "8A16": [
     "https://www.ccdi.gov.cn/specialn/fxzc/fxzcjd/202606/t20260630_498694.html"
@@ -191,10 +208,12 @@ const references={
     "https://www.lsdjw.gov.cn/d/file/content/2018/11/5bf3ac94ecec9.pdf#page=87"
   ],
   "8A18": [
-    "https://www.locpg.gov.cn/jsdt/2021-07/16/c_1211242364.htm"
+    "https://www.locpg.gov.cn/jsdt/2021-07/16/c_1211242364.htm",
+    "https://www.yq.gov.cn/ywdt/yqfb/202606/t20260626_2214483.shtml"
   ],
   "8A19": [
-    "https://www.fmprc.gov.cn/diaoyudao/chn/flfg/gjty/201510/t20151009_8560602.html"
+    "https://www.fmprc.gov.cn/diaoyudao/chn/flfg/gjty/201510/t20151009_8560602.html",
+    "https://www.archives.gov/milestone-documents/surrender-of-japan"
   ],
   "8A20": [
     "https://www.bjdj.gov.cn/article/33153.html"
@@ -218,16 +237,18 @@ const references={
     "https://www.mfa.gov.cn/web/zyxw/200504/t20050415_284641.shtml"
   ],
   "8B05": [
-    "https://cpc.people.com.cn/GB/64162/64168/64560/65352/4442071.html"
+    "https://cpc.people.com.cn/GB/64162/64168/64560/65352/4442071.html",
+    "https://cpc.people.com.cn/BIG5/64162/64164/4416035.html"
   ],
   "8B06": [
-    "https://jtt.hunan.gov.cn/jtt/jjzdgz/xxds/dsgs/202104/t20210402_15609202.html"
+    "https://jtt.hunan.gov.cn/jtt/jjzdgz/xxds/dsgs/202104/t20210402_15609202.html",
+    "https://www.lankao.gov.cn/kfslkxwz/c00360/pc/content/content_1976560526651985920.html"
   ],
   "8B07": [
     "https://www.mfa.gov.cn/ziliao_674904/zt_674979/dnzt_674981/qtzt/twwt/zylswj/202206/t20220606_10699037.html"
   ],
   "8B08": [
-    "https://news.12371.cn/2013/10/25/ARTI1382683065898177.shtml"
+    "https://cpc.people.com.cn/GB/64162/64168/64563/65371/4441902.html"
   ],
   "8B09": [
     "https://www.chnmuseum.cn/zp/zpml/gshww/202209/t20220907_257298.shtml"
@@ -257,7 +278,8 @@ const references={
     "https://www.mod.gov.cn/gfbw/wzll/hj/16455958.html"
   ],
   "8B18": [
-    "https://www.cac.gov.cn/2022-11/30/c_1671442609488779.htm"
+    "https://www.cac.gov.cn/2022-11/30/c_1671442609488779.htm",
+    "https://jjjcz.mee.gov.cn/djfg/dnfgzd/dz/201211/t20121114_443860.html"
   ],
   "8B19": [
     "https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/dnzt_674981/qtzt/twwt/xjpzsjstzyjh/202206/t20220606_10698869.html"
@@ -296,7 +318,10 @@ const references={
     "https://ocw.mit.edu/courses/21h-132-the-ancient-world-rome-spring-2017/d6a38da5c887dbe945b80e94b868d578_MIT21H_132S17_SocialConflt.pdf#page=3"
   ],
   "9A07": [
-    "https://amesfoundation.law.harvard.edu/CLH/mats/Documents24_4.pdf#page=5"
+    "https://amesfoundation.law.harvard.edu/CLH/mats/Documents24_4.pdf#page=5",
+    "https://catalogue.bnf.fr/ark%3A/12148/cb12448808v",
+    "https://amesfoundation.law.harvard.edu/CLH/mats/Documents24_4.pdf#page=4",
+    "https://smarthistory.org/early-christianity-an-introduction/"
   ],
   "9A08": [
     "https://medieval.ucdavis.edu/120B/Paris.html"
@@ -320,16 +345,19 @@ const references={
     "https://www.loc.gov/item/2021667606/"
   ],
   "9A15": [
-    "https://www.loc.gov/pictures/item/98504459/"
+    "https://www.loc.gov/pictures/item/98504459/",
+    "https://www.rmg.co.uk/collections/objects/rmgc-object-254967"
   ],
   "9A16": [
-    "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/collections1/collections-glorious-revolution/billofrights/"
+    "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/collections1/collections-glorious-revolution/billofrights/",
+    "https://www.legislation.gov.uk/aep/WillandMarSess2/1/2?view=plain"
   ],
   "9A17": [
     "https://www.archives.gov/milestone-documents/declaration-of-independence"
   ],
   "9A18": [
-    "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006428859/2026-10-21"
+    "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006428859/2026-10-21",
+    "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006428859/1804-02-06"
   ],
   "9A19": [
     "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/"
@@ -362,7 +390,8 @@ const references={
   ],
   "9B21": [
     "https://www.un.org/womenwatch/daw/beijing/platform/",
-    "https://www.un.org/zh/about-us/un-charter/full-text"
+    "https://www.un.org/zh/about-us/un-charter/full-text",
+    "https://www.un.org/zh/about-us/un-charter/chapter-1"
   ],
   "9B22": [
     "https://www.un.org/zh/node/181391",
@@ -378,16 +407,20 @@ const references={
     "https://afe.easia.columbia.edu/ps/japan/charter_oath_1868.pdf#page=1"
   ],
   "9B06": [
-    "https://cdn.nationalarchives.gov.uk/documents/education/factory-actdoc.pdf#page=5"
+    "https://cdn.nationalarchives.gov.uk/documents/education/factory-actdoc.pdf#page=5",
+    "https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/earlyfactorylegislation/",
+    "https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/"
   ],
   "9B07": [
     "https://darwin-online.org.uk/converted/pdf/1859_Origin_PC-Virginia-Francis-F373.pdf#page=144"
   ],
   "9B09": [
-    "https://avalon.law.yale.edu/imt/partiv.asp"
+    "https://avalon.law.yale.edu/imt/partiv.asp",
+    "https://www.pep.com.cn/xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006777.html"
   ],
   "9B10": [
-    "https://www.marxists.org/history/ussr/events/revolution/documents/decrees.pdf#page=141"
+    "https://www.marxists.org/history/ussr/events/revolution/documents/decrees.pdf#page=141",
+    "https://www.marxists.org/archive/lenin/works/1917/oct/25-26/26b.htm"
   ],
   "9B11": [
     "https://www.marxists.org/history/ussr/government/party-congress/10th/15-abstract.htm"
@@ -402,7 +435,9 @@ const references={
     "https://avalon.law.yale.edu/imt/munich1.asp"
   ],
   "9B15": [
-    "https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/dnzt_674981/qtzt/twwt/zylswj/202206/t20220606_10699034.html"
+    "https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/dnzt_674981/qtzt/twwt/zylswj/202206/t20220606_10699034.html",
+    "https://history.state.gov/milestones/1937-1945/potsdam-conf",
+    "https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1382"
   ],
   "9B16": [
     "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1949/04/04/the-north-atlantic-treaty"
@@ -411,9 +446,11 @@ const references={
     "https://eur-lex.europa.eu/legal-content/EN/LSU/?uri=CELEX%3A11957E%2FTXT"
   ],
   "9B18": [
-    "https://www.ndrc.gov.cn/fggz/fgjh/djzc/202104/t20210429_1278631_ext.html"
+    "https://www.ndrc.gov.cn/fggz/fgjh/djzc/202104/t20210429_1278631_ext.html",
+    "https://www.pep.com.cn/xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006786.html"
   ],
   "9B20": [
-    "https://www.wto.org/English/docs_e/legal_e/04-wto_e.htm"
+    "https://www.wto.org/English/docs_e/legal_e/04-wto_e.htm",
+    "https://www.wto.org/english/thewto_e/30y_e/30ytimeline_e.htm"
   ]
 };

@@ -8,13 +8,28 @@ const link=(url,text)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener nor
 const button=(act,txt,cls='')=>'<button class="'+cls+'" data-action="'+act+'">'+esc(txt)+'</button>';
 const jump=(l,txt,cls='')=>'<button class="'+cls+'" data-jump="'+l.id+'">'+esc(txt)+'</button>';
 const flagged=l=>l.book.code==='9B';
-let progress={done:{},wrong:{},pass:{}}, writable=true;
+const emptyProgress=()=>({revision:2,done:{},wrong:{},pass:{},pending:{},partial:{}});
+let progress=emptyProgress(), writable=true;
 try{
   const old=JSON.parse(localStorage.getItem(key));
-  if(old?.done&&old?.wrong&&old?.pass)progress=old;
+  if(old?.done&&old?.wrong&&old?.pass){
+    progress={...emptyProgress(),...old};
+    if(!old.revision){
+      // Archive the former label-matching unit exam separately. Keep every practice record.
+      progress.legacy={pass:old.pass,wrong:{}};
+      progress.pass={};
+      for(const id in old.wrong)if(id.endsWith('-6')){
+        progress.legacy.wrong[id]=old.wrong[id];
+        delete progress.wrong[id];
+      }
+    }
+  }
 }catch{writable=false}
 let lesson=Course.get(location.hash.slice(1))||Course.get(progress.last)||Course.get('7B01');
-let passedThisRun=new Set();
+const passedThisRun=new Set(), firstMistakes=new Map();
+let variation=0;
+const slot=(l,idx,variant=variation)=>l.id+'-'+idx+(variant&&idx>0&&idx<6?'-B':'');
+const placeLabel=l=>inquiries[l.id].role+' · '+l.place;
 let tab=0, step=0, attempt=0, testIndex=0, focus=lesson, globalMap=false;
 function status(){
   const b=lesson.book;
@@ -28,23 +43,25 @@ function save(){
   try{progress.last=lesson.id;localStorage.setItem(key,JSON.stringify(progress));writable=true}catch{writable=false}
   status();
 }
-const complete=l=>[1,2,3,4,5].every(i=>progress.done[l.id+'-'+i]);
+const complete=l=>[1,2,3,4,5].every(i=>progress.done[slot(l,i,0)]||progress.done[slot(l,i,1)]);
 const unitKey=()=>lesson.book.code+'-'+lesson.u;
 function toc(){
   const q=$('search').value.trim().toLowerCase();
-  const pool=q?Course.lessons.filter(x=>[x.id,x.title,x.name,x.date,x.place,x.notes,x.source,x.event].join(' ').toLowerCase().includes(q)):lesson.book.items;
+  const pool=q?Course.lessons.filter(x=>[x.id,x.title,x.name,x.date,x.place,x.notes,x.source,x.event,Evidence[x.id].label,Evidence[x.id].more].join(' ').toLowerCase().includes(q)):lesson.book.items;
   let prev='';
   $('toc').innerHTML=pool.map(x=>{
     const group=x.name+' · '+x.u+'  '+x.unitTitle;
-    const header=group===prev?'':'<div class="unit">'+esc(group)+'</div>';
+    const score=progress.pass[x.book.code+'-'+x.u];
+    const record=score?' · 已通关 '+score.first+'/'+score.total:'';
+    const header=group===prev?'':'<div class="unit">'+esc(group+record)+'</div>';
     prev=group;
     return header+'<button data-jump="'+x.id+'" aria-current="'+(lesson===x)+'"><span class="ordinal">'+(complete(x)?'✓':String(x.n).padStart(2,'0'))+'</span>'+esc(x.title)+'</button>';
   }).join('')||'<p class="small">没有找到匹配内容，试试其他关键词。</p>';
 }
 function route(l,write=true){
   lesson=focus=l;
-  passedThisRun.clear();
-  tab=step=testIndex=0;
+  passedThisRun.clear();firstMistakes.clear();
+  tab=step=testIndex=variation=0;
   $('search').value='';
   $('cross').open=false;
   $('sidebar').classList.remove('open');
@@ -73,15 +90,17 @@ function route(l,write=true){
   window.scrollTo(0,0);
 }
 function render(){
+  $('main').classList.toggle('testing',tab===3);
+  $('main').classList.toggle('drilling',tab===2);
   $('tabs').innerHTML=bar(names,tab,x=>x,'tab');
   if(tab===0)study();
   if(tab===1)atlas();
   if(tab>=2)practice();
 }
 function study(){
-  const l=lesson;
-  $('panel').innerHTML='<section class="card"><div class="line"><div><div class="kicker">'+esc(l.date)+'　·　'+esc(l.place)+'</div><h2>'+esc(l.event)+'</h2></div>'+button('map','在地图上看 →')+'</div><p>'+esc(l.notes)+'</p></section>'+
-  '<div class="split"><section class="card"><div class="kicker">材料研读　/　内容转述</div><h2>'+esc(l.source)+'</h2><p class="quote">'+esc(l.material)+'</p><p>哪些信息能支持你的判断？</p></section>'+
+  const l=lesson, evidence=Evidence[l.id];
+  $('panel').innerHTML='<section class="card"><div class="line"><div><div class="kicker">'+esc(l.date)+'　·　'+esc(placeLabel(l))+'</div><h2>'+esc(l.event)+'</h2></div>'+button('map','在地图上看 →')+'</div><p>'+esc(l.notes)+'</p></section>'+
+  '<div class="split"><section class="card"><div class="kicker">材料转述　/　'+esc(evidence.label)+'</div><h2>'+esc(l.source)+'</h2><p class="quote">'+esc(l.material)+'</p><details id="method"><summary>还需查什么证据？</summary><p>'+esc(evidence.more)+'</p><p class="small">'+esc(evidence.method)+'</p></details></section>'+
   '<section class="card"><div class="kicker">例题　/　判断证据边界</div><h3>同学写下这句话，材料足以支持吗？</h3><p class="exhibit">'+esc(l.trap)+'</p>'+
   '<details id="example"><summary>展开分析与改写</summary><p class="note">这项推断缺乏材料支持。</p><p>'+esc(l.material)+'据此可写为“'+esc(l.claim)+'”。</p></details></section></div>'+
   '<div class="actions">'+button('practice','先做诊断，再练五级','primary')+button('exam','挑战单元测验')+'</div>';
@@ -97,25 +116,106 @@ function atlas(){
   const h=globalMap?180:Math.min(180,Math.max(w*.5,(maxY-minY)*1.48));
   const west=globalMap?-180:Math.max(-180,Math.min(180-w,(minX+maxX-w)*.5));
   const top=globalMap?90:Math.min(90,Math.max(-90+h,(minY+maxY+h)*.5));
-  const pin=p=>'<button class="pin '+(l===p?'active':'')+'" style="left:'+100*(p.lon-west)/w+'%;top:'+100*(top-p.lat)/h+'%" title="'+esc(p.place)+'" aria-label="'+esc(p.place+' · '+p.event)+'" data-focus="'+p.id+'"></button>';
+  const pin=p=>'<button class="pin '+(l===p?'active':'')+'" style="left:'+100*(p.lon-west)/w+'%;top:'+100*(top-p.lat)/h+'%" title="'+esc(p.date+' · '+placeLabel(p))+'" aria-pressed="'+(p===l)+'" aria-label="'+esc(p.date+' · '+placeLabel(p)+' · '+p.event)+'" data-focus="'+p.id+'"></button>';
   const spots=[];
-  const width=Math.max(250,$('panel').clientWidth-50);
+  const width=Math.max(220,$('panel').clientWidth-50);
   for(const x of group){
     // Do not offset overlapping coordinates. The lesson buttons always remain available.
-    if([l,...spots].every(y=>Math.hypot((x.lon-y.lon)/w,(x.lat-y.lat)/(h*2.3))*width>36))spots.push(x);
+    if([l,...spots].every(y=>Math.hypot((x.lon-y.lon)/w,(x.lat-y.lat)/w)*width>36))spots.push(x);
   }
   const coord=(x,a,b)=>Math.abs(x).toFixed(1)+'°'+(x<0?b:a);
   $('panel').innerHTML='<section class="card"><div class="line"><h2>沿时间看地点</h2>'+button('scale',globalMap?'聚焦单元':'查看全球')+'</div>'+
-    '<div class="map-label"><strong>'+esc(l.date+' · '+l.event)+'</strong><span>'+esc(l.place)+'　'+coord(l.lat,'N','S')+' '+coord(l.lon,'E','W')+'</span></div>'+
-    '<div class="map"><svg aria-hidden="true" viewBox="'+[west,-top,w,h].join(' ')+'" preserveAspectRatio="none"><path fill="#b3cfb6" stroke="#628d7d" stroke-width="'+w/1000+'" fill-rule="evenodd" d="'+coast+'"/></svg>'+spots.map(pin).join('')+pin(l)+'<span aria-hidden="true" class="place '+((l.lon-west)/w>.68?'align-right':(l.lon-west)/w<.32?'align-left':'')+'" style="left:'+100*(l.lon-west)/w+'%;top:'+100*(top-l.lat)/h+'%">'+esc(l.place.split('（')[0])+'</span></div>'+
-    '<p class="small">赭色为所选点，绿色为同单元参照点。位置取近似值，含相关材料地，重叠点可用下方课签切换。现代海岸线仅作定位。'+link('https://www.naturalearthdata.com/','Natural Earth')+'</p>'+
-    '<div class="legend">'+group.map(x=>'<button class="'+(l===x?'selected':'')+'" data-focus="'+x.id+'">'+x.n+' · '+esc(x.place)+'</button>').join('')+'</div>'+
+    '<div class="map-label"><strong>'+esc(l.date+' · '+l.event)+'</strong><span class="precision">'+Chronology.precision(l.date)+'</span></div>'+
+    '<div class="small">'+esc(placeLabel(l))+'　'+coord(l.lat,'N','S')+' '+coord(l.lon,'E','W')+'</div>'+
+    '<div class="map" style="aspect-ratio:'+w+'/'+h+'"><svg aria-hidden="true" viewBox="'+[west,-top,w,h].join(' ')+'" preserveAspectRatio="none"><path fill="#b3cfb6" stroke="#628d7d" stroke-width="'+w/1000+'" fill-rule="evenodd" d="'+coast+'"/></svg>'+spots.map(pin).join('')+pin(l)+'<span aria-hidden="true" class="place '+((top-l.lat)/h>.56?'upper ':'')+((l.lon-west)/w>.68?'align-right':(l.lon-west)/w<.32?'align-left':'')+'" style="left:'+100*(l.lon-west)/w+'%;top:'+100*(top-l.lat)/h+'%">'+esc(l.place.split('（')[0])+'</span></div>'+
+    '<p class="small">赭色为所选点，绿色点供跨年代比较，不表示同时发生。各点为约位，近点用课签切换。现代海岸线仅供定位，不表示当时疆域。'+link('https://www.naturalearthdata.com/','Natural Earth')+'</p>'+
+    '<div class="legend">'+group.map(x=>'<button class="'+(l===x?'selected':'')+'" aria-pressed="'+(l===x)+'" data-focus="'+x.id+'">'+esc(x.date+' · '+x.place)+'</button>').join('')+'</div>'+
     '<div class="line"><h3>'+l.name+'时间线</h3><span class="small">按大致时段排列 · 间距不代表时长</span></div>'+
+    '<div class="time-tools"><button '+(idx?'data-focus="'+timeline[idx-1].id+'"':'disabled')+' aria-label="前一个时间点">←</button><output id="moment" aria-live="polite">'+esc(l.date+' · '+l.event)+'</output><button '+(idx+1<timeline.length?'data-focus="'+timeline[idx+1].id+'"':'disabled')+' aria-label="后一个时间点">→</button></div>'+
     '<input aria-label="按年代浏览" type="range" min="0" max="'+(timeline.length-1)+'" value="'+idx+'" aria-valuetext="'+esc(l.date+' '+l.event)+'">'+
     '<div class="timeline">'+timeline.map(x=>'<button data-focus="'+x.id+'" aria-current="'+(x===l)+'"><strong>'+esc(x.date)+'</strong>'+esc(x.event)+'</button>').join('')+'</div>'+
     '<p>'+esc(l.notes)+'</p><div class="actions">'+(l===lesson?button('practice','进入练习','primary'):jump(l,'进入第 '+l.n+' 课','primary')+button('resetFocus','回到本课'))+'</div></section>';
+  // Keep a long location name inside the crop. Never displace the geographic point.
+  const place=$('panel').querySelector('.map .place');
+  const area=place.parentNode.getBoundingClientRect(),box=place.getBoundingClientRect();
+  const shift=(start,end,min,max)=>Math.max(0,min+3-start)-Math.max(0,end+3-max);
+  place.style.translate=shift(box.left,box.right,area.left,area.right)+'px '+shift(box.top,box.bottom,area.top,area.bottom)+'px';
+  ordering(l,false);
   const selected=$('panel').querySelector('.timeline [aria-current=true]');
   selected.parentNode.scrollLeft=selected.offsetLeft-selected.parentNode.offsetLeft-selected.parentNode.clientWidth/2+80;
+}
+// Ordering is ungraded on the atlas. In the exam a fresh ordering is required after all
+// lesson questions, even when the user previously completed the map version.
+function ordering(l,exam){
+  const section=document.createElement('section');
+  section.className='card ordering';
+  $('panel').append(section);
+  const {cards,why}=Chronology.get(l);
+  const marker=exam?'exam':'map';
+  const selected=[];
+  let trial=0,deck=Chronology.shuffled(l,attempt),verified=false;
+  function draw(){
+    section.innerHTML='<div class="kicker">'+esc(l.name+' · '+l.unitTitle)+(flagged(l)?' · 目录暂编':'')+'</div>'+
+      '<h2>'+(exam?'最后一关 · ':'')+'按时间先后排一排</h2><p class="small">'+(l.book.code==='7A'&&l.u===1?'按课内代表性年代排序，不比较整个文化的存续期。':'')+'从最早到最晚依次点选三张卡。可撤回最后一步。</p>'+
+      '<div class="order-cards">'+deck.map(id=>{
+        const seq=selected.indexOf(id);
+        return '<button data-order="'+id+'" aria-pressed="'+(seq>=0)+'" '+(verified?'disabled':'')+'><b>'+(seq>=0?seq+1:'·')+'</b><span>'+esc(cards[id].event)+'</span></button>';
+      }).join('')+'</div><div class="actions">'+
+      '<button data-order-op="undo" '+(!selected.length||verified?'disabled':'')+'>撤回</button>'+
+      '<button class="primary" data-order-op="check" '+(selected.length!==3||verified?'disabled':'')+'>核对顺序</button></div>'+
+      '<div class="feedback" role="status"></div>';
+  }
+  section.dataset.mode=marker;
+  draw();
+  section.onclick=e=>{
+    const target=e.target.closest('button');
+    if(!target||target.disabled)return;
+    const {order,orderOp}=target.dataset;
+    if(order!==undefined&&!verified){
+      if(selected.includes(+order))return;
+      selected.push(+order);draw();
+      section.querySelector('[data-order="'+order+'"]').focus({preventScroll:true});
+    }else if(orderOp==='undo'&&!verified){
+      selected.pop();draw();
+      section.querySelector('[data-order-op=undo]:enabled, [data-order]:not([aria-pressed=true])')?.focus({preventScroll:true});
+    }else if(orderOp==='check'&&selected.length===3&&!verified){
+      const ok=Chronology.correct(selected);
+      verified=true;draw();
+      const explanation=section.querySelector('.feedback');
+      explanation.classList.toggle('bad',!ok);
+      explanation.innerHTML='<strong>'+(ok?'顺序正确':'再核对时间')+'</strong><ol>'+
+        cards.map(c=>'<li>'+esc(c.date+' · '+c.event)+'</li>').join('')+'</ol>'+esc(why);
+      if(ok&&exam){
+        const total=Course.unit(l).length+1;
+        progress.pass[unitKey()]={first:total-firstMistakes.size,total};
+        delete progress.pending[unitKey()];
+        delete progress.partial[unitKey()];
+        delete progress.wrong[slot(Course.unit(l)[0],7)];
+        save();toc();
+        explanation.innerHTML+='<div class="actions">'+button('results','查看通关结果','primary')+'</div>';
+      }else{
+        if(exam){
+          firstMistakes.set('order','事件顺序');
+          const first=Course.unit(l)[0];
+          progress.wrong[slot(first,7)]={id:first.id,index:7,error:'事件顺序'};
+          progress.pending[unitKey()]=[...firstMistakes];save();
+        }
+        explanation.innerHTML+='<div class="actions"><button data-order-op="retry">'+(ok?'再排一次':'换序重试')+'</button></div>';
+      }
+      explanation.scrollIntoView({block:'nearest'});
+    }else if(orderOp==='retry'){
+      deck=Chronology.shuffled(l,attempt+(++trial));selected.length=0;verified=false;draw();
+      section.scrollIntoView({block:'nearest'});
+    }
+  };
+}
+function results(){
+  const score=progress.pass[unitKey()],next=Course.next(Course.unit(lesson).at(-1));
+  const recap=[...firstMistakes].map(([id,error])=>id==='order'?button('map','复习 · 事件顺序'):jump(Course.get(id),id+' · '+error));
+  $('panel').innerHTML='<div class="card"><h2>单元通关</h2><p class="strong">本轮首次作答 '+score.first+' / '+score.total+' 正确</p>'+
+    '<p>'+(score.total-1)+' 道史事与证据题和 1 道排序题均已答对，含订正。</p>'+
+    (recap.length?'<h3>回看本轮易错点</h3><div class="actions">'+recap.join('')+'</div>':'')+
+    '<div class="actions">'+button('restart','重新测验')+(next?jump(next,'下一单元 → '+next.title,'primary'):'')+'</div></div>';
 }
 function practice(){
   const exam=tab===3, rows=Course.unit(lesson), idx=exam?6:step;
@@ -123,19 +223,19 @@ function practice(){
     testIndex=rows.findIndex(r=>!passedThisRun.has(r.id));
     if(testIndex>=0)return practice();
     testIndex=rows.length;
-    progress.pass[unitKey()]=true;
-    save();
-    const next=Course.next(rows.at(-1));
-    $('panel').innerHTML='<div class="card"><h2>单元通关</h2><p>本单元 '+rows.length+' 课的展签均已判对，含订正。</p><div class="actions">'+button('restart','重新测验')+(next?jump(next,'下一单元 → '+next.title,'primary'):'')+'</div></div>';
-    return;
+    progress.pending[unitKey()]=[...firstMistakes];save();
+    $('panel').innerHTML='';
+    return ordering(lesson,true);
   }
   const l=exam?rows[testIndex]:lesson;
-  const tasks=activities(l,Course,attempt);
-  const task=tasks[idx], id=l.id+'-'+idx;
-  const nav=exam?'<div class="kicker">'+esc(l.unitTitle)+' · 第 '+(testIndex+1)+' / '+rows.length+' 题 · 已答对 '+passedThisRun.size+' 题'+(progress.pass[unitKey()]?' · 曾通关':'')+'</div>':
-    '<div class="levels">'+bar(tasks.slice(0,6),step,(x,i)=>(progress.done[l.id+'-'+i]?'✓ ':'')+(i?i+' 级':'前置诊断'),'level')+'</div>';
+  const tasks=activities(l,Course,attempt,variation);
+  const task=tasks[idx], id=slot(l,idx);
+  const score=progress.pass[unitKey()];
+  const nav=exam?'<div class="kicker">'+esc(l.name+' · '+l.unitTitle)+(flagged(l)?' · 目录暂编':'')+' · 第 '+(testIndex+1)+' / '+rows.length+' 题 · 另有排序挑战'+(score?' · 上次通关首答 '+score.first+'/'+score.total:'')+'</div>':
+    '<div class="levels">'+bar(tasks.slice(0,6),step,(x,i)=>(progress.done[slot(l,i)]?'✓ ':'')+(i?i+' 级':'前置诊断'),'level')+'</div>'+
+    (step?'<div class="levels forms">'+bar(['A · 基础','B · 变式'],variation,(v,i)=>v+(progress.done[slot(l,idx,i)]?' ✓':''),'variation')+'</div>':'');
   $('panel').innerHTML=nav+'<form id="quiz" class="card"><p class="kicker">'+task.name+(task.multi?'　/　多选':'　/　单选')+'</p>'+
-    '<h2 id="prompt">'+esc(task.prompt)+'</h2>'+(task.material?'<div class="quote"><b>材料转述</b>'+esc(task.material)+'</div>':'')+
+    '<h2 id="prompt">'+esc(task.prompt)+'</h2>'+(task.material?'<div class="quote"><b>'+((!exam&&idx===2)||(!exam&&variation&&[3,5].includes(idx))?'作答线索':'材料转述')+'</b>'+esc(task.material)+'</div>':'')+
     '<div class="options" role="group" aria-labelledby="prompt">'+task.options.map((text,i)=>'<label><input type="'+(task.multi?'checkbox':'radio')+'" name="answer" value="'+i+'"><span>'+esc(text)+'</span></label>').join('')+
     '</div><div class="feedback" role="status"></div><div class="actions"><button type="submit" class="primary">核对答案</button></div></form>';
   const form=$('quiz');
@@ -153,13 +253,21 @@ function practice(){
     }
     if(ok){progress.done[id]=true;delete progress.wrong[id];if(exam){
       passedThisRun.add(l.id);
-      if(passedThisRun.size===rows.length)progress.pass[unitKey()]=true;
+      if(passedThisRun.size===rows.length)progress.pending[unitKey()]=[...firstMistakes];
       $('panel').querySelector('.kicker').textContent=l.unitTitle+' · 已答对 '+passedThisRun.size+' / '+rows.length+' 题';
     }}
-    else{delete progress.done[id];progress.wrong[id]={id:l.id,index:idx,error:task.error};if(exam)delete progress.pass[unitKey()]}
+    else{
+      delete progress.done[id];
+      progress.wrong[id]={id:l.id,index:idx,error:task.error,variation};
+      if(exam)firstMistakes.set(l.id,task.error);
+    }
+    if(exam&&passedThisRun.size<rows.length){
+      progress.partial[unitKey()]={first:[...firstMistakes],passed:[...passedThisRun],resume:ok?rowsNextIndex():testIndex};
+    }
     feedback.classList.toggle('bad',!ok);
     feedback.textContent=(ok?'判断正确。':'再想一想 · '+task.error+'。')+'\n'+task.why+'\n参考答案　'+task.answers.join('；');
-    const proceed=exam?(passedThisRun.size===rows.length?'查看通关结果':'下一道'):step===5?'进入单元通关':'继续练习';
+    if(!ok&&(idx===6||idx===4||idx===5))feedback.textContent+='\n继续核查　'+Evidence[l.id].more;
+    const proceed=exam?(passedThisRun.size===rows.length?'开始排序挑战':'下一道'):step===5?'进入单元通关':'继续练习';
     const goBack=idx===0?Course.get(l.pre):l;
     form.querySelector('.actions').innerHTML=ok?button('advance',proceed,'primary'):button('retry','换序再答','primary')+(goBack?jump(goBack,'回看相关材料'):'');
     save();toc();
@@ -169,7 +277,7 @@ function practice(){
 function review(){
   $('mistakes').innerHTML=Object.values(progress.wrong).map(x=>{
     const l=Course.get(x.id);
-    return l?'<button data-review="'+x.id+'-'+x.index+'">'+esc(l.name+' '+l.n+' · '+l.title+' / '+x.error)+'</button>':'';
+    return l?'<button data-review="'+slot(l,x.index,x.variation||0)+'">'+esc(l.name+' '+l.n+' · '+l.title+' / '+(x.index===7?'排序':x.index===6?'通关':x.index===0?'诊断':x.index+'级'+(x.variation?'B':'A'))+' · '+x.error)+'</button>':'';
   }).join('')||'<p>目前没有待订正的题目。答错后可在这里重新练习。</p>';
   $('review').showModal();
 }
@@ -179,7 +287,19 @@ function rowsNextIndex(){
   return index===-1?rows.length:index;
 }
 function setTab(i){
-  tab=i;focus=lesson;testIndex=0;passedThisRun.clear();step=0;render();
+  tab=i;focus=lesson;testIndex=0;passedThisRun.clear();firstMistakes.clear();step=variation=0;
+  if(tab===3&&progress.pending[unitKey()]){
+    const rows=Course.unit(lesson);
+    for(const row of rows)passedThisRun.add(row.id);
+    for(const [id,reason] of progress.pending[unitKey()])firstMistakes.set(id,reason);
+    testIndex=rows.length;
+  }else if(tab===3&&progress.partial[unitKey()]){
+    const partial=progress.partial[unitKey()];
+    for(const id of partial.passed)passedThisRun.add(id);
+    for(const [id,reason] of partial.first)firstMistakes.set(id,reason);
+    testIndex=partial.resume;
+  }
+  render();
   if($('tabs').getBoundingClientRect().top<0)$('tabs').scrollIntoView({block:'start'});
 }
 $('search').oninput=toc;
@@ -192,10 +312,19 @@ document.addEventListener('click',e=>{
   if(d.jump)return route(Course.get(d.jump));
   if(d.focus){focus=Course.get(d.focus);return atlas()}
   if(d.level!==undefined){if(step===+d.level)return;step=+d.level;return practice()}
+  if(d.variation!==undefined){if(variation!==+d.variation){variation=+d.variation;practice()}return}
   if(d.review){
     $('review').close();
-    const [id,n]=d.review.split('-');
-    route(Course.get(id));step=+n;tab=step===6?3:2;
+    const [id,n,variant]=d.review.split('-');
+    route(Course.get(id));
+    if(+n===7){setTab(3);$('tabs').scrollIntoView();return}
+    step=+n;tab=step===6?3:2;variation=variant==='B'?1:0;
+    // Opening a specific wrong question restarts the full set but retains the first-try errors.
+    if(tab===3)for(const [row,reason] of progress.partial[unitKey()]?.first||[])firstMistakes.set(row,reason);
+    if(tab===3)for(const item of Course.unit(lesson)){
+      const wrong=progress.wrong[slot(item,6)];
+      if(wrong)firstMistakes.set(item.id,wrong.error);
+    }
     if(tab===3)testIndex=Course.unit(lesson).indexOf(lesson);
     render();$('tabs').scrollIntoView();return;
   }
@@ -214,6 +343,7 @@ document.addEventListener('click',e=>{
     case 'resetFocus':focus=lesson;return atlas();
     case 'practice':return setTab(2);
     case 'exam':return setTab(3);
+    case 'results':results();$('tabs').scrollIntoView({block:'nearest'});return;
     case 'restart':attempt++;return setTab(3);
     case 'advance':
       if(tab===3)testIndex=rowsNextIndex();
@@ -224,6 +354,13 @@ document.addEventListener('click',e=>{
     default:return;
   }
   practice();$('tabs').scrollIntoView({block:'nearest'});
+});
+$('panel').addEventListener('input',e=>{
+  if(e.target.type==='range'){
+    const current=lesson.book.timeline[+e.target.value];
+    $('moment').textContent=current.date+' · '+current.event+' · '+placeLabel(current);
+    e.target.setAttribute('aria-valuetext',$('moment').textContent);
+  }
 });
 $('panel').addEventListener('change',e=>{
   if(e.target.type==='range'){focus=lesson.book.timeline[+e.target.value];atlas();$('panel').querySelector('input[type=range]').focus({preventScroll:true})}

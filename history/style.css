@@ -109,3 +109,28 @@ dialog::backdrop{background:#092a28a6}
 #cases .quote{font-size:16px}
 .place{position:absolute;transform:translate(-50%,12px);color:white;background:var(--pine);font-size:13px;font-weight:bold;line-height:1.6;max-width:35%;padding:2px 7px;border-radius:6px;pointer-events:none}
 .place.align-right{transform:translate(-90%,12px)}.place.align-left{transform:translate(-10%,12px)}
+/* Keep the current lesson's reveal panels out of an independent unit assessment. */
+.testing .hero,.testing #path,.testing #after,.testing #cross{display:none}
+.precision{font-size:13px;color:#633708;background:#faeddb;border:1px solid #e6cda6;border-radius:1em;padding:1px 10px}
+.time-tools{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;color:var(--pine)}
+.time-tools output{text-align:center;font-weight:600}
+.time-tools button{font-size:20px;line-height:1;width:44px;padding:5px}
+.place.upper{transform:translate(-50%,calc(-100% - 12px))}
+.place.upper.align-left{transform:translate(-10%,calc(-100% - 12px))}
+.place.upper.align-right{transform:translate(-90%,calc(-100% - 12px))}
+.order-cards{display:grid;gap:8px}
+.order-cards button{display:flex;align-items:center;gap:14px;text-align:left;color:var(--pine);padding:11px}
+.order-cards b{border:1px solid var(--rule);border-radius:50%;flex:0 0 31px;height:31px;line-height:29px;text-align:center;font-variant-numeric:tabular-nums}
+.order-cards [aria-pressed=true]{background:var(--mint);border-color:var(--jade)}
+.order-cards [aria-pressed=true] b{background:var(--pine);color:white}
+.order-cards button:disabled{opacity:.84}
+.ordering ol{padding-inline-start:1.6em}
+.ordering .feedback .actions{margin-top:12px}
+.forms{padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.forms button[aria-current=true]{background:var(--mint);border-color:var(--jade);color:var(--pine)}
+@media(max-width:760px){
+  .order-cards button{font-size:15px}
+  .map .place{font-size:12px;max-width:46%;line-height:1.4}
+  .time-tools output{font-size:14px}
+}
+.drilling #path span,.drilling .hero p,.drilling #after,.drilling #cross{display:none}

@@ -1,12 +1,30 @@
 'use strict';
-function activities(l,course,seed=0){
+const assessmentData=typeof module!=='undefined'?require('./inquiries'):inquiries;
+// In a place exercise, do not give away the city in the event name.
+const placeClue={
+  '7A02':'长江下游的早期稻作和干栏式住房','7A03':'大型水利工程与古城','7A08':'商代晚期甲骨卜辞',
+  '7A19':'北魏孝文帝迁都','7A21':'山西的史前城址','7B06':'鉴真抵达日本都城',
+  '7B10':'岳飞军在今河南取得大捷','8A01':'第一次鸦片战争后中英签约','8A02':'中英签约规定天津开埠',
+  '8A03':'太平天国建都','8A05':'甲午中日战争后中日签约','8A15':'长征中纠正军事指挥错误的会议',
+  '8A16':'张学良、杨虎城实行兵谏','8B04':'周恩来在亚非会议上提出求同存异',
+  '8B06':'王进喜率队参加石油会战','8B10':'进一步开放14个沿海城市','8B13':'中国对一处特别行政区恢复行使主权',
+  '8B14':'中国等六国宣布成立地区性合作组织','8B16':'第29届夏季奥运会开幕',
+  '9A01':'安纳托利亚高原东丘聚落持续有人定居','9A02':'汉谟拉比在两河流域颁布法典',
+  '9A05':'伯里克利时期民主政治达到高峰','9A07':'法兰克王国修道院庄园的财产与义务登记',
+  '9A08':'教皇确认法国一所大学的自治权','9A11':'花拉子米研究代数','9A12':'印加人在安第斯山区修建石城',
+  '9A21':'无产阶级建立公社政权','9A22':'狄盖特为《国际歌》谱曲后作品传唱',
+  '9B08':'奥匈帝国皇储遇刺','9B09':'一战后战胜国与德国签约','9B10':'俄国十月革命武装起义胜利',
+  '9B12':'甘地在印度海边抵制食盐专卖','9B14':'英法德意签署割让苏台德区的协定',
+  '9B15':'中美英讨论战后归还台湾等问题','9B17':'欧洲六国签署建立欧洲经济共同体的条约','9B19':'亚非会议提出和平共处等原则'
+};
+function activities(l,course,seed=0,variation=0){
+  const inquiry=assessmentData[l.id];
   const near=l.book.items.filter(x=>x!==l).sort((a,b)=>Math.abs(l.n-a.n)-Math.abs(l.n-b.n));
   const pre=course.get(l.pre), pair=pre||near[0];
   function choice(name,error,prompt,right,wrong,why,material='',multi=false) {
     const answers=Array.isArray(right)?right:[right];
     const distractors=[...new Set(wrong)].filter(x=>!answers.includes(x)).slice(0,multi?2:3);
     const options=[...answers,...distractors];
-    // Stable within an attempt. The practice revision changes order without changing the answer.
     let rand=(l.pos+1)*337+name.length*41+seed*13+prompt.length*11;
     for(let j=options.length-1;j>0;j--){
       rand=(rand*16807)%2147483647;
@@ -15,24 +33,40 @@ function activities(l,course,seed=0){
     }
     return {name,error,prompt,options,answers,why,material,multi};
   }
-  // Do not ask a learner to choose between overlapping reigns, periods or dates.
+  // Exclude ambiguous broad/narrow date pairs in both directions.
   const overlap=[['7A04','7A08'],['7A19','7A20'],['7B10','7B11','7B12','7B13'],
     ['7B15','7B16','7B17','7B18','7B19','7B20','7B21'],['8A12','8A22'],['9A07','9A11']];
-  const facts=near.filter(x=>!overlap.some(group=>group.includes(l.id)&&group.includes(x.id))).map(x=>x.date);
+  const times=near.filter(x=>!overlap.some(group=>group.includes(l.id)&&group.includes(x.id)));
+  const places=near.filter(x=>Math.hypot(x.lat-l.lat,x.lon-l.lon)>0.8);
+  const clue=x=>placeClue[x.id]||x.event;
+  const location=inquiry.role+' · '+l.place;
   const direct=l.source+' · '+l.material;
   const diagnostic=pre?choice('前置诊断','前置概念','复习《'+pre.title+'》。下列哪项判断有材料支持？',pre.claim,[pre.trap],pre.notes,pre.source+' · '+pre.material):
     choice('前置诊断','证据类型','要判断某处远古遗址是否有人类活动，优先查什么？','有明确出土层位的石器和人类化石',['后人绘制的远古生活场景','题材相近的神话故事'],'遗物出土地层和伴生关系能帮助判断年代与人类活动。');
   const relation=x=>x.source+' → '+x.claim;
   const misread=x=>x.source+' → '+x.trap;
+  const other=near.find(x=>x!==pair);
+  const compare='甲 · '+l.material+'\n乙 · '+other.material;
+  const exam=choice('单元通关',inquiry.error,inquiry.prompt,inquiry.answer,inquiry.others,inquiry.why);
+  const when=l.date+' · '+l.event+'。'+l.notes;
+  const where=location+'。对应史事为“'+l.event+'”，地点须按图签用途理解。';
+  if(variation)return [diagnostic,
+    choice('一级 · 看时辨事','年代混淆','展板只留下“'+l.date+'”。哪件事可补到这个时间标签下？',l.event,times.map(x=>x.event),when),
+    choice('二级 · 读图签','地点用途','图上标为“'+location+'”。它应配哪张事件卡？',clue(l),places.map(clue),where),
+    choice('三级 · 寻找线索','来源错配','下列哪段转述对应这份材料？',l.material,near.map(x=>x.material),direct,l.source),
+    choice('四级 · 订正展签','结论越界','两份材料下，只有一张展签缺乏依据。应撤下哪张？',l.trap,[l.claim,other.claim],
+      '甲能说明“'+l.claim+'”。乙能说明“'+other.claim+'”。被撤下的展签超出了这两份材料。',compare),
+    choice('五级 · 反向取证','证据错配','要分别论证下面两项判断，应调取哪两份材料？',[l.source,other.source],
+      near.filter(x=>x!==other).map(x=>x.source),relation(l)+'。'+relation(other)+'。','甲 · '+l.claim+'\n乙 · '+other.claim,true),
+    exam];
   return [diagnostic,
-    choice('一级 · 定时间','年代混淆','给“'+l.event+'”选出相符的课内时间标签。',l.date,facts,l.date+' · '+l.event+'。'+l.notes),
-    choice('二级 · 找地点','空间错位','这张学习卡的地点线索在哪里？',l.place,near.filter(x=>Math.hypot(x.lat-l.lat,x.lon-l.lon)>0.8).map(x=>x.place),l.place+' · '+l.event+'。地图标示事件、遗址或材料相关地点。',l.date+' · '+l.event+'。'+l.source),
+    choice('一级 · 定时间','年代混淆','给“'+l.event+'”选出相符的课内时间标签。',l.date,times.map(x=>x.date),when),
+    choice('二级 · 找地点','空间错位','请在下列地点中找出本课标注的“'+inquiry.role+'”。',l.place,places.map(x=>x.place),where,l.date+' · '+clue(l)),
     choice('三级 · 辨材料','来源错配','为这段转述选择对应的材料。',l.source,near.map(x=>x.source),direct,l.material),
     choice('四级 · 判推论','结论越界','以下哪项结论得到这份材料的支持？',l.claim,[l.trap],direct+' 因此可支持“'+l.claim+'”。',direct),
     choice('五级 · 交叉核对','张冠李戴','选出两组都能成立的“材料 → 推论”。每份材料各选一项。',[relation(l),relation(pair)],[misread(l),misread(pair)],
       relation(l)+'。'+relation(pair)+'。','甲 · '+l.material+'\n乙 · '+pair.material,true),
-    choice('单元通关','史实与证据','请为“'+l.event+'”和“'+l.source+'”分别选择一张正确的展签。选两项。',[l.event+' · '+l.date,l.claim],
-      [l.event+' · '+facts.find(x=>x!==l.date),l.trap],l.notes+' '+direct,l.material,true)];
+    exam];
 }
 function correct(task,selected){
   return task.answers.length===new Set(selected).size && task.answers.every(a=>selected.includes(a));
