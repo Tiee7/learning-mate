@@ -1,3 +1,4 @@
+import {modelFor} from './models.mjs'
 import {readDrills,isRight,explainMiss,blindSet} from './progression.mjs'
 import {parseCourse,books,sources,oldLabs,numberInput,correctNumber} from './course.mjs'
 import {config,draw,walkDiagram} from './labs.mjs'
@@ -101,11 +102,12 @@ function renderNav(){
 }
 function renderLab(){
   stopWalk()
-  const walking=chapter.id===21 && mode==='walk'
+  const model=modelFor(current.n)
+  const walking=current.n===122 && mode==='walk'
   const [name,...settings]=walking ? ['动点与面积图象',{name:'时间（秒）',min:0,max:20,start:0,step:.1}] : config(chapter.id,current.n)
   const modes=el('modes')
   modes.replaceChildren()
-  if(chapter.id===21){
+  if(current.n===122){
     for(const [key,text] of [['top','只走上边'],['walk','沿三边走']]){
       modes.append(action(text,()=>{mode=key;renderLab()},key===mode?'active':''))
     }
@@ -140,7 +142,7 @@ function renderLab(){
     Object.assign(input,{min:s.min,max:s.max,step:s.step,value:s.start})
     input.oninput=()=>{
       stopWalk()
-      if(i===0 && [23,26,27].includes(chapter.id) && input.valueAsNumber===0){
+      if(!model && i===0 && [23,26,27].includes(chapter.id) && input.valueAsNumber===0){
         input.value=Number(row.querySelector('output').value)>0?-1:1
       }
       update()
@@ -161,12 +163,18 @@ function renderLab(){
     }))
   }
   el('controls').replaceChildren(...sliders)
-  const draggable=[1,15,21,22,23,26,27].includes(chapter.id) && current.n>2
+  const draggable=model?!!model.drag:[1,15,21,22,23,26,27].includes(chapter.id) && current.n>2
   svg.classList.toggle('drag',draggable)
   svg.onpointerdown=svg.onpointermove=svg.onpointerup=null
   if(draggable){
     const drag=e=>{
-      const px=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x
+      const {x:px,y:py}=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+      if(model?.drag){
+        const moved=model.drag(px,py,sliders.map(row=>row.querySelector('input').valueAsNumber))
+        moved.forEach((newVal,i)=>{if(Number.isFinite(newVal))sliders[i].querySelector('input').value=newVal})
+        update()
+        return
+      }
       const ctrl=sliders.at(-1).querySelector('input')
       stopWalk()
       ctrl.value=walking?(px-250)/8:chapter.id===21?(px-65)/31:(px-220)/(chapter.id>=22?22:40)

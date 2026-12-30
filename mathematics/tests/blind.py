@@ -4,6 +4,99 @@ from fractions import Fraction
 import subprocess
 from ui import Quiet, ROOT, http, functools, threading, sync_playwright, os, shutil
 
+def gestures(page,width,url):
+    scene=page.locator('#scene')
+    def visit(n):
+        code=f'EPM{n:03d}'
+        page.goto(url+'#'+code)
+        page.wait_for_function("id=>document.querySelector('#intro').textContent.includes(id)",arg=code)
+        scene.scroll_into_view_if_needed()
+    def verify(fragment):
+        actual=page.inner_text('#numbers')
+        assert fragment in actual,(width,page.url,fragment,actual)
+        assert fragment in scene.get_attribute('aria-label')
+    def touch(x,y):
+        px,py=scene.evaluate("""(el,[x,y])=>{
+          const p=new DOMPoint(x,y).matrixTransform(el.getScreenCTM())
+          return [p.x,p.y]
+        }""",[x,y])
+        if width<600:
+            page.touchscreen.tap(px,py)
+        else:
+            rect=scene.bounding_box()
+            page.mouse.move(rect['x']+rect['width']/2,rect['y']+rect['height']/2)
+            page.mouse.down()
+            page.mouse.move(px,py,steps=10)
+            page.mouse.up()
+    def adjust(j,*keys):
+        slider=page.locator('#controls input').nth(j)
+        for k in keys: slider.press(k)
+    visit(72)
+    touch(52,70)
+    verify('延长线')
+    touch(220,70)
+    verify('高与中线重合')
+    visit(79)
+    adjust(0,'End')
+    adjust(1,'ArrowRight','ArrowRight')
+    verify('两射线平行')
+    adjust(1,'ArrowRight')
+    verify('两射线不能相交')
+    visit(118)
+    touch(145,57)
+    verify('正方形')
+    touch(235,87)
+    verify('菱形')
+    visit(130)
+    verify('交点')
+    adjust(2,'ArrowRight','ArrowRight')
+    verify('平行')
+    adjust(3,'ArrowRight','ArrowRight')
+    verify('重合')
+    visit(151)
+    verify('2 个交点')
+    adjust(2,'ArrowRight','ArrowRight','ArrowRight','ArrowRight')
+    verify('1 个交点')
+    adjust(2,'ArrowRight')
+    verify('0 个交点')
+    adjust(0,'ArrowLeft')
+    verify('降次')
+    visit(155)
+    touch(328,110)
+    verify('越出允许区间')
+    adjust(0,'End')
+    verify('区间最大值 25')
+    visit(164)
+    verify('点在圆上')
+    touch(220,121)
+    verify('点在圆内')
+    touch(340,121)
+    verify('点在圆外')
+    visit(167)
+    verify('55°')
+    touch(220,39)
+    verify('125°')
+    touch(302,121)
+    verify('无定义')
+    visit(172)
+    touch(165,121)
+    verify('无法作切线')
+    touch(205,121)
+    verify('一条切线')
+    touch(225,121)
+    verify('两条切线段均长约 3')
+    visit(173)
+    touch(100,70)
+    verify('半径 ≈ 1.91')
+    visit(175)
+    verify('15 片')
+    adjust(1,'End')
+    verify('6 片')
+    visit(180)
+    touch(220,70)
+    verify('6.25%')
+    print(f'PASS {width}px touch or mouse gestures, keyboard controls and accessible model descriptions')
+
 def run(browser,url):
     raw=subprocess.check_output(['node','--input-type=module','-e',
         "import {reference,diagnostic} from './tests/solutions.mjs'; console.log(JSON.stringify({reference,diagnostic}))"],cwd=ROOT)
@@ -55,6 +148,7 @@ def run(browser,url):
     print('PASS touch, wrong-answer routing, lesson/section separation, no disclosure until submission, blind rotation')
     for width in [375,1280]:
         page.set_viewport_size({'width':width,'height':850})
+        gestures(page,width,url)
         result=page.evaluate("""({reference,diagnostic})=>{
           const get=s=>document.querySelector(s)
           let count=0
