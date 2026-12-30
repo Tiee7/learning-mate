@@ -1,0 +1,30 @@
+.film{background:#f7f4e9;color:#14393c;padding:22px 46px 21px;font:24px/1.4 'Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums}
+.film *{box-sizing:border-box}
+.film header,.film footer{display:flex;justify-content:space-between;align-items:center}
+.film header{height:55px;padding-bottom:12px;border-bottom:2px solid #c8d3c7}
+.film header strong{font-weight:900;font-size:27px;color:#145a52}
+.film .phase{background:#19544d;color:white;padding:6px 22px;border-radius:24px;font-size:20px;letter-spacing:2px}
+.film main{height:578px;display:grid;align-items:center;gap:46px}
+.film .opening{grid-template-columns:716px 1fr}
+.film .lab{grid-template-columns:636px 1fr}
+.film .picture,.film .plate{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;border-radius:24px;background:#fffefa;overflow:hidden}
+.film .plate{height:546px;border:1px solid #cbd8d5}
+.film .plate svg{width:630px;display:block}
+.film .source{font-size:18px;color:#44625d;margin-bottom:8px}
+.film .picture{height:478px}
+.film .picture img{width:100%;height:100%;object-fit:contain}
+.film .picture small{position:absolute;bottom:10px;left:10px;background:#183533dd;color:white;border-radius:30px;padding:5px 14px;font-size:17px}
+.film .kicker{font-size:27px;color:#a34221;font-weight:700}
+.film h1,.film h2{line-height:1.32;font-weight:900;margin:14px 0;text-wrap:balance}
+.film h1{font-size:52px}.film h2{font-size:48px}
+.film p{font-size:29px;color:#28494c;line-height:1.62;margin:0;text-wrap:pretty}
+.film .dash{background:#cc5931;height:6px;width:76px;border-radius:4px;margin:27px 0}
+.film footer{height:44px;border-top:2px solid #c8d3c7;font-size:20px;color:#4a635e;padding-top:9px}
+.film .progress{position:absolute;bottom:0;left:0;height:7px;background:#c64c22}
+.film .examine{padding:0 33px}
+.film .review h2{font-size:38px;line-height:1.4;margin:14px 0 24px;min-height:107px}
+.film .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.film .option{height:94px;display:flex;align-items:center;background:white;border:1px solid #cfdbd7;padding:12px 22px;font-size:25px;line-height:1.35;border-radius:15px}
+.film .option b{padding-right:18px;font-size:28px;color:#155744}
+.film .yes,.film .yes b{color:white;background:#165f51}
+.film .reason{position:relative;font-size:26px;color:#14393c;padding:17px 0 0;min-height:107px}

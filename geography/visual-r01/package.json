@@ -1,0 +1,10 @@
+{
+  "name":"geography-r01-silent-preview",
+  "private":true,
+  "scripts":{"build":"node build-lib.cjs","render":"node render.cjs","test":"node --test verify.cjs"},
+  "dependencies":{
+    "@remotion/bundler":"4.0.550","@remotion/renderer":"4.0.550",
+    "remotion":"4.0.550","react":"19.3.1","react-dom":"19.3.1",
+    "d3-geo":"3.1.1","esbuild":"0.28.1"
+  }
+}
