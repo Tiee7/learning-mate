@@ -12,3 +12,7 @@ main{display:grid;grid-template-columns:234px minmax(0,1fr);gap:34px;padding:30p
 #blind{color:var(--teal);font-weight:650;background:var(--mint)}#sheet label{display:block;margin:16px 0}#sheet input{display:block;margin-top:7px}#sheet button{width:100%}
 @media(max-width:720px){#blind{margin-left:auto}#errors{margin-left:0}.top{gap:6px}.brand{font-size:16px;letter-spacing:0}.brand span{font-size:20px;line-height:30px;width:30px}#tabs button{font-size:14px}}
 @media(max-width:350px){.brand span{display:none}#blind,#errors{padding:5px 7px}}
+#scene.plane{touch-action:none;cursor:move}
+#paper select{display:block;width:100%;padding:8px 10px;min-height:44px;margin:8px 0;color:var(--teal);background:#f6f9fa;border:1px solid var(--rule);border-radius:10px;font:inherit;font-size:16px}
+
+#scene.drag{user-select:none;-webkit-user-select:none}

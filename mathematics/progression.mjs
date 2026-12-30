@@ -57,9 +57,11 @@ export function explainMiss(item,value,lesson) {
   return '回到本课　'+lesson.trap
 }
 
-export function blindSet(chapters,book,history,rand=Math.random){
-  const pool=chapters.filter(c=>c.book===book).flatMap(c=>
-    [...c.levels,c.exit].map((q,i)=>({...q,chapter:c.name,key:c.id+'-'+i})))
+export function blindSet(chapters,book,history,rand=Math.random,scope='chapter',current=0){
+  const pool=chapters.filter(c=>c.book===book).flatMap(c=>{
+    if(scope==='chapter')return [...c.levels,c.exit].map((q,i)=>({...q,chapter:c.name,key:c.id+'-'+i}))
+    return c.items.filter(l=>scope==='volume'||l.n===current).flatMap(l=>l.drills.map(q=>({...q,chapter:c.name,key:q.id})))
+  })
   // Prefer unseen questions, then keep the sample distinct within the paper.
   for(let i=pool.length-1;i>0;i--){
     const j=Math.floor(rand()*(i+1))

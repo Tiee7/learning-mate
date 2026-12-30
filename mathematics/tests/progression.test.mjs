@@ -74,3 +74,20 @@ test('geometry data admit real constructions and scale factors point in the requ
   assert.match(e179.explain,/35\/21＝5\/3/)
   assert.ok(isRight(e179,String((21-5-7)*35/21)))
 })
+test('all 1000 exercises can appear in a blind paper, with per-lesson and per-volume scopes',()=>{
+  for(const l of lessons){
+    const paper=blindSet(chapters,chapters[l.chapter-1].book,{},()=>.37,'single',l.n)
+    assert.deepEqual(paper.map(q=>q.key).sort(),l.drills.map(q=>q.id))
+  }
+  const seen={}
+  for(let b=0;b<6;b++){
+    const items=chapters.filter(c=>c.book===b).flatMap(c=>c.items)
+    for(const _ of items){
+      for(const q of blindSet(chapters,b,seen,()=>.51,'volume')){
+        assert.ok(!seen[q.key]);seen[q.key]=1
+        assert.ok(items.some(l=>q.key.startsWith(l.id+'-')))
+      }
+    }
+  }
+  assert.equal(Object.keys(seen).length,1000)
+})

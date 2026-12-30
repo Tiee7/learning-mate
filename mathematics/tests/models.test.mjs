@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {contacts,inscribed,quadStats,incircle,triangleGeometry,parabola,lineCross,modelFor,fromAngles} from '../models.mjs'
+import {contacts,inscribed,quadStats,incircle,triangleGeometry,parabola,lineCross,modelFor,fromAngles,lineFromPoints,sampleBalls,frequencies} from '../models.mjs'
 import {draw} from '../labs.mjs'
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' ≠ '+b)
-test('42 lesson overrides, all control extrema, both slider and drag paths',()=>{
+test('68 lesson overrides, all control extrema, both slider and drag paths',()=>{
   let count=0
   for(let n=1;n<=200;n++){
     const m=modelFor(n)
@@ -21,7 +21,7 @@ test('42 lesson overrides, all control extrema, both slider and drag paths',()=>
       assert.doesNotMatch(out.join(' '),/Infinity|NaN|undefined/)
     }
   }
-  assert.equal(count,42)
+  assert.equal(count,68)
 })
 test('triangle angle sum, exterior projection, centroid and bisector equidistance',()=>{
   for(let x=-3;x<=13;x+=.25)for(let h=1;h<=6;h+=.25){
@@ -98,4 +98,40 @@ test('two-angle constructions, parallel rays, unique intersection and impossible
   assert.match(draw(14,[8,9],80)[1],/无法构成/)
   assert.match(draw(29,[45,45],166)[2],/劣弧也等长/)
   assert.match(draw(30,[6,0],175)[1],/15 片/)
+})
+test('vertical line test, domain endpoints, reconstruction by slope and averaging speed',()=>{
+  assert.match(draw(22,[0,1],123)[1],/2 个输出/)
+  assert.match(draw(22,[3,1],123)[1],/1 个输出/)
+  assert.match(draw(22,[3.25,1],123)[1],/0 个输出/)
+  assert.match(draw(22,[4],124)[1],/0 升/)
+  assert.match(draw(22,[4.25],124)[1],/超出/)
+  assert.match(draw(23,[5],131)[1],/32 元/)
+  assert.match(draw(23,[5.25],131)[1],/超出/)
+  for(let x=-5;x<=5;x+=.25)for(let y=-4;y<=4;y+=.25){
+    const {k,b,kind}=lineFromPoints(x,y)
+    if(x===-2)assert.equal(kind,y===1?'同一点':'竖直线')
+    else {
+      near(k*x+b,y);near(-2*k+b,1)
+      assert.equal(kind,y===1?'水平线':'一次函数')
+    }
+  }
+  assert.match(draw(27,[1.5],159)[1],/240/)
+})
+test('relative weights, grouped data, projections and sample spaces',()=>{
+  assert.match(draw(24,[20,30],134)[1],/76/)
+  assert.match(draw(24,[9],135)[1],/中位数 4.*众数 1/)
+  assert.match(draw(24,[10],139)[1],/\[10, 15\)/)
+  assert.match(draw(24,[32,25],140)[2],/乙班达标率更高/)
+  assert.match(draw(33,[2,1,1,2],192)[1],/总数 6/)
+  for(let r=1;r<=4;r++)for(let b=1;b<=4;b++)for(const flag of [0,1]){
+    const {outcomes,hits,total}=sampleBalls(r,b,flag)
+    assert.equal(hits,outcomes.filter(x=>x.hit).length)
+    assert.equal(total,outcomes.length)
+    if(!flag)assert.ok(outcomes.every(x=>x.i!==x.j))
+    assert.equal(new Set(outcomes.map(p=>p.i+','+p.j)).size,total)
+  }
+  const first=frequencies(20,4319),long=frequencies(500,4319)
+  assert.deepEqual(first.sequence,long.sequence.slice(0,20))
+  assert.equal(long.count/500,long.sequence.at(-1))
+  assert.ok(long.sequence.every(x=>x>=0 && x<=1))
 })

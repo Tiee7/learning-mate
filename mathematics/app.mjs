@@ -165,6 +165,7 @@ function renderLab(){
   el('controls').replaceChildren(...sliders)
   const draggable=model?!!model.drag:[1,15,21,22,23,26,27].includes(chapter.id) && current.n>2
   svg.classList.toggle('drag',draggable)
+  svg.classList.toggle('plane',!!model?.drag && [72,73,74,75,117,118,119,120,121,129,164,167,168,169,173,177,180].includes(current.n))
   svg.onpointerdown=svg.onpointermove=svg.onpointerup=null
   if(draggable){
     const drag=e=>{
@@ -180,7 +181,7 @@ function renderLab(){
       ctrl.value=walking?(px-250)/8:chapter.id===21?(px-65)/31:(px-220)/(chapter.id>=22?22:40)
       update()
     }
-    svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag(e)}
+    svg.onpointerdown=e=>{e.preventDefault();svg.setPointerCapture(e.pointerId);drag(e)}
     svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))drag(e)}
     svg.onpointerup=e=>{if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId)}
   }
@@ -331,14 +332,18 @@ function startExam(){
   const paper=el('paper'),sheet=el('sheet'),graded=el('graded')
   sheet.replaceChildren();graded.replaceChildren()
   saved.blind??={}
-  const tests=blindSet(chapters,chapter.book,saved.blind)
+  const scope=el('scope').value
+  const tests=blindSet(chapters,chapter.book,saved.blind,Math.random,scope,current.n)
   el('examTitle').textContent=books[chapter.book]+' · 五题盲测'
-  el('examNotice').textContent='从本册章练和通关题中抽取，优先抽取盲测未见题。只填数值，全部交卷后讲解。盲测不修改章练进度。'
+  el('examNotice').textContent=(scope==='single'?current.id+' 五题乱序作答。':'优先抽取盲测未见题。')+'数值题可填分数，判断题选择是或否。全部交卷后讲解。盲测不修改练习进度。'
   tests.forEach((task,i)=>{
     const label=document.createElement('label')
     label.textContent=(i+1)+'．'+task.question
-    const field=document.createElement('input')
-    field.required=true; field.maxLength=32; field.autocomplete='off'
+    const field=document.createElement(task.binary?'select':'input')
+    if(task.binary){
+      field.append(new Option('请选择',''),new Option('是','是'),new Option('否','否'))
+    }else field.maxLength=32
+    field.required=true; field.autocomplete='off'
     field.oninput=()=>field.setCustomValidity('')
     label.append(field);sheet.append(label)
   })
@@ -346,9 +351,9 @@ function startExam(){
   finish.className='cta'; finish.textContent='交卷并查看解析';sheet.append(finish)
   sheet.onsubmit=e=>{
     e.preventDefault()
-    const values=Array.from(sheet.querySelectorAll('input'))
+    const values=Array.from(sheet.querySelectorAll('input, select'))
     for(const field of values){
-      if(!Number.isFinite(numberInput(field.value))){
+      if(field.tagName==='INPUT' && !Number.isFinite(numberInput(field.value))){
         field.setCustomValidity('请填有效数值或分数，分母不能为零。');field.reportValidity();return
       }
     }
@@ -371,6 +376,7 @@ function startExam(){
   paper.scrollTop=0
 }
 function bind(){
+  el('scope').onchange=startExam
   el('blind').onclick=startExam
   el('endExam').onclick=()=>el('paper').close()
   el('search').oninput=e=>{

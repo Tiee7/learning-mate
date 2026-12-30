@@ -47,6 +47,13 @@ def gestures(page,width,url):
     verify('正方形')
     touch(235,87)
     verify('菱形')
+    visit(129)
+    touch(176,99)
+    verify('两点重合')
+    touch(176,143)
+    verify('直线 x = −2')
+    touch(220,99)
+    verify('水平线表示常值函数')
     visit(130)
     verify('交点')
     adjust(2,'ArrowRight','ArrowRight')
@@ -95,6 +102,18 @@ def gestures(page,width,url):
     visit(180)
     touch(220,70)
     verify('6.25%')
+    if width<600:
+        # Drive a continuous vertical gesture in the isolated headless test context.
+        session=page.context.new_cdp_session(page)
+        before=page.evaluate("window.scrollY")
+        rect=scene.bounding_box()
+        for i,y in enumerate(range(70,165,5)):
+            session.send("Input.dispatchTouchEvent",{"type":"touchMove" if i else "touchStart",
+                "touchPoints":[{"x":rect["x"]+rect["width"]/2,"y":rect["y"]+rect["height"]*y/242}]})
+        session.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
+        session.detach()
+        assert page.evaluate("window.scrollY")==before
+        verify('56.25%')
     print(f'PASS {width}px touch or mouse gestures, keyboard controls and accessible model descriptions')
 
 def run(browser,url):
@@ -140,6 +159,25 @@ def run(browser,url):
     page.click('#graded .cta')
     second=page.locator('#sheet label').all_inner_texts()
     assert not {s.split('．',1)[1] for s in first}.intersection({s.split('．',1)[1] for s in second})
+    page.click('#endExam')
+    assert page.inner_text('#count')=='0 / 34 章通关'
+    page.goto(url+'#EPM002')
+    page.wait_for_function("document.querySelector('#intro').textContent.includes('EPM002')")
+    page.click('#blind')
+    page.select_option('#scope','volume')
+    assert page.locator('#sheet label').count()==5
+    page.select_option('#scope','single')
+    assert page.locator('#sheet select').count()==2
+    assert page.locator('#sheet input').count()==3
+    for label in page.locator('#sheet label').all():
+        question=label.inner_text().split('．',1)[1]
+        if label.locator('select').count():
+            label.locator('select').select_option('否' if '7/0' in question else '是')
+        else:
+            value='-3' if '−15/5' in question else '6' if '1 至 12' in question else '3'
+            label.locator('input').fill(value)
+    page.click('#sheet .cta')
+    assert '5 / 5' in page.inner_text('#examNotice')
     page.click('#endExam')
     assert page.inner_text('#count')=='0 / 34 章通关'
     page.evaluate('localStorage.clear()')
