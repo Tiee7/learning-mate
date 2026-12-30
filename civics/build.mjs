@@ -6,6 +6,9 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const read = path => readFileSync(path, 'utf8').trim();
 const checks = read('practice/checkpoints.txt').split('\n').map(line => line.split('|'));
 const sources = JSON.parse(read('curriculum/sources.json'));
+const cards = read('practice/contrasts.txt').split('\n');
+const extensions = read('practice/extensions.txt').split('\n');
+const revisions = JSON.parse(read('curriculum/revisions.json'));
 const version = '统编六三制 · 人教社 · 依 2022 年课标修订';
 const legacy = '统编六三制 · 人教社 · 2018 年 12 月第 1 版，2022 年 1 月第 5 次印刷（旧版过渡）';
 const lessons = [], chapters = [];
@@ -27,21 +30,30 @@ const groups = [
 ];
 // Source ranges are editorial pointers, not claims about the exact text of a textbook.
 const evidence = [
-  [1,2,'A'],[12,12,'14'],[18,18,'11'],[29,29,'14 39'],[44,44,'38'],
-  [45,45,'8 17 3'],[46,46,'44 14 3'],[47,49,'1'],[48,48,'38'],
-  [50,52,'13 3 7'],[51,51,'44'],[52,52,'14'],[58,58,'39 38'],
-  [64,64,'1 38'],[65,65,'22'],[66,69,'12'],[72,73,'5'],[74,75,'10 16'],
-  [76,77,'5 12'],[78,109,'12'],[78,78,'28'],[79,81,'41'],[85,85,'38'],
-  [86,86,'1'],[88,88,'21'],[91,93,'26'],[95,97,'41'],[102,103,'6'],
-  [104,105,'27'],[106,109,'31 25'],[108,108,'23'],[110,111,'29'],
-  [110,133,'16'],[114,115,'12'],[116,117,'33'],[118,119,'30 12'],
-  [124,124,'8'],[130,131,'12'],[136,139,'32'],[148,150,'38 39 44 13']
+  [1,2,'A'],[12,12,'14'],[17,18,'85'],[18,18,'11'],[19,20,'84'],[29,29,'14 39'],[44,44,'38 14 1'],
+  [45,45,'8 17 3 82'],[46,46,'44 14 3'],[47,49,'1'],[48,48,'38'],
+  [50,52,'13 3 7'],[51,51,'44'],[52,52,'14'],[56,56,'86'],[58,58,'39 38'],
+  [64,64,'1 38'],[65,65,'22'],[66,69,'12'],[67,67,'86'],[66,66,'44'],[72,73,'5'],[74,75,'10 16 81'],
+  [76,77,'5 12'],[78,109,'12'],[78,78,'28'],[79,81,'41'],
+  [84,84,'83'],[85,85,'38'],[86,86,'1 44 13 3'],[88,88,'21 79'],[90,90,'44'],
+  [91,93,'26'],[95,97,'41'],[95,95,'78'],[98,98,'78'],[99,99,'77'],
+  [102,105,'6'],[104,105,'27'],[106,109,'31 25 81'],[108,108,'23 41'],[109,109,'44'],
+  [110,111,'29'],[110,133,'16'],[114,115,'12'],[115,115,'78'],[116,117,'33'],
+  [118,119,'30 12'],[121,121,'79'],[124,124,'8'],[130,131,'12'],[130,130,'76'],[133,133,'86'],
+  [134,147,'80 81'],[136,139,'32'],[148,150,'38 39 44 13']
 ];
+// Any chapter item may be attempted from any of its lessons. Cite the item itself.
+const checkSources = {
+  9:'85',10:'84',14:'1 14',22:'3',23:'1',24:'13',28:'86',30:'22',31:'86',
+  34:'1',35:'10',36:'5',37:'12',38:'12',39:'12',40:'12 38',41:'12 79',
+  42:'26',43:'12 78',44:'12',45:'12',46:'12',47:'6 13',48:'27',49:'44',
+  50:'41 23',51:'16',53:'12 23',54:'33',55:'12',57:'16',58:'16',59:'12',62:'32',68:'38 44'
+};
 const constitutional = [[78,78,'序言及第 62、64 条'],[79,81,'序言及第 5、27、64 条'],
   [82,86,'第 33–56 条'],[87,90,'序言及第 1–4、30、57、95、111–112 条'],
-  [91,93,'第 6–7、11、15 条'],[94,95,'第 57–58、62、96、99、104 条'],
+  [91,93,'第 6–7、11、15 条'],[94,95,'第 57–58、62、96、99、104、110 条'],
   [96,97,'第 79–81 条'],[98,99,'第 85、89、105、107、110 条'],
-  [100,101,'第 62、67、93–94 条'],[102,103,'第 123–127 条'],[104,105,'第 128–140 条']];
+  [100,101,'第 62、67、86、93–94 条'],[102,103,'第 123–127、132 条'],[104,105,'第 128–140 条']];
 const catalog = {
   七上:'七上 七上1 七上2 B',七下:'七下 七下1 七下2',八上:'八上 八上1 八上2 八上3 八上4',
   八下:'八下 八下1 八下2 八下3 C',九上:'九上 九上5 九上6 九上1 九上2 九上3 九上4',九下:'九下 九下1 D'
@@ -64,7 +76,8 @@ for(const line of read('curriculum/cases.txt').split('\n')){
   if(line.startsWith('+ ')){
     const [prior,prompt,ok,bad,because]=checks[chapters.length];
     chapter={book,unit,unitNo,chapterNo:++chapterNo,name:line.slice(2),prior:+prior,
-      prompt,ok,bad,because,start:lessons.length+1,count:0};
+      prompt,ok,bad,because,refs:(checkSources[chapters.length+1]||'S').split(' '),
+      start:lessons.length+1,count:0};
     chapters.push(chapter);
     continue;
   }
@@ -75,16 +88,29 @@ for(const line of read('curriculum/cases.txt').split('\n')){
   const [,theme,pages]=groups.find(([end])=>n<=end);
   const pre=chapter.count?n-1:chapter.prior;
   const laws=evidence.filter(([a,b])=>a<=n&&n<=b).flatMap(x=>x[2].split(' '));
-  const refs=[...new Set(['S','43','P',...(n>147?[]:catalog[book].split(' ')),...laws])];
+  const ext=extensions[n-1].split('|');
+  assert.equal(ext.length,3,'追问字段 '+n);
+  const [extId,probe,explanation]=ext;
+  assert.equal(+extId,n,'追问顺序 '+n);
+  const variant=cards[n-1].split('|');
+  assert.equal(variant.length,9,'练习字段数 '+n);
+  const [number,fact,assumption,inference,unsound,challenge,correct,mistake,why]=variant;
+  assert.equal(Number(number),n,'练习顺序 '+n);
+  assert(variant.every(v=>v.trim()===v&&v),'练习空字段 '+n);
+  const updates=revisions.filter(([ids])=>ids.includes(n)).map(([,page,title,note,refs])=>({page,title,note,refs:refs.split(' ')}));
+  const refs=[...new Set(['S','43','P',...updates.flatMap(item=>['R',...item.refs]),...(n>147?[]:catalog[book].split(' ')),...laws])];
   assert(refs.every(k=>sources[k]));
   const article=constitutional.find(([a,b])=>a<=n&&n<=b)?.[2];
   const map=n>147?'自编实践 · '+focus:`${book} · 第${unitNo}单元 ${unit} / 第${chapterNo}课 ${chapter.name} / ${focus}`;
   lessons.push({n,id:code(n),batch:batch(n),book,ch:chapters.length-1,pre,map,theme,pages,refs,
     article,version:n>147?'跨册实践，非教材章节':n>133?legacy:version,material:material(n),
-    focus,title,hook,rule,trap,scene,action,error,transfer,key});
+    focus,title,hook,rule,trap,scene,action,error,transfer,key,updates,
+    card:{fact,assumption,inference,unsound,challenge,correct,mistake,why,probe,explanation}});
   chapter.count++;
 }
 assert.equal(lessons.length,150);
+assert.equal(cards.length,lessons.length);
+assert.equal(extensions.length,lessons.length);
 assert.equal(chapters.length,checks.length);
 const link=k=>`[${sources[k][0]}](${sources[k][1]})`;
 const preTitle=l=>l.pre?`${code(l.pre)} ${lessons[l.pre-1].focus}`:'小学集体活动经验';
@@ -102,7 +128,7 @@ for(let page=0;page<30;page++){
   const id=items[0].batch;
   const pack=[`# 道德与法治 ${id} · ${items[0].id}–${items.at(-1).id}`,'',
   '备课资料，非逐字稿。前批五课全部交付 Google Drive 并独立复听合格后方可由总调度启动。请 Gemini 用 @oral-script-anti-hedge 分课写原创中文口播，每课从核心疑问开始，让学生先判断，解释选择及边界，最后使用下列真实预告。审稿后只用 Gemini TTS 制作纯人声，不加 BGM。不得念出处、编号和编辑备注。逐句复听多音字、专名、漏增字、断句及预告，错处返修重听。','',
-  '统编六三制，以下案例均虚构，答案为有依据的示例，允许其他合理做法。课标页码对应教育部 2022 原件，2025 修订差异尚待逐条核验。教材仅作章框定位，不声称逐页审校。法律按中国内地 2026-12-31 核对快照处理，发布前复核适用规则，不给个案定罪。若需配图，只能用真实生图模型并另行校验标注。',''];
+  '统编六三制，以下案例均虚构，答案为有依据的示例，允许其他合理做法。课标页码对应教育部 2022 原件，2025 年修订提示依据二手对照资料，仅用于教研复核，页码指该对照材料，发布前须对照修订原件。教材仅作章框定位，不声称逐页审校。法律按中国内地 2026-12-31 核对快照处理，发布前复核适用规则，不给个案定罪。若需配图，只能用真实生图模型并另行校验标注。',''];
   if(items.some(x=>x.n>=134&&x.n<=147))pack.push('**暂停送配**。九下按旧版过渡，待核正式修订目录。跨册预告不得声称已对齐九下新版。','');
   for(const l of items){
     if(l.n===1||lessons[l.n-2].book!==l.book||l.n===148)index.push(`## ${l.n===148?'自编实践':l.book+' · '+l.version}`,'',
@@ -112,8 +138,11 @@ for(let page=0;page<30;page++){
       `- ${l.version}。${l.map}。前置为 ${preTitle(l)}。`,
       `- 第四学段 · ${l.theme}（${l.pages} 页）。${l.article?'宪法定位 '+l.article+'。':''}证据号 ${l.refs.join('、')}。`,
       `- 讲解重点：${l.rule}。要辨析的误解为“${l.trap}”。`,
+      ...l.updates.map(u=>`- 修订线索 · ${u.title}（对照材料第 ${u.page} 页）。${u.note}`),
       `- 例题：${l.scene}。比较“${l.action}”和“${l.error}”。前者较恰当，理由联系上述原则。`,
+      `- 变式辨析　${l.card.challenge} 参考选项“${l.card.correct}”。理由为${l.card.why}。`,
       `- 原创新题：${l.transfer} 参考判断：${l.key}。`,
+      `- 延伸追问　${l.card.probe} 参考论证　${l.card.explanation}。`,
       `- 制作素材：${l.material}。复听时特别核对“${l.focus}”。`,
       `- ${preview(l)}`,'');
   }

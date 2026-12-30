@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="interactive/style.css">
   <script defer src="interactive/course.js"></script>
   <script defer src="interactive/labs.js"></script>
+  <script defer src="interactive/exercises.js"></script>
   <script defer src="interactive/app.js"></script>
 </head>
 <body>
@@ -21,7 +22,10 @@
         <label for="query">查找课题或知识点</label>
         <input type="search" id="query" placeholder="如  友谊、法院、EPC080" autocomplete="off">
         <div class="books" id="books"></div>
-        <label class="toggle"><input type="checkbox" id="missed"> 只看待订正</label>
+        <div class="quick">
+          <label class="toggle"><input type="checkbox" id="missed"> 只看待订正</label>
+          <a href="blind.html">情境盲测 →</a>
+        </div>
       </div>
       <nav id="contents" aria-label="课时"></nav>
     </aside>
