@@ -7,7 +7,7 @@ const preview=i=>lessons[i.n] ? lessons[i.n].id+'《'+lessons[i.n].title+'》' :
 const location=(i,c)=>books[c.book]+' · 第'+c.id+'章 '+c.name+' · '+i.section+(c.book===5?'（目录待正式核对）':'')
 const index=['# 初中数学任务树','',
 '六三制人教修订版。200 个原创微课任务、40 个五课批次。每课有诊断、错项反馈、五级练习和资料卡，每章另有章练与通关题。见[逐课核查表](AUDIT.md)。课次是编排单元，不代表已录制或逐条课标验收。九下目录暂定。详见[证据与缺口](SOURCES.md)。','',
-'**制作状态**　[B01 V1 已实听，EPM004、005 待返修](reviews/B01-v1/README.md)。B02–40 仅备料。全批无 BGM 成片待办。批间须五轨全部合格。无凭据不得改为已通过。','',
+'**制作状态**　[B01 V2 五轨均通过模型复听，五课无配乐成片已验件](reviews/B01-v2/README.md)。[Remotion 工程及复核说明](remotion/B01/README.md)。B02–40 仅备料。批间须五轨全部合格。无凭据不得改为已通过。','',
 '**读法**　每章列出知识前置，章内按序学习，可按诊断结果跳转。题号对应知识任务，链接打开五课资料，内含逐课新题、答案和讲解。']
 for(const c of chapters){
   if((c.id-1)%6===0) index.push('','## '+books[c.book]+(c.book===5?'（暂定）':''))
