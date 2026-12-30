@@ -85,7 +85,7 @@ assert(r.pending.has('EPB001-L1')&&r.results.get('@ch2').passed&&r.passed===1)
                         book.locator('[data-pick="2"]').click()
                         book.locator('.feedback.retry').wait_for()
                     if target=='.prose':
-                        p.locator('#back').click();p.wait_for_url(base+'**')
+                        p.locator('#back').click();p.wait_for_url(base+'**');p.wait_for_load_state("networkidle");p.locator("#results").wait_for()
                 assert not errors,errors
                 print('integrated reader passed at',width)
             browser.close()
