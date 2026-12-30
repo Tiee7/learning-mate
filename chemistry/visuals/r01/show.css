@@ -1,0 +1,41 @@
+.episode{font-family:"Noto Sans CJK SC",sans-serif;background:#faf8ee;color:#063b38;line-height:1.25;font-weight:500;font-variant-numeric:tabular-nums}
+.episode *{box-sizing:border-box}
+.episode .mast{display:flex;justify-content:space-between;align-items:center;margin:0 62px;height:80px;border-bottom:2px solid #c3d5cc;font-size:27px;font-weight:bold}
+.episode .mast>span:first-child span,.episode .rubric{color:#0a7564}
+.episode .picture{position:absolute;left:62px;top:105px;height:500px;width:500px;overflow:hidden;border-radius:30px;background:#083937;color:white}
+.episode .imageNote{color:#fdf9e6;font-size:25px;background:#033935ed;position:absolute;bottom:18px;left:18px;padding:9px 15px;border-radius:8px}
+.episode .crop img{position:absolute;width:1012px;height:1012px}
+.episode .ice{transform-origin:0 0;transform:scale(.532);width:940px;height:940px;position:relative}
+.episode .ice .cv-panel{top:0;left:0;height:940px}
+.episode .ice .cv-photo-labels{height:216px}
+.episode .board{display:flex;align-items:center;justify-content:space-evenly;text-align:center;height:100%;font-size:37px}
+.episode .board{flex-direction:column}
+.episode .board b{color:#ffda88;font-size:47px}
+.episode .board small{font-size:25px;color:#bcf4df}
+.episode .tag{background:#195651;width:82%;padding:19px 0;border-radius:18px}
+.episode .tokens{width:475px;height:293px;position:relative}
+.episode .tokens span{position:absolute;width:161px;padding:12px 0;border-radius:33px;color:#09332e;background:#bdf4e3;font-size:33px;font-weight:700}
+.episode .segments{display:flex;justify-content:center;gap:6px;font-size:31px}
+.episode .segments>div{width:141px}
+.episode .segments>div>div{margin:24px 0;height:54px;border:3px solid #fae2bf;border-radius:6px}
+.episode .story{position:absolute;left:612px;top:127px;width:620px}
+.episode .rubric{font-weight:700;font-size:30px;letter-spacing:.04em}
+.episode .headline{font-weight:800;letter-spacing:-1px;margin:22px 0 27px;line-height:1.31;text-wrap:balance}
+.episode .list>div{font-size:34px;display:flex;align-items:center;gap:19px;margin:6px 0;border-radius:14px;min-height:60px;padding:6px 12px 6px 8px}
+.episode .list em{padding:8px;font-style:normal;font-weight:700;font-size:24px;color:#286a60}
+.episode .list .selected{background:#d2f1e0;color:#003830;font-weight:bold}
+.episode .caution{position:absolute;right:61px;bottom:116px;font-size:24px;color:#8d4d11;font-weight:700}
+.episode .caption{position:absolute;bottom:0;width:100%;height:96px;background:#082f30;display:flex;align-items:center;justify-content:center;text-align:center;color:white;font-size:42px;font-weight:600;white-space:nowrap;padding-bottom:5px}
+.episode .progress,.episode .time{position:absolute;bottom:0;height:7px;background:#ffce75}
+.episode .quiz{position:absolute;inset:107px 68px 138px}
+.episode .prompt{font-weight:bold;font-size:46px;margin:18px 0 26px}
+.episode .choices{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.episode .choices>div{border:2px solid #bed7cb;border-radius:16px;display:flex;align-items:center;font-size:31px;font-weight:600;gap:17px;height:110px;padding:0 18px}
+.episode .choices b{display:grid;place-items:center;height:57px;min-width:57px;background:#d5ebe0;border-radius:50%;color:#064a40}
+.episode .choices .saying{border-color:#216f65;background:#e2f4ec}
+.episode .choices .answer{background:#09534a;color:white;border-color:#09534a}
+.episode .choices .answer b{background:#ffdc8b}
+.episode .quiz aside{position:absolute;right:0;top:-4px;color:#825019;font-size:30px;font-weight:bold}
+.episode .quiz .solved{color:#016050}
+.episode .hint{font-size:27px;color:#365d53;margin-top:23px}
+.episode .time{height:9px;bottom:28px;background:#16816e;border-radius:6px}

@@ -144,8 +144,10 @@ for(const [id,z] of [['40',1],['42',2]]){
     assert.deepEqual([end.a,end.b,end.pairs],z===1?[2,0,3]:[0,2,3]);
   });
 }
-test('only the two original generated PNGs are bundled and no media is wired',async()=>{
+test('only the approved generated PNGs are bundled and no media is wired',async()=>{
   const hashes={
+    'r01-light.png':'4a8e81654acf937d280d19915d1e120804d043687b498b93cc7bcee4959d0182',
+    'r01-material.png':'923c882eed4dbe8bc7625dc4b4bf0f1792c53aead226cbc9247c2f1dfbac2a55',
     'ice.png':'e0821669e085244f10a972769d8665dcd24aef3136619b00fefb7a345652f147',
     'carbon.png':'3c12a467738dc8f90585970af4fa096a5f4a23518f90ab461e70a32fae449ad7',
   };
