@@ -1,8 +1,8 @@
 // Export a single offline HTML file without a bundler, mirrors or remote dependencies.
 import {readFileSync,writeFileSync} from 'node:fs'
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8')
-const files=Object.fromEntries(['lessons','practice','exit'].map(n=>[n,read(n+'.txt')]))
-const modules=['course','labs','app'].map(file=>{
+const files=Object.fromEntries(['lessons','practice','exit','drills'].map(n=>[n,read(n+'.txt')]))
+const modules=['course','progression','labs','app'].map(file=>{
   const js=read(file+'.mjs').replace(/^import .* from .*$/gm,'').replace(/^export /gm,'')
   return file==='app' ? js.replace(/const read=async name=>\{[\s\S]*?\n\}/,'const read=async name=>'+
     'data[name]') : js

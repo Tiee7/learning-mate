@@ -1,0 +1,60 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {reference,diagnostic} from './solutions.mjs'
+import {readDrills,isRight,explainMiss,blindSet} from '../progression.mjs'
+import {parseCourse,correctNumber} from '../course.mjs'
+const load=name=>readFileSync(new URL('../'+name+'.txt',import.meta.url),'utf8')
+const {lessons,chapters}=parseCourse(load('lessons'),load('practice'))
+readDrills(load('drills'),lessons)
+const exits=load('exit').trim().split('\n').map((row,i)=>{
+  const [question,answer,explain]=row.split('|')
+  return chapters[i].exit={question,answer,explain}
+})
+test('200 original prompts match separate expected outcomes',()=>{
+  assert.equal(diagnostic.length,200)
+  const differences=lessons.flatMap((q,i)=>q.answer===diagnostic[i]?[]:[q.id+' '+q.answer+' vs '+diagnostic[i]])
+  assert.deepEqual(differences,[])
+})
+test('1000 exercise responses agree with separately calculated solutions',()=>{
+  const differences=[]
+  for(const [i,l] of lessons.entries())for(const [j,q] of l.drills.entries()){
+    const expected=reference[i][j]
+    const parts=q.answer.split('/').map(Number)
+    const valid=q.binary?expected===q.answer:Math.abs(parts[0]/(parts[1]??1)-expected)<1e-10
+    if(!valid) differences.push([i+1,j+1,q.question,q.answer,expected])
+    assert.equal(isRight(q,q.binary?(q.answer==='是'?'否':'是'):'897219'),false)
+    assert.ok(isRight(q,q.answer))
+  }
+  assert.deepEqual(differences,[])
+  assert.equal(new Set([...lessons,...lessons.flatMap(i=>i.drills),...chapters.flatMap(c=>c.levels),...exits].map(i=>i.question)).size,1404)
+})
+test('rational grading: exact strings, invalid input and full-width signs',()=>{
+  assert.equal(correctNumber('.00000000001','0'),false)
+  assert.equal(correctNumber('0.33333333333333','1/3'),false)
+  assert.equal(correctNumber('9007199254740993','9007199254740992'),false)
+  for(const input of ['−.50','１／－２','2.5/−5','-.1/0.2','-1.0/2.0'])assert.ok(correctNumber(input,'-1/2'))
+  for(const input of ['', '1/0','—','()','0x1','1e3','1/2/2'])assert.equal(correctNumber(input,'0'),false)
+})
+test('blind sampling without replacement until the available pool is exhausted',()=>{
+  for(let b=0;b<6;b++){
+    const counts={}
+    for(let i=0;i<4;i++){
+      const set=blindSet(chapters,b,counts,()=>.73)
+      assert.equal(new Set(set.map(q=>q.key)).size,5)
+      for(const q of set){
+        assert.equal(chapters[Number(q.key.split('-')[0])-1].book,b)
+        assert.ok(!counts[q.key])
+        counts[q.key]=1
+      }
+    }
+  }
+})
+test('response-specific checks and edge cases',()=>{
+  const miss=(n,l,value)=>explainMiss(lessons[n-1].drills[l-1],value,lessons[n-1])
+  assert.match(miss(1,1,'12'),/符号/)
+  assert.match(miss(11,2,'-7'),/分母/)
+  assert.match(miss(165,2,'7'),/倍数/)
+  assert.match(miss(68,3,'4'),/端点/)
+  assert.match(miss(98,5,'3'),/原分母/)
+})

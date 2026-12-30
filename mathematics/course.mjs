@@ -62,4 +62,21 @@ export function numberInput(value) {
   const [a,b=1]=parts.map(Number)
   return b && Number.isFinite(a) && Number.isFinite(b) ? a/b : NaN
 }
-export const correctNumber=(v,target)=>Math.abs(numberInput(v)-numberInput(target))<1e-10
+// Preserve exact decimal and fraction input, including numbers smaller than 1e-10.
+// Numeric arguments occur only in test calculations and may carry floating point roundoff.
+function ratio(v){
+  const parts=String(v).normalize('NFKC').replaceAll('−','-').trim().split('/').map(x=>x.trim())
+  const decimal=s=>{
+    const [ whole, cents='' ]=s.split('.')
+    return [BigInt((whole+cents).replace(/^\+/,'')), 10n**BigInt(cents.length)]
+  }
+  const [a,b]=decimal(parts[0]), [c,d]=decimal(parts[1]??'1')
+  return [a*d,b*c]
+}
+export function correctNumber(v,target){
+  const a=numberInput(v),b=numberInput(target)
+  if(!Number.isFinite(a)||!Number.isFinite(b))return false
+  if(typeof v==='number')return Math.abs(a-b)<1e-10
+  const [p,q]=ratio(v),[r,s]=ratio(target)
+  return p*s===q*r
+}
