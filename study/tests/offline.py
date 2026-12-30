@@ -1,5 +1,6 @@
 """Verify the exported artifact in an isolated Chromium profile with the server actually stopped."""
 from pathlib import Path
+from journey import journey
 from urllib.parse import urlencode,urlsplit
 from html.parser import HTMLParser
 import posixpath
@@ -46,7 +47,7 @@ def test(temp,bundle):
         t=Thread(target=srv.serve_forever,daemon=True);t.start()
         base=f'http://127.0.0.1:{srv.server_port}'
         browser=pw.chromium.launch(executable_path=shutil.which('chromium'),headless=True)
-        c=browser.new_context(viewport={'width':390,'height':844})
+        c=browser.new_context(has_touch=True,viewport={'width':390,'height':844})
         errors=[]
         c.on('request',lambda req:errors.append(req.url) if not req.url.startswith(base+'/') else None)
         p=c.new_page()
@@ -112,13 +113,13 @@ def test(temp,bundle):
             f.locator('[data-go=step-0]').first.click()
             f.get_by_text('核对自己的时间后再承诺',exact=True).click()
             expect(f.locator('#study')).not_to_contain_text('待订正')
-            p.goto(base+'/study/review.html?kind=pair&category=repeat')
+            p.goto(base+'/study/review.html?kind=gap&category=repeat')
             expect(p.locator('#found')).to_contain_text('1 项')
             p.locator('[data-mark]').select_option('query')
             p.reload()
             expect(p.locator('[data-mark]')).to_have_value('query')
             p.locator('.targets a').last.click()
-            expect(p.frame_locator('#lesson').locator('body')).to_contain_text('I want to ___ the chess club.')
+            expect(p.frame_locator('#lesson').locator('body')).to_contain_text('Our club needs a singer. Can you join ___?')
             p.locator('#back').click()
             expect(p.locator('#category')).to_have_value('repeat')
             p.locator('[data-kind=edition]').click()
@@ -132,6 +133,26 @@ def test(temp,bundle):
             expect(p.locator('[data-key="matrix/biology/EPB037"]')).to_be_visible()
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
             print(width,'offline audit, saved draft, native task, export and KB lookup OK',flush=True)
+            p.goto(base+'/study/?s=chinese&q=EPC009&kind=course')
+            p.locator('article[data-id="EPC009"] .film').click()
+            expect(p.locator('#found')).to_contain_text('1 项')
+            expect(p.locator('[data-key="films/chinese/EPC009"]')).to_contain_text('仅核清单')
+            expect(p.locator('article .sources a')).to_have_count(3)
+            p.locator('[data-confirm]').first.click()
+            p.locator('#who').fill('TEST-3')
+            p.locator('#where').fill('清单定位 EPC009')
+            p.locator('#decision').select_option('compare')
+            p.locator('#why').fill('仅为离线复核流程测试。')
+            p.locator('#own').check()
+            p.locator('#confirm button[type=submit]').click()
+            expect(p.locator('#teacher')).not_to_be_visible()
+            p.reload()
+            expect(p.locator('.reviewed')).to_contain_text('TEST-3')
+            expect(p.locator('#hold')).to_contain_text('未放行')
+            print(width,'offline EPC009 ledger-only and teacher record persist without release',flush=True)
+            # Fresh learner state for the second width in this isolated profile.
+            if width==1366:p.evaluate("for(const k of ['learning-mate.biology.v1','learning-mate.study.v1.biology'])localStorage.removeItem(k)")
+            journey(p,base,width)
             p.goto(base+'/platform/#batches')
             p.locator('#demo').click()
             expect(p.locator('#feedback')).to_contain_text('示例')

@@ -15,6 +15,11 @@ def run(browser,base):
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     context.on('request',lambda r:errors.append(r.url) if not r.url.startswith(base) else None)
+    old=json.loads((DATA/'r5-cases.json').read_text())
+    for sub in ['english','history']:
+        item=next(g for g in group_list if g['id']==sub)
+        extras=sorted({c[k] for c in old['pairs'] if c['subject']==sub for k in ['left','right'] if not any(c[k] in keys for keys in item['repeated'])})
+        item['repeated'].append(extras)
     total=0
     for entry in group_list:
         sub=entry['id']
@@ -39,7 +44,7 @@ def run(browser,base):
             print(sub,*group,'all native prompts visible',flush=True)
     assert total==140 and not errors,(total,errors)
     context.close()
-    print('Passed 140 original task positions in 63 groups at 390 px',flush=True)
+    print('Passed all 140 prior task positions, including all seven revisions at 390 px',flush=True)
 
 if __name__=='__main__':
     with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT))) as server:

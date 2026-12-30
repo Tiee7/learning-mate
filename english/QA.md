@@ -10,6 +10,7 @@
 python3 -B build.py --check
 python3 -B tests/content.py
 python3 -B tests/review.py
+python3 -B tests/b02_b03.py
 node --check app.js
 node --check workshop.js
 node --check oral.js
@@ -30,7 +31,26 @@ python3 -B audit/score.py
 |外置练习原型|经授权的只读工作区版本 `2f68504`，实际设置 `ENGLISH_PROTOTYPE_DIR` 后 5 项测试通过。导入 9 道和 77 道两种版本，首轮 10 道全错，第二轮 10 道同知识点同组未见题全对，保留 20 条记录。缺少外置原型时最后一项会显式跳过。原仓库工作树干净。|
 |独立复听表|空表返回 B01 尚未完成，缺行、换序和课题变更均被拒绝。只核记录完整性，未生成声音，也未替真实听辨作结论。|
 
-稳定回归时 `course.js` SHA-256 为 `fb08999e7a4bc64b6cdb656a1cce30caf09892d0e24b6f11ff9b2f7cc47dc6ad`。可用 `sha256sum course.js` 比对。视口为无界面 Chromium 模拟，非真机或系统级字体缩放。云端 Chromium 策略不允许直接导航至 file://，仅验证了静态 HTTP 方式。
+第三轮回归时 `course.js` SHA-256 为 `fb08999e7a4bc64b6cdb656a1cce30caf09892d0e24b6f11ff9b2f7cc47dc6ad`。可用 `sha256sum course.js` 比对。视口为无界面 Chromium 模拟，非真机或系统级字体缩放。云端 Chromium 策略不允许直接导航至 file://，仅验证了静态 HTTP 方式。
+
+## B02 首次交付与 B03 备料
+
+- [首版独立复听](audit/B02-LISTENING.md)核查五篇稿、五条原音和校音表。实听结论另存于仓库外的独立记录。检查器返回 B02 退修 EN006、EN007、EN009、EN010，保留 EN008。
+- [EN008 云端成片](https://github.com/Tiee7/mrcloud/tree/edu/20261231-english/english/episodes/EN008)已核对解码的 2,162 帧、46 条字幕和 187 个变化帧。私有云盘回读的成片已完整复听，视频、字幕、报告和工程包逐字节一致。其余四课没有制片。
+- 用 `python3 -B tests/b02_b03.py --source 私有短名目录` 对照 11 份文件指纹并重新解码实测留白。无参数时只查表中记录及[下批备料](briefs/B03-HANDOFF.md)的五课主问题、示例、题目、答案、预告、复用行号和两条数字线索。未启动下一批。
+
+## 第五次课程馆复核与 B01 归档更新
+
+- [EN005 第三版实听](audit/EN005-v3-listening.md)与旧版同源片段复核通过。原 EN001–004 未重配或重制。私有复听表在 EN005 返修后移至 B02，未代为发起 B02。五课合计 16,104 帧，256 条字幕。
+- [旧稿双向复核](audit/legacy24/)已补齐 V2 精修稿文本证据。未获对应录音，未验另外两版。运行 `python3 -B audit/legacy24/build_map.py --check` 校验 245 行课程、24 行旧课与 264 个对应关系。
+- [r5 的两组重复](practice/ORAL.md)仅调整 EN036-R3、EN187-R3。运行 `python3 -B tests/positions.py` 复算题干与上下文。修订后 course.js SHA-256 为 `271fe73e63e2ca103ae6fb811fba0d4de5baefb166f8b0d44f5bea35e402104d`。主站与口语浏览器回归通过。
+
+## B01 第二次听审与成片核验（历史记录）
+
+1. [v2 返修单](audit/B01-LISTENING-v2.md)按解包文件逐个比对，EN001 原声和原稿未改。独立听音后，四课通过，EN005 约 60.12 秒有疑似额外的 /s/，单独退修。未使用语音转写代替听音。仓库外的复听表实跑返回 B01 退修 EN005。补测退修、空白、同一人署名和异常枚举值。核对五份出版方目录存档并复跑生成与内容测试。
+2. 仅依逐课授权制作 EN001–004。四课分别 2,848、3,574、3,071、3,145 帧，全部解码通过。190 个字幕起点各检查一次可见性及左右安全区。另对 EN002–004 的 708 张 Remotion 变化帧逐张对照，修复首轮定帧封装尾部变长的问题后再验。成片视频与音频流最长差 37 毫秒。原音与输出按 5 秒分窗，最低相关系数 0.999121。此检查用于发现错轨和错位，不评价发音。
+3. 私有 Drive 四份 MP4、四份 SRT 均回读逐字节相同。抽听回读成片的晚间问候、J/K/G、Tess 拼读、thanks 示范。[mrcloud 英语分支](https://github.com/Tiee7/mrcloud/tree/edu/20261231-english/english/episodes/B01-v1.0)存成片清单和时间码。未制作 EN005，未开启 B02。教师审定与学校印次核实仍待完成。
+4. EN001 原稿的复用说明提到《初中英语核心语法与语音主线口播稿（第1课–第24课）》的三个版本。此项是制作方说明。当前可查 Drive、文件库和英语工作区未定位三版原文，未验证其逐课内容、字句差异或重合情况。旧稿在用户本机，不以制作方说明推断已完成复核。
 
 ## 第三轮增量验证
 
@@ -64,7 +84,7 @@ python3 -B audit/score.py
 
 ## 交接次序
 
-1. [B01 首次独立听审及返修时间码](audit/B01-LISTENING.md)已登记。待总调度安排修订并重新听审通过，暂不启动 B02 和视频。
+1. [B02 首次复听](audit/B02-LISTENING.md)已登记。四课定点返修后须逐课重新实听。B03 的提交权保留给总调度。
 2. 以学校实用版权页和九下正式目录校验印次、页码、题名、戏剧顺序和语法范围，再重验相邻预告。需补词表逐项覆盖、长篇阅读、自由表达评价和真实听辨。
 3. 通过独立复听后才制作无背景音乐的视频，按 [mrcloud 目录标准](https://github.com/Tiee7/mrcloud/blob/522dfffeccebf8eb6860fe92d85edcc921db0ca3/COURSE-STRUCTURE.md)另行归档，保留旧文件。
 4. 本分支未提供可核对的分项积分计量数据，无法报告实际用量。未申请或购买任何额外额度。

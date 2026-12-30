@@ -77,7 +77,7 @@ function compare(s,left,right){
 }
 const index=json('study/data/index.json')
 // Changing even one subject invalidates manual decisions, links and risk references.
-const pins='9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3 773b30022b993bb44cc8bba8843557ed25e814a8 ab254ebbe8d4008c9a0716c452af5f689364a1fc bb909515c40ad57b360d3130effd0872dba3366a 3f0367d024421dc0f71e41c4a1c726364f03a471 ad1ebe23c300ea823107494e282d5ac142d6fb80 dd05114557823b65dedbb3e06221a0537865b7f2 88c2a69ad016dc9061409d236c29a939704661a9 b8c8096d94cd735b6bbf2c5c4542252ff4d4b6cd'.split(' ')
+const pins='9ba7af48b979b3ebc4aed75a0fefdda2eb711bf3 5a97e5310f4a940cb6fd4295653c16cfffe605e0 bcade58081dc2076a9cd07fd27d9955424281df5 b99ffb3ace2870b98d6b552cc1c853121c8d87ba 2cea43f2618bf582034ca1af95fb80cbf45feed9 ad1ebe23c300ea823107494e282d5ac142d6fb80 ddcffdda56999a20eee79409abc0760df5822ee8 7fd74db22a37e9dc246cd0ef81a7061983d83233 551eced91890cf4039912804ba306e2c59fa14ec'.split(' ')
 assert.deepEqual(index.map(s=>s.sha),pins,'需重核版本、抽查证据与人工分类')
 const audit={v:1,pins:{},pairs:[],sets:[],gaps:[],sections:{}}
 const dups=json('study/data/duplicates.json')
@@ -151,6 +151,44 @@ for(const s of sources)for(const [i,l] of s.lessons.entries()){
   assert(note&&!/undefined/.test(note),s.id+'/'+id)
   audit.focus[s.id+'/'+id]=note
 }
+// Track the r5 adjudication cohort even after a corrected pair drops out of the current overlap index.
+const old=json('study/data/r5-cases.json')
+const item=(s,k)=>sources.find(x=>x.id===s).tasks.find(t=>t.key===k)
+const changed=new Set()
+audit.follow=old.pairs.map(({subject,left,right,category})=>{
+  const a=item(subject,left),b=item(subject,right)
+  assert(signature(old.targets[left])===signature(old.targets[right]))
+  const edits=[a,b].filter(t=>signature(t)!==signature(old.targets[t.key])).map(t=>t.key)
+  for(const k of edits)changed.add(k)
+  const separated=signature(a)!==signature(b)
+  const active=audit.pairs.some(t=>t.subject===subject&&t.left===left&&t.right===right)
+  assert.equal(separated,!active)
+  assert.equal(separated,edits.length>0)
+  for(const t of [a,b]){
+    const q=native(subject,t)
+    assert.equal(q.answers.length,1)
+    assert(q.options.includes(q.answers[0])&&q.why)
+    if(subject==='english')assert.equal(q.answers[0],({'EN036-R3':'us','EN187-R3':'whether','B08-L1':'join','B38-L2':'the box is'})[t.key])
+  }
+  return {subject,left,right,category,separated,edits}
+})
+assert.deepEqual([...changed].sort(),['8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B','EN036-R3','EN187-R3'])
+audit.priorSets=old.sets.map(x=>({...x,current:audit.sets.find(y=>y.subject===x.subject&&y.key===x.key)?.hits||[]}))
+assert.equal(audit.priorSets.length,22)
+assert.equal(audit.follow.length,14)
+assert.equal(audit.follow.filter(p=>p.separated).length,6)
+assert.equal(audit.gaps.length,0)
+console.log('R5 跟踪 14 对，改动 7 题，6 对分离，8 对仍重合；原 22 套中仍有重合',audit.sets.length)
+// A synonym can hide a repeated fact from the strictly textual measure.
+// Scope this check to the history team's documented example, not a general synonym merger.
+const bandung=['8B04-1','9B19-1'].map(k=>item('history',k))
+const [first,second]=bandung.map(t=>native('history',t))
+assert.notEqual(signature(bandung[0]),signature(bandung[1]))
+assert.equal(first.prompt.replace('召开','举行'),second.prompt)
+assert.deepEqual([...first.answers],['1955年4月'])
+assert.deepEqual([...first.answers],[...second.answers])
+assert.notDeepEqual([...first.options].sort(),[...second.options].sort())
+console.log('另核万隆 A1 同义题对 8B04-1 / 9B19-1，区别于按文字计算的重复')
 const file='study/data/review.json'
 const content=JSON.stringify(audit)+'\n'
 assert(Buffer.byteLength(content)<524288)

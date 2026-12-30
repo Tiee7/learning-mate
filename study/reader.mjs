@@ -19,6 +19,7 @@ async function start(){
   const exam=q?.kind==='exam',level=q?.level||0
   let route=x.route
   if(subject==='biology'&&q)route+='/'+(exam?q.key.split('-')[1]:level?'L'+level:'diagnose')
+  if(subject==='biology'&&!q&&!unit&&['practice','points','lab'].includes(params.get('view')))route+='/'+params.get('view')
   if(subject==='physics'&&q&&q.track!=='scenario')route+='/'+(exam?'exam':unit?(level?'unit':'notes'):'practice')
   if(subject==='geography'&&level&&!unit)route='practice/'+id
   if(subject==='english'&&unit&&q){
@@ -105,6 +106,36 @@ async function start(){
     let last=''
     function update(){
       const hash=frame.contentWindow.location.hash.slice(1)
+      // The native biology reader changes its hash inside an iframe. Preserve the
+      // stage and chapter on reload, without carrying a previous question into it.
+      if(subject==='biology'){
+        if(hash===last)return
+        last=hash
+        const [part,stage]=hash.split('/')
+        const item=s.lessons.find(l=>l.route===part)||s.groups.find(g=>g.route===part)
+        $('raw').href='../biology/#'+hash
+        if(!item){
+          $('title').textContent=document.title=s.name+' · 学科教材'
+          $('warning').textContent=[anchor?.hold,hint].filter(Boolean).join('　')
+          return
+        }
+        const lesson=item.kind==='lesson'?item:s.lessons.find(l=>l.unit===item.id)
+        const target=stage==='diagnose'?'L0':stage
+        const task=target&&s.tasks.find(t=>t.owner===item.id&&t.key===part+'-'+target)
+        const next=new URL(location.href)
+        next.searchParams.set('id',item.id)
+        next.searchParams.delete('view')
+        if(task)next.searchParams.set('q',task.key)
+        else{
+          next.searchParams.delete('q')
+          if(['practice','points','lab'].includes(stage))next.searchParams.set('view',stage)
+        }
+        if(next.href!==location.href)history.replaceState(null,'',next)
+        if(item===lesson)remember(store,s,lesson.id,'visit')
+        $('title').textContent=document.title=s.name+' · '+item.title
+        $('warning').textContent=[lesson?.hold||lesson?.note,task?info:'',hint].filter(Boolean).join('　')
+        return
+      }
       const active=subject==='chinese'?d.querySelector('[data-do="lesson"][aria-pressed=true]')?.dataset.val:''
       const cross=subject==='history'&&d.querySelector('#cross[open] [data-case][aria-current=true]')
       const key=active?'EPC'+active.padStart(3,'0'):cross?'R'+(Number(cross.dataset.case)+1):hash.replace(/^(?:lesson|practice)\//,'').split('/')[0]

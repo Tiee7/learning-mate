@@ -133,3 +133,7 @@ register('九下','统编《世界历史》九下 · 2026修订教学目录暂�
 // 九下20补充 https://www.wto.org/english/thewto_e/30y_e/30ytimeline_e.htm
 // 九下21补充 https://www.un.org/zh/about-us/un-charter/chapter-1
 // 九下6补充 https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/
+// 九下17补充 https://european-union.europa.eu/principles-countries-history/principles-and-values/founding-agreements_en
+// 九下18补充 https://www.pep.com.cn/xw/zt/hd/sktbjc/zcjd/202606/t20260612_2006843.html
+// 九下18补充 https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/oz_678770/1206_679110/1206x0_679112/
+// 九下18补充 https://www.un.org/zh/about-us/member-states/russian-federation

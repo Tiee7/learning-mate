@@ -1,6 +1,6 @@
 # 学伴 · 初中课程馆
 
-[课程馆](index.html) · [独立核查](review.html) · [第五轮证据](REVIEW.md) · [版本与差错报告](AUDIT.md) · [学科提交](lock.json) · [总览数据](data/index.json) · [五课资料与验收](../platform/README.md) · [许可边界](../platform/SOURCES.md)
+[课程馆](index.html) · [独立核查](review.html) · [第六轮验收](R6.md) · [第五轮证据](REVIEW.md) · [版本与差错报告](AUDIT.md) · [学科提交](lock.json) · [总览数据](data/index.json) · [五课资料与验收](../platform/README.md) · [许可边界](../platform/SOURCES.md)
 
 在 learning-mate 的集成分支根目录运行 Python 3.11+ 静态服务。打开 `http://127.0.0.1:3177/study/`，按年级、学科、题型或关键词筛选。回到课程馆会保留筛选条件和页码。原地理站仍在仓库根目录，教研室在 `/platform/`。不要从包含私有听审材料的目录提供服务。
 
@@ -13,11 +13,11 @@ python3 -m http.server 3177 --bind 127.0.0.1
 - 版本标签随学科记录展示。教研室和命令行依据同一份 [限制表](../platform/snapshot.mjs)，对标记了版本或稿音复用限制的课保留拦截。具体纸书版次、地方教学进度与人工审核请回看各科出处。
 
 - 九下 126 课受版本限制。生物 53 课的册界、节次和印次仍需结合纸书复核。题位含开放任务与自评，各科的本地通关规则见审查报告。教师签审与媒体放行均需另行验收。
-- “版本与覆盖”内可查逐课与共享五级、题位去重、科内重复题和各科返修记录。已存在的影片只链接归档说明，ZIP 不含音视频。外部链接需要网络和相应权限。
+- “版本与覆盖”内可查逐课与共享五级、题位去重、科内重复题和各科返修记录。已核影片按证据范围链接文件或清单，ZIP 不含音视频。外部链接需要网络和相应权限。
 
 ## 独立核查
 
-课程馆右上角进入核查台。可筛选优先四课、77 个额外题位、179 条印本限制、21 个重点抽查样本和 1,189 行逐课矩阵。搜索 `=课号` 精确匹配，普通搜索含课名、先修与跨科提示。草记使用独立的版本键，仅存当前浏览器，不写入学科成绩。CSV 包含当前筛选的所有页，不导出学生作答。点击原题后可按原页进度做题，左上角返回原筛选。完整范围与未通过原因见 [REVIEW.md](REVIEW.md)。
+课程馆右上角进入核查台。跟踪上轮 14 对原题和 22 套五级，另列当前 71 个额外题位、179 条印本限制、22 个重点抽查、59 条成片记录和 1,189 行矩阵。搜索 `=课号` 精确匹配。原题与课组按学科原流程解锁，返回后保留筛选。草记、教师复核和学生作答分开保存。仅本地教师记录可随筛选结果导出，不导出学生作答。归档表内 27 条仅核清单，32 条核文件，其中化学两条只能对应课题。具体范围及未放行原因见 [第六轮验收](R6.md)。
 
 ## 离线运行包
 
@@ -59,18 +59,21 @@ node --test study/tests/*.test.mjs platform/tests/*.test.mjs
 python3 -B study/tests/browser.py
 python3 -B study/tests/review.py
 python3 -B study/tests/repeated.py
+python3 -B study/tests/journey.py
+python3 -B study/tests/delta.py
 python3 -B study/tests/offline.py
 bash study/tests/subjects.sh
 node study/check.mjs --full
 ```
 
-`sync.py` 需本地已有锁定提交的 Git 对象。首次浅克隆可执行 `git fetch --no-tags origin 'refs/heads/edu/20261231-*:refs/remotes/origin/edu/20261231-*'`。脚本比对工作树、暂存区和各科固定提交中的文件对象，核查体积与隐私风险。运行原科脚本时若设置 MRCLOUD_GEO 指向固定提交的 geography 目录，将额外执行 410 条记录溯源及 15 个旧视频归档检查。集成浏览器检查可指定 STUDY_CAPTURES 为仓库外目录。
+`sync.py` 需本地已有锁定提交的 Git 对象。首次浅克隆可执行 `git fetch --no-tags origin 'refs/heads/edu/20261231-*:refs/remotes/origin/edu/20261231-*'`。脚本比对工作树、暂存区和各科固定提交中的文件对象，核查体积与隐私风险。`tests/delta.py` 比较第五轮提交与九科原分支祖先，需完整历史。运行原科脚本时若设置 MRCLOUD_GEO 指向固定提交的 geography 目录，将额外执行 410 条记录溯源及 15 个旧视频归档检查。集成浏览器检查可指定 STUDY_CAPTURES 为仓库外目录。
 
 `check.mjs` 检查快照可复现性，`--full` 额外要求逐课五级、分组章测、无待核重复题位、无版本阻塞且九科都可用。当前快照的完整覆盖检查预期退出 1。生成成功不放行任何音视频批次。
 
 [归档检查](tests/archive.py)另需可读取相应 Git 对象的 mrcloud 本地副本。文件只读，视频解码在临时目录完成。数学播放器测试需要独立检出的归档根目录，包含 mathematics/episodes/B01-v2 及分课目录。语文无声排练测试使用仓库外的学科副本，按其 stage/README.md 安装并构建。英语桥接器的外置原型测试只在已提供授权原型且设置 ENGLISH_PROTOTYPE_DIR 时执行。
 
 ```sh
+python3 -B study/tests/films.py /path/to/mrcloud
 python3 -B study/tests/archive.py /path/to/mrcloud
 python3 -B mathematics/remotion/B01/player_test.py /path/to/math-archive
 ```
@@ -78,4 +81,4 @@ python3 -B mathematics/remotion/B01/player_test.py /path/to/math-archive
 升级某科时只在新集成工作区检出该科已审核目录，保留各科原分支，写入 lock.json 的精确 SHA。逐科核对来源，再更新 media.mjs 中的证据路径、状态与完整提交号，旧记录不可直接沿用。重新核查数据模型、路由与本地状态适配器，再运行 `python3 -B study/sync.py --write` 和 `node study/build.mjs --write`，审阅实测差异后更新独立期望值及审查报告。历史大幅审查截图不随工作树交付，源分支仍保留。运行包可用 `python3 -B study/package.py /tmp/learning-mate.zip` 生成。
 
 
-第五轮核查逻辑见 [audit.mjs](audit.mjs) 和 [criteria.mjs](criteria.mjs)。新提交要重新审定学科版本、重复分组、风险证据和跨科建议，更新版本键，随后执行 `node study/audit.mjs --write` 刷新数据。用 `node study/tests/export.mjs /tmp/study-r5-lists` 将五份空白复核 CSV 写入仓库外尚不存在的新目录。浏览器草记不会被命令行读取。
+跨版本审查逻辑见 [audit.mjs](audit.mjs) 和 [criteria.mjs](criteria.mjs)。新提交要重新审定学科版本、重复分组、风险证据和跨科建议，更新版本键，随后执行 `node study/audit.mjs --write` 刷新数据。用 `node study/tests/export.mjs /tmp/study-r6-lists` 将七份空白复核 CSV 写入仓库外尚不存在的新目录。浏览器草记不会被命令行读取。

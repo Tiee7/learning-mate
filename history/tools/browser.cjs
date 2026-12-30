@@ -28,6 +28,36 @@ async function test(){
     await page.goto(url);
     const explore=await require('./explore-browser.cjs')(page,url,widths);
     console.log(explore);
+    await page.evaluate(()=>localStorage.setItem(key,JSON.stringify({
+      revision:2,done:{'9B18-1':true,'9B18-1-B':true,'8B03-2-B':true,'8B05-2-B':true,'8B08-2-B':true,'8B08-1':true},
+      pass:{'9B-5':{first:4,total:5}},wrong:{'8B08-2':{id:'8B08',index:2,error:'空间错位'}}
+    })));
+    await page.evaluate(()=>history.replaceState(null,'','#9B18'));await page.reload();
+    await page.click('[data-tab="2"]');await page.click('[data-level="1"]');
+    assert((await page.locator('#panel').innerText()).includes('保留原题'));
+    assert(await page.evaluate(()=>Object.keys(progress.priorR5).length===5&&!progress.done['9B18-1']&&
+      progress.done['8B08-1']&&progress.pass['9B-5'].first===4&&progress.wrong['8B08-2'].index===2));
+    await page.click('#quiz label:has-text("1990年")');
+    await page.click('#quiz [type="submit"]');
+    assert((await page.locator('#quiz .feedback').innerText()).includes('国家主权宣言'));
+    await page.reload();await page.click('#wrong');await page.click('[data-review="9B18-1"]');
+    await page.click('#quiz label:has-text("1991年")');await page.click('#quiz [type="submit"]');
+    await page.reload();
+    assert(await page.evaluate(()=>progress.done['9B18-1']&&!progress.wrong['9B18-1']&&progress.priorR5['9B18-1']));
+    const r5=await page.evaluate(picks=>{
+      for(const [key,answer] of Object.entries(picks)){
+        const [id,n,v]=key.split('-');
+        route(Course.get(id),false);setTab(2);
+        step=Number(n);variation=Number(!!v);practice();
+        const label=[...document.querySelectorAll('#quiz label')].find(l=>l.textContent===answer);
+        if(!label)throw Error('missing option '+key);
+        label.click();$('quiz').requestSubmit();
+        if(!progress.done[key]||!$('quiz').innerText.includes('判断正确'))throw Error('blind pick '+key);
+      }
+      return Object.keys(picks).length;
+    },require('./blind-r5.cjs')());
+    assert.equal(r5,7);
+    console.log({revisedDeck:r5,creditMigration:true});
     await page.evaluate(()=>{progress=emptyProgress();localStorage.clear()});
     await page.goto(url+'#7B01');await page.reload();
     await page.setViewportSize({width:390,height:844});

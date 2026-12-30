@@ -1,3 +1,5 @@
+import {record,current,decisions,today} from './teacher.mjs'
+import {archiveLink} from './film-index.mjs'
 import {storage,status} from './state.mjs'
 import {review,labels,marks,mark,storeKey,source,filter,csv,pending} from './review-model.mjs'
 import {categories} from './criteria.mjs'
@@ -6,23 +8,28 @@ const E=text=>String(text??'').replace(/[&<>"']/gu,c=>({'&':'&amp;','<':'&lt;','
 const storageBox=storage(()=>localStorage,msg=>{$('storage').hidden=false;$('storage').textContent=msg})
 const options=map=>Object.entries(map).map(([v,t])=>'<option value="'+E(v)+'">'+E(t)+'</option>').join('')
 const hints={
-  gap:'每套至少有一道题与科内其他题位重合。比较了逐课和共享共 1,551 套，未见整套五题重复。按课列出需优先复核的题位。',
-  pair:'共 63 组，每项与组内首题比对。77 个额外题位中有 63 个共用先修诊断。答案文字不同也可能指同一事实。',
+  gap:'跟踪上轮 14 对疑似重合题。6 对题面已分离，8 对仍重合。先看两侧原题再记录意见，题面不同仍需教师判断。',
+  sets:'复查上轮 22 套，10 套已无重合，12 套仍有局部重合。按题干与材料比对，1,189 个节点均有一套无重合五级。另查重点抽查的万隆 A1 同义题。',
+  pair:'当前 58 组共 71 个额外题位。63 个为先修共用，8 个为历史题需复审。每项与组内首题比对。',
+  films:'32 部核过 MP4 文件，27 部仅核到原科复听与云盘归档清单。化学 2 部按课题关联，不计为逐课成片。旧片另存。链接需联网，不在本包播放。',
   edition:'共 126 课九下与 53 课生物有明确限制。公开书目、结构图和试教记录各有适用范围。其他课程也需核本校用书，物理、化学、地理等另见课程矩阵。',
-  risk:'九科抽查样本含专业安全、法条、史料与旧媒体。按原记录复查风险，未重新听审或派发制作。无记录的课仍需教师验收。',
+  risk:'新增万隆 A1 同义题对，不计入文字重合数。九科样本含专业安全、法条、史料与旧媒体。按原记录复查风险，未重新听审或派发制作。无记录的课仍需教师验收。',
   matrix:'按项目学习节点展示。各科知识点粒度不同，不能据此认定课标全覆盖。标注的组测和共享任务归所在组。跨科建议不改变先修关系。待订正仅显示本课已记录的题位。'
 }
 const params=new URLSearchParams(location.search),fields=['query','subject','book','stage','category']
 const per=10
+let notes={},editing=null
+const notesKey=storeKey+'.teacher'
 let kind=Object.hasOwn(labels,params.get('kind'))?params.get('kind'):'gap'
 let page=Math.max(1,parseInt(params.get('page'),10)||1),rows,list,draft,subjects
 const progress=new Map()
 function changeKind(){
-  $('category').hidden=kind!=='pair'
+  $('category').hidden=!['pair','gap'].includes(kind)
   $('category').value=''
-  $('stage').innerHTML=options(kind==='matrix'?{'':'全部状态',hold:'印本限制',link:'跨科建议',miss:'本课待订正'}:{'':'全部草记',...marks})
+  $('stage').innerHTML=options(kind==='matrix'?{'':'全部状态',hold:'印本限制',link:'跨科建议',miss:'本课待订正'}:{'':'全部记录',...(['gap','sets'].includes(kind)?{open:'仍有重合',separated:'已无重合'}:{}),
+    ...(kind==='films'?{bytes:'已验文件',ledger:'仅核清单'}:{}),unread:'无教师记录',noted:'有教师记录',...marks})
   $('hint').textContent=hints[kind]
-  $('help').textContent=kind==='matrix'?'出题和解锁沿用原页规则。导出不含学生作答。':'草记仅存本机，不放行。外部出处需联网。'
+  $('help').textContent=kind==='matrix'?'出题和解锁沿用原页规则。导出不含学生作答。':'教师记录与草记只存本机。导出包含复核代号和依据，请妥善保管。'
   for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.kind===kind)
 }
 function jump(s,id,key,label){
@@ -34,8 +41,9 @@ function outside(url,text){return '<a target="_blank" rel="noopener noreferrer" 
 function card(r){
   const {s,l}=r
   const targets=(r.targets||[]).map(t=>jump(s.id,t.owner,t.key,t.key))
+  if(r.linked)for(const x of r.linked)targets.push(jump(s.id,x.id,'',x.id+' · '+x.title))
   if(!targets.length)targets.push(jump(s.id,l.id,'','打开本课'))
-  if(r.kind==='gap')for(const t of r.targets){
+  if(r.kind==='gap'&&!r.separated)for(const t of r.targets.slice(1)){
     const params=new URLSearchParams({kind:'pair',subject:s.id,query:'='+t.key})
     targets.push('<a href="review.html?'+E(params)+'">对照 '+E(t.key)+'</a>')
   }
@@ -58,8 +66,18 @@ function card(r){
     const key=E(r.key),state=mark(draft,r.key)
     note='<label>草记<select aria-label="'+E(r.code)+' 草记" data-mark="'+key+'">'+Object.entries(marks).map(([k,v])=>'<option value="'+k+'"'+(k===state?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'
   }
-  const sources=[...r.path.map((p,i)=>outside(source(s,p),i?'依据 '+(i+1):'源记录')), ...r.public.map((url,i)=>outside(url,'公开证据 '+(i+1)))]
-  const info=r.kind==='matrix'?'':' · '+l.title
+  const sources=[...r.path.map((p,i)=>outside(source(s,p),i?'依据 '+(i+1):'源记录')), ...r.public.map((url,i)=>outside(url,['gap','sets'].includes(r.kind)?['上轮快照','修订提交'][i]:'公开证据 '+(i+1)))]
+  const film=r.video?.f
+  if(film){
+    sources.push(outside(archiveLink(film,film.source),'归档清单'),outside(archiveLink(film,film.proof),'复听依据'))
+    if(film.file)sources.push(outside(archiveLink(film,film.file),'成片文件'))
+  }
+  if(r.kind!=='matrix'){
+    const saved=current(r,notes)
+    if(saved)more+='<p class="reviewed">'+E([saved.date,saved.reviewer,decisions[saved.decision],saved.locator,saved.reason].join(' · '))+'</p>'
+    note+='<button data-confirm="'+E(r.key)+'">'+(saved?'更新记录':'教师复核')+'</button>'
+  }
+  const info=r.kind==='matrix'||r.kind==='films'?'':' · '+l.title
   return '<article data-key="'+E(r.key)+'"><p class="meta"><span class="tag">'+E(s.name)+'</span><span class="code">'+E(r.code)+'</span>'+E(r.books.join(' / '))+
     (r.hold?'<span class="tag warn">'+E(r.hold)+'</span>':'')+'</p><h3>'+E(r.title+(r.title===l.title?'':info))+
     '</h3><p class="main">'+E(r.detail)+'</p><p class="reason">'+E(r.reason)+'</p>'+
@@ -70,7 +88,7 @@ function render(reset=false){
   if(reset)page=1
   const options={kind}
   for(const k of fields)if($(k).value)options[k]=$(k).value
-  list=filter(rows,options,draft,progress)
+  list=filter(rows,options,draft,progress,notes)
   const pages=Math.max(1,Math.ceil(list.length/per))
   page=Math.min(page,pages)
   if(page>1)options.page=page
@@ -83,6 +101,7 @@ function render(reset=false){
   $('next').disabled=page===pages
 }
 function refresh(){
+  notes=storageBox.get(notesKey)
   draft=storageBox.get(storeKey)
   for(const s of subjects)progress.set(s.id,status(storageBox,s))
   render()
@@ -93,9 +112,9 @@ async function read(id){
   return res.json()
 }
 async function start(){
-  const [index,audit]=await Promise.all([read('index'),read('review')])
+  const [index,audit,films]=await Promise.all([read('index'),read('review'),read('films')])
   subjects=await Promise.all(index.map(({id})=>read(id)))
-  rows=review(subjects,audit)
+  rows=review(subjects,audit,films)
   $('gate').textContent='固定九科原题 · 本地核查'
   $('tabs').innerHTML=Object.entries(labels).map(([k,v])=>'<button data-kind="'+k+'">'+v+'<strong>'+rows.filter(r=>r.kind===k).length+'</strong></button>').join('')
   for(const s of subjects)$('subject').append(new Option(s.name,s.id))
@@ -114,6 +133,37 @@ async function start(){
     kind=b.dataset.kind;changeKind();render(true)
   }
   $('clear').onclick=()=>{for(const k of fields)$(k).value='';render(true)}
+  $('decision').innerHTML=options({'':'请选择意见',...decisions})
+  $('cards').onclick=e=>{
+    const id=e.target.dataset.confirm
+    if(!id)return
+    editing=rows.find(r=>r.key===id)
+    const last=current(editing,notes)
+    $('which').textContent=[editing.s.name,editing.code,editing.title,editing.hold].filter(Boolean).join(' · ')
+    $('when').max=today()
+    $('when').value=last?.date||today()
+    $('who').value=last?.reviewer||''
+    $('where').value=last?.locator||''
+    $('decision').value=last?.decision||''
+    $('why').value=last?.reason||''
+    $('own').checked=false
+    $('invalid').textContent=''
+    $('teacher').showModal()
+  }
+  $('cancel').onclick=()=>$('teacher').close()
+  $('confirm').onsubmit=e=>{
+    e.preventDefault()
+    try{
+      const v=record(editing,{reviewer:$('who').value,date:$('when').value,locator:$('where').value,
+        decision:$('decision').value,reason:$('why').value,confirm:$('own').checked})
+      notes=storageBox.get(notesKey)
+      notes[editing.key]=v
+      storageBox.set(notesKey,notes)
+      $('teacher').close()
+      render()
+      $('cards').querySelector('[data-confirm="'+editing.key+'"]')?.focus({preventScroll:true})
+    }catch(err){$('invalid').textContent=err.message}
+  }
   $('cards').onchange=e=>{
     const k=e.target.dataset.mark
     if(!k||!Object.hasOwn(marks,e.target.value))return
@@ -124,7 +174,7 @@ async function start(){
   }
   $('export').onclick=()=>{
     const a=document.createElement('a')
-    a.href=URL.createObjectURL(new Blob([csv(list,draft)],{type:'text/csv;charset=utf-8'}))
+    a.href=URL.createObjectURL(new Blob([csv(list,draft,notes)],{type:'text/csv;charset=utf-8'}))
     a.download='study-'+kind+'-'+list.length+'.csv'
     a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),10000)

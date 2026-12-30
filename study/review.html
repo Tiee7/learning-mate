@@ -37,4 +37,17 @@
 <div class="pager"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
 </div>
 <footer><a href="./">返回课程馆</a><a href="../platform/#quality">查看首轮抽审 ↗</a></footer>
+<dialog id="teacher" aria-labelledby="teacher-title">
+<form id="confirm">
+<h2 id="teacher-title">教师复核记录</h2>
+<p id="which"></p><p>仅保存在当前浏览器，可随清单导出。记录不构成身份认证、电子签名或发布许可。</p>
+<div class="two"><label>复核人代号<input id="who" minlength="2" maxlength="24" required placeholder="学科组代号"></label>
+<label>核验日期<input id="when" type="date" required></label></div>
+<label>依据定位<input id="where" minlength="4" maxlength="120" required placeholder="书目版次与印次、页码或公开记录编号"></label>
+<label>核验意见<select id="decision" required></select></label>
+<label>依据、差异和复测结果<textarea id="why" minlength="8" maxlength="300" rows="3" required placeholder="说明独立作答依据、选项排除理由或尚缺材料"></textarea></label>
+<label class="attest"><input type="checkbox" id="own" required>我已独立核对该项，并确认没有录入学生或私有交付信息。</label>
+<p id="invalid" role="alert"></p>
+<div class="line"><button type="button" id="cancel">取消</button><button class="primary" type="submit">保存本地记录</button></div>
+</form></dialog>
 </main></body></html>

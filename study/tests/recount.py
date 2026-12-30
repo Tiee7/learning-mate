@@ -69,8 +69,18 @@ def run():
     assert expected_pairs==[(p['subject'],p['left'],p['right']) for p in overlay['pairs']]
     assert affected==[(x['subject'],x['key'],x['hits']) for x in overlay['sets']]
     assert sorted(gaps)==sorted(overlay['gaps'])
-    assert (len(expected_pairs),whole_count,len(affected),len(gaps))==(77,1551,22,4)
-    print('Verified 77 extra positions, 1551 sets, no five-item clones, 22 affected sets, 4 lessons with no clean set',sorted(gaps))
+    assert (len(expected_pairs),whole_count,len(affected),len(gaps))==(71,1551,12,0)
+    old=load('data/r5-cases.json')
+    now={q['key']:q for sub in ('history','english') for q in load('data/'+sub+'.json')['tasks']}
+    edits={k for k,q in old['targets'].items() if signature(now[k])!=signature(q)}
+    assert edits=={'EN036-R3','EN187-R3','8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B'}
+    assert len(overlay['follow'])==len(old['pairs'])==14 and len(old['sets'])==22
+    for prior,case in zip(old['pairs'],overlay['follow']):
+        assert [prior['left'],prior['right']]==[case['left'],case['right']]
+        assert (signature(now[prior['left']])!=signature(now[prior['right']]))==case['separated']
+    assert sum(c['separated'] for c in overlay['follow'])==6
+    print('Verified 71 extra positions, 1551 sets, no five-item clones, 12 affected sets, all lessons have a clean set')
+    print('Compared 14 prior cases with 7 revised native positions and 6 separated pairs',sorted(edits))
 if __name__=='__main__':
     if not __debug__:raise SystemExit('Assertions required')
     run()

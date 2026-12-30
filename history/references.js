@@ -241,7 +241,8 @@ const references={
     "https://www.hnsjw.gov.cn/sitesources/hnsjct/page_pc/ztjj/gqbnhdgclswy/dswx/article3008587e20c94309a2da10dc80e38d9b.html"
   ],
   "8B03": [
-    "https://zh.wikisource.org/zh-hans/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%AE%AA%E6%B3%95_%281954%E5%B9%B4%29"
+    "https://zh.wikisource.org/zh-hans/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%AE%AA%E6%B3%95_%281954%E5%B9%B4%29",
+    "https://www.bjrd.gov.cn/rdzl/rdzc/rdzd/202411/t20241115_3941876.html"
   ],
   "8B04": [
     "https://www.mfa.gov.cn/web/zyxw/200504/t20050415_284641.shtml"
@@ -453,11 +454,15 @@ const references={
     "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1949/04/04/the-north-atlantic-treaty"
   ],
   "9B17": [
-    "https://eur-lex.europa.eu/legal-content/EN/LSU/?uri=CELEX%3A11957E%2FTXT"
+    "https://eur-lex.europa.eu/legal-content/EN/LSU/?uri=CELEX%3A11957E%2FTXT",
+    "https://european-union.europa.eu/principles-countries-history/principles-and-values/founding-agreements_en"
   ],
   "9B18": [
     "https://www.ndrc.gov.cn/fggz/fgjh/djzc/202104/t20210429_1278631_ext.html",
-    "https://www.pep.com.cn/xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006786.html"
+    "https://www.pep.com.cn/xw/zt/hd/sktbjc/jcsy/202606/t20260610_2006786.html",
+    "https://www.pep.com.cn/xw/zt/hd/sktbjc/zcjd/202606/t20260612_2006843.html",
+    "https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/oz_678770/1206_679110/1206x0_679112/",
+    "https://www.un.org/zh/about-us/member-states/russian-federation"
   ],
   "9B20": [
     "https://www.wto.org/English/docs_e/legal_e/04-wto_e.htm",

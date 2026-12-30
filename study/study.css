@@ -126,3 +126,5 @@ h2{font-size:1.04rem}
 .headlinks{display:flex;gap:clamp(12px,2vw,28px);font-weight:600}
 .headlinks a{display:grid;align-items:center;min-height:44px}
 @media(max-width:410px){nav:has(.headlinks) .word span{display:none}}
+
+.film{font-size:.84rem;font-weight:630;display:inline-block;padding:5px 0}

@@ -74,12 +74,24 @@ function atlasHeader(l){
   const project=topic&&projectFor(topic);
   return '<div class="atlas-controls"><label class="chooser">时间线范围<select id="timeScope">'+
     '<option value="">'+lesson.name+' · 本册时间线</option><option value="scenes" '+(staged?'selected':'')+'>七下 · 隋唐分段读图</option><optgroup label="跨册专题">'+topicOptions(topic,true)+'</optgroup></select></label>'+
-    '<div class="line"><h2>'+(staged?'隋唐分段读图':topic?esc(topic.title):'沿时间看地点')+'</h2><div class="actions">'+
+    '<div class="line"><h2>'+(staged?'隋唐分段读图':topic?'对照地点与年代':'沿时间看地点')+'</h2><div class="actions">'+
     button('solo',solo?'显示比较点':'只看此点')+button('scale',globalMap?'聚焦区域':'查看全球')+'</div></div>'+
     (topic?'<p>'+esc(topic.question)+'</p><div class="actions">'+button('returnBook','回到本册')+(project?caseButton(project):'')+'</div>':'')+
     (staged?'<p>从开渠到立碑，同一地点在不同年代承担了什么角色？切换课签，读下方的证据说明。</p>'+button('returnBook','回到本册'):'')+
     (!staged&&(flagged(l)||topic?.items.some(k=>k.startsWith('9B')))?'<div class="note">九下目录暂编，正式版次和课名待核</div>':'')+
     '</div>';
+}
+// Link the comparison documents only after the student has located the first source.
+// Resolve by URL fragment, since additional bibliographic entries may change array order.
+const atlasSources={
+  T28:[['8B08','4441902.html','全会公报'],['8B09','chnmuseum.cn','国博合同说明']],
+  T29:[['9B11','15-abstract.htm','实物税决议节译'],['9B18','un.org/zh/','联合国会员国记录'],['9B18','mfa.gov.cn','外交部简史']]
+};
+function compareSources(t){
+  const list=atlasSources[t.id];
+  if(!list)return '';
+  return '<p class="small" id="compareSources">对照查证　'+list.map(([id,match,name])=>
+    link(references[id].find(url=>url.includes(match)),name)).join('　')+'</p>';
 }
 function atlasChallenge(t,l){
   const target=Course.get(t.target), done=progress.done[t.id];
@@ -93,7 +105,7 @@ function atlasChallenge(t,l){
     '<div class="actions">'+button('findMarker','回到地图选点')+
     '<button data-action="confirmSpot" class="primary" '+(picked?'':'disabled')+'>核对课签</button></div>':
     '<div class="small">'+esc(nodeLabel(target))+' · '+esc(target.source)+'<br>'+esc(target.date+' · '+placeLabel(target))+'</div>'+
-    '<h3>'+esc(t.prompt)+'</h3><div class="trail-choices">'+choices.map((s,i)=>'<button data-judgement="'+i+'">'+esc(s)+'</button>').join('')+'</div>')+
+    '<h3>'+esc(t.prompt)+'</h3>'+compareSources(t)+'<div class="trail-choices">'+choices.map((s,i)=>'<button data-judgement="'+i+'">'+esc(s)+'</button>').join('')+'</div>')+
     '<div id="mapFeedback" class="feedback" role="status"></div></section>';
 }
 function taskFeedback(message,ok){

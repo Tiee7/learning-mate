@@ -287,8 +287,11 @@ for(const s of Object.values(out)){
     if(s.id==='biology')return '沿用既有资产，须核验稿音与图片版本，禁止重复配音'
     if(existing)return existing
     if(s.id==='geography'&&l.id.startsWith('EPG'))return '先核旧片与复用许可'
-    if((s.id==='physics'&&Number(l.id.slice(3))<=28)||(s.id==='mathematics'&&Number(l.id.slice(3))<=5))return s.media.status
-    if(first?.items.some(i=>i.id===l.id))return s.media.status+' 整批未放行'
+    if((s.id==='physics'&&Number(l.id.slice(3))<=28)||(['mathematics','civics'].includes(s.id)&&Number(l.id.slice(3))<=10))return s.media.status
+    if(s.id==='chemistry')return s.media.status+' 旧稿须逐课核对，禁止整包送制'
+    if(s.id==='english'&&!first?.items.some(i=>i.id===l.id))return '已有 24 份旧稿，核对对应关系与前批回执'
+
+    if(first?.items.some(i=>i.id===l.id))return s.media.status+' 待独立教师验收'
     return '待补前批验收及本批查重证据'
   }
   policy[s.id]={sha:s.sha,items:Object.fromEntries(s.lessons.map(l=>[l.id,[

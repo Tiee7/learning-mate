@@ -35,9 +35,9 @@ test('every pinned lesson and exercise belongs to a valid course and is indexed 
 test('scope-aware totals are pinned independently of the generated index',()=>{
   const expected={
     chinese:[180,180,0,36,36,1131],mathematics:[200,200,34,34,34,1404],
-    english:[245,245,147,49,147,2154],physics:[95,95,26,23,118,746],
+    english:[245,245,147,49,147,2156],physics:[95,95,26,23,118,746],
     chemistry:[45,45,0,11,45,327],biology:[53,53,0,10,60,378],
-    geography:[85,85,9,18,98,662],history:[136,136,0,34,167,1644],civics:[150,150,0,68,68,989]
+    geography:[85,85,9,18,98,662],history:[136,136,0,34,167,1650],civics:[150,150,0,68,68,989]
   }
   for(const [id,s] of courses){
     const a=inspect(s)
@@ -45,7 +45,7 @@ test('scope-aware totals are pinned independently of the generated index',()=>{
     assert.equal(s.tasks.filter(q=>q.kind==='level').length,5*(a.localSets+a.shared))
   }
   assert.equal(select({kind:'course',state:'hold'}).length,126+53)
-  assert.equal(select({kind:'task'}).length,9435)
+  assert.equal(select({kind:'task'}).length,9443)
   assert.equal(select({kind:'course'}).length,1189)
 })
 test('bad references, repeated levels, empty feedback index and duplicate IDs fail closed',()=>{
@@ -152,12 +152,12 @@ test('each question is counted once per subject and supporting material survives
   const repeated=read('../data/duplicates.json')
   const total=k=>[...courses.values()].reduce((n,s)=>n+inspect(s)[k],0)
   assert.deepEqual(['lessons','raw','stems','items','local','exclusive','localSets','shared','sharedOwners','units','exams','examItems'].map(total),
-                   [1189,9512,7964,9435,1189,1185,1335,216,118,283,283,773])
+                   [1189,9514,7972,9443,1189,1189,1335,216,118,283,283,773])
   for(const {id,sha,repeated:groups} of repeated){
     const s=courses.get(id)
     assert.equal(s.sha,sha)
     const tasks=new Map(s.tasks.map(q=>[q.key,q]))
-    assert.equal(groups.reduce((n,g)=>n+g.length-1,0),({history:46,civics:29,english:2})[id]||0)
+    assert.equal(groups.reduce((n,g)=>n+g.length-1,0),({history:42,civics:29,english:0})[id]||0)
     for(const g of groups){
       assert.equal(new Set(g.map(k=>signature(tasks.get(k)))).size,1)
       for(const k of g)assert(select({subject:id,kind:'task',query:k}).some(r=>r.q.key===k),k)
@@ -191,9 +191,9 @@ test('shared exercises, additional forms and chapter grades stay independent',()
 })
 test('duplicate positions do not overstate per-lesson coverage or filtered totals',()=>{
   const h=courses.get('history')
-  assert.equal(inspect(h).exclusive,134)
-  assert(release(h).some(m=>m.includes('46 个重复题位')))
-  assert(release(h).some(m=>m.includes('2 课的每套五级')))
+  assert.equal(inspect(h).exclusive,136)
+  assert(release(h).some(m=>m.includes('42 个重复题位')))
+  assert(!release(h).some(m=>m.includes('课的每套五级')))
   const held=select({state:'hold',kind:'task'})
   assert.equal(new Set(held.map(r=>r.s.id+'/'+signature(r.q))).size,held.length)
   assert(held.every(r=>r.x.hold))
@@ -202,13 +202,16 @@ test('duplicate positions do not overstate per-lesson coverage or filtered total
 test('nine subject revisions pin their actual new routes and teacher review limits',()=>{
   assert.equal(Object.keys(locks).length,9)
   const count=(id,track)=>courses.get(id).tasks.filter(t=>t.track===track).length
-  assert.deepEqual([count('chinese','decision'),count('chinese','writing'),count('english','oral'),count('civics','seminar'),count('history','map')],[15,36,1225,50,27])
+  assert.deepEqual([count('chinese','decision'),count('chinese','writing'),count('english','oral'),count('civics','seminar'),count('history','map')],[15,36,1225,50,29])
   assert.equal(courses.get('history').tasks.filter(q=>q.owner.startsWith('R')&&q.level).length,30)
   for(const [id,s] of courses){
     assert(s.media.path&&s.media.status)
     assert.equal(inspect(s).local,s.lessons.length,id)
     assert.equal(inspect(s).exams,inspect(s).units,id)
-    for(const key of inventory.packets[id].items.map(x=>x.id))assert(auditOne(id,key,s.sha).brief.includes(id==='biology'?'沿用既有资产，须核验稿音与图片版本，禁止重复配音':['mathematics','physics'].includes(id)?s.media.status:s.media.status+' 整批未放行'),id+' '+key)
+    for(const key of inventory.packets[id].items.map(x=>x.id)){
+      const notes=auditOne(id,key,s.sha).brief
+      assert(notes.some(v=>v.includes(id==='biology'?'沿用既有资产':s.media.status)),id+' '+key)
+    }
   }
 })
 test('biology tail stays separate, cross-book mapping and paper review holds cannot be dropped',()=>{

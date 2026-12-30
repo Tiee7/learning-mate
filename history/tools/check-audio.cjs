@@ -5,7 +5,9 @@ const {execFileSync,spawnSync}=require('node:child_process');
 const {createHash}=require('node:crypto');
 const {readFileSync}=require('node:fs');
 const {resolve}=require('node:path');
-const files=require('../review/H01-fingerprints.json');
+const initial=require('../review/H01-fingerprints.json');
+const revised=require('../review/H01-v2-fingerprints.json');
+const v3=require('../review/H01-v3-fingerprints.json');
 const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 function assess({think,endCue,firstAnswer},pauses){
   // Allow for decoded MP3 frame edges and annotation rounding. The silence must
@@ -25,7 +27,7 @@ function measure(file){
   return {stream:info.streams[0],duration:+info.format.duration,bytes:+info.format.size,
     pauses:starts.map((x,i)=>[+x[1],+ends[i][1]])};
 }
-function check(dir){
+function check(dir,files){
   let hold=false;
   for(const [id,notes] of Object.entries(files)){
     const audio=resolve(dir,id+'.mp3'),script=resolve(dir,id+'.md');
@@ -41,6 +43,7 @@ function check(dir){
   if(hold)process.exitCode=2;
 }
 function test(){
+  const files=initial;
   const cue=files['7B05'];
   assert.equal(assess(cue,[[126.786,129.809]]),false);
   assert.equal(assess(files['7B02'],[[125.046,128.084]]),true);
@@ -49,8 +52,20 @@ function test(){
   assert.equal(assess({...cue,firstAnswer:126.46},[[124.46,126.46]]),false);
   assert.equal(assess(cue,[]),false);
   assert.equal(assess(cue,[[100,103]]),false);
-  console.log('7 timing checks passed, including early answer before a 3 s silence.');
+  for(const [prev,next] of [[initial,revised],[revised,v3]]){
+    assert.deepEqual(Object.keys(prev),Object.keys(next));
+    for(const [id,row] of Object.entries(next)){
+      assert.equal(row.think,prev[id].think);
+      assert.notEqual(row.audio,prev[id].audio);
+      assert.notEqual(row.script,prev[id].script);
+      assert(assess(row,[[row.endCue,row.firstAnswer]]));
+      assert(!assess(row,[[row.endCue+1,row.firstAnswer+1]]));
+    }
+  }
+  console.log('7 original timing checks and 10 revised version pairs passed.');
 }
 if(process.argv[2]==='--test')test();
-else if(process.argv[2])check(process.argv[2]);
-else throw Error('Usage: node tools/check-audio.cjs --test | DIRECTORY_WITH_7B01_TO_7B05');
+else if(process.argv[2]&&[undefined,'--v2','--v3'].includes(process.argv[3])){
+  check(process.argv[2],process.argv[3]==='--v3'?v3:process.argv[3]?revised:initial);
+}
+else throw Error('Usage: node tools/check-audio.cjs --test | DIRECTORY_WITH_7B01_TO_7B05 [--v2|--v3]');

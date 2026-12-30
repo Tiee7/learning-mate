@@ -15,7 +15,7 @@ const read=file=>fs.readFileSync(path.join(__dirname,'..','review',file),'utf8')
 const answers=require('./blind-workshops.cjs')(read('blind-workshops.txt'));
 const places=require('./blind-places.cjs')(read('blind-places.txt'));
 const topicAnswers=require('./blind-topics.cjs')(read('blind-topics.txt'));
-assert.equal(graph.topics.length,27);
+assert.equal(graph.topics.length,29);
 assert.equal(Object.keys(graph.groups).length,133);
 let paths=0,maxSteps=0,orders=0,sets=0;
 for(const l of Course.lessons){
@@ -53,6 +53,10 @@ for(const t of graph.topics){
   assert.equal(positions.size,3);
 }
 assert.deepEqual(graph.timeline(graph.topics[25]).map(x=>x.id),['9B08','9B10','8A11','9B09']);
+const [capital,union]=graph.topics.slice(-2);
+assert.deepEqual(graph.timeline(capital).map(x=>x.id),['8A02','8B03','8B05','8B09','8B08']);
+assert.deepEqual(graph.timeline(union).map(x=>x.id),['9B11','8B07','9B18','8B12']);
+assert.deepEqual([capital.target,union.target],['8B08','9B11']);
 const stems=new Set();
 for(const w of workshops){
   assert(graph.topics.some(t=>w.pair.every(id=>t.items.includes(id))));

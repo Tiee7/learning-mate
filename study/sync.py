@@ -20,6 +20,9 @@ def git(*args):
 # These full-size QA captures are linked in the upstream README and excluded from the integration.
 excluded={'history/review/7B01-1366.png','history/review/7B01-390.png','history/review/9B10-390.png','history/review/8A02-390.png','history/review/8B24-390.png','history/review/9B09-1366.png',
           'history/review/graph-1366.png','history/review/map-port-390.png','history/review/scene-390.png','history/review/workshop-390.png'}
+excluded.update({'history/review/r5-beijing-390.png','history/review/r5-moscow-1366.png'})
+# New video production packages stay on their original branches. Retain only review documents.
+external=('mathematics/remotion/B02/','geography/visual-r01/','chemistry/visuals/')
 reviewed={'history/river.png':'8e9b7c71decfcbee42a1a1aebf39424195ffcf5a'}
 def check():
     count=0
@@ -30,7 +33,7 @@ def check():
         tracked=set(git('ls-files','--',name).splitlines())
         for line in git('ls-tree','-r',sha,'--',name).splitlines():
             meta,path=line.split('\t',1)
-            if path in excluded: continue
+            if path in excluded or (path.startswith(external) and not path.endswith('.md')): continue
             mode,kind,blob=meta.split()
             assert path in tracked and kind=='blob' and mode in ['100644','100755'],path
             assert git('hash-object','--',path)==blob and git('rev-parse',':'+path)==blob,path
@@ -39,11 +42,11 @@ def check():
             if reviewed.get(path)==blob: continue
             data=Path(path).read_bytes()
             flags=set(reasons(path,data))
-            if path=='english/course.js' and blob=='3f90f26ebf83e7f3d1606cd9bedffbc39ef84772':
-                # The pinned original, build-checked teaching text is 800,008 bytes.
-                assert len(data)==800008
+            if path=='english/course.js' and blob=='6db85788979f133b76be3f60da7cf84cbb959a9f':
+                # The pinned original, build-checked teaching text is 800,123 bytes.
+                assert len(data)==800123
                 flags.discard('over 512 KiB, review separately')
-            if Path(path).suffix in ['.cjs','.tsv','.psv','.svg'] or path in {'chinese/stage/player.jsx','chinese/stage/scenes.jsx','geography/production/index.jsx','mathematics/reviews/B01-v1/SHA256SUMS','mathematics/reviews/B01-v2/SHA256SUMS'} or re.fullmatch(r'mathematics/remotion/B01/(axis|classify|main|ui|water)\.jsx',path):
+            if Path(path).suffix in ['.cjs','.tsv','.psv','.svg'] or path in {'chinese/stage/player.jsx','chinese/stage/scenes.jsx','geography/production/index.jsx','mathematics/reviews/B01-v1/SHA256SUMS','mathematics/reviews/B01-v2/SHA256SUMS','mathematics/reviews/B02-v1/SHA256SUMS'} or re.fullmatch(r'mathematics/remotion/B01/(axis|classify|main|ui|water)\.jsx',path):
                 flags.discard('review file type')
                 assert not re.search(br'<script|onload=|javascript:',data,re.I) or not path.endswith('.svg')
             assert not flags,(path,flags)

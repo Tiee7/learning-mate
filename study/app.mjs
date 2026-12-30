@@ -1,3 +1,4 @@
+import {indexFilms,movie} from './film-index.mjs'
 import {validate,inspect,entries,find,release} from './contract.mjs'
 import {storage,status,remember} from './state.mjs'
 const $=id=>document.getElementById(id)
@@ -9,6 +10,7 @@ const data=async file=>{
   if(!res.ok)throw Error('无法读取 '+file)
   return res.json()
 }
+let movies
 const progress=new Map(), stats=new Map()
 const params=new URLSearchParams(location.search)
 let sub=params.get('s')||'',page=Math.max(1,Number.parseInt(params.get('page'))||1),all,rows
@@ -75,10 +77,12 @@ function render(reset=false){
     const meta=tag(s.name)+key+escape(x.book)+' · '+escape(parent?.title||label)
     const error=q?p.pending.has(q.key):state.wrong.length>0
     const first=meta+'　'+(q?tag(label):draft?'':tag(local?'本课五级':shared?'共享五级':'单课练习'))+tag(warning,true)+tag(error?'待订正':'',true)+tag((state.passed||p.results.get(x.unit)?.passed)?'章测已过':'')
+    const video=q?null:movie(movies,s,x),film=video?.f
+    const archive=film?'<a class="film" href="review.html?kind=films&amp;subject='+s.id+'&amp;query='+encodeURIComponent('='+ (film.alias||film.id))+'">'+escape(video.text)+' ↗</a>':tag(video?.text)
     const link='href="'+escape(path(s,x,q))+'"'+(draft?' target="_blank" rel="noopener"':'')
     const track={oral:'本课口语',seminar:'案例研讨',decision:'读句辨意',writing:'双稿自评',map:'地图取证',typed:'单元键入',workshop:'单元读说',reading:'证据定位',B:'B 套',order:'排序挑战',applied:'拓展计算'}[q?.track]
     const desc=q?x.title+' · '+(track?track+' · ':'')+q.key+(q.context?' · '+q.context:''):x.hook||x.context
-    return '<article class="row" data-sub="'+s.id+'" data-id="'+x.id+'"><div><p class="meta">'+first+'</p><a class="title" '+link+'>'+escape(q?.prompt||x.title)+'</a><p class="hint">'+escape(desc)+'</p></div>'+
+    return '<article class="row" data-sub="'+s.id+'" data-id="'+x.id+'"><div><p class="meta">'+first+archive+'</p><a class="title" '+link+'>'+escape(q?.prompt||x.title)+'</a><p class="hint">'+escape(desc)+'</p></div>'+
       '<div class="actions">'+(!q&&!draft?'<button data-action="review" '+pressed(state.review)+'>'+(state.review?'已列复习':'待复习')+'</button><button data-action="mark" '+pressed(state.marked)+'>'+(state.marked?'✓ 已学':'标记已学')+'</button>':'')+
       '<a class="primary" '+link+'>'+(draft?'原稿 ↗':q?'去练习 →':'进入 →')+'</a></div></article>'
   }).join('')||'<p class="row">暂无匹配项，可修改关键词、切换册次或重置筛选。</p>'
@@ -100,6 +104,7 @@ async function start(){
     stats.set(s.id,a)
     return s
   }))
+  movies=indexFilms(await data('films'),all)
   if(!stats.has(sub))sub=''
   rows=all.flatMap(entries).sort((a,b)=>Number(!!a.q)-Number(!!b.q))
   for(const id of ['q','book','kind','state']){
