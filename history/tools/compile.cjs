@@ -9,7 +9,7 @@ const connections=require('../connections');
 const tasks=require('../workshop-tasks');
 const h02=require('./h02.cjs');
 const h03=require('./h03.cjs');
-const h02Films=new Set(['7B07','7B08','7B09']);
+const h02Originals=new Set(['7B07','7B08','7B09']);
 global.register=course.register;
 const dir=path.join(__dirname,'..');
 const files=['g7.js','g8.js','g9.js'];
@@ -107,9 +107,9 @@ const index=['# 历史 · 课程与交付索引',
 for(const [id,group] of groups){
   if(group.length!==5)throw Error(id+' 不是五课');
   const hold=group.some(l=>l.name==='九下');
-  const state=id==='H01'?'五课均已通过':id==='H02'?'第 6、10 课待局部返修':id==='H03'?'已备妥，待 H02 全部通过':hold?'九下版本待核，暂缓投产':'待前批通过';
+  const state=['H01','H02'].includes(id)?'五课均已通过':id==='H03'?'已备妥，待总调度派发':hold?'九下版本待核，暂缓投产':'待前批通过';
   const result=id==='H01'?'[v3 + v4 通过 5/5](review/H01-v4.md) / 五课均已归档':
-    id==='H02'?'[首版通过 '+h02Films.size+'/5](review/H02.md) / 第 7—9 课已归档':'待交付 / 未制作';
+    id==='H02'?'[v1 + v2 通过 5/5](review/H02-v2.md) / 五课均已归档':'待交付 / 未制作';
   index.push('|['+id+'](batches/'+id+'.md)|'+group.map(label).join(' → ')+'|'+state+'|'+result+'|');
   if(id==='H01')continue;
   const pre='H'+String(Number(id.slice(1))-1).padStart(2,'0');
@@ -124,7 +124,7 @@ for(const [id,group] of groups){
 function release(l){
   if(!l.batch)return '[原课程]('+l.video+') · 保持原片。';
   if(l.batch==='H01')return '['+(['7B02','7B03','7B04'].includes(l.id)?'v3':'v4')+' 已复听通过，已归档无背景音乐成片](review/H01-v4.md)。';
-  if(l.batch==='H02')return '['+(h02Films.has(l.id)?'首版已复听通过，已归档无背景音乐成片':'首版复听待局部返修，暂未制片')+'](review/H02.md)。';
+  if(l.batch==='H02')return '['+(h02Originals.has(l.id)?'v1':'v2')+' 已复听通过，已归档无背景音乐成片](review/H02-v2.md)。';
   return '[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。';
 }
 for(const b of course.books){

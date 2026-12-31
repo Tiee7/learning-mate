@@ -1,0 +1,16 @@
+{
+  "7B06": {
+    "audio": "f2ca18bedce1210a25f30af9ba0ae8690f24875b8f5fa3dad00e00626cf29560",
+    "script": "2cfedaf5c4a572b09f53f240396b0f1f6835ed4d2c9d817284a047feb3fdee40",
+    "think": 5,
+    "endCue": 126.75475,
+    "firstAnswer": 131.7815
+  },
+  "7B10": {
+    "audio": "c346715d47a3bbeaced665f711886e6ab297481486311891c713cd8722574ca4",
+    "script": "d1d3b79da3531e8a7b98f78a679078e56d66c3e2dce3553a6db750095009604a",
+    "think": 5,
+    "endCue": 101.379208,
+    "firstAnswer": 106.453958
+  }
+}

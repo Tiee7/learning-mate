@@ -38,5 +38,5 @@ assert(!rows[2].includes('泉州后渚港，标明“南宋后期”'));
 assert(rows[3].includes('北宋庆历年间')&&!rows[3].match(/104\d年发明/));
 assert(rows[4].includes('1376 年')&&rows[4].includes('1380 年'));
 assert(!rows[4].includes('六部直接对皇帝负责，地方分设三司'));
-assert(get('INDEX.md').includes('已备妥，待 H02 全部通过'));
+assert(get('INDEX.md').includes('已备妥，待总调度派发'));
 console.log('H03: five timed original questions, version, evidence, visual boundaries and next lessons verified.');

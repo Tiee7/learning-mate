@@ -10,6 +10,8 @@ const revised=require('../review/H01-v2-fingerprints.json');
 const v3=require('../review/H01-v3-fingerprints.json');
 const v4=require('../review/H01-v4-fingerprints.json');
 const h02=require('../review/H02-fingerprints.json');
+const h02v2=require('../review/H02-v2-fingerprints.json');
+const h02frozen=['7B07','7B08','7B09'];
 const frozen=['7B02','7B03','7B04'];
 const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 function assess({think,endCue,firstAnswer},pauses){
@@ -30,10 +32,10 @@ function measure(file){
   return {stream:info.streams[0],duration:+info.format.duration,bytes:+info.format.size,
     pauses:starts.map((x,i)=>[+x[1],+ends[i][1]])};
 }
-function check(dir,files,frozenDir){
+function check(dir,files,frozenDir,frozenIds=frozen){
   let hold=false;
   for(const [id,notes] of Object.entries(files)){
-    const base=frozenDir&&frozen.includes(id)?frozenDir:dir;
+    const base=frozenDir&&frozenIds.includes(id)?frozenDir:dir;
     const audio=resolve(base,id+'.mp3'),script=resolve(base,id+'.md');
     const match=sha(audio)===notes.audio&&sha(script)===notes.script;
     const {stream,duration,bytes,pauses}=measure(audio);
@@ -85,9 +87,23 @@ function test(){
     assert(!assess(row,[[s-0.25,e-0.25]]));
     assert(!assess(row,[[s,e-0.5],[e+5,e+5+row.think]]));
   }
-  console.log('H01 originals, revisions and frozen IDs plus H02 timing checks passed.');
+  assert.deepEqual(Object.keys(h02v2),['7B06','7B10']);
+  assert.deepEqual(Object.keys(h02).filter(id=>!h02v2[id]),h02frozen);
+  for(const [id,row] of Object.entries(h02v2)){
+    const prev=h02[id];
+    assert.notEqual(row.audio,prev.audio);
+    assert.notEqual(row.script,prev.script);
+    assert.equal(row.think,prev.think);
+    assert(Math.abs((row.firstAnswer-prev.firstAnswer)-(row.endCue-prev.endCue))<.002);
+    assert(assess(row,[[row.endCue,row.firstAnswer]]));
+    assert(!assess(row,[[prev.endCue,prev.firstAnswer]]));
+  }
+  console.log('H01 and H02 source revisions, timing and frozen lesson lists passed.');
 }
 if(process.argv[2]==='--test')test();
+else if(process.argv[2]&&process.argv[3]==='--h02-v2'){
+  check(process.argv[2],process.argv[4]?{...h02,...h02v2}:h02v2,process.argv[4],h02frozen);
+}
 else if(process.argv[2]&&process.argv[3]==='--h02')check(process.argv[2],h02);
 else if(process.argv[2]&&process.argv[3]==='--v4'){
   // The v4 delivery contains two lessons only. The three approved v3 lessons stay in place.
@@ -96,4 +112,4 @@ else if(process.argv[2]&&process.argv[3]==='--v4'){
 else if(process.argv[2]&&[undefined,'--v2','--v3'].includes(process.argv[3])){
   check(process.argv[2],process.argv[3]==='--v3'?v3:process.argv[3]?revised:initial);
 }
-else throw Error('Usage: node tools/check-audio.cjs --test | DIRECTORY [--h02|--v2|--v3|--v4 [FROZEN_V3_DIRECTORY]]');
+else throw Error('Usage: node tools/check-audio.cjs --test | DIRECTORY [--h02|--h02-v2 [FROZEN_H02_DIRECTORY]|--v2|--v3|--v4 [FROZEN_V3_DIRECTORY]]');
