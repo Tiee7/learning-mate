@@ -146,15 +146,15 @@ export function review(sources,audit,films=[]){
     const cross=f.scope==='crosswalk'
     const l=cross?{id:'',title:'',book:'七下'}:linked[0]||{id:'',title:'',book:'九上'},alias=f.alias||f.id
     const title=cross?'人教七下 · '+f.title:f.scope==='intro'?'绪论 · 化学使世界变得更加绚丽多彩':
-      f.scope==='section'?'课题 '+f.id.split('-')[0]+' · '+({A02:'物质的变化和性质',A03:'科学探究',A04:'化学实验基本操作',A05:'我们周围的空气'})[f.alias]:l.title
-    const video=cross?{state:'reference',f,text:'人教原课 · 仅跨版关联'}:f.scope==='intro'?{state:'intro',f,text:'已验文件 · 绪论单列，无对应课号'}:movie(movies,s,l)
+      f.scope==='activity'?'实验活动 1 · '+f.title:f.scope==='section'?'课题 '+f.id.split('-')[0]+' · '+(f.title||{A02:'物质的变化和性质',A03:'科学探究',A04:'化学实验基本操作',A05:'我们周围的空气'}[f.alias]):l.title
+    const video=cross?{state:'reference',f,text:'人教原课 · 仅跨版关联'}:f.scope==='activity'?{state:'activity',f,text:'实验活动单列，无对应课号'}:f.scope==='intro'?{state:'intro',f,text:'已验文件 · 绪论单列，无对应课号'}:movie(movies,s,l)
     assert(video.f===f,'成片与课题定位不一致 '+alias)
     add('films',s,l,{code:alias,title,video,linked,path:[s.media.path],
-      detail:f.version+' · '+(f.durationMs/1000).toFixed(3)+' 秒 · '+f.bytes+' 字节',
+      detail:f.version+' · '+({'prior-decode':'沿用完整解码记录',hash:'仅核文件字节与摘要',ledger:'仅核私有清单'})[f.verification]+' · '+(f.durationMs/1000).toFixed(3)+' 秒 · '+f.bytes+' 字节',
       reason:video.text+' · SHA-256 '+f.digest,extra:mediaSearch(video)+' '+linked.map(x=>x.id).join(' '),
-      action:cross?'湘教 '+f.reference+'。仅供主题参照，非湘教数字 B03，不计逐课覆盖。':f.scope==='intro'?'原音 A01 为绪论，数字教材未设对应课号。不按编号套入 CH01，不计逐课覆盖。':f.scope==='section'?'A 号与 CH 号不同。按教材课题关联 '+linked.map(x=>x.id).join('、')+'，不作逐课成片计数。':
+      action:cross?'湘教 '+f.reference+'。仅供主题参照，非湘教数字 B03，不计逐课覆盖。':f.scope==='activity'?'A08 为第二单元实验活动 1，仅供 CH07 活动参照，不对应 CH08，不计逐课覆盖。':f.scope==='intro'?'原音 A01 为绪论，数字教材未设对应课号。不按编号套入 CH01，不计逐课覆盖。':f.scope==='section'?'A 号与 CH 号不同。按教材课题关联 '+linked.map(x=>x.id).join('、')+'，不作逐课成片计数。':
         s.id==='mathematics'&&['EPM011','EPM012','EPM015','EPM017','EPM020'].includes(f.id)?'已核修订成片文件与原科听审记录。只用修剪后成片，原音不得直接复用。':
-        f.file?'已核文件指纹、双轨与完整解码。复听依据见原科记录。':'仅核合并清单和原科听审依据。媒体在私有库，本包不提供播放。'})
+        f.verification==='hash'?'本轮仅校验 MP4 字节数和 SHA-256，未重新解码。':f.file?'沿用先前双轨与完整解码记录。复听依据见原科记录。':'仅核合并清单和原科听审依据。媒体在私有库，本包不提供播放。'})
   }
   for(const [a,b,text] of links){
     const x=nodes.get(a),y=nodes.get(b)
@@ -197,7 +197,7 @@ export function filter(rows,{kind='',subject='',book='',category='',query='',sta
   const words=query.trim().split(/\s+/).map(normalize)
   return rows.filter(r=>{
     if(kind&&kind!==r.kind||subject&&subject!==r.s.id||book&&!r.books.includes(book)||category&&category!==r.category)return false
-    if(['legacy','missing','direct','section','intro','repair','reference'].includes(stage)||stage==='ledger'&&r.kind==='matrix'){
+    if(['legacy','missing','direct','section','intro','activity','repair','reference'].includes(stage)||stage==='ledger'&&r.kind==='matrix'){
       if(r.video?.state!==stage)return false
     }else if(r.kind==='matrix'){
       if(stage==='hold'&&!r.hold||stage==='link'&&!r.links.length||stage==='miss'&&!pending(r,progress).length)return false

@@ -39,7 +39,7 @@ test('conflicts cannot overwrite, same-file duplicates fail, stale commits and s
   assert.throws(()=>rollback(undo,{}))
 })
 test('separate actual files, ledger-only, section references and unavailable media',()=>{
-  const partitions={direct:54,ledger:38,section:5,repair:8,reference:7,legacy:99,missing:978}
+  const partitions={direct:65,ledger:50,section:9,repair:0,reference:7,legacy:99,missing:959}
   const ids=[]
   for(const [stage,count] of Object.entries(partitions)){
     const hits=filter(rows,{kind:'matrix',stage})
@@ -47,7 +47,10 @@ test('separate actual files, ledger-only, section references and unavailable med
     ids.push(...hits.map(x=>x.key))
   }
   assert.equal(new Set(ids).size,1189)
-  assert.equal(filter(rows,{kind:'films',stage:'section'}).length,4)
+  assert.equal(filter(rows,{kind:'films',stage:'section'}).length,8)
+  assert.equal(filter(rows,{kind:'films',stage:'activity'})[0].code,'A08')
+  assert.equal(films.filter(f=>f.verification==='hash').length,16)
+  assert.equal(films.filter(f=>f.verification==='prior-decode').length,64)
   for(const f of films){
     const [hit]=filter(rows,{kind:'films',query:f.digest})
     assert.equal(hit.video.f.id,f.id)
@@ -90,19 +93,19 @@ test('CSV limit also applies to the final unterminated line',()=>{
 test('chemistry introduction is archive-only, and each section maps to its own topic',()=>{
   const chems=filter(rows,{kind:'films',subject:'chemistry'})
   assert.deepEqual(Object.fromEntries(chems.map(r=>[r.code,r.linked.map(l=>l.id)])),
-    {A01:[],A02:['CH01','CH02'],A03:['CH03'],A04:['CH04'],A05:['CH05']})
+    {A01:[],A02:['CH01','CH02'],A03:['CH03'],A04:['CH04'],A05:['CH05'],A06:['CH06'],A07:['CH07'],A08:[],A09:['CH08'],A10:['CH09']})
   const [intro]=filter(chems,{stage:'intro'})
   const [head,data]=parse(csv([intro]))
   assert.equal(data[head.indexOf('课程或组')],'')
   assert.equal(data[head.indexOf('课程标识')],'')
-  assert.equal(preview(csv(chems),rows).blank,5)
+  assert.equal(preview(csv(chems),rows).blank,10)
   assert.deepEqual(filter(rows,{kind:'films',subject:'civics'}).map(x=>x.code).sort(),
-    Array.from({length:15},(_,i)=>'EPC'+String(i+1).padStart(3,'0')).filter(x=>x!=='EPC014'))
+    Array.from({length:15},(_,i)=>'EPC'+String(i+1).padStart(3,'0')))
 })
 
 test('English B03 does not pick up the hexadecimal substring in EN010, full hash and prefix still locate it',()=>{
   const query=q=>filter(rows,{kind:'films',subject:'english',query:q}).map(r=>r.code)
-  assert.deepEqual(query('B03'),['EN013'])
+  assert.deepEqual(query('B03'),['EN011','EN012','EN013','EN014','EN015'])
   const old=films.find(f=>f.id==='EN010')
   assert(old.digest.includes('b03'))
   assert.deepEqual(query(old.digest.slice(0,12)),['EN010'])

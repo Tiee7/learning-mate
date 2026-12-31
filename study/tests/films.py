@@ -5,6 +5,8 @@ import subprocess as sp,sys,csv,json,hashlib,io,re
 from functools import lru_cache
 root=Path(__file__).resolve().parents[1]
 repo=Path(sys.argv[1])
+# Historical decoder must never overwrite a later catalogue.
+frozen=sp.check_output(['git','-C',root,'show','59a606f78f1089d4c09b28e3371900e25ff25ae4:study/data/films.json']).decode()
 pins=dict(chinese='73349cc84ed9cfa4d8a74977f4622cd6ba9cb3cb',english='ba7432dcf8aabe598c7ce1d121f5e2abea8eaff5',
           biology='02b020202e6ef8edc3f1b1517d93d73b979b77bf',mathematics='700e29453a4d2214268ec8a451604732936315fc',
           geography='60b09065286220d16f701bc8118990b0b4d33137',
@@ -185,7 +187,7 @@ def late_files():
 def run():
     ledgers()
     if '--ledgers' in sys.argv:
-        assert items==[x for x in json.loads((root/'data/films.json').read_text()) if 'file' not in x]
+        assert items==[x for x in json.loads(frozen) if 'file' not in x]
         print('Verified all 38 private ledger rows. This mode does not re-decode MP4s.')
         return
     for version,pack in [('v2','B01'),('v1','B02'),('v1','B03')]:
@@ -262,7 +264,5 @@ def run():
     assert sum('file' in x for x in items)==64
     print('64 decoded MP4s, 38 ledger-only, 5 geography crosswalks, 4 chemistry by section only, one standalone introduction')
     output=json.dumps(items,ensure_ascii=False,separators=(',',':'))+'\n'
-    dst=root/'data/films.json'
-    if '--write' in sys.argv:dst.write_text(output)
-    else:assert dst.read_text()==output
+    assert frozen==output
 if __name__=='__main__':run()

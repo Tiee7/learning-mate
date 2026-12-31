@@ -38,9 +38,9 @@ python3 -m http.server 3177 --bind 127.0.0.1
 
 可选择“保存离线课程”，等待完成后，可在同一浏览器用原地址重新打开。离线缓存可能因清除浏览器数据或空间不足失效。
 学习页与检索可离线使用，原站地图、资料原件、旧资源和来源链接需要网络及相应访问权限。
-本包保留原数字教材文件与集成页面，未包含旧版教材影印页或私人交付数据。成片证据在独立核查页，文件与清单链接需联网。详见 study/R8.md。
+本包保留原数字教材文件与集成页面，未包含旧版教材影印页或私人交付数据。成片证据在独立核查页，文件与清单链接需联网。130 部仅经 AI 复听，详见 study/R10.md。
 本包按第八轮冻结课程修正历史旧题与道法旧位置迁移，学校印本和教师终审仍待核。
-源码和测试位于 https://github.com/Tiee7/learning-mate/tree/edu/20261231-integration-r9 。
+源码和测试位于 https://github.com/Tiee7/learning-mate/tree/edu/20261231-integration-r10 。
 """
 with zipfile.ZipFile(TARGET,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
     sums=[]

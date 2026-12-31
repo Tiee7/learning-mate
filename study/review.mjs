@@ -13,7 +13,7 @@ const hints={
   gap:'跟踪上轮 14 对疑似重合题。7 对题面已分离，另 7 对为同地图签异事或异角度。先看两侧原题再记录意见，题面不同仍需教师判断。',
   sets:'复查上轮 22 套，10 套已无重合，12 套仍有局部重合。按题干与材料比对，1,189 个节点均有一套无重合五级。另查重点抽查的万隆 A1 同义题。',
   pair:'当前 57 组共 70 个额外题位。63 个为先修共用，7 个为历史同图签，答案各异。每项与组内首题比对。',
-  films:'64 部核过 MP4 文件，38 部仅核到原科复听与私有归档清单。地理 5 部跨版参照。化学 4 部按课题关联，1 部为绪论，不计为逐课成片。旧片另存。链接需联网，不在本包播放。',
+  films:'130 部中 64 部沿用解码记录，16 部仅核文件字节和摘要，50 部仅核私有清单。逐课对应 115 部。地理 5 部跨版参照，化学 8 部按课题关联，绪论和实验活动各 1 部单列。仅 AI 复听，教师终审未完成。链接需联网，本包不含视频。',
   edition:'共 126 课九下与 53 课生物有明确限制。公开书目、结构图和试教记录各有适用范围。其他课程也需核本校用书，物理、化学、地理等另见课程矩阵。',
   risk:'万隆 A1 同义题已改，需复测。九科样本含专业安全、法条、史料与旧媒体。按原记录复查风险，未重新听审或派发制作。无记录的课仍需教师验收。',
   matrix:'按项目学习节点展示。各科知识点粒度不同，不能据此认定课标全覆盖。标注的组测和共享任务归所在组。跨科建议不改变先修关系。待订正只显示当前标签页的教师试做。'
@@ -29,7 +29,7 @@ function changeKind(){
   $('category').hidden=!['pair','gap'].includes(kind)
   $('category').value=''
   $('stage').innerHTML=options(kind==='matrix'?{'':'全部状态',hold:'印本限制',link:'跨科建议',miss:'试做待订正',missing:'未核到逐课成片',legacy:'旧素材待核',repair:'定点返修',direct:'逐课文件',ledger:'仅核清单',reference:'跨版参照',section:'仅课题关联'}:{'':'全部记录',...(['gap','sets'].includes(kind)?{open:'仍有重合',separated:'已无重合'}:{}),
-    ...(kind==='films'?{bytes:'已验文件',ledger:'仅核清单',direct:'已验逐课文件',reference:'跨版参照',section:'仅课题关联',intro:'绪论单列'}:{}),unread:'无教师记录',noted:'有教师记录',...marks})
+    ...(kind==='films'?{bytes:'已验文件',ledger:'仅核清单',direct:'已验逐课文件',reference:'跨版参照',section:'仅课题关联',intro:'绪论单列',activity:'实验活动单列'}:{}),unread:'无教师记录',noted:'有教师记录',...marks})
   $('hint').textContent=hints[kind]
   $('help').textContent=kind==='matrix'?'出题和解锁沿用原页规则。导出不含学生作答。':'教师记录与草记只存本机。导出包含复核代号和依据，请妥善保管。'
   for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.kind===kind)

@@ -1,6 +1,6 @@
 # 学伴 · 初中课程馆
 
-[课程馆](index.html) · [学习计划](student.html) · [第八轮学生指南与媒体证据](R8.md) · [独立核查](review.html) · [第七轮审校与教师指南](R7.md) · [第六轮验收](R6.md) · [第五轮证据](REVIEW.md) · [版本与差错报告](AUDIT.md) · [学科提交](lock.json) · [总览数据](data/index.json) · [五课资料与验收](../platform/README.md) · [许可边界](../platform/SOURCES.md)
+[最终媒体目录与续接位置](R10.md) · [课程馆](index.html) · [学习计划](student.html) · [第八轮学生指南与媒体证据](R8.md) · [独立核查](review.html) · [第七轮审校与教师指南](R7.md) · [第六轮验收](R6.md) · [第五轮证据](REVIEW.md) · [版本与差错报告](AUDIT.md) · [学科提交](lock.json) · [总览数据](data/index.json) · [五课资料与验收](../platform/README.md) · [许可边界](../platform/SOURCES.md)
 
 在 learning-mate 的集成分支根目录运行 Python 3.11+ 静态服务。打开 `http://127.0.0.1:3177/study/`，按年级、学科、题型或关键词筛选。回到课程馆会保留筛选条件和页码。原地理站仍在仓库根目录，教研室在 `/platform/`。不要从包含私有听审材料的目录提供服务。
 
@@ -17,7 +17,7 @@ python3 -m http.server 3177 --bind 127.0.0.1
 
 ## 独立核查
 
-课程馆右上角进入核查台。跟踪原 14 对题与 22 套五级，目前仍有 7 对、12 套共用图签。另列当前 70 个额外题位、179 条印本限制、22 个重点抽查、102 条成片记录和 1,189 行矩阵。搜索 `=课号` 精确匹配。同号可用 `=chinese/EPC009` 或 `=civics/EPC009` 区分。原题与课组按学科流程解锁，历史两题使用独立审校页，返回后保留筛选。草记、教师复核和学生作答分开保存。教师清单支持本地 CSV 导出、预览、整批导入、撤销与重验，矩阵只读。归档表内 38 条仅核清单，64 条核文件，地理五条只作跨版参照，其中化学四条只能对应课题，另有绪论一条。具体范围及未放行原因见[第八轮指南](R8.md)。
+课程馆右上角进入核查台。跟踪原 14 对题与 22 套五级，目前仍有 7 对、12 套共用图签。另列当前 70 个额外题位、179 条印本限制、22 个重点抽查、130 条成片记录和 1,189 行矩阵。搜索 `=课号` 精确匹配。同号可用 `=chinese/EPC009` 或 `=civics/EPC009` 区分。原题与课组按学科流程解锁，历史两题使用独立审校页，返回后保留筛选。草记、教师复核和学生作答分开保存。教师清单支持本地 CSV 导出、预览、整批导入、撤销与重验，矩阵只读。归档表内 50 条仅核清单，64 条沿用解码记录，16 条仅核文件字节和摘要。地理 5 条跨版参照，化学 8 条关联课题，绪论、实验活动各 1 条。详见[最终核查](R10.md)。
 
 ## 离线运行包
 
@@ -76,7 +76,7 @@ node study/check.mjs --full
 [归档检查](tests/archive.py)另需可读取相应 Git 对象的 mrcloud 本地副本。文件只读，视频解码在临时目录完成。数学播放器测试需要独立检出的归档根目录，包含 mathematics/episodes/B01-v2 及分课目录。语文无声排练测试使用仓库外的学科副本，按其 stage/README.md 安装并构建。英语桥接器的外置原型测试只在已提供授权原型且设置 ENGLISH_PROTOTYPE_DIR 时执行。
 
 ```sh
-python3 -B study/tests/films.py /path/to/mrcloud
+python3 -B study/tests/r10.py /path/to/mrcloud
 python3 -B study/tests/archive.py /path/to/mrcloud
 python3 -B mathematics/remotion/B01/player_test.py /path/to/math-archive
 ```
