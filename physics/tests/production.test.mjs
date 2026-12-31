@@ -227,3 +227,57 @@ test('B03 video, answer windows and measured thermodynamics and ray geometry are
     for(const k of ['source_sha256','mp4_sha256','srt_sha256'])assert.match(f[k],/^[a-f0-9]{64}$/);
   }
 });
+
+test('B04 independently matches 19 original issues to 19 patches and 19 comparison rows',()=>{
+  const audit=rows('production/B04-checks.csv'),doc=content('production/remaining/B04.md');
+  const old=rows('production/remaining/sessions.csv'),films=rows('production/B04-v2.csv');
+  const sec=v=>Number(v.split(':')[0])*60+Number(v.split(':')[1]);
+  assert.equal(audit.length,19);
+  assert.equal(new Set(audit.map(r=>r.patch)).size,19);
+  assert.equal(new Set(audit.map(r=>r.comparison_row)).size,19);
+  assert.equal(films.map(f=>f.answer).join(''),'CCBBB');
+  for(const [i,r] of audit.entries()){
+    assert.equal(r.id,'W'+String(i+1).padStart(2,'0'));
+    assert.ok(r.patch.startsWith(r.ep+'-P'));
+    assert.ok(doc.includes('**'+r.original+'　'+r.kind+'**'));
+    assert.equal(Number(r.comparison_row),i+1);
+    assert.equal(r.result,'pass');
+    const before=old.find(t=>t.ep===r.ep),after=films.find(t=>t.ep===r.ep);
+    for(const field of ['original','old_cut','v2_cut']){
+      const [s,e]=r[field].split('–').map(sec);
+      assert.ok(s>=0&&s<e&&e<=Number(field==='v2_cut'?after.source_seconds:before.duration)+.005);
+    }
+  }
+  const status=content('production/B04-v2.md');
+  assert.match(status,/未开启 B05/);
+  assert.doesNotMatch(status+content('production/B04-checks.csv')+doc,/drive\.google|docs\.google|\/workspace\//);
+});
+
+test('B04 video, answer windows and measured reflection, refraction, dispersion and lens geometry are consistent',()=>{
+  const films=rows('production/B04-v2.csv'),old=rows('production/remaining/sessions.csv');
+  const audit=rows('production/B04-checks.csv');
+  const total=k=>films.reduce((n,r)=>n+Number(r[k]),0);
+  assert.equal(films.length,5);
+  assert.equal(total('checked_frames'),12474);assert.equal(total('geometry_frames'),3790);
+  assert.equal(total('sampled_frames'),119);assert.equal(total('subtitles'),368);
+  assert.equal(total('countdown_frames'),315);
+  assert.equal(Math.round(total('source_seconds')*1000),829131);
+  assert.equal(Math.round(total('video_seconds')*1000),831600);
+  for(const [i,f] of films.entries()){
+    const orig=old[10+i],linked=audit.filter(r=>r.ep===f.ep);
+    assert.equal(f.ep,'EP'+(16+i));
+    assert.equal(f.file,orig.id+'-v2/'+f.ep+'_v2.mp4');
+    assert.equal(f.name,orig.subject);assert.equal(f.answer,orig.key);
+    assert.equal(f.next_lesson,old[11+i].subject);
+    assert.equal(Number(orig.flags),linked.length);
+    assert.equal(Number(f.patches),new Set(linked.map(r=>r.patch)).size);
+    assert.equal(Number(f.resolved),linked.length);
+    assert.equal(Number(f.countdown_frames),15*orig.pause);
+    assert.ok(f.quiet_end-f.quiet_start>=Number(orig.pause));
+    assert.equal(Number(f.checked_frames),Math.round(15*f.video_seconds));
+    assert.ok(f.video_seconds-f.source_seconds>.45&&f.video_seconds-f.source_seconds<.55);
+    assert.ok(f.audio_similarity>.995&&f.audio_similarity<=1);
+    assert.notEqual(f.source_sha256,orig.sha256);
+    for(const k of ['source_sha256','mp4_sha256','srt_sha256'])assert.match(f[k],/^[a-f0-9]{64}$/);
+  }
+});
