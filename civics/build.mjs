@@ -154,13 +154,13 @@ const review2=JSON.parse(read('curriculum/B02-review-v2.json'));
 const secondBatch=review2.episodes;
 assert.equal(secondBatch.length,5);
 assert(readyForB03(secondBatch));
-const review3=JSON.parse(read('curriculum/B03-review.json'));
+const review3=JSON.parse(read('curriculum/B03-review-v2.json'));
 const thirdBatch=review3.episodes;
 assert.equal(thirdBatch.length,5);
 const canOfferB04=readyForB04(thirdBatch);
 const reviewed=[...firstBatch,...secondBatch,...thirdBatch];
 const reviewByBatch = {B01:review,B02:review2,B03:review3};
-const reportByBatch = {B01:'B01-MEDIA-V2',B02:'B02-MEDIA-V2',B03:'B03-MEDIA'};
+const reportByBatch = {B01:'B01-MEDIA-V2',B02:'B02-MEDIA-V2',B03:'B03-MEDIA-V2'};
 for(const [i,x] of reviewed.entries()){
   assert.equal(x.id,lessons[i].id);
   assert(x.pause>0&&x.pause+5<x.audio);
@@ -175,7 +175,7 @@ const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(2).pa
 const state=x=>x.status==='pass'?x.source+'已归档':'待返修复听，未制片';
 const index=['# 道德与法治任务树','',
  '每行是一项原创课时任务，前置用于建议复习，非强制锁课。课程名右侧是可点击的本地入口，批号链接到资料包。页面经静态服务器访问，GitHub 文件预览不执行互动。','',
- '全表统一进度：映射、案例、诊断、互动、变式、章测与资料卡已编写。逐条课标修订差异、教材逐页复校、逐题教师审定未完成。[B01](../B01-MEDIA-V2.md)、[B02](../B02-MEDIA-V2.md) 和 [B03](../B03-MEDIA.md) 按课记录复听与归档结果。其余批次尚无已核媒体。九下只作旧版过渡。','',
+ '全表统一进度：映射、案例、诊断、互动、变式、章测与资料卡已编写。逐条课标修订差异、教材逐页复校、逐题教师审定未完成。[B01](../B01-MEDIA-V2.md)、[B02](../B02-MEDIA-V2.md) 和 [B03](../B03-MEDIA-V2.md) 按课记录复听与归档结果。其余批次尚无已核媒体。九下只作旧版过渡。','',
  '课标栏为教学关联，页码属 2022 原件。参见 [来源及冲突](../SOURCES.md) 与各批资料链接。',''];
 for(let page=0;page<30;page++){
   const items=lessons.slice(page*5,page*5+5);

@@ -86,7 +86,7 @@ console.log('150 nodes, 68 checks, 30 packs, '+Object.keys(sources).length+' sou
 const rows=read('curriculum/MEDIA-TEMPLATE.csv').trim().split('\n');
 assert.equal(rows.length,151);
 for(const x of all)assert(rows[x.n].startsWith('"'+x.id+'","'+x.batch+'"'));
-for(const file of ['README.md','SOURCES.md','QA.md','B01-MEDIA.md','B01-MEDIA-V2.md','B02-MEDIA.md','B02-MEDIA-V2.md','B03-HANDOFF.md','B03-MEDIA.md','B04-HANDOFF.md','SEMINAR.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
+for(const file of ['README.md','SOURCES.md','QA.md','B01-MEDIA.md','B01-MEDIA-V2.md','B02-MEDIA.md','B02-MEDIA-V2.md','B03-HANDOFF.md','B03-MEDIA.md','B03-MEDIA-V2.md','B04-HANDOFF.md','SEMINAR.md','REVIEW.md','curriculum/TREE.md','curriculum/EVIDENCE.md',...packs.map(name=>'briefs/'+name)]){
   for(const [,href] of read(file).matchAll(/\]\(([^)]+)\)/g)){
     if(href.startsWith('https://')||href.startsWith('http://127.0.0.1:'))continue;
     const url=new URL(href,new URL('../'+file,import.meta.url));
@@ -302,17 +302,13 @@ for(const [i,e] of third.entries()){
  for(const path of [id+'-v1.0.mp4','subtitles-v1.0.srt','acceptance-v1.0.md']){
    assert.equal(media3.includes(url+path),ok);
  }
- const state=ok?'首版已归档':'待返修复听，未制片';
- assert(tree.split('\n').some(line=>line.includes('index.html#'+e.id)&&line.includes('['+state+'](../B03-MEDIA.md)')));
- const terms=ok?[id+'-v1.0','配音与成片已回读','本轮通过']:['配音已回读','待新音重听','未归档'];
- for(const term of [...terms,state,e.note])assert(rows[n].includes(term));
  if(ok){
    assert(Math.abs(e.video-e.audio)<.041);
    assert(media3.includes(`| ${e.panels} / ${e.captions} | [成片](`));
    assert.match(e.sha256,/^[0-9a-f]{64}$/);
    digests.add(e.sha256);
  }else{
-   assert(!e.sha256&&!e.video&&!e.panels&&!e.captions&&!rows[n].includes(id));
+   assert(!e.sha256&&!e.video&&!e.panels&&!e.captions);
    assert(e.note.startsWith('02:42.77–02:46.41')&&e.note.includes('大家都会服气'));
    assert(e.pause+5<162.77&&166.41<e.audio);
  }
@@ -322,15 +318,51 @@ for(const n of [11,16])assert(dispatch.includes(all[n-1].hook));
 assert(!readyForB04(third));
 assert(!readyForB04(entries));
 assert(!readyForB03(third));
-// Simulate the handoff conditions in memory. No approval is written.
-const hypothetical=third.map(({id,driveVerified})=>({id,driveVerified,status:'pass'}));
-assert(readyForB04(hypothetical));
-for(const bad of [null,[],hypothetical.slice(1),[...hypothetical,hypothetical[0]],[...hypothetical].reverse()]){
+const revised3=JSON.parse(read('curriculum/B03-review-v2.json'));
+const media3v2=read('B03-MEDIA-V2.md');
+assert(![JSON.stringify(revised3),media3v2].some(t=>t.includes('drive.google.com')));
+assert.match(revised3.revision,/^[a-f0-9]{40}$/);
+assert.equal(revised3.previous,receipt3.revision);
+assert.notEqual(revised3.revision,revised3.previous);
+assert(readyForB04(revised3.episodes));
+for(const [i,e] of revised3.episodes.entries()){
+ const n=i+11,x=all[n-1],id='CIVICS-'+e.id;
+ const prior3=third[i],reuse=prior3.status==='pass';
+ assert.equal(e.id,x.id);
+ assert.equal(e.source,reuse?'沿用首版':'返修版');
+ assert(e.driveVerified===true&&e.status==='pass');
+ assert(e.pause>0&&e.pause+5<e.audio&&Math.abs(e.audio-e.video)<.041);
+ assert.match(e.sha256,/^[a-f0-9]{64}$/);
+ assert(media3v2.includes(`${e.id}《${x.title}》 | ${e.source} | ${e.audio.toFixed(3)} / ${e.video.toFixed(2)} | ${e.pause.toFixed(3)}–${(e.pause+5).toFixed(3)} | ${e.panels} / ${e.captions} |`));
+ for(const path of [id+'-v1.0.mp4','subtitles-v1.0.srt','acceptance-v1.0.md']){
+   assert(media3v2.includes(`/blob/${revised3.revision}/civics/episodes/${id}/${path}`));
+ }
+ const state=e.source+'已归档';
+ assert(tree.split('\n').some(line=>line.includes('index.html#'+e.id)&&line.includes('['+state+'](../B03-MEDIA-V2.md)')));
+ for(const term of [id+'-v1.0','配音与成片已回读','本轮通过',state,e.note])assert(rows[n].includes(term));
+ if(reuse){
+   assert.deepEqual(e,{...prior3,source:'沿用首版'});
+   assert(digests.has(e.sha256));
+ }else{
+   assert.equal(e.id,'EPC014');
+   assert(!digests.has(e.sha256));
+   assert.equal(e.pause,prior3.pause);
+   assert.equal(Math.round((e.audio-prior3.audio)*1000),3358);
+   assert(e.note.startsWith('02:42.767–02:50.102')&&e.note.includes('继续协商'));
+   assert(e.pause+5<162.767&&170.102<e.audio);
+   assert(media3v2.includes(e.note)&&media3v2.includes('02:42.77–02:46.41'));
+   digests.add(e.sha256);
+ }
+}
+assert.equal(digests.size,15);
+const approved=revised3.episodes;
+
+for(const bad of [null,[],approved.slice(1),[...approved,approved[0]],[...approved].reverse()]){
  assert(!readyForB04(bad));
 }
-for(const [i,e] of hypothetical.entries()){
- for(const change of [{status:'revise'},{driveVerified:false},{driveVerified:'true'},{id:hypothetical[(i+1)%5].id}]){
-   const trial=structuredClone(hypothetical);
+for(const [i,e] of approved.entries()){
+ for(const change of [{status:'revise'},{driveVerified:false},{driveVerified:'true'},{id:approved[(i+1)%5].id}]){
+   const trial=structuredClone(approved);
    Object.assign(trial[i],change);
    assert(!readyForB04(trial));
  }
@@ -338,9 +370,9 @@ for(const [i,e] of hypothetical.entries()){
 for(let n=16;n<=20;n++){
  const x=all[n-1];
  assert(supplement.includes(x.id+' '+x.title)&&supplement.includes(x.hook));
- assert(rows[n].includes('等前批复听合格')&&rows[n].includes('未接收')&&rows[n].includes('未复听'));
+ assert(rows[n].includes('资料已就绪，待总调度')&&rows[n].includes('未接收')&&rows[n].includes('未复听'));
 }
-for(let n=16;n<=150;n++)assert(!rows[n].includes('资料已就绪，待总调度'));
+for(let n=21;n<=150;n++)assert(!rows[n].includes('资料已就绪，待总调度'));
 assert(supplement.includes('EPC021《'+all[20].title+'》“'+all[20].hook+'”'));
 for(const [n,k] of [[16,'93'],[17,'94'],[18,'95']]){
  assert(all[n-1].refs.includes(k));
@@ -351,4 +383,4 @@ for(const n of [17,18]){
  assert(!x.refs.includes('85')&&chap[x.ch].refs.includes('85')&&chap[x.ch].prompt.includes('电线'));
 }
 assert(all[17].refs.includes('11'));
-console.log('14 unique films, B03 repair window, B04 hold, safety references and previews OK');
+console.log('15 unique films, EPC014 repair and four preserved films, B04 handoff only, safety references and previews OK');
