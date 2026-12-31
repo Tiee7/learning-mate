@@ -1,0 +1,18 @@
+.episode .mast>span:last-child{font-size:25px}
+.episode .list>div{font-size:32px}
+.episode .choices>div{font-size:30px}
+.episode .prompt{font-size:44px}
+.episode .caution{bottom:104px;font-size:23px}
+.episode .tag.current{background:#ffda88;color:#073835}
+.episode .board .tag{width:92%;font-size:33px}
+.episode .board small{font-size:26px}
+.episode .r02.wide{width:500px;height:500px;--u:10.869565px;display:block;justify-items:start;background:transparent}
+.episode .r02 .writing{display:none}
+.episode .r02 .panel{border-radius:0}
+.episode .quiz .hint{font-size:26px}
+.episode .prompt{font-size:42px}
+.episode .quiz .time{min-width:10px}
+.episode .mast>span:first-child .safebanner{font-size:24px;color:#85430e}
+.episode .board .pair{display:flex;gap:14px;align-items:center;justify-content:center;color:#ecfffa}
+.episode .board .pair div{padding:.62em .35em;background:#145953;border-radius:.4em}
+.episode .board .pair strong{display:block;font-size:46px;color:#ffe294}
