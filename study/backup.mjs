@@ -1,6 +1,6 @@
 // An allow-list of progress fields. Do not enumerate browser storage, serialize free text,
 // replay arbitrary keys, or use imported text as a route, script or grade calculation.
-import {historyGrades} from './state.mjs'
+import {historyGrades,replacedR5} from './state.mjs'
 import {markKey,planKey,validDay,validPoint,day} from './learning.mjs'
 export const limit=4*1024*1024
 const format='learning-mate.student',version=2
@@ -93,7 +93,7 @@ function native(s,v){
     }
     case 'geography':return {passed:flags(keys,v.passed),errors:select(keys,v.errors,positive),
       exams:select(groups,v.exams,(e,k)=>Number.isInteger(e?.best)&&count(e.best,qty(k))===e.best?{best:e.best}:undefined)}
-    case 'history':return {...last,revision:2,priorR5:{},done:flags(keys,v.done),
+    case 'history':return {...last,revision:2,priorR5:flags(replacedR5,v.priorR5),done:flags(keys,v.done),
       pass:select(groups,v.pass,(t,k)=>v.revision===2&&qty(k)>0&&t?.total===qty(k)&&count(t.first,t.total)===t.first?{first:t.first,total:t.total}:undefined),
       wrong:select(keys,v.wrong,(e,k)=>{
         if(!e?.id)return
@@ -114,7 +114,15 @@ function read(db,k){
   try{const v=JSON.parse(raw);if(object(v))return v}catch{}
   throw Error('本地学习记录格式损坏，已停止操作')
 }
+// The native civics reader transfers only a valid position across its question revision.
+function civicsPosition(db,s){
+  if(s.id!=='civics'||db.getItem(s.storage)!==null)return
+  const {last}=read(db,'learning-mate.civics.v1')
+  if(Number.isInteger(last)&&s.lessons[last-1])return last
+}
 function readPractice(db,s){
+  const last=civicsPosition(db,s)
+  if(last)return {last}
   if(s.id==='chinese')return select(s.groups.map(g=>g.id.slice(1)),{},(_,k)=>{
     const g=read(db,s.storage+k)
     return nonempty(g)?g:undefined
@@ -165,7 +173,11 @@ export function previewRestore(db,all,text){
       }
     }else{
       const next={...local,...v.practice}
-      if(s.id==='history'){next.partial={};next.pending={};next.priorR5=local.priorR5||{}}
+      if(s.id==='history'){next.partial={};next.pending={};next.priorR5={...local.priorR5,...v.practice.priorR5}}
+      if(s.id==='civics'&&![v.practice.passed,v.practice.exams,v.practice.miss].some(nonempty)){
+        // A position-only legacy record cannot erase valid answers on the destination.
+        for(const field of ['passed','exams','miss'])if(object(local[field]))next[field]=local[field]
+      }
       if(s.id==='biology')next.draft={}
       if(s.id==='chemistry'){
         for(const l of s.lessons){const id=l.id.slice(2);if(!v.practice[id])delete next[id]}
@@ -182,11 +194,16 @@ export function previewLegacy(db,all){
   const action=changes(db),subjects=[]
   for(const s of all){
     const v=marks(s,read(db,markKey(s))),p=read(db,planKey(s))
-    if(!nonempty(v)||p.migrated)continue
+    if(p.migrated)continue
+    if(!v.last&&!p.point){
+      const last=civicsPosition(db,s)
+      if(last)v.last=s.lessons[last-1].id
+    }
+    if(!nonempty(v))continue
     const calendar={...p.calendar}
     for(const l of s.lessons)if(v[l.id]?.review&&!calendar[l.id])calendar[l.id]=day()
     const next={...p,migrated:true,calendar}
-    if(v.last&&!p.point){next.point={id:v.last};next.at=v.at}
+    if(v.last&&!p.point){next.point={id:v.last};next.at=v.at??0}
     action.put(planKey(s),next)
     subjects.push(s.name)
   }

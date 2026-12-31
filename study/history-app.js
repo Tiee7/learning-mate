@@ -28,6 +28,7 @@ try{
       for(const id of ['8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B']){
         if(old.done[id])progress.priorR5[id]=old.done[id];
         delete progress.done[id];
+        delete progress.wrong[id];
       }
     }
     if(!old.revision){

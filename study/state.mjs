@@ -26,13 +26,21 @@ export function remember(store,s,id,action){
   store.set(key,d)
 }
 // Keep prior publications in place. The integrated history reader archives the same replaced items.
+export const replacedR5=['8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B']
 export function historyGrades(saved,prior){
   const original=!Object.keys(saved).length
   const old=original?prior:saved
   if(!old||!Object.keys(old).length||original&&(!old.done||!old.wrong||!old.pass))return {}
   const entry={...old,wrong:{...old.wrong},done:{...old.done},pass:{...old.pass}}
   if(original)for(const k of ['9B19-1','9B19-1-B']){delete entry.wrong[k];delete entry.done[k]}
-  if(!old.priorR5)for(const k of ['8B03-2-B','8B05-2-B','8B08-2-B','9B18-1','9B18-1-B'])delete entry.done[k]
+  if(!old.priorR5){
+    entry.priorR5={}
+    for(const k of replacedR5){
+      if(entry.done[k]===true)entry.priorR5[k]=true
+      delete entry.done[k]
+      delete entry.wrong[k]
+    }
+  }
   if(!old.revision){
     entry.pass={}
     for(const k of Object.keys(entry.wrong))if(k.endsWith('-6'))delete entry.wrong[k]

@@ -28,6 +28,8 @@ def journey(p,base,w,online=True):
       localStorage.clear();sessionStorage.clear()
       localStorage.setItem('learning-mate.review.teacher.study-review-r7.1',JSON.stringify({private:'TEST-TEACHER'}))
       localStorage.setItem('learning-mate.chinese.v1.B01',JSON.stringify({draft:'TEST-PRIVATE-TEXT',passed:{'EPC001-1':true},checkEdition:2}))
+      localStorage.setItem('learning-mate.civics.v1',JSON.stringify({last:135,passed:{'EPC135-0':true}}))
+      localStorage.setItem('mrcloud.history.study.v1',JSON.stringify({done:{'9B18-1':true,'9B19-2-B':true},wrong:{'8B03-2-B':{id:'8B03',index:2}},pass:{}}))
       localStorage.setItem('learning-mate.study.v1.mathematics',JSON.stringify({last:'EPM002',at:100,EPM002:{opened:true,review:true}}))
     }''')
     go('?s=biology')
@@ -95,6 +97,11 @@ def journey(p,base,w,online=True):
     assert b'TEST-PRIVATE' not in doc and b'TEST-TEACHER' not in doc and b'learning-mate.review.' not in doc
     original=state()
     parsed=json.loads(doc)
+    parts={s['id']:s for s in parsed['subjects']}
+    assert parts['civics']['plan']['point']=={'id':'EPC135'}
+    assert parts['civics']['practice']==dict(last=135,miss={},passed={},exams={})
+    history=parts['history']['practice']
+    assert history['priorR5']=={'9B18-1':True} and history['done']=={'9B19-2-B':True} and not history['wrong']
     parsed['subjects'][0]['sha']='0'*40
     for bad in [b'a,b,c\n',b'\xff',b'{',b'{"format":"teacher"}',json.dumps(parsed).encode(),doc[:-1]+b',"teacher":{}}']:
         upload(bad)
@@ -110,6 +117,10 @@ def journey(p,base,w,online=True):
     assert state()['learning-mate.review.teacher.study-review-r7.1']==original['learning-mate.review.teacher.study-review-r7.1']
     assert 'TEST-PRIVATE-TEXT' in state()['learning-mate.chinese.v1.B01']
     assert save()==doc
+    for k in ['mrcloud.history.study.v1','learning-mate.civics.v1']:assert state()[k]==original[k]
+    assert json.loads(state()['learning-mate.civics.v2'])['last']==135
+    assert json.loads(state()['learning-mate.history.review.v7'])['priorR5']=={'9B18-1':True}
+    print(w,'civics v1 position only, history replaced misses excluded, archived passes retained and both originals untouched',flush=True)
     press('#undo');expect(p.locator('#result')).to_contain_text('已撤销')
     assert state()==before
     upload(doc);expect(p.locator('#commit')).to_be_enabled();press('#commit')
