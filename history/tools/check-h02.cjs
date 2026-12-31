@@ -32,5 +32,13 @@ for(const [i,[id,seconds,next,...facts]] of spots.entries()){
 assert.equal(new Set(rows.map(row=>row.split('原创新题　')[1].split('\n')[0])).size,5);
 const index=get('INDEX.md');
 assert.equal(index.match(/\[v[34] 已复听通过，已归档无背景音乐成片\]/g).length,5);
-assert(index.includes('[v3 + v4 通过 5/5]')&&index.includes('已备妥，待总调度提交'));
+assert(index.includes('[v3 + v4 通过 5/5]')&&index.includes('[首版通过 3/5]'));
+assert(index.includes('已备妥，待 H02 全部通过'));
+for(const [id] of spots){
+  const status=index.split('#### ['+id+' ')[1].split('#### [')[0];
+  const approved=['7B07','7B08','7B09'].includes(id);
+  assert.equal(status.includes('首版已复听通过，已归档无背景音乐成片'),approved);
+  assert.equal(status.includes('首版复听待局部返修，暂未制片'),!approved);
+}
+assert(get('review/H02.md').includes('第 6、10 课'));
 console.log('H02: 5 lessons, 5 distinct assessments, source, timing and preview checks passed.');

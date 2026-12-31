@@ -8,6 +8,8 @@ const workshops=require('../workshops');
 const connections=require('../connections');
 const tasks=require('../workshop-tasks');
 const h02=require('./h02.cjs');
+const h03=require('./h03.cjs');
+const h02Films=new Set(['7B07','7B08','7B09']);
 global.register=course.register;
 const dir=path.join(__dirname,'..');
 const files=['g7.js','g8.js','g9.js'];
@@ -30,7 +32,7 @@ const output=(filename,data)=>{
 output('references.js','// Generated from the numbered references in g7.js to g9.js.\nconst references='+JSON.stringify(references,null,2)+';\n');
 const label=l=>l.id+' '+l.title;
 const prereq=l=>l.pre?label(course.get(l.pre)):'出土背景与史料类别';
-const media=l=>inquiries[l.id].role+' · '+l.place+'，标明“'+l.date+'”。'+l.source+'用转述卡，引用原件须核权属和年代。';
+const media=l=>h03[l.id]?.media||inquiries[l.id].role+' · '+l.place+'，标明“'+l.date+'”。'+l.source+'用转述卡，引用原件须核权属和年代。';
 const citing=l=>['[课标 '+l.standard.label+']('+l.standard.url+')',
   ...(references[l.id]||[]).map((u,i)=>'[材料核查'+(i+1)+']('+u+')'),
   ...l.book.urls.filter(x=>!x.includes("moe.gov.cn")).slice(0,4).map((u,i)=>'[目录或版本'+(i+1)+']('+u+')')].join(' · ');
@@ -76,7 +78,7 @@ function packet(l){
     ].join('\n\n');
   }
   const quiz=activities(l,course)[4];
-  const handoff=h02[l.id];
+  const handoff=h02[l.id]||h03[l.id];
   return [
     '## '+label(l),'**'+l.question+'**',
     '教材　'+l.book.version+'。第'+l.u+'单元第'+l.n+'课。'+citing(l),
@@ -105,17 +107,25 @@ const index=['# 历史 · 课程与交付索引',
 for(const [id,group] of groups){
   if(group.length!==5)throw Error(id+' 不是五课');
   const hold=group.some(l=>l.name==='九下');
-  const state=id==='H01'?'五课均已通过':id==='H02'?'已备妥，待总调度提交':hold?'九下版本待核，暂缓投产':'待前批通过';
-  index.push('|['+id+'](batches/'+id+'.md)|'+group.map(label).join(' → ')+'|'+state+'|'+(id==='H01'?'[v3 + v4 通过 5/5](review/H01-v4.md) / 五课均已归档':'待交付 / 未制作')+'|');
+  const state=id==='H01'?'五课均已通过':id==='H02'?'第 6、10 课待局部返修':id==='H03'?'已备妥，待 H02 全部通过':hold?'九下版本待核，暂缓投产':'待前批通过';
+  const result=id==='H01'?'[v3 + v4 通过 5/5](review/H01-v4.md) / 五课均已归档':
+    id==='H02'?'[首版通过 '+h02Films.size+'/5](review/H02.md) / 第 7—9 课已归档':'待交付 / 未制作';
+  index.push('|['+id+'](batches/'+id+'.md)|'+group.map(label).join(' → ')+'|'+state+'|'+result+'|');
   if(id==='H01')continue;
   const pre='H'+String(Number(id.slice(1))-1).padStart(2,'0');
   output('batches/'+id+'.md',[
     '# 历史 '+id+' · 五课备课包',
     id==='H02'?'**H01 五课独立复听已通过。H02 备课包已备妥，仅由总调度提交。**':'**'+pre+' 全部独立复听通过后才由总调度提交本批。'+(hold?'须先核准九下纸本版次、课序和课名。':'')+'**',
     '请 Gemini 使用 @oral-script-anti-hedge 按五个独立课号核对已有合讲素材并撰写口播，每课从核心疑问开始，结尾给出实际下课内容。原件保留，勿搬运外部题库。练习为原创。'+scope,
-    id==='H02'?'仅用 Gemini TTS。稿音按课号和版本交指定 Google Drive，附校音记录。每课以本课核心疑问开头，题目在留白后首次揭晓，结尾接下一课真实预告。注音、网址和制作说明不读。先逐课独立复听后制片，五课全通过后方可交 H03。':'仅用 Gemini TTS。按课号输出无背景音乐文件、稿本和版本。上传指定 Google Drive 后，逐课由独立人员复听多音字、人地名、年份与约数、口误和停顿，记录时间码及复验。任何一课未通过，不进入下一批或视频。',
+    id==='H02'?'仅用 Gemini TTS。稿音按课号和版本交指定 Google Drive，附校音记录。每课以本课核心疑问开头，题目在留白后首次揭晓，结尾接下一课真实预告。注音、网址和制作说明不读。先逐课独立复听后制片，五课全通过后方可交 H03。':id==='H03'?'仅用 Gemini TTS。校音提示、链接和制作要求不朗读。每课以核心疑问开头，自测后先留白再揭晓，按预告衔接下一课。五份原稿、无背景音乐音轨和校音报告按课号及版本交指定私有 Drive。单课独立复听通过后才能制片，五课全通过后才可交 H04。':'仅用 Gemini TTS。按课号输出无背景音乐文件、稿本和版本。上传指定 Google Drive 后，逐课由独立人员复听多音字、人地名、年份与约数、口误和停顿，记录时间码及复验。任何一课未通过，不进入下一批或视频。',
     ...group.map(packet)
   ].join('\n\n')+'\n');
+}
+function release(l){
+  if(!l.batch)return '[原课程]('+l.video+') · 保持原片。';
+  if(l.batch==='H01')return '['+(['7B02','7B03','7B04'].includes(l.id)?'v3':'v4')+' 已复听通过，已归档无背景音乐成片](review/H01-v4.md)。';
+  if(l.batch==='H02')return '['+(h02Films.has(l.id)?'首版已复听通过，已归档无背景音乐成片':'首版复听待局部返修，暂未制片')+'](review/H02.md)。';
+  return '[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。';
 }
 for(const b of course.books){
   index.push('','## '+b.name+'　'+b.version,'','本册 '+b.items.length+' 个教材课目。单元名称为教学简称。课标为主题对应，非逐句对齐。');
@@ -130,7 +140,7 @@ for(const b of course.books){
         '- 史料类型与追问　'+evidence[l.id].label+' · '+evidence[l.id].more,
         '- 单元辨析　'+inquiries[l.id].error+' · '+inquiries[l.id].prompt,
         '- 素材　'+media(l),
-        '- 状态　数字课、例题、诊断、五级练习、单元测验已实现。'+(l.batch==='H01'?l.related.replace('待按新课核改','已按新课分讲'):l.related)+'。'+(l.batch==='H01'?'['+(['7B02','7B03','7B04'].includes(l.id)?'v3':'v4')+' 已复听通过，已归档无背景音乐成片](review/H01-v4.md)。':l.batch?'[备课包 '+l.batch+'](batches/'+l.batch+'.md) · Gemini、复听和视频未验收。':'[原课程]('+l.video+') · 保持原片。'),
+        '- 状态　数字课、例题、诊断、五级练习、单元测验已实现。'+(['H01','H02'].includes(l.batch)?l.related.replace('待按新课核改','已按新课分讲'):l.related)+'。'+release(l),
         '- 出处　'+citing(l),'');
     }
   }

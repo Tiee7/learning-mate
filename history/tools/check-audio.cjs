@@ -9,6 +9,7 @@ const initial=require('../review/H01-fingerprints.json');
 const revised=require('../review/H01-v2-fingerprints.json');
 const v3=require('../review/H01-v3-fingerprints.json');
 const v4=require('../review/H01-v4-fingerprints.json');
+const h02=require('../review/H02-fingerprints.json');
 const frozen=['7B02','7B03','7B04'];
 const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 function assess({think,endCue,firstAnswer},pauses){
@@ -74,9 +75,20 @@ function test(){
     assert(assess(row,[[row.endCue,row.firstAnswer]]));
     assert(!assess(row,[[row.endCue-1,row.firstAnswer-1]]));
   }
-  console.log('7 original timing checks, 12 revision pairs and 3 frozen IDs passed.');
+  assert.deepEqual(Object.keys(h02),['7B06','7B07','7B08','7B09','7B10']);
+  assert.deepEqual(Object.values(h02).map(r=>r.think),[5,3,3,5,5]);
+  for(const row of Object.values(h02)){
+    assert.match(row.audio,/^[0-9a-f]{64}$/);
+    assert.match(row.script,/^[0-9a-f]{64}$/);
+    const {endCue:s,firstAnswer:e}=row;
+    assert(assess(row,[[37.5,39.1],[s,e]]));
+    assert(!assess(row,[[s-0.25,e-0.25]]));
+    assert(!assess(row,[[s,e-0.5],[e+5,e+5+row.think]]));
+  }
+  console.log('H01 originals, revisions and frozen IDs plus H02 timing checks passed.');
 }
 if(process.argv[2]==='--test')test();
+else if(process.argv[2]&&process.argv[3]==='--h02')check(process.argv[2],h02);
 else if(process.argv[2]&&process.argv[3]==='--v4'){
   // The v4 delivery contains two lessons only. The three approved v3 lessons stay in place.
   check(process.argv[2],process.argv[4]?{...v3,...v4}:v4,process.argv[4]);
@@ -84,4 +96,4 @@ else if(process.argv[2]&&process.argv[3]==='--v4'){
 else if(process.argv[2]&&[undefined,'--v2','--v3'].includes(process.argv[3])){
   check(process.argv[2],process.argv[3]==='--v3'?v3:process.argv[3]?revised:initial);
 }
-else throw Error('Usage: node tools/check-audio.cjs --test | DIRECTORY [--v2|--v3|--v4 [FROZEN_V3_DIRECTORY]]');
+else throw Error('Usage: node tools/check-audio.cjs --test | DIRECTORY [--h02|--v2|--v3|--v4 [FROZEN_V3_DIRECTORY]]');

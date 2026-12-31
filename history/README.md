@@ -1,6 +1,6 @@
 # 云先生课堂 · 初中历史
 
-[课程任务树与全部五课包](INDEX.md)　·　[首批资料](batches/H01.md)　·　[H01 五课复听与成片](review/H01-v4.md)　·　[跨册地图和研习](TRAILS.md)　·　[课程馆 r5 复核](review/R5.md)　·　[第三轮复核](review/ROUND3.md)　·　[史料与地图许可](review/RIGHTS.md)　·　[第二轮复核与试答](review/ROUND2.md)　·　[验收与复听规范](review/README.md)　·　[桌面实测](review/7B01-1366.png)　·　[手机地图](review/7B01-390.png)　·　[手机诊断](review/9B10-390.png)
+[课程任务树与全部五课包](INDEX.md)　·　[首批资料](batches/H01.md)　·　[H01 五课复听与成片](review/H01-v4.md)　·　[H02 复听与局部返修](review/H02.md)　·　[H03 备课包](batches/H03.md)　·　[跨册地图和研习](TRAILS.md)　·　[课程馆 r5 复核](review/R5.md)　·　[第三轮复核](review/ROUND3.md)　·　[史料与地图许可](review/RIGHTS.md)　·　[第二轮复核与试答](review/ROUND2.md)　·　[验收与复听规范](review/README.md)　·　[桌面实测](review/7B01-1366.png)　·　[手机地图](review/7B01-390.png)　·　[手机诊断](review/9B10-390.png)
 
 本目录是独立静态教材，未改公共导航、其他学科或已发布视频。学习页包含 6 册、34 个教材单元、133 个课目，另设 29 个取证专题和 3 节跨册研习。默认从七下首课进入，七上保留整册复习入口。九下显示“目录暂编”。
 
@@ -49,7 +49,7 @@ python3 -m http.server 4377 --bind 127.0.0.1 --directory history
 
 ## 制作顺序
 
-七下至九下 112 个课目与 3 节跨册原创复习课共 115 项，按五课分为 H01—H23。H23 的后三项单独标为选用的跨册专题。首包手工编写，后续包由数据与原创题型生成。所有包均为备课资料。首批已完成[五课独立复听和无背景音乐成片双归档](review/H01-v4.md)。第 1、5 课用 v4，第 2—4 课保留 v3。[H02 的五课备课包](batches/H02.md)已补充发音、作答留白、史料和针对性新题，待总调度提交。详见[审查与交接](review/README.md)。
+七下至九下 112 个课目与 3 节跨册原创复习课共 115 项，按五课分为 H01—H23。H23 的后三项单独标为选用的跨册专题。首包手工编写，后续包由数据与原创题型生成。所有包均为备课资料。首批已完成[五课独立复听和无背景音乐成片双归档](review/H01-v4.md)。第 1、5 课用 v4，第 2—4 课保留 v3。[H02 五课](batches/H02.md)已全量复听，[第 7—9 课已双归档，第 6、10 课待局部返修](review/H02.md)。[H03 备课包](batches/H03.md)已补充史料、发音、作答留白和独立新题，待 H02 五课全部通过后由总调度派发。详见[审查与交接](review/README.md)。
 
 ## 开发与测试
 
@@ -68,7 +68,8 @@ node tools/blind-r5.cjs score < review/blind-r5.txt
 node tools/check-r5.cjs
 node tools/check-audio.cjs --test
 node tools/check-h02.cjs
+node tools/check-h03.cjs
 node tools/browser.cjs
 ```
 
-`g7.js`、`g8.js`、`g9.js` 保存逐课内容和核对链接。`course.js` 设置版本映射、课标、原片与前置关系，`exercises.js` 负责变式与判分。查阅 `evidence.js` 的取证建议、`inquiries.js` 的地点用途与通关题、`chronology.js` 的排序任务和解释。`tools/compile.cjs` 从本地内容生成 INDEX、TRAILS、SOURCES、references 和 H02—H23，保留手工编写的 H01。修订后应重编译再运行检查。`connections.js` 和 `scenes.js` 存放各专题与分段节点，`explore.js` 负责学习路径与材料任务，`workshop-tasks.js` 存放跨册变式。可设置 `CAPTURES=review EXPLORE_CAPTURES=review` 重新截取十二幅页面证据。复测原音需另备 FFmpeg、FFprobe 和授权原件，详见[听审记录](review/H01-v4.md)。
+`g7.js`、`g8.js`、`g9.js` 保存逐课内容和核对链接。`course.js` 设置版本映射、课标、原片与前置关系，`exercises.js` 负责变式与判分。查阅 `evidence.js` 的取证建议、`inquiries.js` 的地点用途与通关题、`chronology.js` 的排序任务和解释。`tools/compile.cjs` 从本地内容生成 INDEX、TRAILS、SOURCES、references 和 H02—H23，保留手工编写的 H01。修订后应重编译再运行检查。`connections.js` 和 `scenes.js` 存放各专题与分段节点，`explore.js` 负责学习路径与材料任务，`workshop-tasks.js` 存放跨册变式。可设置 `CAPTURES=review EXPLORE_CAPTURES=review` 重新截取十二幅页面证据。复测原音需另备 FFmpeg、FFprobe 和授权原件，详见[首批听审](review/H01-v4.md)与[第二批听审](review/H02.md)。

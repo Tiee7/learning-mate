@@ -112,18 +112,30 @@ if(process.argv.includes('--compare')){
   const baseline=['course','g7','g8','g9','inquiries','exercises'].map(name=>
     execFileSync('git',['show',locked+':history/'+name+'.js'],{cwd:root,encoding:'utf8'})).join('\n');
   const oldAPI=runInNewContext(baseline+'\n;({Course,activities})',{window:{}},{timeout:3000});
-  const differences=[];
+  // H03 separates the local 三司 from the 1380 central reform. The same
+  // note is displayed in two date exercises and two prerequisite explanations.
+  const corrected=['7B15-1','7B15-1-B','7B17-0','7B19-0'];
+  const beforeNote='1380年废丞相，六部直接对皇帝负责，地方分设三司。';
+  const afterNote='明初在地方分设三司。在中央，1380年废丞相，六部直接对皇帝负责。';
+  const differences=[],explanations=[];
   let native=0;
   for(const l of Course.lessons)for(const variant of [0,1]){
     const previous=oldAPI.activities(oldAPI.Course.get(l.id),oldAPI.Course,0,variant);
     const next=activities(l,Course,0,variant);
     for(let i=variant?1:0;i<=(variant?5:6);i++){
-      if(JSON.stringify(previous[i])!==JSON.stringify(next[i]))differences.push(l.id+'-'+i+(variant?'-B':''));
+      const key=l.id+'-'+i+(variant?'-B':'');
+      if(corrected.includes(key)){
+        assert(previous[i].why.includes(beforeNote),key);
+        const expected={...previous[i],why:previous[i].why.replace(beforeNote,afterNote)};
+        assert.equal(JSON.stringify(next[i]),JSON.stringify(expected),key);
+        explanations.push(key);
+      }else if(JSON.stringify(previous[i])!==JSON.stringify(next[i]))differences.push(key);
       native++;
     }
   }
   assert.equal(native,1596);assert.deepEqual(differences.sort(),changed);
-  console.log({fixed,locked,native,changed,added:['T28','T29']});
+  assert.deepEqual(explanations.sort(),corrected);
+  console.log({fixed,locked,native,changed,explanations,added:['T28','T29']});
 }
 console.log({slots:all.length,unique:new Set(all.map(signature)).size,repeated:dup.length,
   diagnostics:diagnostics.length,distinctSets:fingerprints.size,lessonsWithClearSet:clear.size});
