@@ -1,6 +1,6 @@
 # 英语复听与成片验收
 
-[B01 首轮退修](audit/B01-LISTENING.md)后，已做[第二次独立听审](audit/B01-LISTENING-v2.md)。EN001–004 按前次通过版本保留，[EN005 第三版](audit/EN005-v3-listening.md)已通过。[B02 首版 EN008](audit/B02-LISTENING.md)保留，另四课已[定点修复并通过独立复听](audit/B02-LISTENING-v2.md)。[B03 首版独立听审](audit/B03-LISTENING.md)通过 EN013，另四课待修。[B04](briefs/B04-HANDOFF.md)留作备料。示范复数词尾时使用完整词及对照例句。标注 /ks/ 时要核对实际尾音，避免把 K、S 的字母名或“可思”当作音素。下述标准针对示范音。学生说话以能表达清楚、能被理解为先，口音差异本身不判错。
+[B01 首轮退修](audit/B01-LISTENING.md)后，已做[第二次独立听审](audit/B01-LISTENING-v2.md)。EN001–004 按前次通过版本保留，[EN005 第三版](audit/EN005-v3-listening.md)已通过。[B02 首版 EN008](audit/B02-LISTENING.md)保留，另四课已[定点修复并通过独立复听](audit/B02-LISTENING-v2.md)。[B03 首版](audit/B03-LISTENING.md)通过 EN013，[另四课修订版](audit/B03-LISTENING-v2.md)均已通过独立复听。[B04](briefs/B04-HANDOFF.md)留作备料。示范复数词尾时使用完整词及对照例句。标注 /ks/ 时要核对实际尾音，避免把 K、S 的字母名或“可思”当作音素。下述标准针对示范音。学生说话以能表达清楚、能被理解为先，口音差异本身不判错。
 
 ## 每五课一次交接
 

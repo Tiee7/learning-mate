@@ -1,4 +1,4 @@
-"""Verify the B03 first delivery and pending B04 packet. No private files required by default."""
+"""Verify both B03 deliveries and pending B04 packet. No private files required by default."""
 import argparse
 import csv
 import hashlib
@@ -11,6 +11,17 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from build import compile_course
+
+
+def check_audio(track, size, seconds, expected):
+    assert track.stat().st_size == int(size.replace(",", ""))
+    decoded = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-xerror", "-i", track, "-af", "silencedetect=n=-55dB:d=1.4",
+         "-f", "s16le", "-"], capture_output=True, check=True)
+    measured = re.findall(r"silence_(?:start|end|duration): ([\d.]+)", decoded.stderr.decode())
+    assert len(measured) == len(expected)
+    assert all(abs(float(real)-ref) < .001 for real, ref in zip(measured, expected))
+    assert abs(len(decoded.stdout)/48000-float(seconds)) < .001
 
 
 def check_report(source=None):
@@ -54,17 +65,54 @@ def check_report(source=None):
             assert 0 <= a < b <= float(seconds)
             assert all(b <= float(row[4]) or a >= float(row[5]) for row in questions)
         if source:
-            track = source / (key+".mp3")
-            assert track.stat().st_size == int(size.replace(",", ""))
-            decoded = subprocess.run(
-                ["ffmpeg", "-hide_banner", "-xerror", "-i", track, "-af", "silencedetect=n=-55dB:d=1.4",
-                 "-f", "s16le", "-"], capture_output=True, check=True)
-            measured = re.findall(r"silence_(?:start|end|duration): ([\d.]+)", decoded.stderr.decode())
-            assert len(measured) == len(expected)
-            assert all(abs(float(real)-ref) < .001 for real, ref in zip(measured, expected))
-            assert abs(len(decoded.stdout)/48000-float(seconds)) < .001
+            check_audio(source / (key+".mp3"), size, seconds, expected)
     print("PASS B03 5 tracks, 6 pauses, 4 repair ranges, EN013 answer frame, 11 fingerprints",
           "(measured)" if source else "(ledger only)")
+
+
+def check_revision(source=None):
+    report = (ROOT / "audit/B03-LISTENING-v2.md").read_text()
+    rows = re.findall(
+        r"^\|(EN\d+)\|(\d)\|([0-9,]+)\|([\d.]+)\|([\d.]+)–([\d.]+)\|([\d.]+)\|([\d.]+)\|PASS\|$",
+        report, re.M)
+    qa = re.findall(r"^\|(EN\d+)\|(\d+)\|(\d+)\|(\d+)\|(\d+)\|(\d+)\|(0\.\d+)\|$", report, re.M)
+    targets = {"EN011": [3], "EN012": [3, 5], "EN014": [5], "EN015": [3]}
+    assert [(r[0], int(r[1])) for r in rows] == [
+        (key, i+1) for key, gaps in targets.items() for i in range(len(gaps))]
+    assert [item[0] for item in qa] == [f"EN{n:03d}" for n in range(11, 16)]
+    assert [sum(int(item[k]) for item in qa) for k in (1, 2, 3)] == [13523, 266, 1266]
+    assert qa[2][1:6] == ("2738", "56", "209", "33", "1719")
+    assert all(int(row[4]) < 1000/24 and .997 < float(row[6]) <= 1 for row in qa)
+    hashes = re.findall(r"^([a-f0-9]{64})  ((?:EN\d+|notes)\.(?:md|mp3))$", report, re.M)
+    assert len(hashes) == len(set(h for h, f in hashes)) == 9
+    assert {f for h, f in hashes} == {"notes.md"} | {key+ext for key in targets for ext in [".mp3", ".md"]}
+    if source:
+        notes = (source / "notes.md").read_text()
+        for sha, name in hashes:
+            assert hashlib.sha256((source / name).read_bytes()).hexdigest() == sha, name
+            if name.endswith(".mp3"):
+                assert sha in notes
+    for key, minima in targets.items():
+        questions = [r for r in rows if r[0] == key]
+        assert len({row[2:4] for row in questions}) == 1
+        size, seconds = questions[0][2:4]
+        check = next(row for row in qa if row[0] == key)
+        assert int(check[1]) == math.ceil(float(seconds)*24)
+        assert int(check[5]) == math.ceil(float(questions[0][5])*24)
+        expected = []
+        last = 0
+        for row, limit in zip(questions, minima):
+            a, b, gap, encoded = map(float, row[4:])
+            assert last < a < b < float(seconds) and abs(b-a-gap) < .002
+            assert min(gap, encoded) >= limit and abs(encoded-gap) < .002
+            expected.extend([a, b, gap])
+            last = b
+        if key == "EN012":
+            assert math.ceil(last*24)-math.ceil(70.22*24) == 486 and "486 帧" in report
+        if source:
+            check_audio(source / (key+".mp3"), size, seconds, expected)
+    print("PASS B03 revision 4 tracks, 5 pauses, frozen EN013, 5 film records and blind grid",
+          "(source MP3 measured)" if source else "(ledger only)")
 
 
 def check_packet():
@@ -103,5 +151,8 @@ def check_packet():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="B03 first delivery, private short names")
-    check_report(parser.parse_args().source)
+    parser.add_argument("--revision", type=Path, help="B03 v2 delivery, private short names")
+    args = parser.parse_args()
+    check_report(args.source)
+    check_revision(args.revision)
     check_packet()
