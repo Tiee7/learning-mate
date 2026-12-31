@@ -1,6 +1,6 @@
 import {related,indexFilms,movie,archiveLink,mediaSearch} from './film-index.mjs'
 import {current,decisions,version} from './teacher.mjs'
-import {validate,normalize,signature} from './contract.mjs'
+import {validate,normalize,signature,matchesMediaHash} from './contract.mjs'
 import {baseline,categories,editions,paperCheck,cautions,risks,links} from './criteria.mjs'
 export const labels={gap:'优先复核',sets:'五级追踪',pair:'当前重合',edition:'印本核对',risk:'重点抽查',films:'成片索引',matrix:'课程矩阵'}
 export const marks={todo:'待核查',query:'需补证',revise:'建议修订',ready:'待教师复核'}
@@ -70,7 +70,7 @@ export function review(sources,audit,films=[]){
     ids.add(key)
     const path=item.path||[s.source]
     const row={kind,key,s,l,books:[l.book],hold:l.hold||'',path,public:[],...item}
-    row.search=normalize([s.name,s.id,s.id+'/'+l.id,l.id,l.title,l.context,l.hook,row.hold,row.code,row.title,row.detail,row.reason,row.action,
+    row.search=normalize([s.name,s.id,s.id+'/'+l.id,l.id,l.title,l.context,l.hook,row.hold,row.code,row.title,row.detail,kind==='films'?row.video.text:row.reason,row.action,
       ...(row.targets||[]).flatMap(t=>[t.key,t.owner,t.prompt]),row.extra].join(' '))
     rows.push(row)
     return row
@@ -153,7 +153,7 @@ export function review(sources,audit,films=[]){
       detail:f.version+' · '+(f.durationMs/1000).toFixed(3)+' 秒 · '+f.bytes+' 字节',
       reason:video.text+' · SHA-256 '+f.digest,extra:mediaSearch(video)+' '+linked.map(x=>x.id).join(' '),
       action:cross?'湘教 '+f.reference+'。仅供主题参照，非湘教数字 B03，不计逐课覆盖。':f.scope==='intro'?'原音 A01 为绪论，数字教材未设对应课号。不按编号套入 CH01，不计逐课覆盖。':f.scope==='section'?'A 号与 CH 号不同。按教材课题关联 '+linked.map(x=>x.id).join('、')+'，不作逐课成片计数。':
-        s.id==='mathematics'&&['EPM011','EPM012','EPM015'].includes(f.id)?'已核修订成片文件与原科听审记录。只用修剪后成片，原音不得直接复用。':
+        s.id==='mathematics'&&['EPM011','EPM012','EPM015','EPM017','EPM020'].includes(f.id)?'已核修订成片文件与原科听审记录。只用修剪后成片，原音不得直接复用。':
         f.file?'已核文件指纹、双轨与完整解码。复听依据见原科记录。':'仅核合并清单和原科听审依据。媒体在私有库，本包不提供播放。'})
   }
   for(const [a,b,text] of links){
@@ -210,7 +210,7 @@ export function filter(rows,{kind='',subject='',book='',category='',query='',sta
     }else if(stage&&stage!==mark(draft,r.key))return false
     return words.every(w=>w.startsWith('=')?
       [r.code,r.l.id,r.s.id+'/'+r.l.id,...(r.linked||[]).map(x=>x.id),...(r.targets||[]).map(t=>t.key)].some(v=>normalize(v)===w.slice(1)):
-      r.search.includes(w))
+      r.search.includes(w)||matchesMediaHash(r.video,w))
   })
 }
 export function pending(row,progress){

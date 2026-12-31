@@ -47,11 +47,12 @@ export function indexFilms(items,sources){
   return byId
 }
 const repairs=new Set([
+  'english/EN011','english/EN012','english/EN014','english/EN015','civics/EPC014',
   'biology/EPB016','biology/EPB017','biology/EPB018',
 ])
 export function mediaSearch(v){
   const f=v?.f
-  return [v?.text,...(v?.refs||[]).flatMap(t=>[t.title,t.id,t.reference,t.version,t.digest]),f?.id,f?.alias,f?.version,f?.file,f?.digest,f?.sha].filter(Boolean).join(' ')
+  return [v?.text,...(v?.refs||[]).flatMap(t=>[t.title,t.id,t.reference,t.version]),f?.id,f?.alias,f?.version,f?.file].filter(Boolean).join(' ')
 }
 export function movie(byId,s,l){
   const f=byId.get(s.id+'/'+l.id)||(s.id==='chemistry'&&byId.get(s.id+'/'+(l.id==='CH04'?'1.2-ops':l.context)))

@@ -5,11 +5,11 @@ import subprocess as sp,sys,csv,json,hashlib,io,re
 from functools import lru_cache
 root=Path(__file__).resolve().parents[1]
 repo=Path(sys.argv[1])
-pins=dict(chinese='73349cc84ed9cfa4d8a74977f4622cd6ba9cb3cb',english='48377995f6c1eb5e183f05de9da91d8990e8b802',
-          biology='02b020202e6ef8edc3f1b1517d93d73b979b77bf',mathematics='1b25aa6799a158001c46dd12b6b0b66da1b7dc2d',
+pins=dict(chinese='73349cc84ed9cfa4d8a74977f4622cd6ba9cb3cb',english='ba7432dcf8aabe598c7ce1d121f5e2abea8eaff5',
+          biology='02b020202e6ef8edc3f1b1517d93d73b979b77bf',mathematics='700e29453a4d2214268ec8a451604732936315fc',
           geography='60b09065286220d16f701bc8118990b0b4d33137',
           physics='3bdec8ac56a98d5886fcd35a958695ed5de37537',chemistry='322bd5093abd1807d46908c184a49a41c8551143',
-          history='24fe1c640377aaee5a88c9481094f6d8cae622d2',civics='ab6a2a5ca222144d7b782cd99367d0618740bc46')
+          history='24fe1c640377aaee5a88c9481094f6d8cae622d2',civics='977b7760c9df0c93f0debe9240f5491701cccef6')
 def get(path):
     return sp.check_output(['git','-C',str(repo),'show',pins[path.split('/')[0]]+':'+path])
 @lru_cache(None)
@@ -46,7 +46,7 @@ def add(sub,lesson,ver,proof,source,size,digest,ms,path='',frames=None,alias='',
     items.append(row)
 def ledgers():
     assert __debug__
-    for sub,ed,n in [('chinese','grade7a-v4',5),('chinese','grade7a-b02-v3',5),('english','B01-v1.1',5),('english','B02-v1.1',5),('biology','grade7a-v5',15),('biology','grade7b-b02v2',2)]:
+    for sub,ed,n in [('chinese','grade7a-v4',5),('chinese','grade7a-b02-v3',5),('english','B01-v1.1',5),('english','B02-v1.1',5),('english','B03-v1.0',1),('biology','grade7a-v5',15),('biology','grade7b-b02v2',2)]:
         base=f'{sub}/episodes/{ed}/'
         source=base+'manifest.json'
         doc=json.loads(read(source))
@@ -58,6 +58,9 @@ def ledgers():
             if sub=='english':
                 r=next(r for r in rows if r['id']==name)
                 assert r['bgm']=='False' and r['mp4_byte_match']==r['srt_byte_match']=='True'
+                if ed=='B03-v1.0':
+                    assert name=='EN013' and doc['withheld']==['EN011','EN012','EN014','EN015']
+                    assert x['video_and_caption_download_verified'] and not x['bgm'] and not doc['next_batch_open']
                 if ed=='B01-v1.1' and name!='EN005':proof='english/episodes/B01-v1.0/README.md'
             else:
                 r=next(r for r in rows if r['课号'] in [name,name[-3:]])
@@ -88,7 +91,7 @@ def ledgers():
                 proof=f'{sub}/episodes/{previous}/README.md'
             assert '听' in read(proof),proof
             add(sub,name,ed+' · '+x['origin'],proof,source,x['bytes'],x['video_sha256'],x['duration_ms'])
-    assert len(items)==37 and len({row['digest'] for row in items})==37
+    assert len(items)==38 and len({row['digest'] for row in items})==38
 
 def physics():
     base='physics/episodes/grade8a-v2/'
@@ -156,11 +159,34 @@ def chemistry_v4():
     add('chemistry','2.1','R01 v4',proof,source,x['mp4_bytes'],x['mp4_sha256'],round(float(x['video_seconds'])*1000),
         path+'A05_v4.mp4',x['frames'],'A05','section',check['source_pcm_seconds'])
 
+def late_files():
+    base='mathematics/episodes/B04-v1/'
+    source=base+'manifest.json'
+    proof=base+'README.md'
+    assert '完整复听' in read(proof) and '无背景音乐' in read(proof)
+    data=json.loads(read(source))
+    assert checksum(get(source))=='3d3b363929ca6c3da5b1268dba31a76c5ca4ddd422b58092e8a8ce26fe8841bc'
+    assert {x['episode'] for x in data if x['cut']}=={'EPM017','EPM020'}
+    for x in data:
+        k=x['episode']
+        add('mathematics',k,'B04 v1',proof,source,x['size'],x['sha256'],round(x['duration']*1000),
+            f'mathematics/episodes/{k}/{k}-v1.mp4',x['frames'])
+    source='civics/remotion/B03/verified.json'
+    data=json.loads(read(source))
+    assert sorted(x['id'][-3:] for x in data)==['011','012','013','015']
+    assert '014 的分工结论待修' in read('civics/README.md')
+    for x in data:
+        k=x['id']
+        proof=f'civics/episodes/{k}/acceptance-v1.0.md'
+        assert all(t in read(proof) for t in ('全量复听','无配乐',x['video_sha256']))
+        add('civics',k.split('-')[1],'B03 · v1.0',proof,source,x['video_bytes'],x['video_sha256'],
+            round(x['video_seconds']*1000),f'civics/episodes/{k}/{k}-v1.0.mp4',x['frames'])
+
 def run():
     ledgers()
     if '--ledgers' in sys.argv:
         assert items==[x for x in json.loads((root/'data/films.json').read_text()) if 'file' not in x]
-        print('Verified all 37 private ledger rows. This mode does not re-decode MP4s.')
+        print('Verified all 38 private ledger rows. This mode does not re-decode MP4s.')
         return
     for version,pack in [('v2','B01'),('v1','B02'),('v1','B03')]:
         base=f'mathematics/episodes/{pack}-{version}/'
@@ -231,9 +257,10 @@ def run():
         added.append(k)
     assert added==['7B01','7B05']
     geography()
-    assert len(set(x['digest'] for x in items))==len(items)==92
-    assert sum('file' in x for x in items)==55
-    print('55 decoded MP4s, 37 ledger-only, 5 geography crosswalks, 4 chemistry by section only, one standalone introduction')
+    late_files()
+    assert len(set(x['digest'] for x in items))==len(items)==102
+    assert sum('file' in x for x in items)==64
+    print('64 decoded MP4s, 38 ledger-only, 5 geography crosswalks, 4 chemistry by section only, one standalone introduction')
     output=json.dumps(items,ensure_ascii=False,separators=(',',':'))+'\n'
     dst=root/'data/films.json'
     if '--write' in sys.argv:dst.write_text(output)

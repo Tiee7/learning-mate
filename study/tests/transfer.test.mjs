@@ -39,7 +39,7 @@ test('conflicts cannot overwrite, same-file duplicates fail, stale commits and s
   assert.throws(()=>rollback(undo,{}))
 })
 test('separate actual files, ledger-only, section references and unavailable media',()=>{
-  const partitions={direct:45,ledger:37,section:5,repair:3,reference:7,legacy:99,missing:993}
+  const partitions={direct:54,ledger:38,section:5,repair:8,reference:7,legacy:99,missing:978}
   const ids=[]
   for(const [stage,count] of Object.entries(partitions)){
     const hits=filter(rows,{kind:'matrix',stage})
@@ -97,5 +97,14 @@ test('chemistry introduction is archive-only, and each section maps to its own t
   assert.equal(data[head.indexOf('课程标识')],'')
   assert.equal(preview(csv(chems),rows).blank,5)
   assert.deepEqual(filter(rows,{kind:'films',subject:'civics'}).map(x=>x.code).sort(),
-    Array.from({length:10},(_,i)=>'EPC'+String(i+1).padStart(3,'0')))
+    Array.from({length:15},(_,i)=>'EPC'+String(i+1).padStart(3,'0')).filter(x=>x!=='EPC014'))
+})
+
+test('English B03 does not pick up the hexadecimal substring in EN010, full hash and prefix still locate it',()=>{
+  const query=q=>filter(rows,{kind:'films',subject:'english',query:q}).map(r=>r.code)
+  assert.deepEqual(query('B03'),['EN013'])
+  const old=films.find(f=>f.id==='EN010')
+  assert(old.digest.includes('b03'))
+  assert.deepEqual(query(old.digest.slice(0,12)),['EN010'])
+  assert.deepEqual(query(old.digest),['EN010'])
 })

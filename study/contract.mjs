@@ -81,11 +81,17 @@ export function entries(s){
   }
   return [...s.lessons.map(x=>entry(x)),...s.tasks.map(q=>entry(byId.get(q.owner),q))]
 }
+// Never match a short batch name such as B03 inside an unrelated hexadecimal digest.
+export function matchesMediaHash(video,term){
+  if(!video||!/^[0-9a-f]{8,64}$/.test(term))return false
+  const files=video.refs||[video.f]
+  return files.some(f=>f&&(f.digest.includes(term)||f.sha.includes(term)))
+}
 export function find(rows,{subject='',book='',kind='',query='',state=''},progress){
   const words=query.trim().split(/\s+/).map(normalize)
   const seen=new Set()
-  return rows.filter(({s,x,q,search,local})=>{
-    if(subject&&subject!==s.id||book&&!x.book.includes(book)||!words.every(w=>search.includes(w)))return false
+  return rows.filter(({s,x,q,search,local,video})=>{
+    if(subject&&subject!==s.id||book&&!x.book.includes(book)||!words.every(w=>search.includes(w)||matchesMediaHash(video,w)))return false
     if(kind==='course'&&q||kind==='task'&&!q||kind==='exam'&&q?.kind!=='exam'||kind==='level'&&q?.kind!=='level')return false
     const p=progress.get(s.id),r=p.results.get(x.id)
     if(state==='hold'&&!x.hold)return false
