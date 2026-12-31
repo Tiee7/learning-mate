@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-31",
+  "revision": "977b7760c9df0c93f0debe9240f5491701cccef6",
+  "episodes": [
+    {
+      "id": "EPC011",
+      "audio": 164.83,
+      "pause": 112.32,
+      "status": "pass",
+      "source": "首版",
+      "note": "“选拔、试唱、真谛、包庇”可辨。00:47.38–00:47.64 的“最后”连读快，回听整句未确认口误。",
+      "driveVerified": true,
+      "video": 164.84,
+      "captions": 76,
+      "panels": 21,
+      "sha256": "0137c9780de3ecfae5fd6c869da180d1b6d2d4720e1a9b3ab58adf56da2d3c7b"
+    },
+    {
+      "id": "EPC012",
+      "audio": 179.069,
+      "pause": 114.082,
+      "status": "pass",
+      "source": "首版",
+      "note": "00:00.20–00:02.16 开头补录“帮忙和包庇的界线在哪里”可辨，“欺凌”读音清晰。",
+      "driveVerified": true,
+      "video": 179.08,
+      "captions": 89,
+      "panels": 23,
+      "sha256": "a71a380a14ab1e96ac23b3b6bbd11d71a42d3eed9c84ec8773b20edfd7238c66"
+    },
+    {
+      "id": "EPC013",
+      "audio": 172.93,
+      "pause": 114.968,
+      "status": "pass",
+      "source": "首版",
+      "note": "02:42.90–02:44.66 预告“重写值日表”的“重”已读 chóng。两次会议的漏记比例分别为 2/10 和 1/4，即 20% 和 25%，相差 5 个百分点。",
+      "driveVerified": true,
+      "video": 172.96,
+      "captions": 81,
+      "panels": 20,
+      "sha256": "d1e7f818ca8572b67127eb29f94aa2f91dd12c18bf3f0ce1b50aaaf4f83b1eb2"
+    },
+    {
+      "id": "EPC014",
+      "audio": 175.553,
+      "pause": 118.66,
+      "status": "revise",
+      "source": "首版",
+      "note": "02:42.77–02:46.41 “只要标准透明、动态微调，大家都会服气。”与稿件一致，但分工依据透明、可以调整，仍可能有人对负担提出异议。仅改或删此句，保留继续协商的空间。",
+      "driveVerified": true
+    },
+    {
+      "id": "EPC015",
+      "audio": 168.338,
+      "pause": 110.232,
+      "status": "pass",
+      "source": "首版",
+      "note": "00:29.61–00:34.32 的“血缘”和 01:00.94–01:06.46 的“得出”两处补录可辨。“一模一样”在 01:42.20、01:58.52 附近连读较快，复听未确认误读。",
+      "driveVerified": true,
+      "video": 168.36,
+      "captions": 82,
+      "panels": 22,
+      "sha256": "2988f3caa1cd9a88fa7d27729b097b3c913a9ec873ba74d03c90633aa9b7eddb"
+    }
+  ]
+}

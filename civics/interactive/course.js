@@ -697,7 +697,8 @@ window.CIVICS = {
     "七上",
     "七上1",
     "七上2",
-    "B"
+    "B",
+    "93"
    ],
    "version": "统编六三制 · 人教社 · 依 2022 年课标修订",
    "material": "只用文字讨论安全求助，不复演危险动作，不要求披露个人经历",
@@ -743,7 +744,7 @@ window.CIVICS = {
     "七上1",
     "七上2",
     "B",
-    "85"
+    "94"
    ],
    "version": "统编六三制 · 人教社 · 依 2022 年课标修订",
    "material": "只用文字讨论安全求助，不复演危险动作，不要求披露个人经历",
@@ -789,8 +790,8 @@ window.CIVICS = {
     "七上1",
     "七上2",
     "B",
-    "85",
-    "11"
+    "11",
+    "95"
    ],
    "version": "统编六三制 · 人教社 · 依 2022 年课标修订",
    "material": "只用文字讨论安全求助，不复演危险动作，不要求披露个人经历",
@@ -8753,6 +8754,18 @@ window.CIVICS = {
    "聊城市智慧教育平台｜八下教研目录，名称有截短",
    "https://lcsjyy.lcedu.cn/kcsq/index.php?id=9903&r=teach%2Fcourse%2Finfo&sid=6795"
   ],
+  "93": [
+   "宅俊中学 2025 年体育课安全管理制度｜学生第 4 项，运动受伤停止并报告，校内实践示例",
+   "https://www.liangzh.gov.cn/lzhxxgk/xxgkml/ggqsydwxxgk/jyly/tjnzzx/202508/t20250826_722178.html"
+  ],
+  "94": [
+   "高平市住建局｜第二部分，校园周边工地封闭围挡及学生禁入",
+   "https://xxgk.sxgp.gov.cn/gzbm/gpzfcxjsj/fdzdgknr/gzdt/202110/t20211029_1487774.shtml"
+  ],
+  "95": [
+   "中国消防经国家应急广播网｜未成年人不下水、不手拉手施救",
+   "https://www.cneb.gov.cn/2020/06/23/ARTI1592882039242692.shtml"
+  ],
   "S": [
    "教育部原件｜2022 年版第 14–15、34–41 印刷页，第四学段",
    "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582343475848.pdf"
@@ -9717,5 +9730,5 @@ window.CIVICS = {
    ]
   }
  ],
- "seminarRevision": "D3-f001d9d0e194"
+ "seminarRevision": "D3-79b5965aee66"
 };

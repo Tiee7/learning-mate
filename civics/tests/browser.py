@@ -126,12 +126,24 @@ with sync_playwright() as p:
         page.set_viewport_size({"width":width,"height":820})
         problems=page.evaluate("""all=>{
           const bad=[];
-          const samples=[1,2,29,45,48,58,80,88,91,100,104,111,126,129,134,140,148,150];
+          const samples=[1,2,11,12,13,14,15,16,17,18,19,20,29,45,48,58,80,88,91,100,104,111,126,129,134,140,148,150];
           for(const x of window.CIVICS.lessons){
             if(!all&&!samples.includes(x.n))continue;
             navigate(x);
             for(const [s,l] of [[0,0],[1,0],[2,0],[2,1],[2,2],[2,3],[2,4],[3,0]]){
               openStep(s,l);
+              if(x.n>=11&&x.n<=20){
+                const sources=document.querySelector('#study details:last-of-type');
+                sources.open=true;
+                const urls=Array.from(sources.querySelectorAll('li a'),a=>a.getAttribute('href'));
+                if(urls.join('|')!==x.refs.map(k=>window.CIVICS.sources[k][1]).join('|')){
+                  bad.push([x.id,s,l,'sources']);
+                }
+                const next=document.querySelector('#study .next');
+                if(!next.textContent.includes(window.CIVICS.lessons[x.n].hook)){
+                  bad.push([x.id,s,l,'preview']);
+                }
+              }
               if(document.documentElement.scrollWidth>innerWidth)bad.push([x.id,s,l]);
               if(s===1&&window.civicsLabs.has(x.n)&&!document.querySelector('output').textContent)bad.push([x.id,'lab']);
             }

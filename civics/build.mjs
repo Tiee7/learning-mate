@@ -1,4 +1,4 @@
-import { readyForB02, readyForB03 } from './curriculum/media.mjs';
+import { readyForB02, readyForB03, readyForB04 } from './curriculum/media.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +34,7 @@ const groups = [
 ];
 // Source ranges are editorial pointers, not claims about the exact text of a textbook.
 const evidence = [
-  [1,2,'A'],[12,12,'14'],[17,18,'85'],[18,18,'11'],[19,20,'84'],[29,29,'14 39'],[44,44,'38 14 1'],
+  [1,2,'A'],[12,12,'14'],[16,16,'93'],[17,17,'94'],[18,18,'11 95'],[19,20,'84'],[29,29,'14 39'],[44,44,'38 14 1'],
   [45,45,'8 17 3 82'],[46,46,'44 14 3'],[47,49,'1'],[48,48,'38'],
   [50,52,'13 3 7'],[51,51,'44'],[52,52,'14'],[56,56,'86'],[58,58,'39 38'],
   [64,64,'1 38'],[65,65,'22'],[66,69,'12'],[67,67,'86'],[66,66,'44'],[72,73,'5'],[74,75,'10 16 81'],
@@ -153,8 +153,14 @@ assert(readyForB02(firstBatch));
 const review2=JSON.parse(read('curriculum/B02-review-v2.json'));
 const secondBatch=review2.episodes;
 assert.equal(secondBatch.length,5);
-const canOfferB03=readyForB03(secondBatch);
-const reviewed=[...firstBatch,...secondBatch];
+assert(readyForB03(secondBatch));
+const review3=JSON.parse(read('curriculum/B03-review.json'));
+const thirdBatch=review3.episodes;
+assert.equal(thirdBatch.length,5);
+const canOfferB04=readyForB04(thirdBatch);
+const reviewed=[...firstBatch,...secondBatch,...thirdBatch];
+const reviewByBatch = {B01:review,B02:review2,B03:review3};
+const reportByBatch = {B01:'B01-MEDIA-V2',B02:'B02-MEDIA-V2',B03:'B03-MEDIA'};
 for(const [i,x] of reviewed.entries()){
   assert.equal(x.id,lessons[i].id);
   assert(x.pause>0&&x.pause+5<x.audio);
@@ -169,7 +175,7 @@ const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(2).pa
 const state=x=>x.status==='pass'?x.source+'已归档':'待返修复听，未制片';
 const index=['# 道德与法治任务树','',
  '每行是一项原创课时任务，前置用于建议复习，非强制锁课。课程名右侧是可点击的本地入口，批号链接到资料包。页面经静态服务器访问，GitHub 文件预览不执行互动。','',
- '全表统一进度：映射、案例、诊断、互动、变式、章测与资料卡已编写。逐条课标修订差异、教材逐页复校、逐题教师审定未完成。[B01](../B01-MEDIA-V2.md) 和 [B02](../B02-MEDIA-V2.md) 按课记录复听与归档结果。其余批次尚无已核媒体。九下只作旧版过渡。','',
+ '全表统一进度：映射、案例、诊断、互动、变式、章测与资料卡已编写。逐条课标修订差异、教材逐页复校、逐题教师审定未完成。[B01](../B01-MEDIA-V2.md)、[B02](../B02-MEDIA-V2.md) 和 [B03](../B03-MEDIA.md) 按课记录复听与归档结果。其余批次尚无已核媒体。九下只作旧版过渡。','',
  '课标栏为教学关联，页码属 2022 原件。参见 [来源及冲突](../SOURCES.md) 与各批资料链接。',''];
 for(let page=0;page<30;page++){
   const items=lessons.slice(page*5,page*5+5);
@@ -182,7 +188,7 @@ for(let page=0;page<30;page++){
     if(l.n===1||lessons[l.n-2].book!==l.book||l.n===148)index.push(`## ${l.n===148?'自编实践':l.book+' · '+l.version}`,'',
       '| 任务 | 批次 | 单元、课与框 | 前置 | 课标关联 |','|---|---|---|---|---|');
     const receipt=reviewed[l.n-1];
-    const phase=receipt?` · [${state(receipt)}](../${l.n<=5?'B01-MEDIA-V2':'B02-MEDIA-V2'}.md)`:'';
+    const phase=receipt?` · [${state(receipt)}](../${reportByBatch[l.batch]}.md)`:'';
     index.push(`| [${l.id} ${l.title}](../index.html#${l.id}) | [${id}](../briefs/${id}.md)${phase} | ${l.map} | ${preTitle(l)} | ${l.theme} · ${l.pages} |`);
     pack.push(`## ${l.id} ${l.title}`,'',`**${l.hook}**`,'',
       `- ${l.version}。${l.map}。前置为 ${preTitle(l)}。`,
@@ -209,9 +215,9 @@ const quote = s => '"' + String(s).replaceAll('"','""') + '"';
 const production = [['课时','批号','批内顺序','标题','章节','前置','下一课','资料卡','数字练习','媒体准入','Gemini稿','Gemini TTS','Drive','复听人及日期','问题与时间点','重听结论','成片时间码','归档版本']];
 for(const x of lessons) {
   const receipt=reviewed[x.n-1];
-  const delivery=receipt?[state(receipt),receipt.source+'已收',receipt.source+'已收',receipt.driveVerified?(receipt.video?'配音与成片已回读':'配音已回读'):'待回读','独立 AI 复听 '+(x.n<=5?review.date:review2.date),receipt.note,
+  const delivery=receipt?[state(receipt),receipt.source+'已收',receipt.source+'已收',receipt.driveVerified?(receipt.video?'配音与成片已回读':'配音已回读'):'待回读','独立 AI 复听 '+reviewByBatch[x.batch].date,receipt.note,
     receipt.status==='pass'?'本轮通过':'待新音重听',receipt.video?'00:00.00–'+stamp(receipt.video):'',receipt.video?'CIVICS-'+x.id+'-v1.0':'未归档']:
-    [x.batch==='B03'&&canOfferB03?'资料已就绪，待总调度':x.batch==='B13'?'等前批复听与八上第六课核版':x.n>=131?'等前批复听与九下核版':'等前批复听合格',
+    [x.batch==='B04'&&canOfferB04?'资料已就绪，待总调度':x.batch==='B13'?'等前批复听与八上第六课核版':x.n>=131?'等前批复听与九下核版':'等前批复听合格',
     '未接收','未接收','待交付','未复听','','未验收','','未归档'];
   production.push([x.id,x.batch,(x.n-1)%5+1,x.title,x.map,preTitle(x),preview(x),'briefs/'+x.batch+'.md',
     '已编写，教师复核待办',...delivery]);

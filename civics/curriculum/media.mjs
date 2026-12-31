@@ -7,3 +7,4 @@ function reviewed(entries, first) {
 }
 export const readyForB02 = entries => reviewed(entries, 1);
 export const readyForB03 = entries => reviewed(entries, 6);
+export const readyForB04 = entries => reviewed(entries, 11);
